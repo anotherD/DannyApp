@@ -2,6 +2,7 @@ package com.danny.dannyapp.ui.settings
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.TextView
 import com.danny.dannyapp.R
 import com.danny.dannyapp.ui.BaseActivity
 import com.danny.dannyapp.ui.navigation.AppScreen
@@ -32,6 +33,9 @@ class SettingsActivity : BaseActivity() {
         switchModernMatchCard = findViewById(R.id.switchModernMatchCard)
         cardProfiles = findViewById(R.id.cardProfiles)
         cardPlayers = findViewById(R.id.cardPlayers)
+
+        cardProfiles.findViewById<TextView>(R.id.tvSettingsNavTitle).setText(R.string.profiles)
+        cardPlayers.findViewById<TextView>(R.id.tvSettingsNavTitle).setText(R.string.config_players)
 
         switchDebugMode.isChecked = debugMode
         switchAutoSimulateCpu.isChecked = autoSimulateCpu

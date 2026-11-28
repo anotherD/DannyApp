@@ -25,6 +25,7 @@
             android:id="@+id/layoutCareerOverviewContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/screen_margin"
             android:paddingVertical="@dimen/overview_padding">
@@ -197,8 +198,7 @@
             <Button
                 android:id="@+id/btnEndSeason"
                 style="@style/Widget.DannyApp.Button.AdvanceGame"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/item_spacing_medium"
                 android:text="@string/btn_end_season"
                 android:visibility="gone"
                 tools:visibility="visible" />

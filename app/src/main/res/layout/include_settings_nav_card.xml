@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.DannyApp.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/settings_card_margin_bottom"
+    android:clickable="true"
+    android:focusable="true">
+
+    <TextView
+        android:id="@+id/tvSettingsNavTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/settings_padding"
+        android:gravity="center_vertical"
+        android:textSize="@dimen/settings_item_text_size"
+        android:textStyle="bold"
+        app:drawableEndCompat="@drawable/ic_arrow_forward" />
+
+</com.google.android.material.card.MaterialCardView>
