@@ -74,13 +74,13 @@
                 android:rotation="-3"
                 android:rotationX="15"
                 android:rotationY="0"
-                android:shadowColor="#CCFFB300"
+                android:shadowColor="@color/app_title_shadow_color"
                 android:shadowDx="0"
                 android:shadowDy="0"
                 android:shadowRadius="24"
                 android:text="@string/app_name"
                 android:textAllCaps="false"
-                android:textColor="#FFFDF5"
+                android:textColor="@color/app_title_text_color"
                 android:textSize="@dimen/start_title_text_size"
                 app:layout_constraintEnd_toEndOf="@id/ivCardImage"
                 app:layout_constraintStart_toStartOf="@id/ivCardImage"
@@ -103,7 +103,7 @@
                     android:layout_width="@dimen/start_subtitle_line_width"
                     android:layout_height="@dimen/start_subtitle_line_height"
                     android:layout_marginEnd="10dp"
-                    android:background="#80F5B041" />
+                    android:background="@color/app_subtitle_line_color" />
 
                 <TextView
                     android:id="@+id/tvSubtitle"
@@ -112,13 +112,13 @@
                     android:fontFamily="sans-serif-medium"
                     android:gravity="center"
                     android:letterSpacing="0.12"
-                    android:shadowColor="#F0000000"
+                    android:shadowColor="@color/anthrazit_hintergrund"
                     android:shadowDx="0"
                     android:shadowDy="2"
                     android:shadowRadius="8"
                     android:text="@string/app_subtitle"
                     android:textAllCaps="true"
-                    android:textColor="#F5B041"
+                    android:textColor="@color/app_subtitle_text_color"
                     android:textSize="@dimen/start_subtitle_text_size"
                     android:textStyle="bold" />
 
@@ -126,7 +126,7 @@
                     android:layout_width="@dimen/start_subtitle_line_width"
                     android:layout_height="@dimen/start_subtitle_line_height"
                     android:layout_marginStart="10dp"
-                    android:background="#CCF5B041" />
+                    android:background="@color/app_subtitle_line_color" />
             </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
