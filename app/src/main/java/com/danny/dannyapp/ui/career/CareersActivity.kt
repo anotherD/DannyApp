@@ -152,14 +152,7 @@ class CareersActivity : BaseActivity() {
         val levelAdapter = ArrayAdapter(this, R.layout.item_dropdown, levelLabels)
         autoCompleteLevel.setAdapter(levelAdapter)
         autoCompleteLevel.setText(levelLabels.first(), false)
-        autoCompleteLevel.setOnClickListener {
-            autoCompleteLevel.showDropDown()
-        }
-        autoCompleteLevel.setOnFocusChangeListener { _, hasFocus ->
-            if (hasFocus) {
-                autoCompleteLevel.showDropDown()
-            }
-        }
+        UIHelper.setupDropdownAutoComplete(autoCompleteLevel)
         autoCompleteLevel.setOnItemClickListener { _, _, position, _ ->
             selectedLevel = levels[position]
         }
@@ -172,14 +165,7 @@ class CareersActivity : BaseActivity() {
         if (profiles.isNotEmpty()) {
             autoCompleteProfile.setText(profiles[0].name, false)
         }
-        autoCompleteProfile.setOnClickListener {
-            autoCompleteProfile.showDropDown()
-        }
-        autoCompleteProfile.setOnFocusChangeListener { _, hasFocus ->
-            if (hasFocus) {
-                autoCompleteProfile.showDropDown()
-            }
-        }
+        UIHelper.setupDropdownAutoComplete(autoCompleteProfile)
         autoCompleteProfile.setOnItemClickListener { parent, _, position, _ ->
             val selectedName = parent.getItemAtPosition(position) as? String
             selectedProfileId = profiles.find { it.name == selectedName }?.id ?: 0L
@@ -197,14 +183,7 @@ class CareersActivity : BaseActivity() {
         val presetAdapter = ArrayAdapter(this, R.layout.item_dropdown, matchDistancePresets.map { getString(it.labelResId) })
         autoCompleteMatchDistance.setAdapter(presetAdapter)
         autoCompleteMatchDistance.setText(getString(selectedMatchDistancePreset.labelResId), false)
-        autoCompleteMatchDistance.setOnClickListener {
-            autoCompleteMatchDistance.showDropDown()
-        }
-        autoCompleteMatchDistance.setOnFocusChangeListener { _, hasFocus ->
-            if (hasFocus) {
-                autoCompleteMatchDistance.showDropDown()
-            }
-        }
+        UIHelper.setupDropdownAutoComplete(autoCompleteMatchDistance)
         autoCompleteMatchDistance.setOnItemClickListener { _, _, position, _ ->
             selectedMatchDistancePreset = matchDistancePresets.getOrNull(position) ?: MatchDistancePreset.DEFAULT
         }

@@ -16,6 +16,7 @@ import android.text.TextUtils
 import android.text.style.ImageSpan
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AutoCompleteTextView
 import android.widget.HorizontalScrollView
 import androidx.core.widget.NestedScrollView
 import android.widget.ScrollView
@@ -676,6 +677,20 @@ object UIHelper {
         targetView.post {
             val scrollX = targetView.left - (scrollView.width - targetView.width) / 2
             scrollView.smoothScrollTo(scrollX.coerceAtLeast(0), 0)
+        }
+    }
+
+    /**
+     * Richtet ein AutoCompleteTextView so ein, dass sowohl bei Klick als auch bei Fokus-Erhalt das Dropdown-Menü angezeigt wird.
+     */
+    fun setupDropdownAutoComplete(autoCompleteTextView: AutoCompleteTextView) {
+        autoCompleteTextView.setOnClickListener {
+            autoCompleteTextView.showDropDown()
+        }
+        autoCompleteTextView.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) {
+                autoCompleteTextView.showDropDown()
+            }
         }
     }
 }
