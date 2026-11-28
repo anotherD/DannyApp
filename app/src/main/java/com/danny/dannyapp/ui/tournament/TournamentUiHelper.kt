@@ -230,7 +230,7 @@ object TournamentUiHelper {
             model.status == TournamentStatus.ACTIVE || model.isNextPlanned -> {
                 innerLayout?.alpha = 1.0f
                 if (cardView != null) {
-                    applyTournamentEventCardStyle(context, cardView, event, isHighlighted = true)
+                    applyTournamentEventCardStyle(context, cardView, event)
                 }
             }
             else -> {
@@ -280,8 +280,7 @@ object TournamentUiHelper {
     private fun applyTournamentEventCardStyle(
         context: Context,
         card: MaterialCardView,
-        event: TournamentEvent,
-        isHighlighted: Boolean = true
+        event: TournamentEvent
     ) {
         val isMajor = event.isMajor
         val isQualifier = event.isQualifier
@@ -289,39 +288,17 @@ object TournamentUiHelper {
         val isEtQualifier = event == TournamentEvent.QUALIFIER_ET
         val isMajorQualifier = isQualifier && !isEtQualifier
 
-        when {
-            isMajor -> {
-                card.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thick)
-                card.strokeColor = ContextCompat.getColor(context, R.color.badge_major)
-                card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.surface_major_tint))
-            }
-            isMajorQualifier -> {
-                card.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thick)
-                card.strokeColor = ContextCompat.getColor(context, R.color.badge_major_qualifier)
-                card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.surface_major_tint))
-            }
-            isEuropeanTour -> {
-                card.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thick)
-                card.strokeColor = ContextCompat.getColor(context, R.color.badge_european_tour)
-                card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.surface_et_tint))
-            }
-            isEtQualifier -> {
-                card.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thick)
-                card.strokeColor = ContextCompat.getColor(context, R.color.badge_et_qualifier)
-                card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.surface_et_tint))
-            }
-            else -> {
-                if (isHighlighted) {
-                    card.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thick)
-                    card.strokeColor = ContextCompat.getColor(context, R.color.grau_rahmen)
-                    card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.surface_karte_aktiv))
-                } else {
-                    card.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thin)
-                    card.strokeColor = ContextCompat.getColor(context, R.color.grau_rahmen_dunkel)
-                    card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.anthrazit_flaeche))
-                }
-            }
+        val (strokeColorRes, bgColorRes) = when {
+            isMajor -> R.color.badge_major to R.color.surface_major_tint
+            isMajorQualifier -> R.color.badge_major_qualifier to R.color.surface_major_tint
+            isEuropeanTour -> R.color.badge_european_tour to R.color.surface_et_tint
+            isEtQualifier -> R.color.badge_et_qualifier to R.color.surface_et_tint
+            else -> R.color.grau_rahmen to R.color.surface_karte_aktiv
         }
+
+        card.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thick)
+        card.strokeColor = ContextCompat.getColor(context, strokeColorRes)
+        card.setCardBackgroundColor(ContextCompat.getColor(context, bgColorRes))
     }
 
     fun bindTournamentHeader(
