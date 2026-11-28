@@ -70,7 +70,7 @@
                 android:includeFontPadding="true"
                 android:letterSpacing="0.14"
                 android:maxLines="1"
-                android:paddingVertical="8dp"
+                android:paddingVertical="@dimen/item_spacing_small"
                 android:rotation="-3"
                 android:rotationX="15"
                 android:rotationY="0"
@@ -91,7 +91,7 @@
                 android:id="@+id/layoutSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="4dp"
+                android:layout_marginBottom="@dimen/item_spacing_tiny"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:translationY="@dimen/start_subtitle_trans_y"
@@ -102,7 +102,7 @@
                 <View
                     android:layout_width="@dimen/start_subtitle_line_width"
                     android:layout_height="@dimen/start_subtitle_line_height"
-                    android:layout_marginEnd="10dp"
+                    android:layout_marginEnd="@dimen/item_spacing_medium"
                     android:background="@color/app_subtitle_line_color" />
 
                 <TextView
@@ -125,7 +125,7 @@
                 <View
                     android:layout_width="@dimen/start_subtitle_line_width"
                     android:layout_height="@dimen/start_subtitle_line_height"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="@dimen/item_spacing_medium"
                     android:background="@color/app_subtitle_line_color" />
             </LinearLayout>
 
@@ -137,7 +137,7 @@
             android:layout_height="0dp"
             android:clipToPadding="false"
             android:fillViewport="true"
-            android:paddingTop="4dp"
+            android:paddingTop="@dimen/item_spacing_tiny"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

@@ -149,8 +149,7 @@ class SeasonSummaryActivity : BaseActivity() {
             val adapter = ArrayAdapter(this, R.layout.item_dropdown, levelLabels)
             autoCompleteLevel.setAdapter(adapter)
             autoCompleteLevel.setText(getString(R.string.career_level_format, summary.currentCareerLevel), false)
-            autoCompleteLevel.setOnClickListener { autoCompleteLevel.showDropDown() }
-            autoCompleteLevel.setOnFocusChangeListener { _, hasFocus -> if (hasFocus) autoCompleteLevel.showDropDown() }
+            UIHelper.setupDropdownAutoComplete(autoCompleteLevel)
             autoCompleteLevel.setOnItemClickListener { _, _, position, _ ->
                 selectedLevel = levelValues.getOrElse(position) { summary.currentCareerLevel }
             }

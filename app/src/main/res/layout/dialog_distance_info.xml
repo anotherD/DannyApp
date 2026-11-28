@@ -25,6 +25,6 @@
         android:id="@+id/viewPagerDistancePresets"
         android:layout_width="match_parent"
         android:layout_height="@dimen/info_dialog_pager_height"
-        android:layout_marginTop="8dp" />
+        android:layout_marginTop="@dimen/item_spacing_small" />
 
 </LinearLayout>

@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/overlay_scrim"
     android:clickable="true"
-    android:elevation="16dp"
+    android:elevation="@dimen/sticky_card_elevation"
     android:focusable="true"
     android:visibility="gone"
     tools:visibility="gone">
@@ -30,7 +30,7 @@
             android:id="@+id/tvOverlayMessage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/overview_padding"
             android:gravity="center"
             android:textColor="@color/white"
             android:textSize="@dimen/overlay_text_size"

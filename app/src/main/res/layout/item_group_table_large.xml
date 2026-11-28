@@ -5,18 +5,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="2dp"
-    app:strokeWidth="1dp"
-    app:strokeColor="@color/grau_rahmen_dunkel"
-    app:cardBackgroundColor="@color/anthrazit_flaeche">
+    style="@style/Widget.DannyApp.Card">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="10dp">
+        android:paddingHorizontal="@dimen/match_card_padding_h"
+        android:paddingVertical="@dimen/match_card_padding_v">
 
         <!-- Kopfzeile -->
         <LinearLayout
@@ -30,40 +26,40 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:textSize="15sp"
+                android:textSize="@dimen/oom_player_text_size"
                 android:textStyle="bold"
                 android:textColor="@color/white"
                 tools:text="Gruppe A" />
 
             <TextView
-                android:layout_width="36dp"
+                android:layout_width="@dimen/group_table_played_width"
                 android:layout_height="wrap_content"
                 android:gravity="end|center_vertical"
                 android:text="@string/group_table_header_played"
                 android:textColor="@color/grau_text_gedaempft"
-                android:textSize="12sp"
+                android:textSize="@dimen/group_table_header_text_size"
                 android:textStyle="bold"
                 android:maxLines="1"
                 android:fontFeatureSettings="tnum" />
 
             <TextView
-                android:layout_width="34dp"
+                android:layout_width="@dimen/group_table_diff_width"
                 android:layout_height="wrap_content"
                 android:gravity="end|center_vertical"
                 android:text="@string/group_table_header_diff"
                 android:textColor="@color/grau_text_gedaempft"
-                android:textSize="12sp"
+                android:textSize="@dimen/group_table_header_text_size"
                 android:textStyle="bold"
                 android:maxLines="1"
                 android:fontFeatureSettings="tnum" />
 
             <TextView
-                android:layout_width="28dp"
+                android:layout_width="@dimen/group_table_points_width"
                 android:layout_height="wrap_content"
                 android:gravity="end|center_vertical"
                 android:text="@string/group_table_header_points"
                 android:textColor="@color/grau_text_gedaempft"
-                android:textSize="12sp"
+                android:textSize="@dimen/group_table_header_text_size"
                 android:textStyle="bold"
                 android:maxLines="1"
                 android:fontFeatureSettings="tnum" />
@@ -73,7 +69,7 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginVertical="6dp"
+            android:layout_marginVertical="@dimen/item_spacing_small"
             android:background="@color/grau_rahmen_dunkel" />
 
         <!-- 3 Spielerzeilen -->
@@ -83,14 +79,14 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="2dp"
-            android:paddingVertical="4dp">
+            android:paddingHorizontal="@dimen/item_spacing_tiny"
+            android:paddingVertical="@dimen/group_table_row_padding_v">
 
             <TextView
                 android:id="@+id/tvGroupRank1"
-                android:layout_width="22dp"
+                android:layout_width="@dimen/group_table_rank_width"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 tools:text="1." />
 
             <TextView
@@ -98,16 +94,16 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 android:maxLines="1"
                 android:ellipsize="end"
                 tools:text="Spieler 1" />
 
             <TextView
                 android:id="@+id/tvGroupPlayed1"
-                android:layout_width="36dp"
+                android:layout_width="@dimen/group_table_played_width"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 android:gravity="end|center_vertical"
                 android:maxLines="1"
                 android:fontFeatureSettings="tnum"
@@ -115,9 +111,9 @@
 
             <TextView
                 android:id="@+id/tvGroupDiff1"
-                android:layout_width="34dp"
+                android:layout_width="@dimen/group_table_diff_width"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 android:gravity="end|center_vertical"
                 android:maxLines="1"
                 android:fontFeatureSettings="tnum"
@@ -125,9 +121,9 @@
 
             <TextView
                 android:id="@+id/tvGroupPoints1"
-                android:layout_width="28dp"
+                android:layout_width="@dimen/group_table_points_width"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 android:gravity="end|center_vertical"
                 android:maxLines="1"
                 android:fontFeatureSettings="tnum"
@@ -140,14 +136,14 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="2dp"
-            android:paddingVertical="4dp">
+            android:paddingHorizontal="@dimen/item_spacing_tiny"
+            android:paddingVertical="@dimen/group_table_row_padding_v">
 
             <TextView
                 android:id="@+id/tvGroupRank2"
-                android:layout_width="22dp"
+                android:layout_width="@dimen/group_table_rank_width"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 tools:text="2." />
 
             <TextView
@@ -155,16 +151,16 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 android:maxLines="1"
                 android:ellipsize="end"
                 tools:text="Spieler 2" />
 
             <TextView
                 android:id="@+id/tvGroupPlayed2"
-                android:layout_width="36dp"
+                android:layout_width="@dimen/group_table_played_width"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 android:gravity="end|center_vertical"
                 android:maxLines="1"
                 android:fontFeatureSettings="tnum"
@@ -172,9 +168,9 @@
 
             <TextView
                 android:id="@+id/tvGroupDiff2"
-                android:layout_width="34dp"
+                android:layout_width="@dimen/group_table_diff_width"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 android:gravity="end|center_vertical"
                 android:maxLines="1"
                 android:fontFeatureSettings="tnum"
@@ -182,9 +178,9 @@
 
             <TextView
                 android:id="@+id/tvGroupPoints2"
-                android:layout_width="28dp"
+                android:layout_width="@dimen/group_table_points_width"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 android:gravity="end|center_vertical"
                 android:maxLines="1"
                 android:fontFeatureSettings="tnum"
@@ -197,14 +193,14 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="2dp"
-            android:paddingVertical="4dp">
+            android:paddingHorizontal="@dimen/item_spacing_tiny"
+            android:paddingVertical="@dimen/group_table_row_padding_v">
 
             <TextView
                 android:id="@+id/tvGroupRank3"
-                android:layout_width="22dp"
+                android:layout_width="@dimen/group_table_rank_width"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 tools:text="3." />
 
             <TextView
@@ -212,16 +208,16 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 android:maxLines="1"
                 android:ellipsize="end"
                 tools:text="Spieler 3" />
 
             <TextView
                 android:id="@+id/tvGroupPlayed3"
-                android:layout_width="36dp"
+                android:layout_width="@dimen/group_table_played_width"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 android:gravity="end|center_vertical"
                 android:maxLines="1"
                 android:fontFeatureSettings="tnum"
@@ -229,9 +225,9 @@
 
             <TextView
                 android:id="@+id/tvGroupDiff3"
-                android:layout_width="34dp"
+                android:layout_width="@dimen/group_table_diff_width"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 android:gravity="end|center_vertical"
                 android:maxLines="1"
                 android:fontFeatureSettings="tnum"
@@ -239,9 +235,9 @@
 
             <TextView
                 android:id="@+id/tvGroupPoints3"
-                android:layout_width="28dp"
+                android:layout_width="@dimen/group_table_points_width"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
+                android:textSize="@dimen/group_table_row_text_size"
                 android:gravity="end|center_vertical"
                 android:maxLines="1"
                 android:fontFeatureSettings="tnum"

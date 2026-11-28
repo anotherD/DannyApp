@@ -48,6 +48,15 @@
     <dimen name="dialog_message_text_size">15sp</dimen>
     <dimen name="dialog_button_text_size">14sp</dimen>
     <dimen name="dialog_button_pad_h">16dp</dimen>
+
+    <!-- Group Table dimensions -->
+    <dimen name="group_table_rank_width">22dp</dimen>
+    <dimen name="group_table_played_width">36dp</dimen>
+    <dimen name="group_table_diff_width">34dp</dimen>
+    <dimen name="group_table_points_width">28dp</dimen>
+    <dimen name="group_table_header_text_size">12sp</dimen>
+    <dimen name="group_table_row_text_size">14sp</dimen>
+    <dimen name="group_table_row_padding_v">4dp</dimen>
     <dimen name="dialog_button_pad_v">10dp</dimen>
     <dimen name="dialog_input_hint_size">12sp</dimen>
     <dimen name="dialog_box_stroke_width">1dp</dimen>
@@ -165,4 +174,8 @@
     <dimen name="action_button_icon_size">20dp</dimen>
     <dimen name="action_button_icon_padding">8dp</dimen>
     <dimen name="action_button_elevation">4dp</dimen>
+    <dimen name="sticky_shadow_elevation">15dp</dimen>
+    <dimen name="match_badge_padding_v">1dp</dimen>
+    <dimen name="tourcard_overlap_margin_start">-13dp</dimen>
+    <dimen name="tourcard_overlap_margin_top">-3dp</dimen>
 </resources>
