@@ -40,9 +40,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="@string/tournament_type_players_championship"
-                app:chipBackgroundColor="@color/chip_bg_pc"
-                app:chipStrokeColor="@color/chip_stroke_pc" />
+                android:text="@string/tournament_type_players_championship" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFilterEt"
@@ -50,9 +48,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="@string/tournament_type_european_tour"
-                app:chipBackgroundColor="@color/chip_bg_et"
-                app:chipStrokeColor="@color/chip_stroke_et" />
+                android:text="@string/tournament_type_european_tour" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFilterMajor"
@@ -60,9 +56,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="@string/tournament_type_major"
-                app:chipBackgroundColor="@color/chip_bg_major"
-                app:chipStrokeColor="@color/chip_stroke_major" />
+                android:text="@string/tournament_type_major" />
 
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>

@@ -21,6 +21,7 @@ import android.widget.HorizontalScrollView
 import androidx.core.widget.NestedScrollView
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.withSave
@@ -468,12 +469,21 @@ object UIHelper {
     /**
      * Wendet das einheitliche Styling für Selektions-Chips (Pillen) an.
      */
-    fun styleSelectionChip(chip: Chip, isSelected: Boolean, status: RoundStatus? = null) {
+    fun styleSelectionChip(
+        chip: Chip,
+        isSelected: Boolean,
+        status: RoundStatus? = null,
+        @ColorRes selectedBgColorRes: Int? = null
+    ) {
         val context = chip.context
-        val bgRes = when (status) {
-            RoundStatus.COMPLETED -> R.color.status_completed
-            RoundStatus.ACTIVE -> R.color.status_active
-            RoundStatus.PENDING, null -> R.color.anthrazit_container_niedrig
+        val bgRes = if (isSelected && selectedBgColorRes != null) {
+            selectedBgColorRes
+        } else {
+            when (status) {
+                RoundStatus.COMPLETED -> R.color.status_completed
+                RoundStatus.ACTIVE -> R.color.status_active
+                RoundStatus.PENDING, null -> R.color.anthrazit_container_niedrig
+            }
         }
         chip.chipBackgroundColor = ColorStateList.valueOf(ContextCompat.getColor(context, bgRes))
 

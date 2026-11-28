@@ -12,8 +12,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.danny.dannyapp.R
 import com.danny.dannyapp.domain.usecase.GetPlayersUseCase
 import com.danny.dannyapp.ui.BaseActivity
+import com.danny.dannyapp.ui.UIHelper
 import com.danny.dannyapp.ui.navigation.AppScreen
-import com.google.android.material.button.MaterialButtonToggleGroup
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -27,7 +29,9 @@ class SettingsPlayersActivity : BaseActivity() {
     private lateinit var playerAdapter: SettingsPlayerAdapter
     private lateinit var rvPlayers: RecyclerView
     private lateinit var tvEmptyPlayers: TextView
-    private lateinit var toggleGroupSort: MaterialButtonToggleGroup
+    private lateinit var chipGroupSort: ChipGroup
+    private lateinit var chipSortSkill: Chip
+    private lateinit var chipSortName: Chip
 
     private var observePlayersJob: Job? = null
 
@@ -40,20 +44,29 @@ class SettingsPlayersActivity : BaseActivity() {
 
         rvPlayers = findViewById(R.id.rvPlayers)
         tvEmptyPlayers = findViewById(R.id.tvEmptyPlayers)
-        toggleGroupSort = findViewById(R.id.toggleGroupSort)
+        chipGroupSort = findViewById(R.id.chipGroupSort)
+        chipSortSkill = findViewById(R.id.chipSortSkill)
+        chipSortName = findViewById(R.id.chipSortName)
 
         rvPlayers.layoutManager = LinearLayoutManager(this)
         playerAdapter = SettingsPlayerAdapter()
         rvPlayers.adapter = playerAdapter
 
-        toggleGroupSort.addOnButtonCheckedListener { _, checkedId, isChecked ->
-            if (isChecked) {
-                observePlayers(sortBySkill = checkedId == R.id.btnSortSkill)
-            }
+        updateSortChipStyles(chipGroupSort.checkedChipId)
+
+        chipGroupSort.setOnCheckedStateChangeListener { _, checkedIds ->
+            val checkedId = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
+            updateSortChipStyles(checkedId)
+            observePlayers(sortBySkill = checkedId == R.id.chipSortSkill)
         }
 
         setupSwipeGestures()
         observePlayers(sortBySkill = true)
+    }
+
+    private fun updateSortChipStyles(selectedChipId: Int) {
+        UIHelper.styleSelectionChip(chipSortSkill, selectedChipId == R.id.chipSortSkill)
+        UIHelper.styleSelectionChip(chipSortName, selectedChipId == R.id.chipSortName)
     }
 
     private fun setupSwipeGestures() {
@@ -74,9 +87,9 @@ class SettingsPlayersActivity : BaseActivity() {
                 if (abs(diffX) > abs(diffY)) {
                     if (abs(diffX) > swipeThreshold && abs(velocityX) > swipeVelocityThreshold) {
                         if (diffX < 0) {
-                            toggleGroupSort.check(R.id.btnSortName)
+                            chipGroupSort.check(R.id.chipSortName)
                         } else {
-                            toggleGroupSort.check(R.id.btnSortSkill)
+                            chipGroupSort.check(R.id.chipSortSkill)
                         }
                         return true
                     }

@@ -214,13 +214,6 @@
         <item name="checkedIconVisible">false</item>
     </style>
 
-    <style name="Widget.DannyApp.Button.Sort" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="android:paddingHorizontal">@dimen/players_sort_button_pad_h</item>
-        <item name="android:paddingVertical">@dimen/players_sort_button_pad_v</item>
-        <item name="android:minHeight">@dimen/players_sort_button_min_height</item>
-        <item name="strokeWidth">@dimen/card_stroke_thin</item>
-        <item name="android:textSize">@dimen/players_sort_button_text_size</item>
-    </style>
 
     <style name="Widget.DannyApp.Button.Start" parent="Widget.Material3.Button">
         <item name="android:layout_width">@dimen/start_button_width</item>

@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.danny.dannyapp.R
 import com.danny.dannyapp.domain.enums.TournamentEvent
 import com.danny.dannyapp.ui.BaseActivity
+import com.danny.dannyapp.ui.UIHelper
 import com.danny.dannyapp.ui.career.CareerDetailActivity
 import com.danny.dannyapp.ui.career.CareerDetailState
 import com.danny.dannyapp.ui.career.CareerDetailViewModel
@@ -73,7 +74,10 @@ class SeasonCalendarActivity : BaseActivity() {
         chipFilterEt = findViewById(R.id.chipFilterEt)
         chipFilterPc = findViewById(R.id.chipFilterPc)
 
+        updateFilterChipStyles()
+
         val chipCheckedChangeListener = CompoundButton.OnCheckedChangeListener { _, _ ->
+            updateFilterChipStyles()
             applyFiltersAndSubmit()
         }
         chipFilterMajor.setOnCheckedChangeListener(chipCheckedChangeListener)
@@ -172,6 +176,12 @@ class SeasonCalendarActivity : BaseActivity() {
                 }
             }
         }
+    }
+
+    private fun updateFilterChipStyles() {
+        UIHelper.styleSelectionChip(chipFilterPc, chipFilterPc.isChecked, selectedBgColorRes = R.color.badge_players_championship)
+        UIHelper.styleSelectionChip(chipFilterEt, chipFilterEt.isChecked, selectedBgColorRes = R.color.badge_european_tour)
+        UIHelper.styleSelectionChip(chipFilterMajor, chipFilterMajor.isChecked, selectedBgColorRes = R.color.badge_major)
     }
 
     private fun findTargetTournamentIndex(tournaments: List<TournamentUiModel>): Int {
