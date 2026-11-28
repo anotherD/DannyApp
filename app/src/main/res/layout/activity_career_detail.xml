@@ -197,8 +197,6 @@
             <Button
                 android:id="@+id/btnEndSeason"
                 style="@style/Widget.DannyApp.Button.AdvanceGame"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="16dp"
                 android:text="@string/btn_end_season"

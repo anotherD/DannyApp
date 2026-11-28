@@ -71,8 +71,6 @@
                 <Button
                     android:id="@+id/btnHeroAdvanceAction"
                     style="@style/Widget.DannyApp.Button.AdvanceGame"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
                     tools:text="Match starten" />
 
                 <com.google.android.material.button.MaterialButton
