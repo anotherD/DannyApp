@@ -86,10 +86,28 @@
     </style>
 
     <style name="Widget.DannyApp.AutoCompleteTextView.Dropdown" parent="Widget.Material3.AutoCompleteTextView.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:inputType">none</item>
         <item name="android:minHeight">@dimen/dialog_dropdown_min_height</item>
         <item name="android:paddingVertical">@dimen/dropdown_item_padding_v</item>
         <item name="android:textSize">@dimen/dialog_input_text_size</item>
+    </style>
+
+    <style name="Widget.DannyApp.TextInputEditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">@dimen/dialog_input_text_size</item>
+    </style>
+
+    <style name="Widget.DannyApp.Text.SettingsSectionHeader" parent="android:Widget.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/settings_section_header_margin</item>
+        <item name="android:textColor">@color/rot_hell</item>
+        <item name="android:textSize">@dimen/settings_section_header_size</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="Widget.DannyApp.Text.Badge" parent="android:Widget.TextView">

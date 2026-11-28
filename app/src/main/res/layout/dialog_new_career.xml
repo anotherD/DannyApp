@@ -22,12 +22,9 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etCareerName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/Widget.DannyApp.TextInputEditText"
             android:hint="@string/careers_create_name_hint"
-            android:textSize="@dimen/dialog_input_text_size"
-            android:inputType="textPersonName|textCapWords"
-            android:maxLines="1" />
+            android:inputType="textPersonName|textCapWords" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -41,8 +38,6 @@
         <AutoCompleteTextView
             android:id="@+id/autoCompleteProfile"
             style="@style/Widget.DannyApp.AutoCompleteTextView.Dropdown"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:hint="@string/careers_create_profile_hint" />
 
     </com.google.android.material.textfield.TextInputLayout>
@@ -56,9 +51,7 @@
 
         <AutoCompleteTextView
             android:id="@+id/autoCompleteLevel"
-            style="@style/Widget.DannyApp.AutoCompleteTextView.Dropdown"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            style="@style/Widget.DannyApp.AutoCompleteTextView.Dropdown" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -96,9 +89,7 @@
 
             <AutoCompleteTextView
                 android:id="@+id/autoCompleteMatchDistance"
-                style="@style/Widget.DannyApp.AutoCompleteTextView.Dropdown"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                style="@style/Widget.DannyApp.AutoCompleteTextView.Dropdown" />
 
         </com.google.android.material.textfield.TextInputLayout>
 

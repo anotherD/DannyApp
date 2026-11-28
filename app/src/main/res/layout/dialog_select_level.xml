@@ -13,9 +13,7 @@
 
         <AutoCompleteTextView
             android:id="@+id/autoCompleteSelectLevel"
-            style="@style/Widget.DannyApp.AutoCompleteTextView.Dropdown"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            style="@style/Widget.DannyApp.AutoCompleteTextView.Dropdown" />
 
     </com.google.android.material.textfield.TextInputLayout>
 

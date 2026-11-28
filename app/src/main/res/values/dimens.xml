@@ -119,7 +119,6 @@
     <dimen name="tour_hero_body_size">14sp</dimen>
     <dimen name="tour_hero_highlight_size">16sp</dimen>
     <dimen name="tour_hero_icon_size">24dp</dimen>
-    <dimen name="tour_hero_button_text_size">12sp</dimen>
     <dimen name="tour_control_chip_text_size">14sp</dimen>
     <dimen name="tour_control_chip_min_height">36dp</dimen>
     <dimen name="tour_fab_size">40dp</dimen>

@@ -11,12 +11,9 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etEditCareerName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/Widget.DannyApp.TextInputEditText"
             android:hint="@string/careers_create_name_hint"
-            android:inputType="textPersonName|textCapWords"
-            android:maxLines="1"
-            android:textSize="@dimen/dialog_input_text_size" />
+            android:inputType="textPersonName|textCapWords" />
 
     </com.google.android.material.textfield.TextInputLayout>
 

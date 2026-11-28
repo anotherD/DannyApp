@@ -29,13 +29,8 @@
 
             <!-- Section 1: Gameplay & Simulation -->
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/settings_section_header_margin"
-                android:text="@string/settings_section_gameplay"
-                android:textColor="@color/rot_hell"
-                android:textSize="@dimen/settings_section_header_size"
-                android:textStyle="bold" />
+                style="@style/Widget.DannyApp.Text.SettingsSectionHeader"
+                android:text="@string/settings_section_gameplay" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
@@ -73,13 +68,8 @@
 
             <!-- Section 2: Design -->
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/settings_section_header_margin"
-                android:text="@string/settings_section_design"
-                android:textColor="@color/rot_hell"
-                android:textSize="@dimen/settings_section_header_size"
-                android:textStyle="bold" />
+                style="@style/Widget.DannyApp.Text.SettingsSectionHeader"
+                android:text="@string/settings_section_design" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
@@ -105,13 +95,8 @@
 
             <!-- Section 3: Entwickler -->
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/settings_section_header_margin"
-                android:text="@string/settings_section_developer"
-                android:textColor="@color/rot_hell"
-                android:textSize="@dimen/settings_section_header_size"
-                android:textStyle="bold" />
+                style="@style/Widget.DannyApp.Text.SettingsSectionHeader"
+                android:text="@string/settings_section_developer" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"

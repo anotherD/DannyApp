@@ -22,12 +22,9 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etProfileName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/Widget.DannyApp.TextInputEditText"
             android:hint="@string/profiles_create_name_hint"
-            android:inputType="textPersonName|textCapWords"
-            android:maxLines="1"
-            android:textSize="@dimen/dialog_input_text_size" />
+            android:inputType="textPersonName|textCapWords" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -38,12 +35,9 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etPlayerName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/Widget.DannyApp.TextInputEditText"
             android:hint="@string/profiles_create_player_name_hint"
-            android:inputType="textPersonName|textCapWords"
-            android:maxLines="1"
-            android:textSize="@dimen/dialog_input_text_size" />
+            android:inputType="textPersonName|textCapWords" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -57,8 +51,6 @@
         <AutoCompleteTextView
             android:id="@+id/actvCountry"
             style="@style/Widget.DannyApp.AutoCompleteTextView.Dropdown"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:hint="@string/profiles_create_country_hint" />
 
     </com.google.android.material.textfield.TextInputLayout>
@@ -69,12 +61,10 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etProfileDescription"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/Widget.DannyApp.TextInputEditText"
             android:hint="@string/profiles_create_description_hint"
             android:inputType="textLongMessage|textCapSentences"
-            android:maxLines="3"
-            android:textSize="@dimen/dialog_input_text_size" />
+            android:maxLines="3" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
