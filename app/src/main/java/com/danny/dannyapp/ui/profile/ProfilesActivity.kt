@@ -75,7 +75,7 @@ class ProfilesActivity : BaseActivity() {
             } else {
                 getString(R.string.profile_delete_message, profile.name)
             }
-            MaterialAlertDialogBuilder(this@ProfilesActivity)
+            MaterialAlertDialogBuilder(this@ProfilesActivity, R.style.ThemeOverlay_DannyApp_MaterialAlertDialog_Destructive)
                 .setTitle(getString(R.string.profile_delete_title))
                 .setMessage(message)
                 .setPositiveButton(getString(R.string.profile_delete_confirm)) { _, _ ->
@@ -84,7 +84,7 @@ class ProfilesActivity : BaseActivity() {
                         showMessage(getString(R.string.profile_deleted_msg, profile.name))
                     }
                 }
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.dialog_cancel, null)
                 .show()
         }
     }

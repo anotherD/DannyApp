@@ -134,15 +134,15 @@
     </style>
 
     <style name="Widget.DannyApp.DialogButton.Positive" parent="Widget.DannyApp.DialogButton">
-        <item name="android:textColor">@color/rot_hell</item>
+        <item name="android:textColor">@color/dialog_btn_text_positive</item>
     </style>
 
     <style name="Widget.DannyApp.DialogButton.Negative" parent="Widget.DannyApp.DialogButton">
-        <item name="android:textColor">@color/grau_text_gedaempft</item>
+        <item name="android:textColor">@color/dialog_btn_text_negative</item>
     </style>
 
     <style name="Widget.DannyApp.DialogButton.Destructive" parent="Widget.DannyApp.DialogButton">
-        <item name="android:textColor">@color/rot_haupt</item>
+        <item name="android:textColor">@color/dialog_btn_text_destructive</item>
     </style>
 
     <style name="ThemeOverlay.DannyApp.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
@@ -152,6 +152,10 @@
         <item name="buttonBarPositiveButtonStyle">@style/Widget.DannyApp.DialogButton.Positive</item>
         <item name="buttonBarNegativeButtonStyle">@style/Widget.DannyApp.DialogButton.Negative</item>
         <item name="buttonBarNeutralButtonStyle">@style/Widget.DannyApp.DialogButton</item>
+    </style>
+
+    <style name="ThemeOverlay.DannyApp.MaterialAlertDialog.Destructive" parent="ThemeOverlay.DannyApp.MaterialAlertDialog">
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.DannyApp.DialogButton.Destructive</item>
     </style>
 
     <style name="Widget.DannyApp.Card" parent="Widget.Material3.CardView.Outlined">
@@ -205,6 +209,17 @@
         <item name="android:layout_marginBottom">@dimen/start_button_spacing</item>
         <item name="android:minHeight">@dimen/start_button_min_height</item>
         <item name="android:textSize">@dimen/start_button_text_size</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">@color/anthrazit_container_hoch</item>
+        <item name="android:textColor">@color/grau_text_hell</item>
+        <item name="strokeWidth">@dimen/card_stroke_thin</item>
+        <item name="strokeColor">@color/app_subtitle_text_color</item>
+        <item name="android:elevation">@dimen/action_button_elevation</item>
+        <item name="android:paddingVertical">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">center</item>
     </style>
 
     <style name="Widget.DannyApp.Button.PrimaryBottom" parent="Widget.Material3.Button">
@@ -226,7 +241,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/action_button_min_height</item>
         <item name="android:paddingHorizontal">@dimen/action_button_pad_h</item>
-        <item name="android:paddingVertical">@dimen/action_button_pad_v</item>
+        <item name="android:paddingVertical">0dp</item>
         <item name="android:textSize">@dimen/action_button_text_size</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/white</item>
@@ -238,6 +253,12 @@
         <item name="iconPadding">@dimen/action_button_icon_padding</item>
         <item name="iconTint">@color/white</item>
         <item name="android:elevation">@dimen/action_button_elevation</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">center</item>
+        <item name="iconGravity">textStart</item>
     </style>
 
     <style name="Widget.DannyApp.Button.Manage" parent="Widget.Material3.Button.OutlinedButton">
@@ -245,7 +266,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/action_button_min_height</item>
         <item name="android:paddingHorizontal">@dimen/action_button_pad_h</item>
-        <item name="android:paddingVertical">@dimen/action_button_pad_v</item>
+        <item name="android:paddingVertical">0dp</item>
         <item name="android:textSize">@dimen/action_button_text_size</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/grau_text_hell</item>
@@ -257,5 +278,11 @@
         <item name="iconPadding">@dimen/action_button_icon_padding</item>
         <item name="iconTint">@color/grau_text_hell</item>
         <item name="android:elevation">@dimen/action_button_elevation</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">center</item>
+        <item name="iconGravity">textStart</item>
     </style>
 </resources>

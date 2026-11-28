@@ -7,7 +7,7 @@
     <string name="careers">Karrieren</string>
     <string name="careers_career_created">Karriere \'%s\' (Level %d) angelegt!</string>
     <string name="careers_empty_state">Noch keine Karrieren vorhanden.\nErstelle deine erste Karriere über den Button unten.</string>
-    <string name="careers_create_new">Neue Karriere anlegen</string>
+    <string name="careers_create_new">Karriere anlegen</string>
     <string name="careers_create_prefill_oom">Order of Merit vorbefüllen</string>
     <string name="careers_create_short_test_season">Kurze Test-Saison (3 PC / 3 ET)</string>
     <string name="careers_create_name_hint">Karrierename</string>
@@ -62,7 +62,7 @@
     <string name="career_overview_meta_full_format">%1$s • %2$s • %3$s</string>
     <string name="profiles">Profile</string>
     <string name="profiles_empty_state">Noch keine Profile vorhanden.\nErstelle dein erstes Profil über den Button unten.</string>
-    <string name="profiles_create_new">Neues Profil erstellen</string>
+    <string name="profiles_create_new">Profil anlegen</string>
     <string name="profiles_create_name_hint">Profilname</string>
     <string name="profiles_create_description_hint">Beschreibung (optional)</string>
     <string name="profiles_create_positive_button">Anlegen</string>

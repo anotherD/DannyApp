@@ -73,7 +73,7 @@ object ProfileDialogs {
         val dialog = MaterialAlertDialogBuilder(context)
             .setView(dialogView)
             .setPositiveButton(positiveButtonText, null)
-            .setNegativeButton(android.R.string.cancel, null)
+            .setNegativeButton(R.string.dialog_cancel, null)
             .create()
 
         dialog.setOnShowListener {

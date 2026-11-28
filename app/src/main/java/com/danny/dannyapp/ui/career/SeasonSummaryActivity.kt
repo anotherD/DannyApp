@@ -165,7 +165,7 @@ class SeasonSummaryActivity : BaseActivity() {
                     val finalLevel = if (matchedLevelIndex >= 0) levelValues[matchedLevelIndex] else selectedLevel
                     viewModel.startNextSeason(careerId, finalLevel)
                 }
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.dialog_cancel, null)
                 .show()
         }
 

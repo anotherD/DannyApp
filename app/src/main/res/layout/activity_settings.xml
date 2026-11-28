@@ -135,6 +135,27 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Profiles Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardProfiles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/settings_card_margin_bottom"
+                style="@style/Widget.DannyApp.Card"
+                android:clickable="true"
+                android:focusable="true">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/settings_padding"
+                    android:gravity="center_vertical"
+                    android:text="@string/profiles"
+                    android:textSize="@dimen/settings_item_text_size"
+                    android:textStyle="bold"
+                    app:drawableEndCompat="@drawable/ic_arrow_forward" />
+            </com.google.android.material.card.MaterialCardView>
+
             <!-- Players Management Card -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardPlayers"

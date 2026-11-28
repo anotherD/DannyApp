@@ -120,7 +120,7 @@ class CareersActivity : BaseActivity() {
                             }
                         )
                     }
-                    .setNegativeButton(android.R.string.cancel, null)
+                    .setNegativeButton(R.string.dialog_cancel, null)
                     .show()
             } else {
                 showNewCareerDialog(profiles)
@@ -129,7 +129,7 @@ class CareersActivity : BaseActivity() {
     }
 
     private fun showDeleteCareerDialog(career: Career) {
-        MaterialAlertDialogBuilder(this)
+        MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_DannyApp_MaterialAlertDialog_Destructive)
             .setTitle(getString(R.string.career_delete_title))
             .setMessage(getString(R.string.career_delete_message, career.name))
             .setPositiveButton(getString(R.string.career_delete_confirm)) { _, _ ->
@@ -138,7 +138,7 @@ class CareersActivity : BaseActivity() {
                     showMessage(getString(R.string.career_deleted_msg, career.name))
                 }
             }
-            .setNegativeButton(android.R.string.cancel, null)
+            .setNegativeButton(R.string.dialog_cancel, null)
             .show()
     }
 
@@ -216,7 +216,7 @@ class CareersActivity : BaseActivity() {
         val dialog = MaterialAlertDialogBuilder(this)
             .setView(dialogView)
             .setPositiveButton(getString(R.string.careers_create_positive_button), null)
-            .setNegativeButton(android.R.string.cancel, null)
+            .setNegativeButton(R.string.dialog_cancel, null)
             .create()
 
         dialog.setOnShowListener {
@@ -285,7 +285,7 @@ class CareersActivity : BaseActivity() {
             .setTitle(getString(R.string.career_edit_title))
             .setView(dialogView)
             .setPositiveButton(getString(R.string.career_edit_positive_button), null)
-            .setNegativeButton(android.R.string.cancel, null)
+            .setNegativeButton(R.string.dialog_cancel, null)
             .create()
 
         dialog.setOnShowListener {

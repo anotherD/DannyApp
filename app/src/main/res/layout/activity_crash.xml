@@ -81,18 +81,18 @@
 
         <Button
             android:id="@+id/btnCrashCopy"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/dialog_field_spacing"
-            android:backgroundTint="@color/anthrazit_container_hoch"
             android:text="@string/crash_copy_button"
             android:textColor="@color/grau_text_hell" />
 
         <Button
             android:id="@+id/btnCrashRestart"
+            style="@style/Widget.Material3.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/rot_haupt"
             android:text="@string/crash_restart_button"
             android:textColor="@color/white" />
     </LinearLayout>

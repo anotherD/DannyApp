@@ -14,7 +14,6 @@ import androidx.core.view.isVisible
 import com.danny.dannyapp.R
 import com.danny.dannyapp.ui.career.CareersActivity
 import com.danny.dannyapp.ui.navigation.AppScreen
-import com.danny.dannyapp.ui.profile.ProfilesActivity
 import com.danny.dannyapp.webview.ScoliaWebViewManager
 
 /**
@@ -34,14 +33,13 @@ class MainActivity : BaseActivity() {
         val startLayout: View = findViewById(R.id.startLayout)
         val webView: WebView = findViewById(R.id.scoliaWebView)
         val btnOpenScolia: Button = findViewById(R.id.btnOpenScolia)
-        val btnProfiles: Button = findViewById(R.id.btnProfiles)
         val btnCareers: Button = findViewById(R.id.btnCareers)
 
         // Start-Choreografie nur beim ersten Öffnen (nicht nach Bildschirm-Drehung) abspielen
 //        if (savedInstanceState == null) {
 //            setupWalkOnEntranceAnimation(
 //                splashScreen = splashScreen,
-//                buttons = listOf(btnOpenScolia, btnProfiles, btnCareers)
+//                buttons = listOf(btnOpenScolia, btnCareers)
 //            )
 //        }
 
@@ -49,10 +47,6 @@ class MainActivity : BaseActivity() {
         setupNavigationToolbar(AppScreen.HOME, titleOverride = "", rootViewId = R.id.main)
 
         btnOpenScolia.setOnClickListener { showScoliaBrowserView(startLayout, webView) }
-        btnProfiles.setOnClickListener {
-            val intent = android.content.Intent(this, ProfilesActivity::class.java)
-            startActivity(intent)
-        }
         btnCareers.setOnClickListener {
             val intent = android.content.Intent(this, CareersActivity::class.java)
             startActivity(intent)

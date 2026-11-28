@@ -5,6 +5,7 @@ import android.os.Bundle
 import com.danny.dannyapp.R
 import com.danny.dannyapp.ui.BaseActivity
 import com.danny.dannyapp.ui.navigation.AppScreen
+import com.danny.dannyapp.ui.profile.ProfilesActivity
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.materialswitch.MaterialSwitch
 
@@ -17,6 +18,7 @@ class SettingsActivity : BaseActivity() {
     private lateinit var switchAutoSimulateCpu: MaterialSwitch
     private lateinit var switchAutoAdvanceRound: MaterialSwitch
     private lateinit var switchModernMatchCard: MaterialSwitch
+    private lateinit var cardProfiles: MaterialCardView
     private lateinit var cardPlayers: MaterialCardView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,6 +30,7 @@ class SettingsActivity : BaseActivity() {
         switchAutoSimulateCpu = findViewById(R.id.switchAutoSimulateCpu)
         switchAutoAdvanceRound = findViewById(R.id.switchAutoAdvanceRound)
         switchModernMatchCard = findViewById(R.id.switchModernMatchCard)
+        cardProfiles = findViewById(R.id.cardProfiles)
         cardPlayers = findViewById(R.id.cardPlayers)
 
         switchDebugMode.isChecked = debugMode
@@ -53,6 +56,11 @@ class SettingsActivity : BaseActivity() {
         switchModernMatchCard.setOnCheckedChangeListener { _, isChecked ->
             settingsManager.useModernMatchCardStyle = isChecked
             showMessage(R.string.config_saved)
+        }
+
+        cardProfiles.setOnClickListener {
+            val intent = Intent(this, ProfilesActivity::class.java)
+            startActivity(intent)
         }
 
         cardPlayers.setOnClickListener {
