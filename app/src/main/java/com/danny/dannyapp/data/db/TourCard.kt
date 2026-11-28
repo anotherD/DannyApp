@@ -32,9 +32,6 @@ data class TourCard(
     @ColumnInfo(name = "tour_card_year")
     val tourCardYear: Int
 ) {
-    val isUser: Boolean
-        get() = playerId == USER_ID
-
     init {
         require(tourCardYear in 1..2) { "Tour card year must be 1 or 2, got $tourCardYear" }
     }
