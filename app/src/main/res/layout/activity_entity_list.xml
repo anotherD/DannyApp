@@ -2,7 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/careersMain"
+    android:id="@+id/entityListMain"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.career.CareersActivity">
@@ -12,34 +12,30 @@
         layout="@layout/include_toolbar" />
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvCareers"
+        android:id="@+id/rvItems"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:paddingHorizontal="@dimen/screen_margin"
         android:paddingVertical="@dimen/list_screen_padding"
-        app:layout_constraintBottom_toTopOf="@id/btnCreateNewCareer"
+        app:layout_constraintBottom_toTopOf="@id/btnCreateItem"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
         tools:listitem="@layout/item_career" />
 
     <TextView
-        android:id="@+id/tvEmptyCareers"
+        android:id="@+id/tvEmptyList"
         style="@style/Widget.DannyApp.Text.EmptyState"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="@string/careers_empty_state"
-        app:layout_constraintBottom_toTopOf="@id/btnCreateNewCareer"
+        app:layout_constraintBottom_toTopOf="@id/btnCreateItem"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toolbar" />
 
     <Button
-        android:id="@+id/btnCreateNewCareer"
+        android:id="@+id/btnCreateItem"
         style="@style/Widget.DannyApp.Button.Manage"
         android:layout_marginBottom="@dimen/primary_bottom_button_margin_bottom"
-        android:text="@string/careers_create_new"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

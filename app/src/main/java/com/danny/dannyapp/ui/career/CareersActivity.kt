@@ -34,19 +34,23 @@ class CareersActivity : BaseActivity() {
     private val viewModel: CareersViewModel by viewModels()
     private val profilesViewModel: ProfilesViewModel by viewModels()
     private lateinit var careerAdapter: CareerAdapter
-    private lateinit var rvCareers: RecyclerView
-    private lateinit var tvEmptyCareers: TextView
+    private lateinit var rvItems: RecyclerView
+    private lateinit var tvEmptyList: TextView
+    private lateinit var btnCreateItem: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_careers)
-        setupNavigationToolbar(AppScreen.CAREERS, rootViewId = R.id.careersMain)
+        setContentView(R.layout.activity_entity_list)
+        setupNavigationToolbar(AppScreen.CAREERS, rootViewId = R.id.entityListMain)
 
-        rvCareers = findViewById(R.id.rvCareers)
-        tvEmptyCareers = findViewById(R.id.tvEmptyCareers)
-        val btnCreateNewCareer: Button = findViewById(R.id.btnCreateNewCareer)
+        rvItems = findViewById(R.id.rvItems)
+        tvEmptyList = findViewById(R.id.tvEmptyList)
+        btnCreateItem = findViewById(R.id.btnCreateItem)
 
-        rvCareers.layoutManager = LinearLayoutManager(this)
+        tvEmptyList.text = getString(R.string.careers_empty_state)
+        btnCreateItem.text = getString(R.string.careers_create_new)
+
+        rvItems.layoutManager = LinearLayoutManager(this)
         careerAdapter = CareerAdapter(
             onItemClick = { careerWithProfile ->
                 val intent = Intent(this, CareerDetailActivity::class.java).apply {
@@ -70,9 +74,9 @@ class CareersActivity : BaseActivity() {
                     .show()
             }
         )
-        rvCareers.adapter = careerAdapter
+        rvItems.adapter = careerAdapter
 
-        btnCreateNewCareer.setOnClickListener {
+        btnCreateItem.setOnClickListener {
             checkProfilesAndShowNewCareerDialog()
         }
 
@@ -85,11 +89,11 @@ class CareersActivity : BaseActivity() {
                 viewModel.careersState.collect { careers ->
                     careerAdapter.submitList(careers)
                     if (careers.isEmpty()) {
-                        rvCareers.visibility = RecyclerView.GONE
-                        tvEmptyCareers.visibility = TextView.VISIBLE
+                        rvItems.visibility = RecyclerView.GONE
+                        tvEmptyList.visibility = TextView.VISIBLE
                     } else {
-                        rvCareers.visibility = RecyclerView.VISIBLE
-                        tvEmptyCareers.visibility = TextView.GONE
+                        rvItems.visibility = RecyclerView.VISIBLE
+                        tvEmptyList.visibility = TextView.GONE
                     }
                 }
             }

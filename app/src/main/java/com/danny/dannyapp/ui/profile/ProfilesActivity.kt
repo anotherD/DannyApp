@@ -20,19 +20,23 @@ class ProfilesActivity : BaseActivity() {
 
     private val viewModel: ProfilesViewModel by viewModels()
     private lateinit var profileAdapter: ProfileAdapter
-    private lateinit var rvProfiles: RecyclerView
-    private lateinit var tvEmptyProfiles: TextView
+    private lateinit var rvItems: RecyclerView
+    private lateinit var tvEmptyList: TextView
+    private lateinit var btnCreateItem: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_profiles)
-        setupNavigationToolbar(AppScreen.PROFILES, rootViewId = R.id.profilesMain)
+        setContentView(R.layout.activity_entity_list)
+        setupNavigationToolbar(AppScreen.PROFILES, rootViewId = R.id.entityListMain)
 
-        rvProfiles = findViewById(R.id.rvProfiles)
-        tvEmptyProfiles = findViewById(R.id.tvEmptyProfiles)
-        val btnCreateNewProfile: Button = findViewById(R.id.btnCreateNewProfile)
+        rvItems = findViewById(R.id.rvItems)
+        tvEmptyList = findViewById(R.id.tvEmptyList)
+        btnCreateItem = findViewById(R.id.btnCreateItem)
 
-        rvProfiles.layoutManager = LinearLayoutManager(this)
+        tvEmptyList.text = getString(R.string.profiles_empty_state)
+        btnCreateItem.text = getString(R.string.profiles_create_new)
+
+        rvItems.layoutManager = LinearLayoutManager(this)
         profileAdapter = ProfileAdapter(
             onItemClick = { profile ->
                 showEditProfileDialog(profile)
@@ -41,9 +45,9 @@ class ProfilesActivity : BaseActivity() {
                 showDeleteProfileDialog(profile)
             }
         )
-        rvProfiles.adapter = profileAdapter
+        rvItems.adapter = profileAdapter
 
-        btnCreateNewProfile.setOnClickListener {
+        btnCreateItem.setOnClickListener {
             showNewProfileDialog()
         }
 
@@ -56,11 +60,11 @@ class ProfilesActivity : BaseActivity() {
                 viewModel.profilesState.collect { profiles ->
                     profileAdapter.submitList(profiles)
                     if (profiles.isEmpty()) {
-                        rvProfiles.visibility = RecyclerView.GONE
-                        tvEmptyProfiles.visibility = TextView.VISIBLE
+                        rvItems.visibility = RecyclerView.GONE
+                        tvEmptyList.visibility = TextView.VISIBLE
                     } else {
-                        rvProfiles.visibility = RecyclerView.VISIBLE
-                        tvEmptyProfiles.visibility = TextView.GONE
+                        rvItems.visibility = RecyclerView.VISIBLE
+                        tvEmptyList.visibility = TextView.GONE
                     }
                 }
             }

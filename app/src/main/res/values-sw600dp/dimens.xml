@@ -54,7 +54,6 @@
     <dimen name="career_card_padding">32dp</dimen>            <!-- 1:2,0 -->
     <dimen name="career_card_title_size">38sp</dimen>         <!-- 1:2,11 -->
     <dimen name="career_card_body_size">30sp</dimen>          <!-- 1:2,14 -->
-    <dimen name="career_card_sub_size">28sp</dimen>           <!-- 1:2,15 -->
     <dimen name="career_card_row_spacing">12dp</dimen>        <!-- 1:2,0 -->
     <dimen name="career_card_sub_spacing">8dp</dimen>         <!-- 1:2,0 -->
     <!-- Nutzt außerdem: screen_margin, list_screen_padding, list_empty_margin_h, list_empty_text_size,
