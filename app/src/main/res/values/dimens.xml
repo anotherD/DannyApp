@@ -60,12 +60,10 @@
                          primary_bottom_button_margin_bottom, item_spacing_small, action_button_* -->
 
     <!-- ==================== 5. Karriere-Übersicht (activity_career_detail.xml – Ziel-Faktor ~2.0x) ==================== -->
-    <dimen name="overview_padding">16dp</dimen>
     <dimen name="overview_section_spacing">24dp</dimen>
     <dimen name="overview_ranking_label_size">12sp</dimen>
     <dimen name="overview_ranking_value_size">15sp</dimen>
-    <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, item_spacing_medium,
-                         tournament_card_*, action_button_* -->
+    <!-- Nutzt außerdem: screen_margin, tournament_card_*, action_button_* -->
 
     <!-- ==================== 6. Saisonkalender (activity_season_calendar / item_tournament – Ziel-Faktor ~2.0x) ==================== -->
     <dimen name="tournament_card_margin_bottom">8dp</dimen>
@@ -202,7 +200,7 @@
     <dimen name="info_dialog_sub_size">13sp</dimen>
     <dimen name="info_dialog_note_size">12sp</dimen>
     <dimen name="info_dialog_pager_height">420dp</dimen>
-    <!-- Nutzt außerdem: item_spacing_tiny, item_spacing_small, item_spacing_medium, overview_padding,
+    <!-- Nutzt außerdem: item_spacing_tiny, item_spacing_small, item_spacing_medium,
                          start_button_min_height, dropdown_item_padding_v -->
 
     <!-- ==================== 12. Crash-Screen (activity_crash.xml – Ziel-Faktor ~1.5x) ==================== -->
