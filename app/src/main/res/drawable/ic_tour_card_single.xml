@@ -1,49 +1,21 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="36dp"
-    android:height="24dp"
-    android:viewportWidth="36"
-    android:viewportHeight="24">
+    android:width="32dp"
+    android:height="22dp"
+    android:viewportWidth="32"
+    android:viewportHeight="22">
 
-    <!-- Card Body -->
+    <!-- Single Ticket Silhouette -->
     <path
-        android:fillColor="#FFC107"
-        android:pathData="M 6.5,3 L 29.5,3 C 30.9,3 32,4.1 32,5.5 L 32,18.5 C 32,19.9 30.9,21 29.5,21 L 6.5,21 C 5.1,21 4,19.9 4,18.5 L 4,5.5 C 4,4.1 5.1,3 6.5,3 Z" />
-
-    <!-- Card Outer Stroke -->
-    <path
-        android:strokeColor="#D49B1A"
-        android:strokeWidth="0.75"
-        android:pathData="M 6.5,3 L 29.5,3 C 30.9,3 32,4.1 32,5.5 L 32,18.5 C 32,19.9 30.9,21 29.5,21 L 6.5,21 C 5.1,21 4,19.9 4,18.5 L 4,5.5 C 4,4.1 5.1,3 6.5,3 Z" />
-
-    <!-- Dark Inner Stripe -->
-    <path
-        android:fillColor="#222222"
-        android:pathData="M 4,7 L 32,7 L 32,11 L 4,11 Z" />
-
-    <!-- Gold Line in Dark Stripe -->
-    <path
-        android:strokeColor="#FFD700"
-        android:strokeWidth="0.8"
-        android:pathData="M 7,9 L 29,9" />
-
-    <!-- Smart Chip -->
-    <path
-        android:fillColor="#FFF59D"
-        android:pathData="M 7,13.5 L 11,13.5 C 11.3,13.5 11.5,13.7 11.5,14 L 11.5,17.5 C 11.5,17.8 11.3,18 11,18 L 7,18 C 6.7,18 6.5,17.8 6.5,17.5 L 6.5,14 C 6.5,13.7 6.7,13.5 7,13.5 Z" />
-    <path
-        android:strokeColor="#D49B1A"
-        android:strokeWidth="0.5"
-        android:pathData="M 9,13.5 L 9,18" />
-
-    <!-- Text Lines -->
-    <path
-        android:strokeColor="#5C4000"
+        android:fillColor="@color/app_subtitle_text_color"
+        android:strokeColor="@color/anthrazit_flaeche"
         android:strokeWidth="1.2"
-        android:strokeLineCap="round"
-        android:pathData="M 14,15 L 29,15" />
+        android:strokeLineJoin="round"
+        android:pathData="M7,4 H25 A2,2 0 0,1 27,6 V8.5 A2.5,2.5 0 0,0 27,13.5 V16 A2,2 0 0,1 25,18 H7 A2,2 0 0,1 5,16 V13.5 A2.5,2.5 0 0,0 5,8.5 V6 A2,2 0 0,1 7,4 Z" />
+
+    <!-- Vertical Tear Line -->
     <path
-        android:strokeColor="#5C4000"
-        android:strokeWidth="1.2"
+        android:strokeColor="@color/anthrazit_flaeche"
+        android:strokeWidth="0.9"
         android:strokeLineCap="round"
-        android:pathData="M 14,17.5 L 24,17.5" />
+        android:pathData="M21,5.5 V7.5 M21,9.5 V11.5 M21,13.5 V15.5" />
 </vector>

@@ -1,51 +1,29 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="36dp"
-    android:height="24dp"
-    android:viewportWidth="36"
-    android:viewportHeight="24">
+    android:width="32dp"
+    android:height="22dp"
+    android:viewportWidth="32"
+    android:viewportHeight="22">
 
-    <!-- Rear Card (Darker Gold) -->
+    <!-- Rear Ticket (top-left: x=2..22, y=2..15, darker gold @color/badge_major) -->
     <path
-        android:fillColor="#C67D0A"
-        android:pathData="M 6,3 L 28,3 C 29.1,3 30,3.9 30,5 L 30,17 C 30,18.1 29.1,19 28,19 L 6,19 C 4.9,19 4,18.1 4,17 L 4,5 C 4,3.9 4.9,3 6,3 Z" />
-    <path
-        android:fillColor="#1A1A1A"
-        android:pathData="M 4,6.5 L 30,6.5 L 30,10 L 4,10 Z" />
-    <path
-        android:strokeColor="#7F5200"
-        android:strokeWidth="0.6"
-        android:pathData="M 6,3 L 28,3 C 29.1,3 30,3.9 30,5 L 30,17 C 30,18.1 29.1,19 28,19 L 6,19 C 4.9,19 4,18.1 4,17 L 4,5 C 4,3.9 4.9,3 6,3 Z" />
+        android:fillColor="@color/badge_major"
+        android:strokeColor="@color/anthrazit_flaeche"
+        android:strokeWidth="1.3"
+        android:strokeLineJoin="round"
+        android:pathData="M4,2 H20 A2,2 0 0,1 22,4 V6.5 A2,2 0 0,0 22,10.5 V13 A2,2 0 0,1 20,15 H4 A2,2 0 0,1 2,13 V10.5 A2,2 0 0,0 2,6.5 V4 A2,2 0 0,1 4,2 Z" />
 
-    <!-- Front Card (Light Gold, Shifted Down-Right) -->
+    <!-- Front Ticket (shifted bottom-right: x=10..30, y=7..20, light gold @color/app_subtitle_text_color) -->
     <path
-        android:fillColor="#FFC107"
-        android:pathData="M 8,5 L 30,5 C 31.1,5 32,5.9 32,7 L 32,19 C 32,20.1 31.1,21 30,21 L 8,21 C 6.9,21 6,20.1 6,19 L 6,7 C 6,5.9 6.9,5 8,5 Z" />
+        android:fillColor="@color/app_subtitle_text_color"
+        android:strokeColor="@color/anthrazit_flaeche"
+        android:strokeWidth="1.4"
+        android:strokeLineJoin="round"
+        android:pathData="M12,7 H28 A2,2 0 0,1 30,9 V11.5 A2,2 0 0,0 30,15.5 V18 A2,2 0 0,1 28,20 H12 A2,2 0 0,1 10,18 V15.5 A2,2 0 0,0 10,11.5 V9 A2,2 0 0,1 12,7 Z" />
+
+    <!-- Vertical Tear Line at Front Ticket (x=24) -->
     <path
-        android:strokeColor="#D49B1A"
-        android:strokeWidth="0.6"
-        android:pathData="M 8,5 L 30,5 C 31.1,5 32,5.9 32,7 L 32,19 C 32,20.1 31.1,21 30,21 L 8,21 C 6.9,21 6,20.1 6,19 L 6,7 C 6,5.9 6.9,5 8,5 Z" />
-    <path
-        android:fillColor="#222222"
-        android:pathData="M 6,8.5 L 32,8.5 L 32,12 L 6,12 Z" />
-    <path
-        android:strokeColor="#FFD700"
-        android:strokeWidth="0.7"
-        android:pathData="M 8.5,10.25 L 30,10.25" />
-    <path
-        android:fillColor="#FFF59D"
-        android:pathData="M 8.5,14 L 12,14 C 12.3,14 12.5,14.2 12.5,14.5 L 12.5,17.5 C 12.5,17.8 12.3,18 12,18 L 8.5,18 C 8.2,18 8,17.8 8,17.5 L 8,14.5 C 8,14.2 8.2,14 8.5,14 Z" />
-    <path
-        android:strokeColor="#D49B1A"
-        android:strokeWidth="0.5"
-        android:pathData="M 10.25,14 L 10.25,18" />
-    <path
-        android:strokeColor="#5C4000"
-        android:strokeWidth="1.2"
+        android:strokeColor="@color/anthrazit_flaeche"
+        android:strokeWidth="0.9"
         android:strokeLineCap="round"
-        android:pathData="M 14.5,15.5 L 29.5,15.5" />
-    <path
-        android:strokeColor="#5C4000"
-        android:strokeWidth="1.2"
-        android:strokeLineCap="round"
-        android:pathData="M 14.5,17.8 L 25,17.8" />
+        android:pathData="M24,8.5 V10.5 M24,12.5 V14.5 M24,16.5 V18.5" />
 </vector>
