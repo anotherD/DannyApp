@@ -78,7 +78,7 @@
     <dimen name="tournament_card_sim_icon_size">36dp</dimen>  <!-- 1:2,0 -->
     <dimen name="tournament_card_sim_icon_pad">8dp</dimen>    <!-- 1:2,0 -->
     <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, list_bottom_padding_fab,
-               bottom_fab_bar_margin_bottom, list_empty_margin_h, list_empty_text_size, oom_chip_*, card_stroke_thin,
+               bottom_fab_bar_margin_bottom, oom_chip_*, card_stroke_thin,
                card_stroke_thick, sticky_card_elevation, badge_* -->
 
     <!-- ==================== 7. Turnieransicht & Matches (activity_tournament_detail / item_tournament_match – Hero ~2.0x, Matches/Chips ~1.45x) ==================== -->
@@ -138,7 +138,7 @@
     <dimen name="sticky_card_elevation">24dp</dimen>          <!-- 1:1,5 -->
     <dimen name="sticky_shadow_height">18dp</dimen>           <!-- 1:1,5 -->
     <dimen name="sticky_shadow_elevation">22.5dp</dimen>      <!-- 1:1,5 -->
-    <!-- Nutzt außerdem: screen_margin, list_screen_padding, item_spacing_small, card_corner_radius_small, card_stroke_thin, card_stroke_thick -->
+    <!-- Nutzt außerdem: screen_margin, list_screen_padding, item_spacing_small, card_stroke_thin, card_stroke_thick -->
 
     <!-- ==================== 9. Saisonabschluss (activity_season_summary.xml – Ziel-Faktor ~1.5x) ==================== -->
     <dimen name="summary_padding">24dp</dimen>                <!-- 1:1,5 -->
@@ -175,7 +175,7 @@
     <dimen name="player_item_skill_width">54dp</dimen>        <!-- 1:1,5 -->
     <dimen name="player_item_skill_height">36dp</dimen>       <!-- 1:1,5 -->
     <dimen name="player_item_skill_text_size">18sp</dimen>    <!-- 1:1,5 -->
-    <!-- Nutzt außerdem: screen_margin, item_spacing_small, overview_section_spacing, oom_chip_*, card_stroke_thick, list_empty_* -->
+    <!-- Nutzt außerdem: screen_margin, item_spacing_small, overview_section_spacing, oom_chip_*, card_stroke_thick -->
 
     <!-- ==================== 11a. Formular- & Bestätigungsdialoge (Ziel-Faktor 1:1,8) ==================== -->
     <dimen name="dialog_padding">36dp</dimen>                   <!-- 1:1,8 -->
