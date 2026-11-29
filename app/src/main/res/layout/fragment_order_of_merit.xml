@@ -22,8 +22,6 @@
     <TextView
         android:id="@+id/tvEmptyOom"
         style="@style/Widget.DannyApp.Text.EmptyState"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
         android:text="@string/no_oom_data_available"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
