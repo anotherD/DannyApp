@@ -101,9 +101,8 @@
                 android:id="@+id/spacerRankingsToShortcuts"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
-                app:layout_constraintBottom_toBottomOf="@id/cardShortcutStats"
+                app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toStartOf="@id/cardShortcutCalendar"
-                app:layout_constraintStart_toEndOf="@id/cardOverviewRankings"
                 app:layout_constraintTop_toTopOf="@id/cardShortcutCalendar"
                 app:layout_constraintWidth_percent="0.025" />
 
@@ -116,7 +115,6 @@
                 android:focusable="true"
                 app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/spacerRankingsToShortcuts"
                 app:layout_constraintTop_toBottomOf="@id/spacerHeaderToRankings"
                 app:layout_constraintWidth_percent="0.21">
 
@@ -144,8 +142,7 @@
                 android:id="@+id/spacerShortcutsVertical"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
-                app:layout_constraintBottom_toTopOf="@id/cardShortcutStats"
-                app:layout_constraintDimensionRatio="H,60:1"
+                app:layout_constraintDimensionRatio="H,8.4:1"
                 app:layout_constraintEnd_toEndOf="@id/cardShortcutCalendar"
                 app:layout_constraintStart_toStartOf="@id/cardShortcutCalendar"
                 app:layout_constraintTop_toBottomOf="@id/cardShortcutCalendar" />
