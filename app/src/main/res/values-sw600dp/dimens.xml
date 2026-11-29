@@ -54,7 +54,8 @@
     <dimen name="start_subtitle_line_width">52dp</dimen>
     <dimen name="start_subtitle_trans_y">21dp</dimen>
     <dimen name="start_subtitle_line_height">3.2dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, list_screen_padding, item_spacing_tiny, item_spacing_small, item_spacing_medium, card_stroke_thin, action_button_elevation -->
+    <!-- Nutzt außerdem: screen_margin, list_screen_padding, item_spacing_tiny, item_spacing_small, item_spacing_medium,
+                         card_stroke_thin, action_button_elevation -->
 
     <!-- ==================== 4. Karrieren & Profile (activity_careers / activity_profiles – Ziel-Faktor ~2.0x) ==================== -->
     <dimen name="career_card_margin_bottom">24dp</dimen>
@@ -64,7 +65,8 @@
     <dimen name="career_card_sub_size">28sp</dimen>
     <dimen name="career_card_row_spacing">12dp</dimen>
     <dimen name="career_card_sub_spacing">8dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, list_screen_padding, list_empty_margin_h, list_empty_text_size, primary_bottom_button_margin_bottom, item_spacing_small, action_button_* -->
+    <!-- Nutzt außerdem: screen_margin, list_screen_padding, list_empty_margin_h, list_empty_text_size,
+                         primary_bottom_button_margin_bottom, item_spacing_small, action_button_* -->
 
     <!-- ==================== 5. Karriere-Übersicht (activity_career_detail.xml – Ziel-Faktor ~2.0x) ==================== -->
     <dimen name="overview_padding">32dp</dimen>
@@ -76,7 +78,8 @@
     <dimen name="overview_shortcut_icon_size">76dp</dimen>
     <dimen name="overview_section_header_size">38sp</dimen>
     <dimen name="overview_empty_text_size">30sp</dimen>
-    <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, item_spacing_medium, tournament_card_*, action_button_* -->
+    <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, item_spacing_medium,
+                         tournament_card_*, action_button_* -->
 
     <!-- ==================== 6. Saisonkalender (activity_season_calendar / item_tournament – Ziel-Faktor ~2.0x) ==================== -->
     <dimen name="tournament_card_margin_bottom">16dp</dimen>
@@ -90,7 +93,9 @@
     <dimen name="tournament_card_sim_btn_height">56dp</dimen>
     <dimen name="tournament_card_sim_icon_size">36dp</dimen>
     <dimen name="tournament_card_sim_icon_pad">10dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, list_bottom_padding_fab, bottom_fab_bar_margin_bottom, list_empty_margin_h, list_empty_text_size, oom_chip_*, card_stroke_thin, card_stroke_thick, sticky_card_elevation, badge_* -->
+    <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, list_bottom_padding_fab,
+               bottom_fab_bar_margin_bottom, list_empty_margin_h, list_empty_text_size, oom_chip_*, card_stroke_thin,
+               card_stroke_thick, sticky_card_elevation, badge_* -->
 
     <!-- ==================== 7. Turnieransicht & Matches (activity_tournament_detail / item_tournament_match – Hero ~2.0x, Matches/Chips ~1.45x) ==================== -->
     <dimen name="hero_margin_bottom">25dp</dimen>
@@ -126,7 +131,11 @@
     <dimen name="group_table_header_text_size">18sp</dimen>
     <dimen name="group_table_row_text_size">21sp</dimen>
     <dimen name="group_table_row_padding_v">6dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, item_spacing_medium, list_screen_padding, list_bottom_padding_fab, bottom_fab_bar_margin_bottom, badge_padding_h, badge_text_size, card_stroke_hero, card_stroke_thick, card_stroke_thin, card_elevation_modern, action_button_*, tournament_card_sim_*, info_dialog_note_size -->
+    <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, item_spacing_medium,
+                         list_screen_padding, list_bottom_padding_fab, bottom_fab_bar_margin_bottom,
+                         badge_padding_h, badge_text_size,
+                         card_stroke_hero, card_stroke_thick, card_stroke_thin, card_elevation_modern,
+                         action_button_*, tournament_card_sim_*, info_dialog_note_size -->
 
     <!-- ==================== 8. Ranglisten (Order of Merit – Zeilen ~1.25x, Chips ~1.5x) ==================== -->
     <dimen name="oom_chip_group_pad_v">12dp</dimen>
@@ -143,7 +152,8 @@
     <dimen name="sticky_card_elevation">24dp</dimen>
     <dimen name="sticky_shadow_height">18dp</dimen>
     <dimen name="sticky_shadow_elevation">23dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, list_screen_padding, item_spacing_small, card_corner_radius_small, card_corner_radius_sticky, card_stroke_thin, card_stroke_thick -->
+    <!-- Nutzt außerdem: screen_margin, list_screen_padding, item_spacing_small, card_corner_radius_small,
+         card_corner_radius_sticky, card_stroke_thin, card_stroke_thick -->
 
     <!-- ==================== 9. Saisonabschluss (activity_season_summary.xml – Ziel-Faktor ~1.5x) ==================== -->
     <dimen name="summary_padding">24dp</dimen>
@@ -155,7 +165,8 @@
     <dimen name="summary_sub_size">20sp</dimen>
     <dimen name="summary_card_spacing">36dp</dimen>
     <dimen name="summary_row_spacing">18dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, career_card_sub_spacing, primary_bottom_button_margin_bottom, overview_ranking_*, action_button_* -->
+    <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, career_card_sub_spacing,
+                         primary_bottom_button_margin_bottom, overview_ranking_*, action_button_* -->
 
     <!-- ==================== 10. Einstellungen & Spielerliste (Ziel-Faktor ~1.5x) ==================== -->
     <dimen name="settings_padding">24dp</dimen>
@@ -208,7 +219,8 @@
     <dimen name="info_dialog_sub_size">20sp</dimen>
     <dimen name="info_dialog_note_size">18sp</dimen>
     <dimen name="info_dialog_pager_height">630dp</dimen>
-    <!-- Nutzt außerdem: item_spacing_tiny, item_spacing_small, item_spacing_medium, overview_padding, start_button_min_height, dropdown_item_padding_v -->
+    <!-- Nutzt außerdem: item_spacing_tiny, item_spacing_small, item_spacing_medium, overview_padding,
+                         start_button_min_height, dropdown_item_padding_v -->
 
     <!-- ==================== 12. Crash-Screen (activity_crash.xml – Ziel-Faktor ~1.5x) ==================== -->
     <dimen name="crash_title_size">36sp</dimen>
