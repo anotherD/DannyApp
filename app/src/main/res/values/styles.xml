@@ -216,8 +216,9 @@
 
 
     <style name="Widget.DannyApp.Button.Start" parent="Widget.Material3.Button">
-        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingHorizontal">@dimen/action_button_pad_h</item>
         <item name="android:layout_marginBottom">@dimen/start_button_spacing</item>
         <item name="android:minHeight">@dimen/start_button_min_height</item>
         <item name="android:textSize">@dimen/start_button_text_size</item>
