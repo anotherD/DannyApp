@@ -49,7 +49,7 @@
 
     <style name="Widget.DannyApp.Card.StickyUser" parent="Widget.DannyApp.Card.Compact">
         <item name="cardBackgroundColor">@color/rot_container_dunkel</item>
-        <item name="cardCornerRadius">@dimen/card_corner_radius_sticky</item>
+        <item name="cardCornerRadius">@dimen/oom_card_corner_radius_sticky</item>
         <item name="cardElevation">@dimen/sticky_card_elevation</item>
         <item name="android:translationZ">@dimen/sticky_card_elevation</item>
         <item name="android:outlineSpotShadowColor">@color/black</item>

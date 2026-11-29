@@ -18,9 +18,7 @@
     <dimen name="card_stroke_hero">6dp</dimen>                <!-- 1:2,0 -->
     <dimen name="card_corner_radius">24dp</dimen>             <!-- 1:2,0 -->
     <dimen name="card_corner_radius_small">12dp</dimen>       <!-- 1:1,5 -->
-    <dimen name="card_corner_radius_sticky">12.5dp</dimen>    <!-- 1:1,25 -->
     <dimen name="match_card_corner_radius">16.8dp</dimen>     <!-- 1:1,4 -->
-    <dimen name="oom_card_corner_radius">10dp</dimen>         <!-- 1:1,25 -->
     <dimen name="card_elevation_modern">3dp</dimen>           <!-- 1:1,5 -->
 
     <dimen name="badge_corner_radius">12dp</dimen>            <!-- 1:2,0 -->
@@ -135,11 +133,12 @@
     <dimen name="oom_player_margin_h">10dp</dimen>            <!-- 1:1,25 -->
     <dimen name="oom_player_text_size">18.75sp</dimen>        <!-- 1:1,25 -->
     <dimen name="oom_money_text_size">17.5sp</dimen>          <!-- 1:1,25 -->
+    <dimen name="oom_card_corner_radius">10dp</dimen>         <!-- 1:1,25 -->
+    <dimen name="oom_card_corner_radius_sticky">12.5dp</dimen><!-- 1:1,25 -->
     <dimen name="sticky_card_elevation">24dp</dimen>          <!-- 1:1,5 -->
     <dimen name="sticky_shadow_height">18dp</dimen>           <!-- 1:1,5 -->
     <dimen name="sticky_shadow_elevation">22.5dp</dimen>      <!-- 1:1,5 -->
-    <!-- Nutzt außerdem: screen_margin, list_screen_padding, item_spacing_small, card_corner_radius_small,
-         card_corner_radius_sticky, card_stroke_thin, card_stroke_thick -->
+    <!-- Nutzt außerdem: screen_margin, list_screen_padding, item_spacing_small, card_corner_radius_small, card_stroke_thin, card_stroke_thick -->
 
     <!-- ==================== 9. Saisonabschluss (activity_season_summary.xml – Ziel-Faktor ~1.5x) ==================== -->
     <dimen name="summary_padding">24dp</dimen>                <!-- 1:1,5 -->

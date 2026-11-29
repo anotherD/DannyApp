@@ -18,9 +18,7 @@
     <dimen name="card_stroke_hero">3dp</dimen>
     <dimen name="card_corner_radius">12dp</dimen>
     <dimen name="card_corner_radius_small">8dp</dimen>
-    <dimen name="card_corner_radius_sticky">10dp</dimen>
     <dimen name="match_card_corner_radius">12dp</dimen>
-    <dimen name="oom_card_corner_radius">8dp</dimen>
     <dimen name="card_elevation_modern">2dp</dimen>
 
     <dimen name="badge_corner_radius">6dp</dimen>
@@ -135,11 +133,13 @@
     <dimen name="oom_player_margin_h">8dp</dimen>
     <dimen name="oom_player_text_size">15sp</dimen>
     <dimen name="oom_money_text_size">14sp</dimen>
+    <dimen name="oom_card_corner_radius">8dp</dimen>
+    <dimen name="oom_card_corner_radius_sticky">10dp</dimen>
     <dimen name="sticky_card_elevation">16dp</dimen>
     <dimen name="sticky_shadow_height">12dp</dimen>
     <dimen name="sticky_shadow_elevation">15dp</dimen>
     <!-- Nutzt außerdem: screen_margin, list_screen_padding, item_spacing_small, card_corner_radius_small,
-         card_corner_radius_sticky, card_stroke_thin, card_stroke_thick -->
+         card_stroke_thin, card_stroke_thick -->
 
     <!-- ==================== 9. Saisonabschluss (activity_season_summary.xml – Ziel-Faktor ~1.5x) ==================== -->
     <dimen name="summary_padding">16dp</dimen>
