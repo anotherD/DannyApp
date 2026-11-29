@@ -77,11 +77,8 @@
 
     <TextView
         android:id="@+id/tvEmptyTournaments"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/list_empty_margin_h"
+        style="@style/Widget.DannyApp.Text.EmptyState"
         android:text="@string/loading"
-        android:textSize="@dimen/list_empty_text_size"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -96,7 +93,8 @@
         android:contentDescription="@string/cd_focus_current_tournament"
         android:src="@drawable/ic_my_location"
         android:visibility="gone"
-        app:fabSize="mini"
+        app:fabCustomSize="@dimen/tour_fab_size"
+        app:maxImageSize="@dimen/tour_fab_icon_size"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

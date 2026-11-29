@@ -423,7 +423,7 @@ class TournamentDetailActivity : BaseActivity() {
                     tvReviewQualifierHeader.visibility = View.VISIBLE
                     layoutReviewQualifierWinnersList.visibility = View.VISIBLE
                     TournamentUiHelper.bindQualifierWinnersList(
-                        this, tvReviewQualifierHeader, layoutReviewQualifierWinnersList, state.qualifierWinners, textSizeSp = 14f
+                        this, tvReviewQualifierHeader, layoutReviewQualifierWinnersList, state.qualifierWinners, textSizeResId = R.dimen.tour_hero_body_size
                     )
                     tvReviewWinnerLabel.visibility = View.GONE
                     tvReviewWinner.visibility = View.GONE

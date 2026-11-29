@@ -144,7 +144,7 @@ object TournamentUiHelper {
         headerTextView: TextView,
         containerLayout: android.widget.LinearLayout,
         winners: List<PlayerUiInfo>?,
-        textSizeSp: Float = 13f,
+        @DimenRes textSizeResId: Int? = null,
         textColorResId: Int? = null
     ) {
         containerLayout.removeAllViews()
@@ -174,8 +174,8 @@ object TournamentUiHelper {
                     tvPlayerLeft.setTextColor(color)
                     tvPlayerRight.setTextColor(color)
                 }
-                if (textSizeSp != 13f) {
-                    val px = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, textSizeSp, context.resources.displayMetrics)
+                if (textSizeResId != null) {
+                    val px = context.resources.getDimension(textSizeResId)
                     tvPlayerLeft.setTextSize(TypedValue.COMPLEX_UNIT_PX, px)
                     tvPlayerRight.setTextSize(TypedValue.COMPLEX_UNIT_PX, px)
                 }
