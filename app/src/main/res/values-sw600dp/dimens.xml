@@ -9,9 +9,14 @@
     <dimen name="list_screen_padding">32dp</dimen>            <!-- 1:2,0 -->
     <dimen name="list_empty_margin_h">64dp</dimen>            <!-- 1:2,0 -->
     <dimen name="list_empty_text_size">32sp</dimen>           <!-- 1:2,0 -->
+
     <dimen name="list_bottom_padding_fab">108dp</dimen>       <!-- 1:1,5 -->
     <dimen name="bottom_fab_bar_margin_bottom">24dp</dimen>   <!-- 1:1,5 -->
-    <dimen name="primary_bottom_button_margin_bottom">38.4dp</dimen><!-- 1:1,6 -->
+    <dimen name="bottom_fab_bar_size">60dp</dimen>            <!-- 1:1,5 -->
+    <dimen name="bottom_fab_bar_icon_size">36dp</dimen>       <!-- 1:1,5 -->
+    <dimen name="bottom_fab_bar_spacing">48dp</dimen>         <!-- 1:1,5 -->
+
+    <dimen name="primary_bottom_button_margin_bottom">36.4dp</dimen><!-- 1:1,5 -->
 
     <dimen name="card_stroke_thin">2dp</dimen>                <!-- 1:2,0 -->
     <dimen name="card_stroke_thick">4dp</dimen>               <!-- 1:2,0 -->
@@ -90,9 +95,6 @@
     <dimen name="tour_hero_icon_size">48dp</dimen>            <!-- 1:2,0 -->
     <dimen name="tour_control_chip_text_size">21sp</dimen>    <!-- 1:1,5 -->
     <dimen name="tour_control_chip_min_height">54dp</dimen>   <!-- 1:1,5 -->
-    <dimen name="tour_fab_size">60dp</dimen>                  <!-- 1:1,5 -->
-    <dimen name="tour_fab_icon_size">36dp</dimen>             <!-- 1:1,5 -->
-    <dimen name="tour_fab_spacing">48dp</dimen>               <!-- 1:1,5 -->
     <dimen name="tour_group_label_size">21sp</dimen>          <!-- 1:1,5 -->
     <dimen name="tour_open_draw_info_size">24sp</dimen>       <!-- 1:1,5 -->
 

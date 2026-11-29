@@ -376,11 +376,11 @@
             android:id="@+id/fabFocusUserMatch"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/tour_fab_spacing"
+            android:layout_marginEnd="@dimen/bottom_fab_bar_spacing"
             android:contentDescription="@string/cd_focus_user_match"
             android:src="@drawable/ic_my_location"
-            app:fabCustomSize="@dimen/tour_fab_size"
-            app:maxImageSize="@dimen/tour_fab_icon_size"
+            app:fabCustomSize="@dimen/bottom_fab_bar_size"
+            app:maxImageSize="@dimen/bottom_fab_bar_icon_size"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
             app:tint="@color/white" />
 
@@ -390,8 +390,8 @@
             android:layout_height="wrap_content"
             android:contentDescription="@string/cd_show_bracket_view"
             android:src="@drawable/ic_bracket_tree"
-            app:fabCustomSize="@dimen/tour_fab_size"
-            app:maxImageSize="@dimen/tour_fab_icon_size"
+            app:fabCustomSize="@dimen/bottom_fab_bar_size"
+            app:maxImageSize="@dimen/bottom_fab_bar_icon_size"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
             app:tint="@color/white" />
     </LinearLayout>
