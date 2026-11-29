@@ -90,7 +90,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:inputType">none</item>
         <item name="android:minHeight">@dimen/dialog_dropdown_min_height</item>
-        <item name="android:paddingVertical">@dimen/dropdown_item_padding_v</item>
+        <item name="android:paddingVertical">@dimen/dialog_dropdown_item_padding_v</item>
         <item name="android:textSize">@dimen/dialog_input_text_size</item>
     </style>
 

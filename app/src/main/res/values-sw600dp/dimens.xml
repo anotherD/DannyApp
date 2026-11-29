@@ -33,8 +33,7 @@
     <dimen name="action_button_icon_padding">12.8dp</dimen>   <!-- 1:1,6 -->
     <dimen name="action_button_elevation">6dp</dimen>         <!-- 1:1,5 -->
 
-    <dimen name="overlay_text_size">24sp</dimen>              <!-- 1:1,5 -->
-    <dimen name="dropdown_item_padding_v">12dp</dimen>        <!-- 1:1,5 -->
+    <dimen name="loading_overlay_text_size">24sp</dimen>      <!-- 1:1,5 -->
 
     <!-- ==================== 2. Toolbar & Breadcrumbs (Ziel-Faktor ~1.5x) ==================== -->
     <dimen name="toolbar_title_size">30sp</dimen>             <!-- 1:1,5 -->
@@ -193,6 +192,7 @@
     <dimen name="dialog_info_icon_size">39.6dp</dimen>          <!-- 1:1,8 -->
     <dimen name="dialog_dropdown_min_height">79.2dp</dimen>     <!-- 1:1,8 -->
     <dimen name="dialog_checkbox_text_padding">14.4dp</dimen>   <!-- 1:1,8 -->
+    <dimen name="dialog_dropdown_item_padding_v">12dp</dimen>   <!-- 1:1,5 -->
     <dimen name="profile_dialog_field_spacing">28.8dp</dimen>   <!-- 1:1,8 -->
 
     <!-- ==================== 11b. Info-Popups (Turnier-Info & Match-Distanzen – Ziel-Faktor ~1.5x) ==================== -->

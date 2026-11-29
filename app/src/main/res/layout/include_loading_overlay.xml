@@ -33,7 +33,7 @@
             android:layout_marginTop="@dimen/dialog_padding"
             android:gravity="center"
             android:textColor="@color/white"
-            android:textSize="@dimen/overlay_text_size"
+            android:textSize="@dimen/loading_overlay_text_size"
             android:textStyle="bold"
             tools:text="Simuliere…" />
     </LinearLayout>
