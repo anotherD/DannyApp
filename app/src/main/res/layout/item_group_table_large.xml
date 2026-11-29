@@ -26,7 +26,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:textSize="@dimen/oom_player_text_size"
+                android:textSize="@dimen/group_table_title_size"
                 android:textStyle="bold"
                 android:textColor="@color/white"
                 tools:text="Gruppe A" />
