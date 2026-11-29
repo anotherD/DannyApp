@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==================== 1. Allgemein – Karten, Buttons, Abstände & Overlays ==================== -->
-    <dimen name="screen_margin">21dp</dimen>
-    <dimen name="fading_edge_length">27dp</dimen>
-    <dimen name="item_spacing_tiny">4dp</dimen>
+    <dimen name="screen_margin">21dp</dimen>       <!-- 1:2,1 -->
+    <dimen name="fading_edge_length">27dp</dimen>  <!-- 1:1,5 -->
+    <dimen name="item_spacing_tiny">4dp</dimen>    <!-- 1:2,1 -->
     <dimen name="item_spacing_small">9dp</dimen>
     <dimen name="item_spacing_medium">15dp</dimen>
     <dimen name="list_screen_padding">32dp</dimen>
