@@ -26,12 +26,10 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/heroPosterContainer"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:clipChildren="false"
             android:clipToPadding="false"
-            app:layout_constrainedWidth="true"
-            app:layout_constrainedHeight="true"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
@@ -39,9 +37,8 @@
             <!-- Großes, freigestelltes Hero-Bild über fast die volle Breite -->
             <ImageView
                 android:id="@+id/ivCardImage"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/start_image_margin_top"
                 android:adjustViewBounds="true"
                 android:contentDescription="@string/app_name"
                 android:scaleType="fitCenter"
