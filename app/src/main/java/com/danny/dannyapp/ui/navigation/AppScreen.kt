@@ -33,8 +33,7 @@ enum class AppScreen(
     CAREERS(CareersActivity::class.java, parent = HOME, titleResId = R.string.careers),
     CAREER_OVERVIEW(CareerDetailActivity::class.java, parent = CAREERS, titleResId = R.string.career_overview_header),
     SEASON_SUMMARY(SeasonSummaryActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.season_summary_title, includeInBreadcrumb = false),
-    SEASON_CALENDAR(SeasonCalendarActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.nav_calendar,
-        breadcrumbIconResId = R.drawable.ic_calendar),
+    SEASON_CALENDAR(SeasonCalendarActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.nav_calendar, breadcrumbIconResId = R.drawable.ic_calendar),
     ORDER_OF_MERIT(OrderOfMeritActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.nav_oom),
     TOURNAMENT_DETAIL(TournamentDetailActivity::class.java, parent = SEASON_CALENDAR, titleResId = R.string.tournament_detail);
 
