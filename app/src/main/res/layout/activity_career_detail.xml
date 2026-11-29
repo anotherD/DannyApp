@@ -47,8 +47,16 @@
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="@dimen/overview_padding">
+                    android:layout_height="wrap_content">
+
+                    <View
+                        android:id="@+id/spacerPlayerCardTop"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        app:layout_constraintDimensionRatio="H,24:1"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
                         android:id="@+id/tvCareerOverviewPlayer"
@@ -63,14 +71,13 @@
                         app:layout_constraintDimensionRatio="H,13:1"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/spacerPlayerCardTop"
                         tools:text="🇩🇪 Max Mustermann" />
 
                     <TextView
                         android:id="@+id/tvCareerOverviewMeta"
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_marginTop="@dimen/item_spacing_tiny"
                         android:ellipsize="end"
                         android:gravity="center"
                         android:maxLines="1"
@@ -78,12 +85,22 @@
                         app:autoSizeMaxTextSize="36sp"
                         app:autoSizeMinTextSize="10sp"
                         app:autoSizeTextType="uniform"
-                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintBottom_toTopOf="@id/spacerPlayerCardBottom"
                         app:layout_constraintDimensionRatio="H,20:1"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/tvCareerOverviewPlayer"
                         tools:text="Profil: Pro Player • Saison 1 • Level 5" />
+
+                    <View
+                        android:id="@+id/spacerPlayerCardBottom"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintDimensionRatio="H,24:1"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvCareerOverviewMeta" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -304,12 +321,16 @@
             <TextView
                 android:id="@+id/tvNoActiveTournament"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
+                android:gravity="center"
+                android:maxLines="2"
                 android:text="@string/no_active_or_next_tournament"
-                android:textAlignment="center"
                 android:textColor="?attr/colorOnSurfaceVariant"
-                android:textSize="@dimen/overview_empty_text_size"
                 android:visibility="gone"
+                app:autoSizeMaxTextSize="34sp"
+                app:autoSizeMinTextSize="11sp"
+                app:autoSizeTextType="uniform"
+                app:layout_constraintDimensionRatio="H,14:1"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/spacerTitleToTournament"

@@ -64,7 +64,6 @@
     <dimen name="overview_section_spacing">24dp</dimen>
     <dimen name="overview_ranking_label_size">12sp</dimen>
     <dimen name="overview_ranking_value_size">15sp</dimen>
-    <dimen name="overview_empty_text_size">14sp</dimen>
     <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, item_spacing_medium,
                          tournament_card_*, action_button_* -->
 
