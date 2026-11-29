@@ -38,31 +38,13 @@
             android:layout_marginStart="@dimen/item_spacing_small">
 
 
-            <LinearLayout
-                android:id="@+id/layoutTourCards"
-                android:layout_width="@dimen/player_item_tourcard_container_width"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:orientation="horizontal"
-                android:gravity="center">
-
-                <TextView
-                    android:id="@+id/tvTourCardFirst"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="@dimen/player_item_tourcard_icon_size"
-                    android:text="@string/player_tour_card_icon" />
-
-                <TextView
-                    android:id="@+id/tvTourCardSecond"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/tourcard_overlap_margin_start"
-                    android:layout_marginTop="@dimen/tourcard_overlap_margin_top"
-                    android:textSize="@dimen/player_item_tourcard_icon_size"
-                    android:text="@string/player_tour_card_icon" />
-
-            </LinearLayout>
+            <ImageView
+                android:id="@+id/ivTourCard"
+                android:layout_width="@dimen/player_item_tourcard_width"
+                android:layout_height="@dimen/player_item_tourcard_height"
+                android:layout_marginEnd="@dimen/item_spacing_small"
+                android:contentDescription="@null"
+                tools:src="@drawable/ic_tour_card_double" />
 
             <TextView
                 android:id="@+id/tvPlayerSkill"

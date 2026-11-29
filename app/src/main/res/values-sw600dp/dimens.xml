@@ -185,13 +185,11 @@
     <dimen name="player_item_padding_h">15dp</dimen>          <!-- 1:1,5 -->
     <dimen name="player_item_padding_v">12dp</dimen>          <!-- 1:1,5 -->
     <dimen name="player_item_name_size">24sp</dimen>          <!-- 1:1,5 -->
-    <dimen name="player_item_tourcard_container_width">48dp</dimen><!-- 1:1,5 -->
-    <dimen name="player_item_tourcard_icon_size">21sp</dimen> <!-- 1:1,5 -->
+    <dimen name="player_item_tourcard_width">54dp</dimen>     <!-- 1:1,5 -->
+    <dimen name="player_item_tourcard_height">36dp</dimen>    <!-- 1:1,5 -->
     <dimen name="player_item_skill_width">54dp</dimen>        <!-- 1:1,5 -->
     <dimen name="player_item_skill_height">36dp</dimen>       <!-- 1:1,5 -->
     <dimen name="player_item_skill_text_size">18sp</dimen>    <!-- 1:1,5 -->
-    <dimen name="tourcard_overlap_margin_start">-20dp</dimen> <!-- 1:1,54 -->
-    <dimen name="tourcard_overlap_margin_top">-5dp</dimen>    <!-- 1:1,67 -->
     <!-- Nutzt außerdem: screen_margin, item_spacing_small, overview_section_spacing, oom_chip_*, card_stroke_thick, list_empty_* -->
 
     <!-- ==================== 11. Dialoge & Info-Popups (Ziel-Faktor ~1.5x–1.7x) ==================== -->

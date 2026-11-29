@@ -3,6 +3,7 @@ package com.danny.dannyapp.ui.settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
@@ -22,8 +23,7 @@ class SettingsPlayerAdapter : ListAdapter<Player, SettingsPlayerAdapter.PlayerVi
     class PlayerViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvPlayerName: TextView = view.findViewById(R.id.tvPlayerName)
         val tvPlayerSkill: TextView = view.findViewById(R.id.tvPlayerSkill)
-        val layoutTourCards: View = view.findViewById(R.id.layoutTourCards)
-        val tvTourCardSecond: View = view.findViewById(R.id.tvTourCardSecond)
+        val ivTourCard: ImageView = view.findViewById(R.id.ivTourCard)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PlayerViewHolder {
@@ -46,14 +46,10 @@ class SettingsPlayerAdapter : ListAdapter<Player, SettingsPlayerAdapter.PlayerVi
         //(holder.itemView as? com.google.android.material.card.MaterialCardView)?.strokeColor = skillColor
 
         if (player.hasTourCard) {
-            holder.layoutTourCards.visibility = View.VISIBLE
-            if (player.tourCardYear == 1) {
-                holder.tvTourCardSecond.visibility = View.VISIBLE
-            } else {
-                holder.tvTourCardSecond.visibility = View.GONE
-            }
+            holder.ivTourCard.visibility = View.VISIBLE
+            holder.ivTourCard.setImageResource(if (player.tourCardYear == 1) R.drawable.ic_tour_card_double else R.drawable.ic_tour_card_single)
         } else {
-            holder.layoutTourCards.visibility = View.GONE
+            holder.ivTourCard.visibility = View.GONE
         }
     }
 
