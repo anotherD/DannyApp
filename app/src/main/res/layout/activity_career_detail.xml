@@ -97,6 +97,16 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/cardPlayerOverview" />
 
+            <View
+                android:id="@+id/spacerRankingsToShortcuts"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="@id/cardShortcutStats"
+                app:layout_constraintEnd_toStartOf="@id/cardShortcutCalendar"
+                app:layout_constraintStart_toEndOf="@id/cardOverviewRankings"
+                app:layout_constraintTop_toTopOf="@id/cardShortcutCalendar"
+                app:layout_constraintWidth_percent="0.025" />
+
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardShortcutCalendar"
                 style="@style/Widget.DannyApp.Card"
@@ -106,6 +116,7 @@
                 android:focusable="true"
                 app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/spacerRankingsToShortcuts"
                 app:layout_constraintTop_toBottomOf="@id/spacerHeaderToRankings"
                 app:layout_constraintWidth_percent="0.21">
 
@@ -129,17 +140,27 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <View
+                android:id="@+id/spacerShortcutsVertical"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toTopOf="@id/cardShortcutStats"
+                app:layout_constraintDimensionRatio="H,60:1"
+                app:layout_constraintEnd_toEndOf="@id/cardShortcutCalendar"
+                app:layout_constraintStart_toStartOf="@id/cardShortcutCalendar"
+                app:layout_constraintTop_toBottomOf="@id/cardShortcutCalendar" />
+
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardShortcutStats"
                 style="@style/Widget.DannyApp.Card"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
-                android:layout_marginTop="@dimen/item_spacing_small"
                 android:clickable="true"
                 android:focusable="true"
                 app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardShortcutCalendar"
+                app:layout_constraintStart_toStartOf="@id/cardShortcutCalendar"
+                app:layout_constraintTop_toBottomOf="@id/spacerShortcutsVertical"
                 app:layout_constraintWidth_percent="0.21">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -167,9 +188,8 @@
                 style="@style/Widget.DannyApp.Card"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
-                android:layout_marginEnd="@dimen/item_spacing_small"
                 app:layout_constraintBottom_toBottomOf="@id/cardShortcutStats"
-                app:layout_constraintEnd_toStartOf="@id/cardShortcutCalendar"
+                app:layout_constraintEnd_toStartOf="@id/spacerRankingsToShortcuts"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@id/cardShortcutCalendar">
 
@@ -184,6 +204,7 @@
                         android:background="@color/grau_rahmen_dunkel"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHeight_percent="0.72"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -195,7 +216,8 @@
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintWidth_percent="0.86" />
 
                     <include
                         android:id="@+id/layoutOverviewRankOom"
@@ -308,8 +330,6 @@
             <Button
                 android:id="@+id/btnEndSeason"
                 style="@style/Widget.DannyApp.Button.AdvanceGame"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
                 android:text="@string/btn_end_season"
                 android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="parent"
