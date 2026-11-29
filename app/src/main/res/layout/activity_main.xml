@@ -27,9 +27,10 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/heroPosterContainer"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:clipChildren="false"
             android:clipToPadding="false"
+            app:layout_constraintDimensionRatio="H,1:1.1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
@@ -45,10 +46,17 @@
                 android:src="@drawable/stage"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintStart_toStartOf="parent" />
 
-            <!-- Show-Titel "Walk-On" -->
+            <!-- 2. Prozentuale Hilfslinie für die vertikale Mitte des Titels (z.B. bei 10% von oben) -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideTitleCenter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.06" />
+
+            <!-- 3. Titel: Deine perfekte Größe (0.77 & H,16:5), zentriert auf der Hilfslinie -->
             <TextView
                 android:id="@+id/tvAppTitle"
                 android:layout_width="0dp"
@@ -72,7 +80,8 @@
                 app:layout_constraintDimensionRatio="H,16:5"
                 app:layout_constraintEnd_toEndOf="@id/ivCardImage"
                 app:layout_constraintStart_toStartOf="@id/ivCardImage"
-                app:layout_constraintTop_toTopOf="@id/ivCardImage"
+                app:layout_constraintBottom_toTopOf="@id/guideTitleCenter"
+                app:layout_constraintTop_toTopOf="@id/guideTitleCenter"
                 app:layout_constraintWidth_percent="0.77" />
 
 
