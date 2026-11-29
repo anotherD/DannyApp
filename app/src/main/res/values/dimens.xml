@@ -43,6 +43,10 @@
     <dimen name="player_item_skill_width">36dp</dimen>
     <dimen name="player_item_skill_height">24dp</dimen>
     <dimen name="player_item_skill_text_size">12sp</dimen>
+    <dimen name="players_sort_padding_top">8dp</dimen>
+    <dimen name="players_sort_padding_bottom">4dp</dimen>
+    <dimen name="players_sort_label_size">14sp</dimen>
+    <dimen name="players_sort_label_margin_end">12dp</dimen>
     <dimen name="oom_chip_group_pad_v">8dp</dimen>
     <dimen name="oom_chip_spacing">8dp</dimen>
     <dimen name="oom_chip_text_size">14sp</dimen>
@@ -177,9 +181,5 @@
     <dimen name="start_subtitle_line_width">24dp</dimen>
     <dimen name="start_subtitle_trans_y">10dp</dimen>
     <dimen name="start_subtitle_line_height">1.5dp</dimen>
-    <dimen name="players_sort_padding_top">8dp</dimen>
-    <dimen name="players_sort_padding_bottom">4dp</dimen>
-    <dimen name="players_sort_label_size">14sp</dimen>
-    <dimen name="players_sort_label_margin_end">12dp</dimen>
     <dimen name="players_list_padding_bottom">16dp</dimen>
 </resources>

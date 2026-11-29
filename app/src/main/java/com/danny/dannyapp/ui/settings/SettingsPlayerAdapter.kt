@@ -43,7 +43,7 @@ class SettingsPlayerAdapter : ListAdapter<Player, SettingsPlayerAdapter.PlayerVi
 
         val skillColor = getSkillColor(context, player.skill)
         holder.tvPlayerSkill.setTextColor(skillColor)
-        (holder.itemView as? com.google.android.material.card.MaterialCardView)?.strokeColor = skillColor
+        //(holder.itemView as? com.google.android.material.card.MaterialCardView)?.strokeColor = skillColor
 
         if (player.hasTourCard) {
             holder.layoutTourCards.visibility = View.VISIBLE
