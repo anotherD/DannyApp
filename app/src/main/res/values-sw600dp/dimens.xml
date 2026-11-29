@@ -62,11 +62,8 @@
     <!-- ==================== 5. Karriere-Übersicht (activity_career_detail.xml – Ziel-Faktor ~2.0x) ==================== -->
     <dimen name="overview_padding">32dp</dimen>               <!-- 1:2,0 -->
     <dimen name="overview_section_spacing">48dp</dimen>       <!-- 1:2,0 -->
-    <dimen name="overview_player_text_size">46sp</dimen>      <!-- 1:2,09 -->
-    <dimen name="overview_meta_text_size">30sp</dimen>        <!-- 1:2,14 -->
     <dimen name="overview_ranking_label_size">25sp</dimen>    <!-- 1:2,08 -->
     <dimen name="overview_ranking_value_size">32sp</dimen>    <!-- 1:2,13 -->
-    <dimen name="overview_section_header_size">38sp</dimen>   <!-- 1:2,11 -->
     <dimen name="overview_empty_text_size">30sp</dimen>       <!-- 1:2,14 -->
     <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, item_spacing_medium,
                          tournament_card_*, action_button_* -->
