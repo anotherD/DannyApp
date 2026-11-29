@@ -66,7 +66,6 @@
     <dimen name="overview_meta_text_size">30sp</dimen>        <!-- 1:2,14 -->
     <dimen name="overview_ranking_label_size">25sp</dimen>    <!-- 1:2,08 -->
     <dimen name="overview_ranking_value_size">32sp</dimen>    <!-- 1:2,13 -->
-    <dimen name="overview_shortcut_icon_size">76dp</dimen>    <!-- 1:2,11 -->
     <dimen name="overview_section_header_size">38sp</dimen>   <!-- 1:2,11 -->
     <dimen name="overview_empty_text_size">30sp</dimen>       <!-- 1:2,14 -->
     <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, item_spacing_medium,
