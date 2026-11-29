@@ -176,24 +176,25 @@
     <dimen name="player_item_skill_text_size">18sp</dimen>    <!-- 1:1,5 -->
     <!-- Nutzt außerdem: screen_margin, item_spacing_small, overview_section_spacing, oom_chip_*, card_stroke_thick, list_empty_* -->
 
-    <!-- ==================== 11. Dialoge & Info-Popups (Ziel-Faktor ~1.5x–1.7x) ==================== -->
-    <dimen name="dialog_padding">36dp</dimen>                 <!-- 1:1,8 -->
-    <dimen name="dialog_title_size">34sp</dimen>              <!-- 1:1,7 -->
-    <dimen name="dialog_message_text_size">30sp</dimen>       <!-- 1:2,0 -->
-    <dimen name="dialog_button_text_size">28sp</dimen>        <!-- 1:2,0 -->
-    <dimen name="dialog_button_pad_h">32dp</dimen>            <!-- 1:2,0 -->
-    <dimen name="dialog_button_pad_v">18dp</dimen>            <!-- 1:1,8 -->
-    <dimen name="dialog_input_hint_size">22sp</dimen>         <!-- 1:1,83 -->
-    <dimen name="dialog_box_stroke_width">2dp</dimen>         <!-- 1:2,0 -->
-    <dimen name="dialog_box_stroke_width_focused">4dp</dimen> <!-- 1:2,0 -->
-    <dimen name="dialog_label_size">26sp</dimen>              <!-- 1:1,73 -->
-    <dimen name="dialog_input_text_size">24sp</dimen>         <!-- 1:1,71 -->
-    <dimen name="dialog_field_spacing">18dp</dimen>           <!-- 1:1,8 -->
-    <dimen name="dialog_info_icon_size">38dp</dimen>          <!-- 1:1,73 -->
-    <dimen name="dialog_dropdown_min_height">88dp</dimen>     <!-- 1:2,0 -->
-    <dimen name="dialog_checkbox_text_padding">14dp</dimen>   <!-- 1:1,75 -->
-    <dimen name="profile_dialog_field_spacing">32dp</dimen>   <!-- 1:2,0 -->
+    <!-- ==================== 11a. Formular- & Bestätigungsdialoge (Ziel-Faktor 1:1,8) ==================== -->
+    <dimen name="dialog_padding">36dp</dimen>                   <!-- 1:1,8 -->
+    <dimen name="dialog_title_size">36sp</dimen>                <!-- 1:1,8 -->
+    <dimen name="dialog_message_text_size">27sp</dimen>         <!-- 1:1,8 -->
+    <dimen name="dialog_button_text_size">25.2sp</dimen>        <!-- 1:1,8 -->
+    <dimen name="dialog_button_pad_h">28.8dp</dimen>            <!-- 1:1,8 -->
+    <dimen name="dialog_button_pad_v">18dp</dimen>              <!-- 1:1,8 -->
+    <dimen name="dialog_input_hint_size">21.6sp</dimen>         <!-- 1:1,8 -->
+    <dimen name="dialog_box_stroke_width">2dp</dimen>           <!-- 1:2,0 -->
+    <dimen name="dialog_box_stroke_width_focused">4dp</dimen>   <!-- 1:2,0 -->
+    <dimen name="dialog_label_size">27sp</dimen>                <!-- 1:1,8 -->
+    <dimen name="dialog_input_text_size">25.2sp</dimen>         <!-- 1:1,8 -->
+    <dimen name="dialog_field_spacing">18dp</dimen>             <!-- 1:1,8 -->
+    <dimen name="dialog_info_icon_size">39.6dp</dimen>          <!-- 1:1,8 -->
+    <dimen name="dialog_dropdown_min_height">79.2dp</dimen>     <!-- 1:1,8 -->
+    <dimen name="dialog_checkbox_text_padding">14.4dp</dimen>   <!-- 1:1,8 -->
+    <dimen name="profile_dialog_field_spacing">28.8dp</dimen>   <!-- 1:1,8 -->
 
+    <!-- ==================== 11b. Info-Popups (Turnier-Info & Match-Distanzen – Ziel-Faktor ~1.5x) ==================== -->
     <dimen name="info_dialog_padding_h">28dp</dimen>          <!-- 1:1,56 -->
     <dimen name="info_dialog_padding_v">16dp</dimen>          <!-- 1:1,6 -->
     <dimen name="info_dialog_header_size">23sp</dimen>        <!-- 1:1,53 -->
