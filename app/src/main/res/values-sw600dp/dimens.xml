@@ -17,8 +17,10 @@
     <dimen name="card_stroke_thick">4dp</dimen>               <!-- 1:2,0 -->
     <dimen name="card_stroke_hero">6dp</dimen>                <!-- 1:2,0 -->
     <dimen name="card_corner_radius">24dp</dimen>             <!-- 1:2,0 -->
-    <dimen name="card_corner_radius_small">14.4dp</dimen>     <!-- 1:1,8 -->
-    <dimen name="card_corner_radius_sticky">18dp</dimen>      <!-- 1:1,8 -->
+    <dimen name="card_corner_radius_small">12dp</dimen>       <!-- 1:1,5 -->
+    <dimen name="card_corner_radius_sticky">12.5dp</dimen>    <!-- 1:1,25 -->
+    <dimen name="match_card_corner_radius">16.8dp</dimen>     <!-- 1:1,4 -->
+    <dimen name="oom_card_corner_radius">10dp</dimen>         <!-- 1:1,25 -->
     <dimen name="card_elevation_modern">3dp</dimen>           <!-- 1:1,5 -->
 
     <dimen name="badge_corner_radius">12dp</dimen>            <!-- 1:2,0 -->
@@ -52,8 +54,8 @@
     <!-- ==================== 4. Karrieren & Profile (activity_careers / activity_profiles – Ziel-Faktor ~2.0x) ==================== -->
     <dimen name="career_card_margin_bottom">24dp</dimen>      <!-- 1:2,0 -->
     <dimen name="career_card_padding">32dp</dimen>            <!-- 1:2,0 -->
-    <dimen name="career_card_title_size">37.8sp</dimen>       <!-- 1:2,1 -->
-    <dimen name="career_card_body_size">29.4sp</dimen>        <!-- 1:2,1 -->
+    <dimen name="career_card_title_size">36sp</dimen>         <!-- 1:2,0 -->
+    <dimen name="career_card_body_size">28sp</dimen>          <!-- 1:2,0 -->
     <dimen name="career_card_row_spacing">12dp</dimen>        <!-- 1:2,0 -->
     <dimen name="career_card_sub_spacing">8dp</dimen>         <!-- 1:2,0 -->
     <!-- Nutzt außerdem: screen_margin, list_screen_padding, list_empty_margin_h, list_empty_text_size,
@@ -61,18 +63,18 @@
 
     <!-- ==================== 5. Karriere-Übersicht (activity_career_detail.xml – Ziel-Faktor ~2.0x) ==================== -->
     <dimen name="overview_section_spacing">48dp</dimen>       <!-- 1:2,0 -->
-    <dimen name="overview_ranking_label_size">25.2sp</dimen>  <!-- 1:2,1 -->
-    <dimen name="overview_ranking_value_size">31.5sp</dimen>  <!-- 1:2,1 -->
+    <dimen name="overview_ranking_label_size">24sp</dimen>    <!-- 1:2,0 -->
+    <dimen name="overview_ranking_value_size">30sp</dimen>    <!-- 1:2,0 -->
     <!-- Nutzt außerdem: screen_margin, tournament_card_*, action_button_* -->
 
     <!-- ==================== 6. Saisonkalender (activity_season_calendar / item_tournament – Ziel-Faktor ~2.0x) ==================== -->
     <dimen name="tournament_card_margin_bottom">16dp</dimen>  <!-- 1:2,0 -->
     <dimen name="tournament_card_padding">24dp</dimen>        <!-- 1:2,0 -->
     <dimen name="tournament_card_padding_active">36dp</dimen> <!-- 1:2,0 -->
-    <dimen name="tournament_card_title_size">33.6sp</dimen>   <!-- 1:2,1 -->
-    <dimen name="tournament_card_status_size">25.2sp</dimen>  <!-- 1:2,1 -->
-    <dimen name="tournament_card_badge_size">23.1sp</dimen>   <!-- 1:2,1 -->
-    <dimen name="tournament_card_details_size">29.4sp</dimen> <!-- 1:2,1 -->
+    <dimen name="tournament_card_title_size">32sp</dimen>     <!-- 1:2,0 -->
+    <dimen name="tournament_card_status_size">24sp</dimen>    <!-- 1:2,0 -->
+    <dimen name="tournament_card_badge_size">22sp</dimen>     <!-- 1:2,0 -->
+    <dimen name="tournament_card_details_size">28sp</dimen>   <!-- 1:2,0 -->
     <dimen name="tournament_card_sim_btn_width">72dp</dimen>  <!-- 1:2,0 -->
     <dimen name="tournament_card_sim_btn_height">56dp</dimen> <!-- 1:2,0 -->
     <dimen name="tournament_card_sim_icon_size">36dp</dimen>  <!-- 1:2,0 -->

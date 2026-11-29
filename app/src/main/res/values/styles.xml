@@ -183,6 +183,10 @@
         <item name="strokeWidth">@dimen/card_stroke_thin</item>
     </style>
 
+    <style name="Widget.DannyApp.Card.Match" parent="Widget.DannyApp.Card">
+        <item name="cardCornerRadius">@dimen/match_card_corner_radius</item>
+    </style>
+
     <style name="Widget.DannyApp.Card.Variant" parent="Widget.DannyApp.Card">
         <item name="cardBackgroundColor">?attr/colorSurfaceVariant</item>
         <item name="strokeWidth">0dp</item>
@@ -199,6 +203,10 @@
         <item name="cardBackgroundColor">?attr/colorSurface</item>
         <item name="strokeColor">?attr/colorOutlineVariant</item>
         <item name="strokeWidth">@dimen/card_stroke_thin</item>
+    </style>
+
+    <style name="Widget.DannyApp.Card.Oom" parent="Widget.DannyApp.Card.Compact">
+        <item name="cardCornerRadius">@dimen/oom_card_corner_radius</item>
     </style>
 
     <style name="Widget.DannyApp.Chip.Filter" parent="Widget.Material3.Chip.Filter">
