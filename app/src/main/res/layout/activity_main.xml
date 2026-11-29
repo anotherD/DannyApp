@@ -11,177 +11,177 @@
         android:id="@+id/toolbar"
         layout="@layout/include_toolbar" />
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/startLayout"
+    <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipChildren="false"
         android:clipToPadding="false"
-        android:paddingHorizontal="@dimen/screen_margin"
-        android:paddingVertical="@dimen/list_screen_padding"
+        android:fillViewport="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toolbar">
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/heroPosterContainer"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
+            android:id="@+id/startLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:clipChildren="false"
             android:clipToPadding="false"
-            app:layout_constraintDimensionRatio="H,1:1.1"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            android:paddingHorizontal="@dimen/screen_margin"
+            android:paddingVertical="@dimen/list_screen_padding">
 
-            <!-- Großes, freigestelltes Hero-Bild über fast die volle Breite -->
-            <ImageView
-                android:id="@+id/ivCardImage"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/heroPosterContainer"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:adjustViewBounds="true"
-                android:contentDescription="@string/app_name"
-                android:scaleType="fitCenter"
-                android:src="@drawable/stage"
-                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_height="0dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:layout_constraintDimensionRatio="H,1:1.1"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
-
-            <!-- 2. Prozentuale Hilfslinie für die vertikale Mitte des Titels (z.B. bei 10% von oben) -->
-            <androidx.constraintlayout.widget.Guideline
-                android:id="@+id/guideTitleCenter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                app:layout_constraintGuide_percent="0.06" />
-
-            <!-- 3. Titel: zentriert auf der Hilfslinie -->
-            <TextView
-                android:id="@+id/tvAppTitle"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:fontFamily="@font/bowlby_one_sc"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:letterSpacing="0.14"
-                android:maxLines="1"
-                android:rotation="-3"
-                android:rotationX="15"
-                android:shadowColor="@color/app_title_shadow_color"
-                android:shadowDx="0"
-                android:shadowDy="0"
-                android:shadowRadius="24"
-                android:text="@string/app_name"
-                android:textColor="@color/app_title_text_color"
-                app:autoSizeMaxTextSize="300sp"
-                app:autoSizeMinTextSize="12sp"
-                app:autoSizeTextType="uniform"
-                app:layout_constraintDimensionRatio="H,16:5"
-                app:layout_constraintEnd_toEndOf="@id/ivCardImage"
-                app:layout_constraintStart_toStartOf="@id/ivCardImage"
-                app:layout_constraintBottom_toTopOf="@id/guideTitleCenter"
-                app:layout_constraintTop_toTopOf="@id/guideTitleCenter"
-                app:layout_constraintWidth_percent="0.77" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <!-- Untertitel eingerahmt von zwei goldenen Linien -->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/layoutSubtitle"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            app:layout_constraintDimensionRatio="H,15:1"
-            app:layout_constraintTop_toBottomOf="@id/heroPosterContainer"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintWidth_percent="0.90">
-
-            <!-- 5. Linke goldene Linie -->
-            <View
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:background="@color/app_subtitle_line_color"
-                app:layout_constraintBottom_toBottomOf="@id/tvSubtitle"
-                app:layout_constraintTop_toTopOf="@id/tvSubtitle"
-                app:layout_constraintEnd_toStartOf="@id/tvSubtitle"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintHeight_percent="0.08"
-                app:layout_constraintWidth_percent="0.08" />
+                app:layout_constraintTop_toTopOf="parent">
 
-            <TextView
-                android:id="@+id/tvSubtitle"
+                <!-- Großes, freigestelltes Hero-Bild über fast die volle Breite -->
+                <ImageView
+                    android:id="@+id/ivCardImage"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/app_name"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/stage"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <!-- 2. Prozentuale Hilfslinie für die vertikale Mitte des Titels (z.B. bei 10% von oben) -->
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/guideTitleCenter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent="0.06" />
+
+                <!-- 3. Titel: zentriert auf der Hilfslinie -->
+                <TextView
+                    android:id="@+id/tvAppTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:fontFamily="@font/bowlby_one_sc"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.14"
+                    android:maxLines="1"
+                    android:rotation="-3"
+                    android:rotationX="15"
+                    android:shadowColor="@color/app_title_shadow_color"
+                    android:shadowDx="0"
+                    android:shadowDy="0"
+                    android:shadowRadius="24"
+                    android:text="@string/app_name"
+                    android:textColor="@color/app_title_text_color"
+                    app:autoSizeMaxTextSize="300sp"
+                    app:autoSizeMinTextSize="12sp"
+                    app:autoSizeTextType="uniform"
+                    app:layout_constraintDimensionRatio="H,16:5"
+                    app:layout_constraintEnd_toEndOf="@id/ivCardImage"
+                    app:layout_constraintStart_toStartOf="@id/ivCardImage"
+                    app:layout_constraintBottom_toTopOf="@id/guideTitleCenter"
+                    app:layout_constraintTop_toTopOf="@id/guideTitleCenter"
+                    app:layout_constraintWidth_percent="0.77" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Untertitel eingerahmt von zwei goldenen Linien -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/layoutSubtitle"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
-                android:fontFamily="sans-serif-medium"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:letterSpacing="0.12"
-                android:maxLines="1"
-                android:shadowColor="@color/anthrazit_hintergrund"
-                android:shadowDx="0"
-                android:shadowDy="2"
-                android:shadowRadius="8"
-                android:text="@string/app_subtitle"
-                android:textAllCaps="true"
-                android:textColor="@color/app_subtitle_text_color"
-                android:textStyle="bold"
-                app:autoSizeMaxTextSize="300sp"
-                app:autoSizeMinTextSize="12sp"
-                app:autoSizeTextType="uniform"
-                app:layout_constraintDimensionRatio="H,10:1"
-                app:layout_constraintWidth_percent="0.74"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintDimensionRatio="H,15:1"
+                app:layout_constraintTop_toBottomOf="@id/heroPosterContainer"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintWidth_percent="0.90">
 
-            <!-- 7. Rechte goldene Linie -->
-            <View
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:background="@color/app_subtitle_line_color"
-                app:layout_constraintBottom_toBottomOf="@id/tvSubtitle"
-                app:layout_constraintTop_toTopOf="@id/tvSubtitle"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/tvSubtitle"
-                app:layout_constraintHeight_percent="0.08"
-                app:layout_constraintWidth_percent="0.08" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                <!-- 5. Linke goldene Linie -->
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@color/app_subtitle_line_color"
+                    app:layout_constraintBottom_toBottomOf="@id/tvSubtitle"
+                    app:layout_constraintTop_toTopOf="@id/tvSubtitle"
+                    app:layout_constraintEnd_toStartOf="@id/tvSubtitle"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintHeight_percent="0.08"
+                    app:layout_constraintWidth_percent="0.08" />
 
-        <!-- Bottom Button Area -->
-        <ScrollView
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:clipToPadding="false"
-            android:fillViewport="true"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/layoutSubtitle">
+                <TextView
+                    android:id="@+id/tvSubtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.12"
+                    android:maxLines="1"
+                    android:shadowColor="@color/anthrazit_hintergrund"
+                    android:shadowDx="0"
+                    android:shadowDy="2"
+                    android:shadowRadius="8"
+                    android:text="@string/app_subtitle"
+                    android:textAllCaps="true"
+                    android:textColor="@color/app_subtitle_text_color"
+                    android:textStyle="bold"
+                    app:autoSizeMaxTextSize="300sp"
+                    app:autoSizeMinTextSize="12sp"
+                    app:autoSizeTextType="uniform"
+                    app:layout_constraintDimensionRatio="H,10:1"
+                    app:layout_constraintWidth_percent="0.74"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
 
+                <!-- 7. Rechte goldene Linie -->
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@color/app_subtitle_line_color"
+                    app:layout_constraintBottom_toBottomOf="@id/tvSubtitle"
+                    app:layout_constraintTop_toTopOf="@id/tvSubtitle"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/tvSubtitle"
+                    app:layout_constraintHeight_percent="0.08"
+                    app:layout_constraintWidth_percent="0.08" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Bottom Button Area -->
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutSubtitle"
+                app:layout_constraintBottom_toBottomOf="parent">
 
-                <!-- Button 1: Scolia Browser -->
                 <Button
                     android:id="@+id/btnOpenScolia"
                     style="@style/Widget.DannyApp.Button.Start"
                     android:text="@string/scolia_browser" />
 
-                <!-- Button 3: Karriere -->
                 <Button
                     android:id="@+id/btnCareers"
                     style="@style/Widget.DannyApp.Button.Start"
                     android:text="@string/careers" />
 
             </LinearLayout>
-        </ScrollView>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
 
     <WebView
         android:id="@+id/scoliaWebView"

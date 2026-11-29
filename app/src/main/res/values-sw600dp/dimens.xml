@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==================== 1. Allgemein – Karten, Buttons, Abstände & Overlays ==================== -->
-    <dimen name="screen_margin">21dp</dimen>                  <!-- 1:2,1 -->
+    <dimen name="screen_margin">19dp</dimen>                  <!-- 1:2,25 + 1, so hat bei faktor 2,25 alles die gleiche breite -->
     <dimen name="fading_edge_length">27dp</dimen>             <!-- 1:1,5 -->
     <dimen name="item_spacing_tiny">4dp</dimen>               <!-- 1:1,33 -->
     <dimen name="item_spacing_small">9dp</dimen>              <!-- 1:1,5 -->
@@ -44,16 +44,9 @@
     <!-- Nutzt außerdem: fading_edge_length -->
 
     <!-- ==================== 3. Startseite (activity_main.xml – Ziel-Faktor ~2.0x–2.25x) ==================== -->
-    <dimen name="start_button_width">520dp</dimen>            <!-- 1:2,12 -->
-    <dimen name="start_button_min_height">80dp</dimen>        <!-- 1:1,67 -->
-    <dimen name="start_button_text_size">32sp</dimen>         <!-- 1:2,0 -->
-    <dimen name="start_button_spacing">20dp</dimen>           <!-- 1:2,0 -->
-    <dimen name="start_image_margin_top">145dp</dimen>        <!-- 1:2,59 -->
-    <dimen name="start_title_text_size">99sp</dimen>          <!-- 1:2,25 -->
-    <dimen name="start_subtitle_text_size">30sp</dimen>       <!-- 1:2,14 -->
-    <dimen name="start_subtitle_line_width">52dp</dimen>      <!-- 1:2,17 -->
-    <dimen name="start_subtitle_trans_y">21dp</dimen>         <!-- 1:2,1 -->
-    <dimen name="start_subtitle_line_height">3.2dp</dimen>    <!-- 1:2,13 -->
+    <dimen name="start_button_min_height">96dp</dimen>        <!-- 1:2 -->
+    <dimen name="start_button_text_size">32sp</dimen>         <!-- 1:2 -->
+    <dimen name="start_button_spacing">20dp</dimen>           <!-- 1:2 -->
     <!-- Nutzt außerdem: screen_margin, list_screen_padding, item_spacing_tiny, item_spacing_small, item_spacing_medium,
                          card_stroke_thin, action_button_elevation -->
 
