@@ -67,7 +67,7 @@
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:paddingHorizontal="@dimen/screen_margin"
-        android:paddingTop="@dimen/item_spacing_tiny"
+        android:paddingTop="@dimen/tournament_spacing_tiny"
         android:paddingBottom="@dimen/list_bottom_padding_fab"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
