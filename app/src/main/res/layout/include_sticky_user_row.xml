@@ -27,7 +27,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/oom_player_margin_h"
-        android:layout_marginEnd="@dimen/item_spacing_small"
+        android:layout_marginEnd="@dimen/oom_item_spacing"
         android:gravity="center_vertical"
         android:includeFontPadding="false"
         android:textColor="@color/rot_sehr_hell"

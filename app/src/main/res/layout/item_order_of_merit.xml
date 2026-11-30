@@ -6,7 +6,7 @@
     style="@style/Widget.DannyApp.Card.Oom"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/item_spacing_small">
+    android:layout_marginBottom="@dimen/oom_item_spacing">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
