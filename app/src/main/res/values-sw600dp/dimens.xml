@@ -3,9 +3,6 @@
     <!-- ==================== 1. Allgemein – Karten, Buttons, Abstände & Overlays ==================== -->
     <dimen name="screen_margin">19dp</dimen>                  <!-- 1:2,25 + 1, so hat bei faktor 2,25 alles die gleiche breite -->
     <dimen name="fading_edge_length">27dp</dimen>             <!-- 1:1,5 -->
-    <dimen name="item_spacing_tiny">4.5dp</dimen>             <!-- 1:1,5 -->
-    <dimen name="item_spacing_small">9dp</dimen>              <!-- 1:1,5 -->
-    <dimen name="item_spacing_medium">15dp</dimen>            <!-- 1:1,5 -->
     <dimen name="list_screen_padding">32dp</dimen>            <!-- 1:2,0 -->
     <dimen name="list_empty_margin_h">64dp</dimen>            <!-- 1:2,0 -->
     <dimen name="list_empty_text_size">32sp</dimen>           <!-- 1:2,0 -->
@@ -102,6 +99,9 @@
     <dimen name="tour_control_chip_min_height">54dp</dimen>   <!-- 1:1,5 -->
     <dimen name="tour_group_label_size">21sp</dimen>          <!-- 1:1,5 -->
     <dimen name="tour_open_draw_info_size">24sp</dimen>       <!-- 1:1,5 -->
+    <dimen name="tour_content_spacing_tiny">4.5dp</dimen>     <!-- 1:1,5 -->
+    <dimen name="tour_content_spacing_small">9dp</dimen>      <!-- 1:1,5 -->
+    <dimen name="tour_content_spacing_medium">15dp</dimen>    <!-- 1:1,5 -->
 
     <dimen name="match_card_padding_h">16.8dp</dimen>         <!-- 1:1,4 -->
     <dimen name="match_card_padding_v">14dp</dimen>           <!-- 1:1,4 -->
@@ -121,7 +121,7 @@
     <dimen name="group_table_header_text_size">18sp</dimen>   <!-- 1:1,5 -->
     <dimen name="group_table_row_text_size">21sp</dimen>      <!-- 1:1,5 -->
     <dimen name="group_table_row_padding_v">6dp</dimen>       <!-- 1:1,5 -->
-    <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, item_spacing_medium,
+    <!-- Nutzt außerdem: screen_margin,
                          tournament_spacing_tiny, tournament_spacing_small, tournament_spacing_medium,
                          list_screen_padding, list_bottom_padding_fab, bottom_fab_bar_margin_bottom,
                          badge_padding_h, badge_text_size,

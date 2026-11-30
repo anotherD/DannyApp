@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:clipChildren="false"
     android:clipToPadding="false"
-    android:paddingTop="@dimen/item_spacing_tiny"
+    android:paddingTop="@dimen/tour_content_spacing_tiny"
     android:paddingBottom="0dp">
 
     <!-- Board Header (for qualifier tournaments) -->
@@ -16,8 +16,8 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:visibility="gone"
-        android:layout_marginTop="@dimen/item_spacing_small"
-        android:layout_marginBottom="@dimen/item_spacing_tiny"
+        android:layout_marginTop="@dimen/tour_content_spacing_small"
+        android:layout_marginBottom="@dimen/tour_content_spacing_tiny"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -36,7 +36,7 @@
         android:id="@+id/cardMatch"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/item_spacing_small"
+        android:layout_marginTop="@dimen/tour_content_spacing_small"
         style="@style/Widget.DannyApp.Card.Match"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -55,7 +55,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="@dimen/item_spacing_small"
+                android:layout_marginEnd="@dimen/tour_content_spacing_small"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textColor="?attr/colorOnSurface"
@@ -112,7 +112,7 @@
                 android:id="@+id/tvPlayer2Name"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/item_spacing_small"
+                android:layout_marginStart="@dimen/tour_content_spacing_small"
                 android:layout_marginEnd="0dp"
                 android:ellipsize="end"
                 android:gravity="end"

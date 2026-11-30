@@ -16,13 +16,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/item_spacing_medium">
+            android:padding="@dimen/tour_content_spacing_medium">
 
             <TextView
                 android:id="@+id/tvBracketOpenDrawInfo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/item_spacing_small"
+                android:layout_marginBottom="@dimen/tour_content_spacing_small"
                 android:textColor="@color/white"
                 android:textSize="@dimen/info_dialog_note_size"
                 android:textStyle="bold" />

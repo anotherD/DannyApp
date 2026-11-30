@@ -3,9 +3,6 @@
     <!-- ==================== 1. Allgemein – Karten, Buttons, Abstände & Overlays ==================== -->
     <dimen name="screen_margin">8dp</dimen>
     <dimen name="fading_edge_length">18dp</dimen>
-    <dimen name="item_spacing_tiny">3dp</dimen>
-    <dimen name="item_spacing_small">6dp</dimen>
-    <dimen name="item_spacing_medium">10dp</dimen>
     <dimen name="list_screen_padding">16dp</dimen>
     <dimen name="list_empty_margin_h">32dp</dimen>
     <dimen name="list_empty_text_size">16sp</dimen>
@@ -102,6 +99,9 @@
     <dimen name="tour_control_chip_min_height">36dp</dimen>
     <dimen name="tour_group_label_size">14sp</dimen>
     <dimen name="tour_open_draw_info_size">16sp</dimen>
+    <dimen name="tour_content_spacing_tiny">3dp</dimen>
+    <dimen name="tour_content_spacing_small">6dp</dimen>
+    <dimen name="tour_content_spacing_medium">10dp</dimen>
 
     <dimen name="match_card_padding_h">12dp</dimen>
     <dimen name="match_card_padding_v">10dp</dimen>
@@ -121,7 +121,7 @@
     <dimen name="group_table_header_text_size">12sp</dimen>
     <dimen name="group_table_row_text_size">14sp</dimen>
     <dimen name="group_table_row_padding_v">4dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, item_spacing_medium,
+    <!-- Nutzt außerdem: screen_margin,
                          tournament_spacing_tiny, tournament_spacing_small, tournament_spacing_medium,
                          list_screen_padding, list_bottom_padding_fab, bottom_fab_bar_margin_bottom,
                          badge_padding_h, badge_text_size,
