@@ -33,7 +33,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/oom_player_margin_h"
-            android:layout_marginEnd="@dimen/item_spacing_small"
+            android:layout_marginEnd="@dimen/oom_item_spacing"
             android:textColor="?attr/colorOnSurface"
             android:textSize="@dimen/oom_player_text_size"
             android:textStyle="bold"
