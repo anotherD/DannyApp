@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/career_card_sub_spacing"
+    android:layout_marginBottom="@dimen/summary_major_row_spacing"
     android:orientation="horizontal"
     android:baselineAligned="false"
     android:weightSum="2">

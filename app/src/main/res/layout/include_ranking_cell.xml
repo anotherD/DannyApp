@@ -9,8 +9,8 @@
     android:focusable="true"
     android:orientation="vertical"
     android:gravity="center"
-    android:paddingHorizontal="@dimen/item_spacing_small"
-    android:paddingVertical="@dimen/item_spacing_small">
+    android:paddingHorizontal="@dimen/overview_ranking_cell_padding"
+    android:paddingVertical="@dimen/overview_ranking_cell_padding">
 
     <TextView
         android:id="@+id/tvRankingLabel"

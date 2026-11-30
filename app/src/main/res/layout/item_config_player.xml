@@ -35,14 +35,14 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginStart="@dimen/item_spacing_small">
+            android:layout_marginStart="@dimen/player_item_spacing">
 
 
             <ImageView
                 android:id="@+id/ivTourCard"
                 android:layout_width="@dimen/player_item_tourcard_width"
                 android:layout_height="@dimen/player_item_tourcard_height"
-                android:layout_marginEnd="@dimen/item_spacing_small"
+                android:layout_marginEnd="@dimen/player_item_spacing"
                 android:contentDescription="@null"
                 tools:src="@drawable/ic_tour_card_double" />
 
