@@ -62,7 +62,7 @@
     <dimen name="career_card_sub_spacing">4dp</dimen>
     <dimen name="career_card_col_spacing">6dp</dimen>
     <!-- Nutzt außerdem: screen_margin, list_screen_padding, list_empty_margin_h, list_empty_text_size,
-                         primary_bottom_button_margin_bottom, item_spacing_small, action_button_* -->
+                         primary_bottom_button_margin_bottom, action_button_* -->
 
     <!-- ==================== 5. Karriere-Übersicht (activity_career_detail.xml – Ziel-Faktor ~2.0x) ==================== -->
     <dimen name="overview_section_spacing">24dp</dimen>
@@ -162,7 +162,7 @@
     <dimen name="summary_item_spacing_tiny">3dp</dimen>
     <dimen name="summary_item_spacing_small">6dp</dimen>
     <dimen name="summary_major_row_spacing">4dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, career_card_sub_spacing, primary_bottom_button_margin_bottom, overview_ranking_*, action_button_* -->
+    <!-- Nutzt außerdem: screen_margin, primary_bottom_button_margin_bottom, overview_ranking_*, action_button_* -->
 
     <!-- ==================== 10. Einstellungen & Spielerliste (Ziel-Faktor ~1.5x) ==================== -->
     <dimen name="settings_padding">16dp</dimen>
@@ -187,7 +187,7 @@
     <dimen name="player_item_skill_height">24dp</dimen>
     <dimen name="player_item_skill_text_size">12sp</dimen>
     <dimen name="player_item_spacing">6dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, item_spacing_small, overview_section_spacing, oom_chip_*, card_stroke_thick -->
+    <!-- Nutzt außerdem: screen_margin, overview_section_spacing, oom_chip_*, card_stroke_thick -->
 
     <!-- ==================== 11. Dialoge & Info-Popups (Ziel-Faktor ~1.5x–1.7x) ==================== -->
     <dimen name="dialog_padding">20dp</dimen>
