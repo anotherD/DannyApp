@@ -81,6 +81,9 @@
     <dimen name="tournament_card_sim_btn_height">56dp</dimen> <!-- 1:2,0 -->
     <dimen name="tournament_card_sim_icon_size">36dp</dimen>  <!-- 1:2,0 -->
     <dimen name="tournament_card_sim_icon_pad">8dp</dimen>    <!-- 1:2,0 -->
+    <dimen name="tournament_spacing_tiny">6dp</dimen>
+    <dimen name="tournament_spacing_small">12dp</dimen>
+    <dimen name="tournament_spacing_medium">20dp</dimen>
     <!-- Nutzt außerdem: screen_margin, item_spacing_tiny, item_spacing_small, list_bottom_padding_fab,
                bottom_fab_bar_margin_bottom, oom_chip_*, card_stroke_thin,
                card_stroke_thick, sticky_card_elevation, badge_* -->
@@ -127,6 +130,7 @@
     <dimen name="oom_chip_spacing">12dp</dimen>               <!-- 1:1,5 -->
     <dimen name="oom_chip_text_size">21sp</dimen>             <!-- 1:1,5 -->
     <dimen name="oom_chip_min_height">54dp</dimen>            <!-- 1:1,5 -->
+
     <dimen name="oom_row_padding_h">20dp</dimen>              <!-- 1:1,25 -->
     <dimen name="oom_row_padding_v">12.5dp</dimen>            <!-- 1:1,25 -->
     <dimen name="oom_rank_width">45dp</dimen>                 <!-- 1:1,25 -->
@@ -136,9 +140,11 @@
     <dimen name="oom_money_text_size">17.5sp</dimen>          <!-- 1:1,25 -->
     <dimen name="oom_card_corner_radius">10dp</dimen>         <!-- 1:1,25 -->
     <dimen name="oom_card_corner_radius_sticky">12.5dp</dimen><!-- 1:1,25 -->
+
     <dimen name="sticky_card_elevation">24dp</dimen>          <!-- 1:1,5 -->
     <dimen name="sticky_shadow_height">18dp</dimen>           <!-- 1:1,5 -->
     <dimen name="sticky_shadow_elevation">22.5dp</dimen>      <!-- 1:1,5 -->
+    <dimen name="oom_item_spacing">7.5dp</dimen>
     <!-- Nutzt außerdem: screen_margin, list_screen_padding, item_spacing_small, card_stroke_thin, card_stroke_thick -->
 
     <!-- ==================== 9. Saisonabschluss (activity_season_summary.xml – Ziel-Faktor ~1.5x) ==================== -->
@@ -205,6 +211,9 @@
     <dimen name="info_dialog_sub_size">19.5sp</dimen>         <!-- 1:1,5 -->
     <dimen name="info_dialog_note_size">18sp</dimen>          <!-- 1:1,5 -->
     <dimen name="info_dialog_pager_height">630dp</dimen>      <!-- 1:1,5 -->
+    <dimen name="info_dialog_spacing_tiny">4.5dp</dimen>
+    <dimen name="info_dialog_spacing_small">9dp</dimen>
+    <dimen name="info_dialog_spacing_medium">15dp</dimen>
     <!-- Nutzt außerdem: item_spacing_tiny, item_spacing_small, item_spacing_medium,
                          start_button_min_height, dropdown_item_padding_v -->
 
