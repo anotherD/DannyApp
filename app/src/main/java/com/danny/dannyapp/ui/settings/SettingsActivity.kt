@@ -44,6 +44,7 @@ class SettingsActivity : BaseActivity() {
 
         switchDebugMode.setOnCheckedChangeListener { _, isChecked ->
             debugMode = isChecked
+            updateKeepScreenOn()
             showMessage(R.string.config_saved)
         }
 

@@ -2,13 +2,12 @@ package com.danny.dannyapp.ui
 
 import android.app.ActivityOptions
 import android.content.Intent
-import android.hardware.display.DisplayManager
+import android.content.pm.ActivityInfo
 import android.os.Bundle
-import android.view.Display
 import android.view.View
 import android.view.ViewTreeObserver
-import androidx.annotation.StringRes
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -32,40 +31,6 @@ abstract class BaseActivity : AppCompatActivity() {
     protected var toolbar: MaterialToolbar? = null
 
     protected var currentScreen: AppScreen? = null
-
-    private var displayManager: DisplayManager? = null
-    private var isMovingDisplay = false
-
-    private val displayListener = object : DisplayManager.DisplayListener {
-        override fun onDisplayAdded(displayId: Int) {
-            checkAndMoveToExternalDisplay()
-        }
-
-        override fun onDisplayRemoved(displayId: Int) {
-            val currentDisplayId = this@BaseActivity.display?.displayId ?: Display.DEFAULT_DISPLAY
-            if (displayId == currentDisplayId || ExternalDisplayHelper.isOnExternalDisplay(this@BaseActivity)) {
-                if (!isMovingDisplay) {
-                    isMovingDisplay = true
-                    ExternalDisplayHelper.moveActivityToDisplay(this@BaseActivity, Display.DEFAULT_DISPLAY)
-                }
-            }
-        }
-
-        override fun onDisplayChanged(displayId: Int) {
-            checkAndMoveToExternalDisplay()
-        }
-
-        private fun checkAndMoveToExternalDisplay() {
-            if (isMovingDisplay) return
-            if (!ExternalDisplayHelper.isOnExternalDisplay(this@BaseActivity)) {
-                val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this@BaseActivity)
-                if (externalDisplay != null) {
-                    isMovingDisplay = true
-                    ExternalDisplayHelper.moveActivityToDisplay(this@BaseActivity, externalDisplay.displayId)
-                }
-            }
-        }
-    }
 
     protected open fun buildUpNavigationExtras(parentScreen: AppScreen, intent: Intent) {}
 
@@ -154,9 +119,12 @@ abstract class BaseActivity : AppCompatActivity() {
 
         val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this)
         if (externalDisplay != null && !ExternalDisplayHelper.isOnExternalDisplay(this)) {
-            isMovingDisplay = true
             ExternalDisplayHelper.moveActivityToDisplay(this, externalDisplay.displayId)
             return
+        }
+
+        if (ExternalDisplayHelper.isOnExternalDisplay(this)) {
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LOCKED
         }
 
         updateSystemBarsForDisplay()
@@ -178,22 +146,9 @@ abstract class BaseActivity : AppCompatActivity() {
         vto.addOnScrollChangedListener(scrollChangedListener)
     }
 
-    override fun onStart() {
-        super.onStart()
-        if (displayManager == null) {
-            displayManager = getSystemService(DISPLAY_SERVICE) as? DisplayManager
-        }
-        displayManager?.registerDisplayListener(displayListener, null)
-    }
-
     override fun onResume() {
         super.onResume()
         updateSystemBarsForDisplay()
-    }
-
-    override fun onStop() {
-        displayManager?.unregisterDisplayListener(displayListener)
-        super.onStop()
     }
 
     override fun startActivity(intent: Intent?, options: Bundle?) {
@@ -234,8 +189,8 @@ abstract class BaseActivity : AppCompatActivity() {
         updateKeepScreenOn()
     }
 
-    private fun updateKeepScreenOn() {
-        if (ExternalDisplayHelper.isOnExternalDisplay(this)) {
+    fun updateKeepScreenOn() {
+        if (ExternalDisplayHelper.isOnExternalDisplay(this) || settingsManager.debugMode) {
             window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         } else {
             window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
