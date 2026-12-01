@@ -27,7 +27,7 @@
     <TextView
         android:id="@+id/tvEmptyList"
         style="@style/Widget.DannyApp.Text.EmptyState"
-        android:textSize="@dimen/_16ssp"
+        android:textSize="@dimen/_16sdp"
         app:layout_constraintBottom_toTopOf="@id/btnCreateItem"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

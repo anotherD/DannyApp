@@ -282,7 +282,7 @@
         <item name="android:minHeight">@dimen/_44sdp</item>
         <item name="android:paddingHorizontal">@dimen/_20sdp</item>
         <item name="android:paddingVertical">0dp</item>
-        <item name="android:textSize">@dimen/_15ssp</item>
+        <item name="android:textSize">@dimen/_15sdp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/grau_text_hell</item>
         <item name="backgroundTint">@color/anthrazit_container_hoch</item>

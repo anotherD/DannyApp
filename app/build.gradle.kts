@@ -50,7 +50,6 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.sdp.android)
-    implementation(libs.ssp.android)
 
     // Room Database
     implementation(libs.androidx.room.runtime)

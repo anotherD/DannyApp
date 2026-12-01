@@ -13,7 +13,6 @@ activityKtx = "1.13.0"
 constraintlayout = "2.2.2"
 room = "2.8.5"
 sdpAndroid = "1.1.1"
-sspAndroid = "1.1.1"
 viewpager2 = "1.1.0"
 ksp = "2.0.21-1.0.28"
 orgJson = "20240303"
@@ -35,7 +34,6 @@ androidx-room-compiler = { group = "androidx.room", name = "room-compiler", vers
 androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 org-json = { group = "org.json", name = "json", version.ref = "orgJson" }
 sdp-android = { module = "com.intuit.sdp:sdp-android", version.ref = "sdpAndroid" }
-ssp-android = { module = "com.intuit.ssp:ssp-android", version.ref = "sspAndroid" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

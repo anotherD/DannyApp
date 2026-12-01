@@ -19,7 +19,7 @@
             android:id="@+id/tvProfileName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="@dimen/_18ssp"
+            android:textSize="@dimen/_18sdp"
             android:textStyle="bold"
             tools:text="Ein Profil für die ersten Tests" />
 
@@ -28,7 +28,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_4sdp"
-            android:textSize="@dimen/_14ssp"
+            android:textSize="@dimen/_14sdp"
             android:textColor="?attr/colorOnSurfaceVariant"
             tools:text="🇩🇪 Maximilian von Mustermann"/>
 
@@ -37,7 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_4sdp"
-            android:textSize="@dimen/_14ssp"
+            android:textSize="@dimen/_14sdp"
             android:visibility="gone"
             tools:text="Ein Profil für die ersten Tests, hier ist eine Ausführliche Beschreibung des Profils"
             tools:visibility="visible" />
