@@ -26,7 +26,6 @@ import com.danny.dannyapp.ui.profile.ProfileDialogs
 import com.danny.dannyapp.ui.profile.ProfilesViewModel
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
-import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.launch
 
 class CareersActivity : BaseActivity() {
@@ -40,7 +39,7 @@ class CareersActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_entity_list)
+        setContentView(R.layout.activity_big_card_list)
         setupNavigationToolbar(AppScreen.CAREERS, rootViewId = R.id.entityListMain)
 
         rvItems = findViewById(R.id.rvItems)

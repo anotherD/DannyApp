@@ -26,7 +26,7 @@ class ProfilesActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_entity_list)
+        setContentView(R.layout.activity_big_card_list)
         setupNavigationToolbar(AppScreen.PROFILES, rootViewId = R.id.entityListMain)
 
         rvItems = findViewById(R.id.rvItems)
