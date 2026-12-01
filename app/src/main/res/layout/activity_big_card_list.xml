@@ -11,27 +11,39 @@
         android:id="@+id/toolbar"
         layout="@layout/include_toolbar" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvItems"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutAspectContainer"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:paddingHorizontal="@dimen/screen_margin_h"
-        android:paddingVertical="@dimen/_16sdp"
         app:layout_constraintBottom_toTopOf="@id/btnCreateItem"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
-        tools:listitem="@layout/item_career" />
+        app:layout_constraintWidth_max="wrap">
 
-    <TextView
-        android:id="@+id/tvEmptyList"
-        style="@style/Widget.DannyApp.Text.EmptyState"
-        android:textSize="@dimen/_16sdp"
-        app:layout_constraintBottom_toTopOf="@id/btnCreateItem"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar" />
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvItems"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/screen_margin_h"
+            android:paddingVertical="@dimen/_16sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:listitem="@layout/item_career" />
+
+        <TextView
+            android:id="@+id/tvEmptyList"
+            style="@style/Widget.DannyApp.Text.EmptyState"
+            android:textSize="@dimen/_16sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <Button
         android:id="@+id/btnCreateItem"

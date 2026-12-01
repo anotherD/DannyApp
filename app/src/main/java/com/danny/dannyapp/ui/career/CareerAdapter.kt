@@ -32,6 +32,8 @@ class CareerAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CareerViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_career, parent, false)
+        val scaleFactor = UIHelper.calculatePortraitScaleFactor(parent.rootView)
+        UIHelper.scaleViewHierarchy(view, scaleFactor)
         return CareerViewHolder(view)
     }
 

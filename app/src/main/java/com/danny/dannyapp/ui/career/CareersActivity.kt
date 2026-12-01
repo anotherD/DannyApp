@@ -40,6 +40,10 @@ class CareersActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_big_card_list)
+        val rootLayout = findViewById<View>(R.id.entityListMain)
+        val aspectContainer = findViewById<View>(R.id.layoutAspectContainer)
+        UIHelper.applyPortraitAspectConstraint(rootLayout, aspectContainer)
+
         setupNavigationToolbar(AppScreen.CAREERS, rootViewId = R.id.entityListMain)
 
         rvItems = findViewById(R.id.rvItems)

@@ -1,6 +1,7 @@
 package com.danny.dannyapp.ui.profile
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.activity.viewModels
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.danny.dannyapp.R
 import com.danny.dannyapp.data.db.UserProfile
 import com.danny.dannyapp.ui.BaseActivity
+import com.danny.dannyapp.ui.UIHelper
 import com.danny.dannyapp.ui.navigation.AppScreen
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
@@ -27,6 +29,10 @@ class ProfilesActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_big_card_list)
+        val rootLayout = findViewById<View>(R.id.entityListMain)
+        val aspectContainer = findViewById<View>(R.id.layoutAspectContainer)
+        UIHelper.applyPortraitAspectConstraint(rootLayout, aspectContainer)
+
         setupNavigationToolbar(AppScreen.PROFILES, rootViewId = R.id.entityListMain)
 
         rvItems = findViewById(R.id.rvItems)
