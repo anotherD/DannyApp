@@ -60,3 +60,18 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 }
+
+val generateResponsiveDimens by tasks.registering(Exec::class) {
+    val scriptFile = rootProject.file("scripts/generate_dimens.py")
+    val baseDimens = file("src/main/res/values/dimens.xml")
+    inputs.file(scriptFile)
+    inputs.file(baseDimens)
+    outputs.dir("src/main/res/values-sw600dp")
+    outputs.dir("src/main/res/values-sw1080dp")
+    commandLine("python", scriptFile.absolutePath)
+}
+
+tasks.named("preBuild") {
+    dependsOn(generateResponsiveDimens)
+}
+

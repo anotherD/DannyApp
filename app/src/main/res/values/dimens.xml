@@ -2,6 +2,7 @@
 <resources>
     <!-- ==================== 1. Allgemein – Karten, Buttons, Abstände & Overlays [curve=sqrt] ==================== -->
     <dimen name="screen_margin_h">8dp</dimen> <!-- [curve=linear] -->
+    <dimen name="content_max_width">344dp</dimen> <!-- [curve=sqrt] -->
     <dimen name="fading_edge_length">18dp</dimen>
     <dimen name="list_screen_padding">16dp</dimen>
 
@@ -135,6 +136,7 @@
                          action_button_*, tournament_card_sim_*, info_dialog_note_size -->
 
     <!-- ==================== 8. Ranglisten [curve=flat] ==================== -->
+    <dimen name="oom_content_max_width">344dp</dimen> <!-- [curve=flat] -->
     <dimen name="oom_chip_group_pad_v">8dp</dimen>
     <dimen name="oom_chip_spacing">8dp</dimen>
     <dimen name="oom_chip_text_size">14dp</dimen>

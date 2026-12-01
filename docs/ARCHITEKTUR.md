@@ -118,6 +118,19 @@ Wenn du `initial_placements.csv` in den Assets bearbeitest:
 * **`ui/tournament/`**: Turnierkalender, Turnierdetails, ViewModel, Mapper, Bracket-View und UI-Helper (`TournamentUiHelper`, `TournamentDetailUiHelper`, `TournamentBracketCardBuilder`, `TournamentDialogs`).
 * **`ui/settings/`**: App-Einstellungen und Spielerkonfiguration.
 
+### 5.3 Responsive Skalierung (`values/dimens.xml` & `scripts/generate_dimens.py`)
+* **Single Source of Truth (`app/src/main/res/values/dimens.xml`):** Alle Basiswerte (ausgelegt auf `360dp` Breite) werden ausschließlich in `values/dimens.xml` gepflegt. Die generierten Ordner `values-sw420dp` bis `values-sw1440dp` werden **niemals manuell bearbeitet**.
+* **Kurven-Steuerung per Kommentar-Tag:**
+  * Block-Kommentar setzt die Standard-Kurve für alle nachfolgenden Zeilen: `<!-- ==================== 4. Bereich [curve=sqrt] ==================== -->`
+  * Zeilen-Kommentar überschreibt die Kurve für genau eine Zeile: `<dimen name="screen_margin_h">8dp</dimen> <!-- [curve=linear] -->`
+* **Verfügbare Kurven (`CURVES` in `scripts/generate_dimens.py`):**
+  * `none`: Faktor `1.0` (konstante Werte)
+  * `flat`: `(Breite / 360)^0.35` (dichte Tabellen & Listen wie Ranglisten/Turnierbaum)
+  * `sqrt`: `√(Breite / 360)` (Standard-Kurve für Karten, Dialoge, Kalender; 2x Breite ≈ 1,41x, 4x Breite = 2,0x)
+  * `medium`: `(Breite / 360)^0.65` (Zwischenstufe)
+  * `linear`: `Breite / 360` (1:1 Skalierung für Startseite & Heros)
+* **Neue Formel ergänzen & ausführen:** In `scripts/generate_dimens.py` im Dictionary `CURVES` einen neuen Eintrag (`"mein_name": lambda ratio: ...`) hinzufügen. Beim Gradle-Build (`preBuild`) wird das Skript automatisch ausgeführt, sobald sich `values/dimens.xml` geändert hat (oder manuell per `python scripts/generate_dimens.py`).
+
 ---
 
 ## 📚 6. Weiterführende Dokumentation

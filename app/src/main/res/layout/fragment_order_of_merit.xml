@@ -16,6 +16,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="@dimen/oom_content_max_width"
         app:layout_constraintTop_toTopOf="parent"
         tools:listitem="@layout/item_order_of_merit" />
 
@@ -40,6 +41,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_max="@dimen/oom_content_max_width"
         tools:visibility="visible">
 
         <include layout="@layout/include_sticky_user_row" />
@@ -69,6 +71,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="@dimen/oom_content_max_width"
         tools:visibility="visible">
 
         <include layout="@layout/include_sticky_user_row" />
