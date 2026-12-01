@@ -279,20 +279,20 @@
     <style name="Widget.DannyApp.Button.Manage" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:minHeight">@dimen/_44sdp</item>
-        <item name="android:paddingHorizontal">@dimen/_20sdp</item>
+        <item name="android:minHeight">@dimen/manage_button_min_height</item>
+        <item name="android:paddingHorizontal">@dimen/manage_button_pad_h</item>
         <item name="android:paddingVertical">0dp</item>
-        <item name="android:textSize">@dimen/_15sdp</item>
+        <item name="android:textSize">@dimen/manage_button_text_size</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/grau_text_hell</item>
         <item name="backgroundTint">@color/anthrazit_container_hoch</item>
         <item name="strokeColor">@color/grau_rahmen</item>
         <item name="strokeWidth">@dimen/card_stroke_thin</item>
         <item name="icon">@drawable/ic_add</item>
-        <item name="iconSize">@dimen/_20sdp</item>
-        <item name="iconPadding">@dimen/_8sdp</item>
+        <item name="iconSize">@dimen/manage_button_icon_size</item>
+        <item name="iconPadding">@dimen/manage_button_icon_padding</item>
         <item name="iconTint">@color/grau_text_hell</item>
-        <item name="android:elevation">@dimen/_4sdp</item>
+        <item name="android:elevation">@dimen/manage_button_elevation</item>
         <item name="android:maxLines">1</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>

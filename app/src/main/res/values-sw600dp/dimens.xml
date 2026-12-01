@@ -48,7 +48,7 @@
     <dimen name="start_button_spacing">20dp</dimen>           <!-- 1:2 -->
     <!-- Nutzt außerdem: screen_margin_h, list_screen_padding, card_stroke_thin, action_button_elevation -->
 
-    <!-- ==================== 4. Karrieren & Profile (activity_big_card_list / item_career / item_profile – Ziel-Faktor ~2.0x) ==================== -->
+    <!-- ==================== 4. Karrieren & Profile (activity_big_card_list / item_career / item_profile – Skalierung via sdp) ==================== -->
     <!-- 1:1 Skalierung via _sdp/_sdp -->
     <!-- Nutzt außerdem: screen_margin_h, card_stroke_thin -->
 
@@ -96,15 +96,15 @@
 
     <dimen name="match_card_padding_h">16.8dp</dimen>         <!-- 1:1,4 -->
     <dimen name="match_card_padding_v">14dp</dimen>           <!-- 1:1,4 -->
-    <dimen name="match_card_name_size">19.6sp</dimen>         <!-- 1:1,4 -->
-    <dimen name="match_card_score_size">25.2sp</dimen>        <!-- 1:1,4 -->
+    <dimen name="match_card_name_size">19.6dp</dimen>         <!-- 1:1,4 -->
+    <dimen name="match_card_score_size">25.2dp</dimen>        <!-- 1:1,4 -->
     <dimen name="match_card_score_width">39.2dp</dimen>       <!-- 1:1,4 -->
-    <dimen name="match_card_divider_size">22.4sp</dimen>      <!-- 1:1,4 -->
-    <dimen name="match_card_badge_size">15.4sp</dimen>        <!-- 1:1,4 -->
+    <dimen name="match_card_divider_size">22.4dp</dimen>      <!-- 1:1,4 -->
+    <dimen name="match_card_badge_size">15.4dp</dimen>        <!-- 1:1,4 -->
     <dimen name="match_badge_padding_v">1.4dp</dimen>         <!-- 1:1,4 -->
 
     <!-- Grand Slam Gruppentabelle (item_group_table_large.xml – Ziel-Faktor ~1.5x) -->
-    <dimen name="group_table_title_size">22.5sp</dimen>       <!-- 1:1,5 -->
+    <dimen name="group_table_title_size">22.5dp</dimen>       <!-- 1:1,5 -->
     <dimen name="group_table_rank_width">33dp</dimen>         <!-- 1:1,5 -->
     <dimen name="group_table_played_width">54dp</dimen>       <!-- 1:1,5 -->
     <dimen name="group_table_diff_width">51dp</dimen>         <!-- 1:1,5 -->
@@ -128,10 +128,10 @@
     <dimen name="oom_row_padding_h">20dp</dimen>              <!-- 1:1,25 -->
     <dimen name="oom_row_padding_v">12.5dp</dimen>            <!-- 1:1,25 -->
     <dimen name="oom_rank_width">45dp</dimen>                 <!-- 1:1,25 -->
-    <dimen name="oom_rank_text_size">17.5sp</dimen>           <!-- 1:1,25 -->
+    <dimen name="oom_rank_text_size">17.5dp</dimen>           <!-- 1:1,25 -->
     <dimen name="oom_player_margin_h">10dp</dimen>            <!-- 1:1,25 -->
-    <dimen name="oom_player_text_size">18.75sp</dimen>        <!-- 1:1,25 -->
-    <dimen name="oom_money_text_size">17.5sp</dimen>          <!-- 1:1,25 -->
+    <dimen name="oom_player_text_size">18.75dp</dimen>        <!-- 1:1,25 -->
+    <dimen name="oom_money_text_size">17.5dp</dimen>          <!-- 1:1,25 -->
     <dimen name="oom_card_corner_radius">10dp</dimen>         <!-- 1:1,25 -->
     <dimen name="oom_card_corner_radius_sticky">12.5dp</dimen><!-- 1:1,25 -->
 
@@ -148,7 +148,7 @@
     <dimen name="summary_player_size">27dp</dimen>            <!-- 1:1,5 -->
     <dimen name="summary_label_size">18dp</dimen>             <!-- 1:1,5 -->
     <dimen name="summary_body_size">21dp</dimen>              <!-- 1:1,5 -->
-    <dimen name="summary_sub_size">19.5sp</dimen>             <!-- 1:1,5 -->
+    <dimen name="summary_sub_size">19.5dp</dimen>             <!-- 1:1,5 -->
     <dimen name="summary_card_spacing">36dp</dimen>           <!-- 1:1,5 -->
     <dimen name="summary_row_spacing">18dp</dimen>            <!-- 1:1,5 -->
     <dimen name="summary_item_spacing_tiny">4.5dp</dimen>
@@ -185,14 +185,14 @@
     <dimen name="dialog_padding">36dp</dimen>                   <!-- 1:1,8 -->
     <dimen name="dialog_title_size">36dp</dimen>                <!-- 1:1,8 -->
     <dimen name="dialog_message_text_size">27dp</dimen>         <!-- 1:1,8 -->
-    <dimen name="dialog_button_text_size">25.2sp</dimen>        <!-- 1:1,8 -->
+    <dimen name="dialog_button_text_size">25.2dp</dimen>        <!-- 1:1,8 -->
     <dimen name="dialog_button_pad_h">28.8dp</dimen>            <!-- 1:1,8 -->
     <dimen name="dialog_button_pad_v">18dp</dimen>              <!-- 1:1,8 -->
-    <dimen name="dialog_input_hint_size">21.6sp</dimen>         <!-- 1:1,8 -->
+    <dimen name="dialog_input_hint_size">21.6dp</dimen>         <!-- 1:1,8 -->
     <dimen name="dialog_box_stroke_width">2dp</dimen>           <!-- 1:2,0 -->
     <dimen name="dialog_box_stroke_width_focused">4dp</dimen>   <!-- 1:2,0 -->
     <dimen name="dialog_label_size">27dp</dimen>                <!-- 1:1,8 -->
-    <dimen name="dialog_input_text_size">25.2sp</dimen>         <!-- 1:1,8 -->
+    <dimen name="dialog_input_text_size">25.2dp</dimen>         <!-- 1:1,8 -->
     <dimen name="dialog_field_spacing">18dp</dimen>             <!-- 1:1,8 -->
     <dimen name="dialog_info_icon_size">39.6dp</dimen>          <!-- 1:1,8 -->
     <dimen name="dialog_dropdown_min_height">79.2dp</dimen>     <!-- 1:1,8 -->
@@ -203,9 +203,9 @@
     <!-- ==================== 11b. Info-Popups (Turnier-Info & Match-Distanzen – Ziel-Faktor ~1.5x) ==================== -->
     <dimen name="info_dialog_padding_h">27dp</dimen>          <!-- 1:1,5 -->
     <dimen name="info_dialog_padding_v">15dp</dimen>          <!-- 1:1,5 -->
-    <dimen name="info_dialog_header_size">22.5sp</dimen>      <!-- 1:1,5 -->
+    <dimen name="info_dialog_header_size">22.5dp</dimen>      <!-- 1:1,5 -->
     <dimen name="info_dialog_body_size">21dp</dimen>          <!-- 1:1,5 -->
-    <dimen name="info_dialog_sub_size">19.5sp</dimen>         <!-- 1:1,5 -->
+    <dimen name="info_dialog_sub_size">19.5dp</dimen>         <!-- 1:1,5 -->
     <dimen name="info_dialog_note_size">18dp</dimen>          <!-- 1:1,5 -->
     <dimen name="info_dialog_pager_height">630dp</dimen>      <!-- 1:1,5 -->
     <dimen name="info_dialog_spacing_tiny">4.5dp</dimen>
@@ -216,8 +216,8 @@
     <!-- ==================== 12. Crash-Screen (activity_crash.xml – Ziel-Faktor ~1.5x) ==================== -->
     <dimen name="crash_title_size">36dp</dimen>               <!-- 1:1,5 -->
     <dimen name="crash_subtitle_size">24dp</dimen>            <!-- 1:1,5 -->
-    <dimen name="crash_message_size">22.5sp</dimen>           <!-- 1:1,5 -->
-    <dimen name="crash_stacktrace_size">19.5sp</dimen>        <!-- 1:1,5 -->
+    <dimen name="crash_message_size">22.5dp</dimen>           <!-- 1:1,5 -->
+    <dimen name="crash_stacktrace_size">19.5dp</dimen>        <!-- 1:1,5 -->
     <dimen name="crash_box_padding">24dp</dimen>              <!-- 1:1,5 -->
     <!-- Nutzt außerdem: screen_margin_h, dialog_padding, dialog_field_spacing, overview_section_spacing -->
 </resources>

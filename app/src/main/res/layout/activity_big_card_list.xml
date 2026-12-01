@@ -27,7 +27,7 @@
             android:layout_height="0dp"
             android:clipToPadding="false"
             android:paddingHorizontal="@dimen/screen_margin_h"
-            android:paddingVertical="@dimen/_16sdp"
+            android:paddingVertical="@dimen/big_card_list_padding_v"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -37,7 +37,7 @@
         <TextView
             android:id="@+id/tvEmptyList"
             style="@style/Widget.DannyApp.Text.EmptyState"
-            android:textSize="@dimen/_16sdp"
+            android:textSize="@dimen/big_card_list_empty_text_size"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -48,7 +48,7 @@
     <Button
         android:id="@+id/btnCreateItem"
         style="@style/Widget.DannyApp.Button.Manage"
-        android:layout_marginBottom="@dimen/_24sdp"
+        android:layout_marginBottom="@dimen/big_card_list_bottom_margin"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
