@@ -79,6 +79,7 @@
         android:id="@+id/tvEmptyTournaments"
         style="@style/Widget.DannyApp.Text.EmptyState"
         android:text="@string/loading"
+        android:textSize="@dimen/tournament_card_title_size"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

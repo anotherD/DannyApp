@@ -78,6 +78,7 @@
         android:id="@+id/tvEmptyPlayers"
         style="@style/Widget.DannyApp.Text.EmptyState"
         android:text="@string/config_players_empty_state"
+        android:textSize="@dimen/player_item_name_size"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

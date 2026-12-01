@@ -23,6 +23,7 @@
         android:id="@+id/tvEmptyOom"
         style="@style/Widget.DannyApp.Text.EmptyState"
         android:text="@string/no_oom_data_available"
+        android:textSize="@dimen/oom_player_text_size"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

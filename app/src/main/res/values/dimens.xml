@@ -4,8 +4,6 @@
     <dimen name="screen_margin_h">8dp</dimen>
     <dimen name="fading_edge_length">18dp</dimen>
     <dimen name="list_screen_padding">16dp</dimen>
-    <dimen name="list_empty_margin_h">32dp</dimen>
-    <dimen name="list_empty_text_size">16sp</dimen>
 
     <dimen name="list_bottom_padding_fab">72dp</dimen>
     <dimen name="bottom_fab_bar_margin_bottom">16dp</dimen>
@@ -50,10 +48,9 @@
     <dimen name="start_button_spacing">10dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, list_screen_padding, card_stroke_thin, action_button_elevation -->
 
-    <!-- ==================== 4. Karrieren & Profile (activity_careers / activity_profiles – Ziel-Faktor ~2.0x) ==================== -->
+    <!-- ==================== 4. Karrieren & Profile (activity_big_card_list / item_career / item_profile – Ziel-Faktor ~2.0x) ==================== -->
     <!-- 1:1 Skalierung via _ssp/_sdp -->
-    <!-- Nutzt außerdem: screen_margin_h, list_screen_padding, list_empty_margin_h, list_empty_text_size,
-                         primary_bottom_button_margin_bottom, action_button_* -->
+    <!-- Nutzt außerdem: screen_margin_h, card_stroke_thin -->
 
     <!-- ==================== 5. Karriere-Übersicht (activity_career_detail.xml – Ziel-Faktor ~2.0x) ==================== -->
     <dimen name="overview_section_spacing">24dp</dimen>
