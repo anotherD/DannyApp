@@ -25,8 +25,6 @@ class ProfileAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProfileViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_profile, parent, false)
-        val scaleFactor = UIHelper.calculatePortraitScaleFactor(parent.rootView)
-        UIHelper.scaleViewHierarchy(view, scaleFactor)
         return ProfileViewHolder(view)
     }
 

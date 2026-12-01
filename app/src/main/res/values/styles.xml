@@ -246,7 +246,7 @@
     <style name="Widget.DannyApp.Text.EmptyState" parent="android:Widget.TextView">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginHorizontal">@dimen/_32sdp</item>
+        <item name="android:layout_marginHorizontal">32dp</item>
         <item name="android:textAlignment">center</item>
         <item name="android:visibility">gone</item>
     </style>
