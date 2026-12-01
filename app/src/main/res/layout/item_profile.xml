@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     style="@style/Widget.DannyApp.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -19,7 +20,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="@dimen/career_card_title_size"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            tools:text="Ein Profil für die ersten Tests" />
 
         <TextView
             android:id="@+id/tvPlayerNameAndFlag"
@@ -27,7 +29,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/career_card_sub_spacing"
             android:textSize="@dimen/career_card_body_size"
-            android:textColor="?attr/colorOnSurfaceVariant" />
+            android:textColor="?attr/colorOnSurfaceVariant"
+            tools:text="🇩🇪 Maximilian von Mustermann"/>
 
         <TextView
             android:id="@+id/tvProfileDescription"
@@ -35,7 +38,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/career_card_sub_spacing"
             android:textSize="@dimen/career_card_body_size"
-            android:visibility="gone" />
+            android:visibility="gone"
+            tools:text="Ein Profil für die ersten Tests, hier ist eine Ausführliche Beschreibung des Profils"
+            tools:visibility="visible" />
 
     </LinearLayout>
 

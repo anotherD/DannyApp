@@ -72,7 +72,7 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/spacerPlayerCardTop"
-                        tools:text="🇩🇪 Max Mustermann" />
+                        tools:text="🇩🇪 Maximilian von Mustermann" />
 
                     <TextView
                         android:id="@+id/tvCareerOverviewMeta"

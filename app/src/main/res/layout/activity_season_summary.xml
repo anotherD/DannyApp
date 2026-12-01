@@ -68,7 +68,7 @@
                         android:layout_marginBottom="@dimen/summary_card_spacing"
                         android:textSize="@dimen/summary_player_size"
                         android:textStyle="bold"
-                        tools:text="🇩🇪 Max Mustermann" />
+                        tools:text="🇩🇪 Maximilian von Mustermann" />
 
                     <!-- Ranglisten 2x2 Grid -->
                     <LinearLayout
@@ -244,7 +244,7 @@
                             android:textColor="?attr/colorOnSurface"
                             android:textSize="@dimen/summary_body_size"
                             android:textStyle="bold"
-                            tools:text="🇩🇪 Max Mustermann" />
+                            tools:text="🇩🇪 Maximilian von Mustermann" />
                     </LinearLayout>
 
                     <!-- Nr. 1 Order of Merit -->

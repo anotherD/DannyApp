@@ -46,7 +46,7 @@
             app:layout_constraintEnd_toStartOf="@+id/tvCareerLevel"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvCareerName"
-            tools:text="🇩🇪 Max Mustermann" />
+            tools:text="🇩🇪 Maximilian von Mustermann" />
 
         <TextView
             android:id="@+id/tvCareerProfile"
@@ -80,7 +80,7 @@
             android:textColor="?attr/colorOnSurfaceVariant"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvCareerLevel"
-            tools:text="Kompakt (50 %)" />
+            tools:text="Kompakt" />
 
         <TextView
             android:id="@+id/tvCareerCurrentTournament"
@@ -95,7 +95,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvCareerProfile"
-            tools:text="Nächstes: Turniername (Runde 1)" />
+            tools:text="Players Championship Finals (Runde 1)" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
