@@ -125,6 +125,7 @@ Wenn du `initial_placements.csv` in den Assets bearbeitest:
   * Zeilen-Kommentar überschreibt die Kurve für genau eine Zeile: `<dimen name="screen_margin_h">8dp</dimen> <!-- [curve=linear] -->`
 * **Verfügbare Kurven (`CURVES` in `scripts/generate_dimens.py`):**
   * `none`: Faktor `1.0` (konstante Werte)
+  * `ultra_flat`: `(Breite / 360)^0.22` (sehr flache Kurve für Block 8 / OOM)
   * `flat`: `(Breite / 360)^0.35` (dichte Tabellen & Listen wie Ranglisten/Turnierbaum)
   * `sqrt`: `√(Breite / 360)` (Standard-Kurve für Karten, Dialoge, Kalender; 2x Breite ≈ 1,41x, 4x Breite = 2,0x)
   * `medium`: `(Breite / 360)^0.65` (Zwischenstufe)

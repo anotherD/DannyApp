@@ -23,6 +23,7 @@ TARGET_WIDTHS_DP = [420, 480, 540, 600, 720, 810, 900, 1080, 1200, 1440]
 # Hier können jederzeit neue Kurven / Formeln ergänzt werden (ratio = target_width / 360.0)
 CURVES = {
     "none": lambda ratio: 1.0,
+    "ultra_flat": lambda ratio: ratio ** 0.22,
     "flat": lambda ratio: ratio ** 0.35,
     "sqrt": lambda ratio: math.sqrt(ratio),
     "medium": lambda ratio: ratio ** 0.65,

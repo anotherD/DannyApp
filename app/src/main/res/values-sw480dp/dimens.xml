@@ -3,7 +3,7 @@
 <resources>
     <!-- ==================== 1. Allgemein – Karten, Buttons, Abstände & Overlays [curve=sqrt] ==================== -->
     <dimen name="screen_margin_h">10.67dp</dimen> <!-- [curve=linear] -->
-    <dimen name="content_max_width">397.22dp</dimen> <!-- [curve=sqrt] -->
+    <dimen name="content_max_width">457.26dp</dimen> <!-- [curve=sqrt] -->
     <dimen name="fading_edge_length">20.78dp</dimen>
     <dimen name="list_screen_padding">18.48dp</dimen>
 
@@ -136,25 +136,25 @@
                          card_stroke_hero, card_stroke_thick, card_stroke_thin, card_elevation_modern,
                          action_button_*, tournament_card_sim_*, info_dialog_note_size -->
 
-    <!-- ==================== 8. Ranglisten [curve=flat] ==================== -->
-    <dimen name="oom_content_max_width">380.44dp</dimen> <!-- [curve=flat] -->
-    <dimen name="oom_chip_group_pad_v">8.85dp</dimen>
-    <dimen name="oom_chip_spacing">8.85dp</dimen>
-    <dimen name="oom_chip_text_size">15.48dp</dimen>
-    <dimen name="oom_chip_min_height">39.81dp</dimen>
-    <dimen name="oom_row_padding_h">17.69dp</dimen>
-    <dimen name="oom_row_padding_v">11.06dp</dimen>
-    <dimen name="oom_rank_width">39.81dp</dimen>
-    <dimen name="oom_rank_text_size">15.48dp</dimen>
-    <dimen name="oom_player_margin_h">8.85dp</dimen>
-    <dimen name="oom_player_text_size">16.59dp</dimen>
-    <dimen name="oom_money_text_size">15.48dp</dimen>
-    <dimen name="oom_card_corner_radius">8.85dp</dimen>
-    <dimen name="oom_card_corner_radius_sticky">11.06dp</dimen>
-    <dimen name="sticky_card_elevation">17.69dp</dimen>
-    <dimen name="sticky_shadow_height">13.27dp</dimen>
-    <dimen name="sticky_shadow_elevation">16.59dp</dimen>
-    <dimen name="oom_item_spacing">6.64dp</dimen>
+    <!-- ==================== 8. Ranglisten [curve=ultra_flat] ==================== -->
+    <dimen name="oom_content_max_width">421.87dp</dimen> <!-- [curve=ultra_flat] -->
+    <dimen name="oom_chip_group_pad_v">8.52dp</dimen>
+    <dimen name="oom_chip_spacing">8.52dp</dimen>
+    <dimen name="oom_chip_text_size">14.91dp</dimen>
+    <dimen name="oom_chip_min_height">38.35dp</dimen>
+    <dimen name="oom_row_padding_h">17.05dp</dimen>
+    <dimen name="oom_row_padding_v">10.65dp</dimen>
+    <dimen name="oom_rank_width">38.35dp</dimen>
+    <dimen name="oom_rank_text_size">14.91dp</dimen>
+    <dimen name="oom_player_margin_h">8.52dp</dimen>
+    <dimen name="oom_player_text_size">15.98dp</dimen>
+    <dimen name="oom_money_text_size">14.91dp</dimen>
+    <dimen name="oom_card_corner_radius">8.52dp</dimen>
+    <dimen name="oom_card_corner_radius_sticky">10.65dp</dimen>
+    <dimen name="sticky_card_elevation">17.05dp</dimen>
+    <dimen name="sticky_shadow_height">12.78dp</dimen>
+    <dimen name="sticky_shadow_elevation">15.98dp</dimen>
+    <dimen name="oom_item_spacing">6.39dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, list_screen_padding,
          card_stroke_thin, card_stroke_thick -->
 
