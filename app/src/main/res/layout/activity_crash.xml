@@ -7,7 +7,7 @@
     android:background="@color/anthrazit_hintergrund"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
-    android:paddingHorizontal="@dimen/screen_margin"
+    android:paddingHorizontal="@dimen/screen_margin_h"
     android:paddingVertical="@dimen/dialog_padding"
     tools:context=".ui.CrashActivity">
 

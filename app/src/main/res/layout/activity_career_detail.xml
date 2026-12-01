@@ -25,7 +25,7 @@
             android:id="@+id/layoutCareerOverviewContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="@dimen/screen_margin">
+            android:paddingHorizontal="@dimen/screen_margin_h">
 
             <View
                 android:id="@+id/spacerTop"

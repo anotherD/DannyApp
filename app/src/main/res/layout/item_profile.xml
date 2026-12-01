@@ -5,7 +5,7 @@
     style="@style/Widget.DannyApp.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/career_card_margin_bottom"
+    android:layout_marginBottom="@dimen/_12sdp"
     android:clickable="true"
     android:focusable="true">
 
@@ -13,13 +13,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/career_card_padding">
+        android:padding="@dimen/_16sdp">
 
         <TextView
             android:id="@+id/tvProfileName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="@dimen/career_card_title_size"
+            android:textSize="@dimen/_18ssp"
             android:textStyle="bold"
             tools:text="Ein Profil für die ersten Tests" />
 
@@ -27,8 +27,8 @@
             android:id="@+id/tvPlayerNameAndFlag"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/career_card_sub_spacing"
-            android:textSize="@dimen/career_card_body_size"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:textSize="@dimen/_14ssp"
             android:textColor="?attr/colorOnSurfaceVariant"
             tools:text="🇩🇪 Maximilian von Mustermann"/>
 
@@ -36,8 +36,8 @@
             android:id="@+id/tvProfileDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/career_card_sub_spacing"
-            android:textSize="@dimen/career_card_body_size"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:textSize="@dimen/_14ssp"
             android:visibility="gone"
             tools:text="Ein Profil für die ersten Tests, hier ist eine Ausführliche Beschreibung des Profils"
             tools:visibility="visible" />

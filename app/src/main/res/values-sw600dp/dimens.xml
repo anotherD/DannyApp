@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==================== 1. Allgemein – Karten, Buttons, Abstände & Overlays ==================== -->
-    <dimen name="screen_margin">19dp</dimen>                  <!-- 1:2,25 + 1, so hat bei faktor 2,25 alles die gleiche breite -->
+    <dimen name="screen_margin_h">19dp</dimen>                  <!-- 1:2,25 + 1, so hat bei faktor 2,25 alles die gleiche breite -->
     <dimen name="fading_edge_length">27dp</dimen>             <!-- 1:1,5 -->
     <dimen name="list_screen_padding">32dp</dimen>            <!-- 1:2,0 -->
     <dimen name="list_empty_margin_h">64dp</dimen>            <!-- 1:2,0 -->
@@ -48,17 +48,11 @@
     <dimen name="start_button_min_height">96dp</dimen>        <!-- 1:2 -->
     <dimen name="start_button_text_size">32sp</dimen>         <!-- 1:2 -->
     <dimen name="start_button_spacing">20dp</dimen>           <!-- 1:2 -->
-    <!-- Nutzt außerdem: screen_margin, list_screen_padding, card_stroke_thin, action_button_elevation -->
+    <!-- Nutzt außerdem: screen_margin_h, list_screen_padding, card_stroke_thin, action_button_elevation -->
 
     <!-- ==================== 4. Karrieren & Profile (activity_careers / activity_profiles – Ziel-Faktor ~2.0x) ==================== -->
-    <dimen name="career_card_margin_bottom">24dp</dimen>      <!-- 1:2,0 -->
-    <dimen name="career_card_padding">32dp</dimen>            <!-- 1:2,0 -->
-    <dimen name="career_card_title_size">36sp</dimen>         <!-- 1:2,0 -->
-    <dimen name="career_card_body_size">28sp</dimen>          <!-- 1:2,0 -->
-    <dimen name="career_card_row_spacing">12dp</dimen>        <!-- 1:2,0 -->
-    <dimen name="career_card_sub_spacing">8dp</dimen>         <!-- 1:2,0 -->
-    <dimen name="career_card_col_spacing">12dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, list_screen_padding, list_empty_margin_h, list_empty_text_size,
+    <!-- 1:1 Skalierung via _ssp/_sdp -->
+    <!-- Nutzt außerdem: screen_margin_h, list_screen_padding, list_empty_margin_h, list_empty_text_size,
                          primary_bottom_button_margin_bottom, action_button_* -->
 
     <!-- ==================== 5. Karriere-Übersicht (activity_career_detail.xml – Ziel-Faktor ~2.0x) ==================== -->
@@ -66,7 +60,7 @@
     <dimen name="overview_ranking_label_size">24sp</dimen>    <!-- 1:2,0 -->
     <dimen name="overview_ranking_value_size">30sp</dimen>    <!-- 1:2,0 -->
     <dimen name="overview_ranking_cell_padding">12dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, tournament_card_*, action_button_* -->
+    <!-- Nutzt außerdem: screen_margin_h, tournament_card_*, action_button_* -->
 
     <!-- ==================== 6. Saisonkalender (activity_season_calendar / item_tournament – Ziel-Faktor ~2.0x) ==================== -->
     <dimen name="tournament_card_margin_bottom">16dp</dimen>  <!-- 1:2,0 -->
@@ -83,7 +77,7 @@
     <dimen name="tournament_spacing_tiny">6dp</dimen>
     <dimen name="tournament_spacing_small">12dp</dimen>
     <dimen name="tournament_spacing_medium">20dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, list_bottom_padding_fab,
+    <!-- Nutzt außerdem: screen_margin_h, list_bottom_padding_fab,
                bottom_fab_bar_margin_bottom, oom_chip_*, card_stroke_thin,
                card_stroke_thick, sticky_card_elevation, badge_* -->
 
@@ -121,7 +115,7 @@
     <dimen name="group_table_header_text_size">18sp</dimen>   <!-- 1:1,5 -->
     <dimen name="group_table_row_text_size">21sp</dimen>      <!-- 1:1,5 -->
     <dimen name="group_table_row_padding_v">6dp</dimen>       <!-- 1:1,5 -->
-    <!-- Nutzt außerdem: screen_margin,
+    <!-- Nutzt außerdem: screen_margin_h,
                          tournament_spacing_tiny, tournament_spacing_small, tournament_spacing_medium,
                          list_screen_padding, list_bottom_padding_fab, bottom_fab_bar_margin_bottom,
                          badge_padding_h, badge_text_size,
@@ -148,7 +142,7 @@
     <dimen name="sticky_shadow_height">18dp</dimen>           <!-- 1:1,5 -->
     <dimen name="sticky_shadow_elevation">22.5dp</dimen>      <!-- 1:1,5 -->
     <dimen name="oom_item_spacing">7.5dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, list_screen_padding, card_stroke_thin, card_stroke_thick -->
+    <!-- Nutzt außerdem: screen_margin_h, list_screen_padding, card_stroke_thin, card_stroke_thick -->
 
     <!-- ==================== 9. Saisonabschluss (activity_season_summary.xml – Ziel-Faktor ~1.5x) ==================== -->
     <dimen name="summary_padding">24dp</dimen>                <!-- 1:1,5 -->
@@ -163,7 +157,7 @@
     <dimen name="summary_item_spacing_tiny">4.5dp</dimen>
     <dimen name="summary_item_spacing_small">9dp</dimen>
     <dimen name="summary_major_row_spacing">6dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, primary_bottom_button_margin_bottom, overview_ranking_*, action_button_* -->
+    <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom, overview_ranking_*, action_button_* -->
 
     <!-- ==================== 10. Einstellungen & Spielerliste (Ziel-Faktor ~1.5x) ==================== -->
     <dimen name="settings_padding">24dp</dimen>               <!-- 1:1,5 -->
@@ -188,7 +182,7 @@
     <dimen name="player_item_skill_height">36dp</dimen>       <!-- 1:1,5 -->
     <dimen name="player_item_skill_text_size">18sp</dimen>    <!-- 1:1,5 -->
     <dimen name="player_item_spacing">9dp</dimen>
-    <!-- Nutzt außerdem: screen_margin, overview_section_spacing, oom_chip_*, card_stroke_thick -->
+    <!-- Nutzt außerdem: screen_margin_h, overview_section_spacing, oom_chip_*, card_stroke_thick -->
 
     <!-- ==================== 11a. Formular- & Bestätigungsdialoge (Ziel-Faktor 1:1,8) ==================== -->
     <dimen name="dialog_padding">36dp</dimen>                   <!-- 1:1,8 -->
@@ -228,5 +222,5 @@
     <dimen name="crash_message_size">22.5sp</dimen>           <!-- 1:1,5 -->
     <dimen name="crash_stacktrace_size">19.5sp</dimen>        <!-- 1:1,5 -->
     <dimen name="crash_box_padding">24dp</dimen>              <!-- 1:1,5 -->
-    <!-- Nutzt außerdem: screen_margin, dialog_padding, dialog_field_spacing, overview_section_spacing -->
+    <!-- Nutzt außerdem: screen_margin_h, dialog_padding, dialog_field_spacing, overview_section_spacing -->
 </resources>

@@ -11,6 +11,7 @@ import com.danny.dannyapp.R
 import com.danny.dannyapp.data.db.CareerWithProfile
 import com.danny.dannyapp.domain.enums.MatchDistancePreset
 import com.danny.dannyapp.ui.UIHelper
+import com.danny.dannyapp.ui.model.PlayerUiInfo
 import com.danny.dannyapp.ui.tournament.TournamentUiHelper
 
 class CareerAdapter(
@@ -46,7 +47,7 @@ class CareerAdapter(
         holder.tvCareerMatchDistance.text = context.getString(preset.labelResId)
 
         holder.tvCareerProfile.text = context.getString(R.string.career_profile_format, careerWithProfile.profileName)
-        UIHelper.formatFlagAndText(holder.tvCareerPlayer, careerWithProfile.countryCode, careerWithProfile.playerName)
+        UIHelper.bindSmartPlayerName(holder.tvCareerPlayer, PlayerUiInfo(name = careerWithProfile.playerName, countryCode = careerWithProfile.countryCode))
 
         val currentTournamentName = careerWithProfile.currentTournamentName
         val currentTournamentRound = careerWithProfile.currentTournamentRound

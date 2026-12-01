@@ -193,8 +193,8 @@
     </style>
 
     <style name="Widget.DannyApp.Card.Hero" parent="Widget.DannyApp.Card">
-        <item name="android:layout_marginHorizontal">@dimen/screen_margin</item>
-        <item name="android:layout_marginTop">@dimen/screen_margin</item>
+        <item name="android:layout_marginHorizontal">@dimen/screen_margin_h</item>
+        <item name="android:layout_marginTop">@dimen/screen_margin_h</item>
         <item name="android:layout_marginBottom">@dimen/hero_margin_bottom</item>
     </style>
 

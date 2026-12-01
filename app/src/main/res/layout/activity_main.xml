@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:clipChildren="false"
             android:clipToPadding="false"
-            android:paddingHorizontal="@dimen/screen_margin"
+            android:paddingHorizontal="@dimen/screen_margin_h"
             android:paddingVertical="@dimen/list_screen_padding">
 
             <androidx.constraintlayout.widget.ConstraintLayout
