@@ -66,6 +66,10 @@ class TournamentBracketView @JvmOverloads constructor(
         return grandSlamGroupStandings.isNotEmpty() && (firstMatchRoundKey == TournamentRound.GROUP.name)
     }
 
+    private val baseHeaderHeightPx: Float get() = resources.getDimension(R.dimen.bracket_header_area_height)
+    private val gsGroupHeaderHeightPx: Float get() = resources.getDimension(R.dimen.bracket_gs_group_header_height)
+    private fun getTotalHeaderHeightPx(): Float = if (isGrandSlamGroupStage()) baseHeaderHeightPx + gsGroupHeaderHeightPx else baseHeaderHeightPx
+
     private val TILE_HEIGHT_DP = 68f
     private val SLOT_HEIGHT_DP = 76f
 
@@ -228,7 +232,7 @@ class TournamentBracketView @JvmOverloads constructor(
 
         val targetCenterY = computeMatchCenterY(clampedRoundIndex, userMatchIndex, targetFocusedRound)
         val viewHeight = height.toFloat()
-        val headerHeightPx = if (isGrandSlamGroupStage()) 60f * density else 40f * density
+        val headerHeightPx = getTotalHeaderHeightPx()
         val availableHeight = viewHeight - headerHeightPx - paddingTop.toFloat() - paddingBottom.toFloat()
         val maxScrollYAtTarget = computeMaxScrollYForFocus(targetFocusedRound)
         val targetScrollY = (targetCenterY - headerHeightPx - paddingTop.toFloat() - availableHeight / 2f)
@@ -462,7 +466,7 @@ class TournamentBracketView @JvmOverloads constructor(
     private fun computeIntegerFocusY(roundIndex: Int, matchIndex: Int, focusInt: Int): Float {
         val tileHeight = TILE_HEIGHT_DP * density
         val baseSlotHeight = SLOT_HEIGHT_DP * density
-        val headerHeight = if (isGrandSlamGroupStage()) 60f * density else 40f * density
+        val headerHeight = getTotalHeaderHeightPx()
         val paddingTopPx = paddingTop.toFloat() + headerHeight + 8f * density
 
         // ── Spezialregel 1: Verankerte Runde → immer auf Höhe des Ziel-Matches in der Folgerunde ──
@@ -550,17 +554,15 @@ class TournamentBracketView @JvmOverloads constructor(
         val viewWidth = MeasureSpec.getSize(widthMeasureSpec)
         val viewHeight = MeasureSpec.getSize(heightMeasureSpec)
 
-        val isGsGroupStage = isGrandSlamGroupStage()
         val columnWidth = (viewWidth * 0.56f).toInt()
-        val headerChildHeightPx = (32 * density).toInt()
-        val headerAreaHeight = (if (isGsGroupStage) 60 else 40) * density
+        val headerAreaHeight = getTotalHeaderHeightPx()
         val infoCardHeightPx = if (viewHeight > 0) viewHeight - headerAreaHeight.toInt() - (16 * density).toInt() else (500 * density).toInt()
 
         val childWidthSpec = MeasureSpec.makeMeasureSpec(columnWidth, MeasureSpec.EXACTLY)
         val infoCardHeightSpec = MeasureSpec.makeMeasureSpec(infoCardHeightPx.coerceAtLeast((200 * density).toInt()), MeasureSpec.EXACTLY)
 
         val headerChildWidthSpec = MeasureSpec.makeMeasureSpec(columnWidth, MeasureSpec.AT_MOST)
-        val headerChildHeightSpec = MeasureSpec.makeMeasureSpec(headerChildHeightPx, MeasureSpec.EXACTLY)
+        val headerChildHeightSpec = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
 
         for ((roundIndex, list) in matchViews.withIndex()) {
             val roundMatches = roundsMatches.getOrNull(roundIndex)
@@ -579,7 +581,7 @@ class TournamentBracketView @JvmOverloads constructor(
             headerChild.measure(headerChildWidthSpec, headerChildHeightSpec)
         }
         groupTableHeaderView?.let {
-            val groupHeaderHeightSpec = MeasureSpec.makeMeasureSpec((20 * density).toInt(), MeasureSpec.EXACTLY)
+            val groupHeaderHeightSpec = MeasureSpec.makeMeasureSpec(gsGroupHeaderHeightPx.toInt(), MeasureSpec.EXACTLY)
             it.measure(childWidthSpec, groupHeaderHeightSpec)
         }
 
@@ -591,11 +593,10 @@ class TournamentBracketView @JvmOverloads constructor(
         val viewHeight = bottom - top
         if (viewWidth <= 0 || viewHeight <= 0) return
 
-        val isGsGroupStage = isGrandSlamGroupStage()
         val columnWidth = (viewWidth * 0.56f).toInt()
         val columnStepX = viewWidth * 0.60f
         val centerX = viewWidth / 2f
-        val headerAreaHeight = (if (isGsGroupStage) 60 else 40) * density
+        val headerAreaHeight = getTotalHeaderHeightPx()
 
         for (roundIndex in headerViews.indices) {
             val headerView = headerViews[roundIndex]
@@ -604,7 +605,7 @@ class TournamentBracketView @JvmOverloads constructor(
             val measuredH = headerView.measuredHeight
             val hLeft = (columnCenterX - measuredW / 2f).toInt()
             val hRight = hLeft + measuredW
-            val hTop = (paddingTop + (40f * density - measuredH) / 2f).toInt()
+            val hTop = (paddingTop + (baseHeaderHeightPx - measuredH) / 2f).toInt()
             val hBottom = hTop + measuredH
             headerView.layout(hLeft, hTop, hRight, hBottom)
         }
@@ -614,8 +615,8 @@ class TournamentBracketView @JvmOverloads constructor(
             val measuredW = headerView.measuredWidth
             val hLeft = (columnCenterX - measuredW / 2f).toInt()
             val hRight = hLeft + measuredW
-            val hTop = (paddingTop + 40f * density).toInt()
-            val hBottom = (paddingTop + 60f * density).toInt()
+            val hTop = (paddingTop + baseHeaderHeightPx).toInt()
+            val hBottom = (paddingTop + getTotalHeaderHeightPx()).toInt()
             headerView.layout(hLeft, hTop, hRight, hBottom)
         }
 
@@ -679,8 +680,7 @@ class TournamentBracketView @JvmOverloads constructor(
     }
 
     override fun dispatchDraw(canvas: Canvas) {
-        val isGsGroupStage = isGrandSlamGroupStage()
-        val headerHeightPx = if (isGsGroupStage) 60f * density else 40f * density
+        val headerHeightPx = getTotalHeaderHeightPx()
         val clipTop = paddingTop.toFloat() + headerHeightPx
 
         canvas.save()

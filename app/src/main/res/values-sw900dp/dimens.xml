@@ -121,6 +121,8 @@
     <dimen name="tour_content_spacing_tiny">4.13dp</dimen>
     <dimen name="tour_content_spacing_small">8.27dp</dimen>
     <dimen name="tour_content_spacing_medium">13.78dp</dimen>
+    <dimen name="bracket_header_area_height">63.39dp</dimen>
+    <dimen name="bracket_gs_group_header_height">27.56dp</dimen>
 
     <dimen name="match_card_padding_h">16.54dp</dimen>
     <dimen name="match_card_padding_v">13.78dp</dimen>
