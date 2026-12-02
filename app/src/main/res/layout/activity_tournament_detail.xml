@@ -318,16 +318,13 @@
             tools:visibility="gone" />
 
         <!-- Open Draw Info Container for UK Open / European Open -->
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/layoutOpenDrawInfo"
+            style="@style/Widget.DannyApp.Card.Match"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_marginTop="@dimen/tour_content_spacing_small"
             android:clipToPadding="false"
-            android:orientation="vertical"
-            android:paddingHorizontal="@dimen/screen_margin_h"
-            android:paddingTop="@dimen/list_screen_padding"
-            android:paddingBottom="@dimen/list_bottom_padding_fab"
             android:visibility="gone"
             app:layout_constraintWidth_max="@dimen/tour_matches_max_width"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -336,32 +333,42 @@
             app:layout_constraintTop_toBottomOf="@id/scrollGroupChips"
             tools:visibility="gone">
 
-            <TextView
-                android:id="@+id/tvDrawAfterRoundInfo"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:paddingBottom="@dimen/list_screen_padding"
-                android:text="@string/draw_after_round_info"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="@dimen/tour_open_draw_info_size"
-                android:textStyle="bold" />
-
-            <ScrollView
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
+                android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingBottom="@dimen/list_bottom_padding_fab"
-                android:scrollbars="vertical">
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/match_card_padding_h"
+                android:paddingVertical="@dimen/match_card_padding_v"
+                android:paddingBottom="@dimen/list_bottom_padding_fab">
 
-                <LinearLayout
-                    android:id="@+id/layoutEntrantsContainer"
+                <TextView
+                    android:id="@+id/tvDrawAfterRoundInfo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-            </ScrollView>
-        </LinearLayout>
+                    android:gravity="center"
+                    android:paddingBottom="@dimen/list_screen_padding"
+                    android:text="@string/draw_after_round_info"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="@dimen/tour_open_draw_info_size"
+                    android:textStyle="bold" />
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:clipToPadding="false"
+                    android:paddingBottom="@dimen/list_bottom_padding_fab"
+                    android:scrollbars="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/layoutEntrantsContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </ScrollView>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

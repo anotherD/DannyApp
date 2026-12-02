@@ -342,12 +342,6 @@ object UIHelper {
         val match = item.match
         val useModern = context.appContainer.settingsManager.useModernMatchCardStyle
 
-        val cardBg: Int
-        val cardStrokeColor: Int
-        val cardStrokeWidth: Int
-        val badgeStrokeColor: Int
-        val badgeStrokeWidth: Int
-
         val colorTextHell = ContextCompat.getColor(context, R.color.grau_text_hell)
         val colorTextGedaempft = ContextCompat.getColor(context, R.color.grau_text_gedaempft)
 
@@ -364,39 +358,29 @@ object UIHelper {
             scoreDivider?.visibility = View.VISIBLE
         }
 
-        if (useModern) {
+        val cardBg = if (useModern) {
             if (item.isUserMatch) {
-                cardBg = ContextCompat.getColor(context, R.color.rot_container_dunkel)
-                cardStrokeColor = ContextCompat.getColor(context, R.color.rot_hell)
-                cardStrokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thick)
-                badgeStrokeColor = ContextCompat.getColor(context, R.color.rot_hell)
-                badgeStrokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thick)
+                ContextCompat.getColor(context, R.color.rot_container_dunkel)
             } else {
-                cardBg = ContextCompat.getColor(context, R.color.anthrazit_flaeche)
-                cardStrokeColor = ContextCompat.getColor(context, R.color.grau_rahmen_dunkel)
-                cardStrokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thin)
-                badgeStrokeColor = ContextCompat.getColor(context, R.color.grau_rahmen)
-                badgeStrokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thin)
+                ContextCompat.getColor(context, R.color.anthrazit_flaeche)
             }
         } else {
-            cardBg = ContextCompat.getColor(context, if (!item.isCompleted) R.color.surface_grau_heller else R.color.anthrazit_flaeche)
-            if (item.isUserMatch) {
-                cardStrokeColor = ContextCompat.getColor(context, R.color.rot_hell)
-                cardStrokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thick)
-                badgeStrokeColor = ContextCompat.getColor(context, R.color.rot_hell)
-                badgeStrokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thick)
-            } else {
-                cardStrokeColor = ContextCompat.getColor(context, R.color.anthrazit_container_hoechst)
-                cardStrokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thin)
-                badgeStrokeColor = ContextCompat.getColor(context, R.color.grau_rahmen)
-                badgeStrokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thin)
-            }
+            ContextCompat.getColor(context, if (!item.isCompleted) R.color.surface_grau_heller else R.color.anthrazit_flaeche)
         }
+
+        val cardStrokeColor = ContextCompat.getColor(
+            context,
+            if (item.isUserMatch) R.color.rot_haupt else R.color.grau_rahmen_dunkel
+        )
+
+        val badgeStrokeColor = ContextCompat.getColor(
+            context,
+            if (item.isUserMatch) R.color.rot_haupt else R.color.grau_rahmen
+        )
+        val badgeStrokeWidth = context.resources.getDimensionPixelSize(R.dimen.match_card_stroke_width)
 
         card.setCardBackgroundColor(cardBg)
         card.strokeColor = cardStrokeColor
-        card.strokeWidth = cardStrokeWidth
-        card.cardElevation = if (useModern) context.resources.getDimension(R.dimen.card_elevation_modern) else 0f
 
         if (matchIndexBadge != null) {
             val background = matchIndexBadge.background
