@@ -37,6 +37,7 @@
     <dimen name="chip_spacing">13dp</dimen>
     <dimen name="chip_text_size">22.74dp</dimen>
     <dimen name="chip_min_height">58.48dp</dimen>
+    <dimen name="bracket_header_area_height">74.73dp</dimen><!-- Teil der Turnierbaumansicht -->
 
     <!-- ==================== Toolbar & Breadcrumbs [curve=sqrt] ==================== -->
     <dimen name="toolbar_title_size">40dp</dimen>
@@ -105,23 +106,24 @@
                Sektion Filter- & Auswahl-Chips, card_stroke_thin,
                card_stroke_thick, sticky_card_elevation -->
 
-    <!-- ==================== Turnieransicht & Matches [curve=flat] ==================== -->
-    <dimen name="hero_margin_bottom">48dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_padding">64dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_title_size">72dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_badge_size">44dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_badge_corner_radius">24dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_badge_pad_h">32dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_badge_pad_v">16dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_body_size">56dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_highlight_size">64dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_icon_size">96dp</dimen> <!-- [curve=linear] -->
+    <!-- ==================== Turnieransicht & Matches [curve=medium] ==================== -->
+    <dimen name="hero_margin_bottom">29.55dp</dimen>
+    <dimen name="tour_hero_padding">39.4dp</dimen>
+    <dimen name="tour_hero_title_size">44.32dp</dimen>
+    <dimen name="tour_hero_badge_size">27.09dp</dimen>
+    <dimen name="tour_hero_badge_corner_radius">14.77dp</dimen>
+    <dimen name="tour_hero_badge_pad_h">19.7dp</dimen>
+    <dimen name="tour_hero_badge_pad_v">9.85dp</dimen>
+    <dimen name="tour_hero_body_size">34.47dp</dimen>
+    <dimen name="tour_hero_highlight_size">39.4dp</dimen>
+    <dimen name="tour_hero_icon_size">59.09dp</dimen>
+
+    <!-- ==================== Turnieransicht -> Matches [curve=flat] ==================== -->
     <dimen name="tour_group_label_size">22.74dp</dimen>
     <dimen name="tour_open_draw_info_size">25.99dp</dimen>
     <dimen name="tour_content_spacing_tiny">4.87dp</dimen>
     <dimen name="tour_content_spacing_small">9.75dp</dimen>
     <dimen name="tour_content_spacing_medium">16.25dp</dimen>
-    <dimen name="bracket_header_area_height">74.73dp</dimen>
     <dimen name="bracket_gs_group_header_height">32.49dp</dimen>
 
     <dimen name="match_card_padding_h">19.49dp</dimen>

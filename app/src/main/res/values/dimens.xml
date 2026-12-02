@@ -105,17 +105,19 @@
                Sektion Filter- & Auswahl-Chips, card_stroke_thin,
                card_stroke_thick, sticky_card_elevation -->
 
-    <!-- ==================== Turnieransicht & Matches [curve=flat] ==================== -->
-    <dimen name="hero_margin_bottom">12dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_padding">16dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_title_size">18dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_badge_size">11dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_badge_corner_radius">6dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_badge_pad_h">8dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_badge_pad_v">4dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_body_size">14dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_highlight_size">16dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_hero_icon_size">24dp</dimen> <!-- [curve=linear] -->
+    <!-- ==================== Turnieransicht & Matches [curve=medium] ==================== -->
+    <dimen name="hero_margin_bottom">12dp</dimen>
+    <dimen name="tour_hero_padding">16dp</dimen>
+    <dimen name="tour_hero_title_size">18dp</dimen>
+    <dimen name="tour_hero_badge_size">11dp</dimen>
+    <dimen name="tour_hero_badge_corner_radius">6dp</dimen>
+    <dimen name="tour_hero_badge_pad_h">8dp</dimen>
+    <dimen name="tour_hero_badge_pad_v">4dp</dimen>
+    <dimen name="tour_hero_body_size">14dp</dimen>
+    <dimen name="tour_hero_highlight_size">16dp</dimen>
+    <dimen name="tour_hero_icon_size">24dp</dimen>
+
+    <!-- ==================== Turnieransicht -> Matches [curve=flat] ==================== -->
     <dimen name="tour_group_label_size">14dp</dimen>
     <dimen name="tour_open_draw_info_size">16dp</dimen>
     <dimen name="tour_content_spacing_tiny">3dp</dimen>
