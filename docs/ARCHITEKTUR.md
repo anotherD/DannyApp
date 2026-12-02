@@ -131,6 +131,7 @@ Wenn du `initial_placements.csv` in den Assets bearbeitest:
   * `medium`: `(Breite / 360)^0.65` (Zwischenstufe)
   * `linear`: `Breite / 360` (1:1 Skalierung für Startseite & Heros)
 * **Neue Formel ergänzen & ausführen:** In `scripts/generate_dimens.py` im Dictionary `CURVES` einen neuen Eintrag (`"mein_name": lambda ratio: ...`) hinzufügen. Beim Gradle-Build (`preBuild`) wird das Skript automatisch ausgeführt, sobald sich `values/dimens.xml` geändert hat (oder manuell per `python scripts/generate_dimens.py`).
+* **Schriftgrößen in `dp` & zentrierte Maximalbreiten:** Alle Schriftgrößen in `dimens.xml` und Layouts verwenden bewusst `dp` statt `sp` (damit verstellte System-Schriftgrößen keine engen Layouts sprengen). Vertikale Listen- und Einstellungs-Container (`big_card_list_content_max_width`, `oom_content_max_width`, `settings_content_max_width`, `player_content_max_width`) werden auf breiten Monitoren per `app:layout_constraintWidth_max` mittig zentriert, statt über die volle Bildschirmbreite gestreckt zu werden.
 
 ---
 
