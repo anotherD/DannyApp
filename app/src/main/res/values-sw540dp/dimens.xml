@@ -97,7 +97,7 @@
     <dimen name="tournament_spacing_medium">12.25dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, list_bottom_padding_fab,
                bottom_fab_bar_margin_bottom, oom_chip_*, card_stroke_thin,
-               card_stroke_thick, sticky_card_elevation, badge_* -->
+               card_stroke_thick, sticky_card_elevation -->
 
     <!-- ==================== Turnieransicht & Matches [curve=flat] ==================== -->
     <dimen name="hero_margin_bottom">18dp</dimen> <!-- [curve=linear] -->
@@ -140,7 +140,6 @@
     <!-- Nutzt außerdem: screen_margin_h,
                          tournament_spacing_tiny, tournament_spacing_small, tournament_spacing_medium,
                          list_screen_padding, list_bottom_padding_fab, bottom_fab_bar_margin_bottom,
-                         badge_padding_h, badge_text_size,
                          card_stroke_hero, card_stroke_thick, card_stroke_thin, card_elevation_modern,
                          action_button_*, tournament_card_sim_*, info_dialog_note_size -->
 
@@ -182,6 +181,7 @@
     <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom, overview_ranking_*, action_button_* -->
 
     <!-- ==================== Einstellungen & Spielerliste [curve=sqrt] ==================== -->
+    <dimen name="player_content_max_width">432.95dp</dimen> <!-- [curve=ultra_flat] -->
     <dimen name="settings_padding">19.6dp</dimen>
     <dimen name="settings_section_header_size">17.15dp</dimen>
     <dimen name="settings_section_header_margin">9.8dp</dimen>
@@ -204,7 +204,7 @@
     <dimen name="player_item_skill_height">29.39dp</dimen>
     <dimen name="player_item_skill_text_size">14.7dp</dimen>
     <dimen name="player_item_spacing">7.35dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h, overview_section_spacing, oom_chip_*, card_stroke_thick -->
+    <!-- Nutzt außerdem: screen_margin_h, content_max_width, oom_chip_*, card_stroke_thick -->
 
     <!-- ==================== Dialoge & Info-Popups [curve=sqrt] ==================== -->
     <dimen name="dialog_padding">24.49dp</dimen>

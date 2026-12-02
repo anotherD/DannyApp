@@ -7,7 +7,6 @@
     android:layout_height="wrap_content"
     android:layout_marginTop="@dimen/player_item_margin_v"
     android:layout_marginBottom="@dimen/player_item_margin_v"
-    tools:layout_marginTop="@dimen/overview_section_spacing"
     app:strokeWidth="@dimen/card_stroke_thick">
 
     <LinearLayout
