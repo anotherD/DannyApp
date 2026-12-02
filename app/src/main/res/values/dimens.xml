@@ -36,6 +36,7 @@
     <dimen name="chip_spacing">8dp</dimen>
     <dimen name="chip_text_size">14dp</dimen>
     <dimen name="chip_min_height">36dp</dimen>
+    <dimen name="bracket_header_area_height">46dp</dimen><!-- Teil der Turnierbaumansicht -->
 
     <!-- ==================== Toolbar & Breadcrumbs [curve=sqrt] ==================== -->
     <dimen name="toolbar_title_size">20dp</dimen>
@@ -120,7 +121,6 @@
     <dimen name="tour_content_spacing_tiny">3dp</dimen>
     <dimen name="tour_content_spacing_small">6dp</dimen>
     <dimen name="tour_content_spacing_medium">10dp</dimen>
-    <dimen name="bracket_header_area_height">46dp</dimen>
     <dimen name="bracket_gs_group_header_height">20dp</dimen>
 
     <dimen name="match_card_padding_h">12dp</dimen>
