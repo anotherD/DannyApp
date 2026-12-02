@@ -37,6 +37,7 @@
     <dimen name="chip_spacing">12.19dp</dimen>
     <dimen name="chip_text_size">21.34dp</dimen>
     <dimen name="chip_min_height">54.87dp</dimen>
+    <dimen name="bracket_header_area_height">70.11dp</dimen><!-- Teil der Turnierbaumansicht -->
 
     <!-- ==================== Toolbar & Breadcrumbs [curve=sqrt] ==================== -->
     <dimen name="toolbar_title_size">36.51dp</dimen>
@@ -153,7 +154,6 @@
                          action_button_*, tournament_card_sim_* -->
 
     <!-- ==================== Turnieransicht -> Turnierbaum [curve=none] ==================== -->
-    <dimen name="bracket_header_area_height">46dp</dimen>
     <dimen name="bracket_gs_group_header_height">20dp</dimen>
     <dimen name="bracket_tile_height">68dp</dimen>
     <dimen name="bracket_slot_height">76dp</dimen>
@@ -184,7 +184,7 @@
     <dimen name="bracket_open_draw_info_size">12dp</dimen>
     <dimen name="bracket_line_width_default">1.5dp</dimen>
     <dimen name="bracket_line_width_highlight">2.5dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h, fading_edge_length, list_bottom_padding_fab -->
+    <!-- Nutzt außerdem: screen_margin_h, fading_edge_length, list_bottom_padding_fab, Sektion Filter- & Auswahl-Chips -->
 
     <!-- ==================== Ranglisten [curve=ultra_flat] ==================== -->
     <dimen name="oom_content_max_width">516.09dp</dimen>

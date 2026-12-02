@@ -362,6 +362,50 @@ object TournamentDetailUiHelper {
     }
 
     /**
+     * Dynamically builds group filter [Chip] views into [chipGroup] and smooth-scrolls [scrollContainer]
+     * to keep the selected chip centered.
+     *
+     * @param chipGroup The container layout for the group chips.
+     * @param scrollContainer The parent [HorizontalScrollView] containing the chip group.
+     * @param availableGroups List of available group letters.
+     * @param selectedIndex Currently selected group index.
+     * @param onGroupSelected Callback invoked when a group chip is clicked.
+     */
+    fun bindGroupChips(
+        chipGroup: ChipGroup,
+        scrollContainer: HorizontalScrollView,
+        availableGroups: List<String>,
+        selectedIndex: Int,
+        onGroupSelected: (Int) -> Unit
+    ) {
+        val context = chipGroup.context
+        val inflater = LayoutInflater.from(context)
+        chipGroup.removeAllViews()
+        var selectedChip: Chip? = null
+
+        availableGroups.forEachIndexed { index, groupLetter ->
+            val isSelected = (index == selectedIndex)
+            val chip = (inflater.inflate(R.layout.item_control_chip, chipGroup, false) as Chip).apply {
+                text = context.getString(R.string.group_label_nav, groupLetter)
+                isCheckable = true
+                isChecked = isSelected
+                UIHelper.styleSelectionChip(this, isSelected)
+                setOnClickListener {
+                    onGroupSelected(index)
+                }
+            }
+            chipGroup.addView(chip)
+            if (isSelected) {
+                selectedChip = chip
+            }
+        }
+
+        selectedChip?.let { chip ->
+            UIHelper.centerViewInHorizontalScroll(scrollContainer, chip)
+        }
+    }
+
+    /**
      * Smoothly scrolls a [RecyclerView] to center the match item at [position].
      *
      * @param recyclerView Target RecyclerView.

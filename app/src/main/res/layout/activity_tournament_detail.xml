@@ -243,35 +243,33 @@
         </HorizontalScrollView>
 
         <!-- Group Selector Chips (for Grand Slam) -->
-        <LinearLayout
-            android:id="@+id/layoutGroupSelector"
-            android:layout_width="0dp"
+        <HorizontalScrollView
+            android:id="@+id/scrollGroupChips"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/tour_content_spacing_tiny"
-            android:orientation="vertical"
-            android:paddingHorizontal="@dimen/screen_margin_h"
+            android:clipToPadding="false"
+            android:paddingVertical="@dimen/chip_group_pad_v"
+            android:requiresFadingEdge="horizontal"
+            android:scrollbars="none"
             android:visibility="gone"
-            app:layout_constraintWidth_max="@dimen/tour_matches_max_width"
+            app:layout_constrainedWidth="true"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/scrollBoardPills"
             tools:visibility="visible">
 
-            <TextView
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupGroups"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/group_selection_label"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="@dimen/tour_group_label_size"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:id="@+id/layoutGroupRows"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/tour_content_spacing_tiny"
-                android:orientation="vertical" />
-        </LinearLayout>
+                android:clipToPadding="false"
+                android:paddingHorizontal="@dimen/screen_margin_h"
+                app:chipSpacingHorizontal="@dimen/chip_spacing"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true" />
+        </HorizontalScrollView>
 
         <!-- Group Standings Table Container (for Grand Slam List View) -->
         <FrameLayout
@@ -284,7 +282,7 @@
             app:layout_constraintWidth_max="@dimen/tour_matches_max_width"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/layoutGroupSelector"
+            app:layout_constraintTop_toBottomOf="@id/scrollGroupChips"
             tools:visibility="visible" />
 
         <!-- Matches RecyclerView -->
@@ -335,7 +333,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/layoutGroupSelector"
+            app:layout_constraintTop_toBottomOf="@id/scrollGroupChips"
             tools:visibility="gone">
 
             <TextView
