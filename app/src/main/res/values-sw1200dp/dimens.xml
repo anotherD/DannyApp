@@ -32,6 +32,12 @@
     <dimen name="bottom_fab_bar_icon_size">43.82dp</dimen>
     <dimen name="bottom_fab_bar_spacing">58.42dp</dimen>
 
+    <!-- ==================== Filter- & Auswahl-Chips (mehrfach verwendet) [curve=flat] ==================== -->
+    <dimen name="chip_group_pad_v">12.19dp</dimen>
+    <dimen name="chip_spacing">12.19dp</dimen>
+    <dimen name="chip_text_size">21.34dp</dimen>
+    <dimen name="chip_min_height">54.87dp</dimen>
+
     <!-- ==================== Toolbar & Breadcrumbs [curve=sqrt] ==================== -->
     <dimen name="toolbar_title_size">36.51dp</dimen>
     <dimen name="toolbar_subtitle_size">21.91dp</dimen>
@@ -95,8 +101,8 @@
     <dimen name="tournament_spacing_tiny">5.48dp</dimen>
     <dimen name="tournament_spacing_small">10.95dp</dimen>
     <dimen name="tournament_spacing_medium">18.26dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h, list_bottom_padding_fab,
-               bottom_fab_bar_margin_bottom, oom_chip_*, card_stroke_thin,
+    <!-- Nutzt außerdem: screen_margin_h, Sektion Bottom FAB-Leiste,
+               Sektion Filter- & Auswahl-Chips, card_stroke_thin,
                card_stroke_thick, sticky_card_elevation -->
 
     <!-- ==================== Turnieransicht & Matches [curve=flat] ==================== -->
@@ -110,8 +116,6 @@
     <dimen name="tour_hero_body_size">46.67dp</dimen> <!-- [curve=linear] -->
     <dimen name="tour_hero_highlight_size">53.33dp</dimen> <!-- [curve=linear] -->
     <dimen name="tour_hero_icon_size">80dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_control_chip_text_size">21.34dp</dimen>
-    <dimen name="tour_control_chip_min_height">54.87dp</dimen>
     <dimen name="tour_group_label_size">21.34dp</dimen>
     <dimen name="tour_open_draw_info_size">24.39dp</dimen>
     <dimen name="tour_content_spacing_tiny">4.57dp</dimen>
@@ -139,16 +143,12 @@
     <dimen name="group_table_row_padding_v">6.1dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h,
                          tournament_spacing_tiny, tournament_spacing_small, tournament_spacing_medium,
-                         list_screen_padding, list_bottom_padding_fab, bottom_fab_bar_margin_bottom,
+                         list_screen_padding, Sektion Bottom FAB-Leiste, Sektion Filter- & Auswahl-Chips,
                          card_stroke_hero, card_stroke_thick, card_stroke_thin, card_elevation_modern,
                          action_button_*, tournament_card_sim_*, info_dialog_note_size -->
 
     <!-- ==================== Ranglisten [curve=ultra_flat] ==================== -->
     <dimen name="oom_content_max_width">516.09dp</dimen>
-    <dimen name="oom_chip_group_pad_v">10.43dp</dimen>
-    <dimen name="oom_chip_spacing">10.43dp</dimen>
-    <dimen name="oom_chip_text_size">18.25dp</dimen>
-    <dimen name="oom_chip_min_height">46.92dp</dimen>
     <dimen name="oom_row_padding_h">20.85dp</dimen>
     <dimen name="oom_row_padding_v">13.03dp</dimen>
     <dimen name="oom_rank_width">46.92dp</dimen>
@@ -163,7 +163,7 @@
     <dimen name="sticky_shadow_elevation">19.55dp</dimen>
     <dimen name="oom_item_spacing">7.82dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, list_screen_padding,
-         card_stroke_thin, card_stroke_thick -->
+         card_stroke_thin, card_stroke_thick, Sektion Filter- & Auswahl-Chips -->
 
     <!-- ==================== Saisonabschluss [curve=sqrt] ==================== -->
     <dimen name="summary_padding">29.21dp</dimen>
@@ -189,7 +189,7 @@
     <dimen name="settings_item_text_size">29.21dp</dimen>
     <dimen name="settings_divider_margin_v">21.91dp</dimen>
 
-    <dimen name="player_content_max_width">722.99dp</dimen>
+    <dimen name="player_content_max_width">722.99dp</dimen> <!-- [curve=sqrt] --> <!-- Hiermit den rand skalieren, damit werden allerdings die kacheln breiter/schmaler-->
     <dimen name="players_sort_padding_top">14.61dp</dimen>
     <dimen name="players_sort_padding_bottom">7.3dp</dimen>
     <dimen name="players_sort_label_size">25.56dp</dimen>
@@ -205,7 +205,7 @@
     <dimen name="player_item_skill_height">43.82dp</dimen>
     <dimen name="player_item_skill_text_size">21.91dp</dimen>
     <dimen name="player_item_spacing">10.95dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h, oom_chip_*, card_stroke_thick -->
+    <!-- Nutzt außerdem: screen_margin_h, Sektion Filter- & Auswahl-Chips, card_stroke_thick -->
 
     <!-- ==================== Dialoge & Info-Popups [curve=sqrt] ==================== -->
     <dimen name="dialog_padding">36.51dp</dimen>

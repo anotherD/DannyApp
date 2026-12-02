@@ -31,6 +31,12 @@
     <dimen name="bottom_fab_bar_icon_size">24dp</dimen>
     <dimen name="bottom_fab_bar_spacing">32dp</dimen>
 
+    <!-- ==================== Filter- & Auswahl-Chips (mehrfach verwendet) [curve=flat] ==================== -->
+    <dimen name="chip_group_pad_v">8dp</dimen>
+    <dimen name="chip_spacing">8dp</dimen>
+    <dimen name="chip_text_size">14dp</dimen>
+    <dimen name="chip_min_height">36dp</dimen>
+
     <!-- ==================== Toolbar & Breadcrumbs [curve=sqrt] ==================== -->
     <dimen name="toolbar_title_size">20dp</dimen>
     <dimen name="toolbar_subtitle_size">12dp</dimen>
@@ -94,8 +100,8 @@
     <dimen name="tournament_spacing_tiny">3dp</dimen>
     <dimen name="tournament_spacing_small">6dp</dimen>
     <dimen name="tournament_spacing_medium">10dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h, list_bottom_padding_fab,
-               bottom_fab_bar_margin_bottom, oom_chip_*, card_stroke_thin,
+    <!-- Nutzt außerdem: screen_margin_h, Sektion Bottom FAB-Leiste,
+               Sektion Filter- & Auswahl-Chips, card_stroke_thin,
                card_stroke_thick, sticky_card_elevation -->
 
     <!-- ==================== Turnieransicht & Matches [curve=flat] ==================== -->
@@ -109,8 +115,6 @@
     <dimen name="tour_hero_body_size">14dp</dimen> <!-- [curve=linear] -->
     <dimen name="tour_hero_highlight_size">16dp</dimen> <!-- [curve=linear] -->
     <dimen name="tour_hero_icon_size">24dp</dimen> <!-- [curve=linear] -->
-    <dimen name="tour_control_chip_text_size">14dp</dimen>
-    <dimen name="tour_control_chip_min_height">36dp</dimen>
     <dimen name="tour_group_label_size">14dp</dimen>
     <dimen name="tour_open_draw_info_size">16dp</dimen>
     <dimen name="tour_content_spacing_tiny">3dp</dimen>
@@ -138,16 +142,12 @@
     <dimen name="group_table_row_padding_v">4dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h,
                          tournament_spacing_tiny, tournament_spacing_small, tournament_spacing_medium,
-                         list_screen_padding, list_bottom_padding_fab, bottom_fab_bar_margin_bottom,
+                         list_screen_padding, Sektion Bottom FAB-Leiste, Sektion Filter- & Auswahl-Chips,
                          card_stroke_hero, card_stroke_thick, card_stroke_thin, card_elevation_modern,
                          action_button_*, tournament_card_sim_*, info_dialog_note_size -->
 
     <!-- ==================== Ranglisten [curve=ultra_flat] ==================== -->
     <dimen name="oom_content_max_width">396dp</dimen>
-    <dimen name="oom_chip_group_pad_v">8dp</dimen>
-    <dimen name="oom_chip_spacing">8dp</dimen>
-    <dimen name="oom_chip_text_size">14dp</dimen>
-    <dimen name="oom_chip_min_height">36dp</dimen>
     <dimen name="oom_row_padding_h">16dp</dimen>
     <dimen name="oom_row_padding_v">10dp</dimen>
     <dimen name="oom_rank_width">36dp</dimen>
@@ -162,7 +162,7 @@
     <dimen name="sticky_shadow_elevation">15dp</dimen>
     <dimen name="oom_item_spacing">6dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, list_screen_padding,
-         card_stroke_thin, card_stroke_thick -->
+         card_stroke_thin, card_stroke_thick, Sektion Filter- & Auswahl-Chips -->
 
     <!-- ==================== Saisonabschluss [curve=sqrt] ==================== -->
     <dimen name="summary_padding">16dp</dimen>
@@ -188,7 +188,7 @@
     <dimen name="settings_item_text_size">16dp</dimen>
     <dimen name="settings_divider_margin_v">12dp</dimen>
 
-    <dimen name="player_content_max_width">396dp</dimen>
+    <dimen name="player_content_max_width">396dp</dimen> <!-- [curve=sqrt] --> <!-- Hiermit den rand skalieren, damit werden allerdings die kacheln breiter/schmaler-->
     <dimen name="players_sort_padding_top">8dp</dimen>
     <dimen name="players_sort_padding_bottom">4dp</dimen>
     <dimen name="players_sort_label_size">14dp</dimen>
@@ -204,7 +204,7 @@
     <dimen name="player_item_skill_height">24dp</dimen>
     <dimen name="player_item_skill_text_size">12dp</dimen>
     <dimen name="player_item_spacing">6dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h, oom_chip_*, card_stroke_thick -->
+    <!-- Nutzt außerdem: screen_margin_h, Sektion Filter- & Auswahl-Chips, card_stroke_thick -->
 
     <!-- ==================== Dialoge & Info-Popups [curve=sqrt] ==================== -->
     <dimen name="dialog_padding">20dp</dimen>
