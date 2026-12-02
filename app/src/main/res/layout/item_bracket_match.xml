@@ -5,12 +5,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardBracketMatch"
     android:layout_width="match_parent"
-    android:layout_height="68dp"
-    android:layout_marginVertical="4dp"
-    android:layout_marginHorizontal="2dp"
-    app:cardCornerRadius="6dp"
-    app:cardElevation="2dp"
-    app:strokeWidth="1dp"
+    android:layout_height="@dimen/bracket_tile_height"
+    android:layout_marginVertical="@dimen/bracket_card_margin_v"
+    android:layout_marginHorizontal="@dimen/bracket_card_margin_h"
+    app:cardCornerRadius="@dimen/bracket_card_corner_radius"
+    app:cardElevation="@dimen/bracket_card_elevation"
+    app:strokeWidth="@dimen/bracket_card_stroke_width"
     app:strokeColor="@color/grau_rahmen_dunkel"
     app:cardBackgroundColor="@color/anthrazit_flaeche">
 
@@ -20,24 +20,24 @@
         android:orientation="horizontal">
 
         <FrameLayout
-            android:layout_width="20dp"
+            android:layout_width="@dimen/bracket_sidebar_width"
             android:layout_height="match_parent">
 
             <TextView
                 android:id="@+id/tvBracketMatchIndex"
-                android:layout_width="68dp"
+                android:layout_width="@dimen/bracket_tile_height"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:gravity="center"
                 android:rotation="-90"
                 android:maxLines="1"
                 android:textColor="@color/grau_text_gedaempft"
-                android:textSize="11dp"
+                android:textSize="@dimen/bracket_sidebar_text_size"
                 tools:text="#1" />
         </FrameLayout>
 
         <View
-            android:layout_width="1dp"
+            android:layout_width="@dimen/bracket_divider_thickness"
             android:layout_height="match_parent"
             android:background="@color/grau_rahmen_dunkel" />
 
@@ -45,19 +45,19 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="4dp">
+            android:paddingHorizontal="@dimen/bracket_match_pad_h"
+            android:paddingVertical="@dimen/bracket_match_pad_v">
 
             <!-- Row 1: Player 1 -->
             <TextView
                 android:id="@+id/tvPlayer1Name"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="6dp"
+                android:layout_marginEnd="@dimen/bracket_match_name_margin_end"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textColor="@color/grau_text_hell"
-                android:textSize="13dp"
+                android:textSize="@dimen/bracket_match_text_size"
                 app:layout_constraintBottom_toTopOf="@id/dividerBracketMatch"
                 app:layout_constraintEnd_toStartOf="@id/tvPlayer1Score"
                 app:layout_constraintStart_toStartOf="parent"
@@ -71,7 +71,7 @@
                 android:gravity="end"
                 android:maxLines="1"
                 android:textColor="@color/grau_text_hell"
-                android:textSize="13dp"
+                android:textSize="@dimen/bracket_match_text_size"
                 app:layout_constraintBottom_toTopOf="@id/dividerBracketMatch"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -81,7 +81,7 @@
             <View
                 android:id="@+id/dividerBracketMatch"
                 android:layout_width="0dp"
-                android:layout_height="1dp"
+                android:layout_height="@dimen/bracket_divider_thickness"
                 android:background="@color/grau_rahmen_dunkel"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -93,11 +93,11 @@
                 android:id="@+id/tvPlayer2Name"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="6dp"
+                android:layout_marginEnd="@dimen/bracket_match_name_margin_end"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textColor="@color/grau_text_hell"
-                android:textSize="13dp"
+                android:textSize="@dimen/bracket_match_text_size"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/tvPlayer2Score"
                 app:layout_constraintStart_toStartOf="parent"
@@ -111,7 +111,7 @@
                 android:gravity="end"
                 android:maxLines="1"
                 android:textColor="@color/grau_text_hell"
-                android:textSize="13dp"
+                android:textSize="@dimen/bracket_match_text_size"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/dividerBracketMatch"

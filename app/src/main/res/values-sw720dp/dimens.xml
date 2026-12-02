@@ -37,7 +37,6 @@
     <dimen name="chip_spacing">10.2dp</dimen>
     <dimen name="chip_text_size">17.84dp</dimen>
     <dimen name="chip_min_height">45.88dp</dimen>
-    <dimen name="bracket_header_area_height">58.63dp</dimen><!-- Teil der Turnierbaumansicht -->
 
     <!-- ==================== Toolbar & Breadcrumbs [curve=sqrt] ==================== -->
     <dimen name="toolbar_title_size">28.28dp</dimen>
@@ -122,11 +121,11 @@
     <!-- ==================== Turnieransicht -> Matches [curve=ultra_flat] ==================== -->
     <dimen name="tour_matches_max_width">621.39dp</dimen> <!-- [curve=medium] --> <!-- Hiermit den Rand der Match-Karten & Gruppentabelle skalieren -->
     <dimen name="tour_group_label_size">16.31dp</dimen>
+
     <dimen name="tour_open_draw_info_size">18.64dp</dimen>
     <dimen name="tour_content_spacing_tiny">3.49dp</dimen>
     <dimen name="tour_content_spacing_small">6.99dp</dimen>
     <dimen name="tour_content_spacing_medium">11.65dp</dimen>
-    <dimen name="bracket_gs_group_header_height">23.29dp</dimen>
 
     <dimen name="match_card_padding_h">13.98dp</dimen>
     <dimen name="match_card_padding_v">11.65dp</dimen>
@@ -151,7 +150,41 @@
                          tournament_spacing_tiny, tournament_spacing_small, tournament_spacing_medium,
                          list_screen_padding, Sektion Bottom FAB-Leiste, Sektion Filter- & Auswahl-Chips,
                          card_stroke_hero, card_stroke_thick, card_stroke_thin, card_elevation_modern,
-                         action_button_*, tournament_card_sim_*, info_dialog_note_size -->
+                         action_button_*, tournament_card_sim_* -->
+
+    <!-- ==================== Turnieransicht -> Turnierbaum [curve=none] ==================== -->
+    <dimen name="bracket_header_area_height">46dp</dimen>
+    <dimen name="bracket_gs_group_header_height">20dp</dimen>
+    <dimen name="bracket_tile_height">68dp</dimen>
+    <dimen name="bracket_slot_height">76dp</dimen>
+    <dimen name="bracket_content_top_offset">8dp</dimen>
+    <dimen name="bracket_content_bottom_padding">16dp</dimen>
+    <dimen name="bracket_card_margin_v">4dp</dimen>
+    <dimen name="bracket_card_margin_h">2dp</dimen>
+    <dimen name="bracket_card_corner_radius">6dp</dimen>
+    <dimen name="bracket_card_elevation">2dp</dimen>
+    <dimen name="bracket_card_stroke_width">1dp</dimen>
+    <dimen name="bracket_sidebar_width">20dp</dimen>
+    <dimen name="bracket_sidebar_text_size">11dp</dimen>
+    <dimen name="bracket_divider_thickness">1dp</dimen>
+    <dimen name="bracket_match_pad_h">10dp</dimen>
+    <dimen name="bracket_match_pad_v">4dp</dimen>
+    <dimen name="bracket_match_name_margin_end">6dp</dimen>
+    <dimen name="bracket_match_text_size">13dp</dimen>
+    <dimen name="bracket_group_pad_h">6dp</dimen>
+    <dimen name="bracket_group_pad_v">2dp</dimen>
+    <dimen name="bracket_group_text_size">12dp</dimen>
+    <dimen name="bracket_group_rank_width">14dp</dimen>
+    <dimen name="bracket_group_played_width">18dp</dimen>
+    <dimen name="bracket_group_diff_width">26dp</dimen>
+    <dimen name="bracket_group_points_width">20dp</dimen>
+    <dimen name="bracket_group_header_sidebar_width">21dp</dimen>
+    <dimen name="bracket_open_draw_padding">10dp</dimen>
+    <dimen name="bracket_open_draw_info_margin_bottom">6dp</dimen>
+    <dimen name="bracket_open_draw_info_size">12dp</dimen>
+    <dimen name="bracket_line_width_default">1.5dp</dimen>
+    <dimen name="bracket_line_width_highlight">2.5dp</dimen>
+    <!-- Nutzt außerdem: screen_margin_h, fading_edge_length, list_bottom_padding_fab -->
 
     <!-- ==================== Ranglisten [curve=ultra_flat] ==================== -->
     <dimen name="oom_content_max_width">461.23dp</dimen>

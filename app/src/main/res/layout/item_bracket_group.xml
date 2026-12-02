@@ -5,12 +5,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardBracketGroup"
     android:layout_width="match_parent"
-    android:layout_height="68dp"
-    android:layout_marginVertical="4dp"
-    android:layout_marginHorizontal="2dp"
-    app:cardCornerRadius="6dp"
-    app:cardElevation="2dp"
-    app:strokeWidth="1dp"
+    android:layout_height="@dimen/bracket_tile_height"
+    android:layout_marginVertical="@dimen/bracket_card_margin_v"
+    android:layout_marginHorizontal="@dimen/bracket_card_margin_h"
+    app:cardCornerRadius="@dimen/bracket_card_corner_radius"
+    app:cardElevation="@dimen/bracket_card_elevation"
+    app:strokeWidth="@dimen/bracket_card_stroke_width"
     app:strokeColor="@color/grau_rahmen_dunkel"
     app:cardBackgroundColor="@color/anthrazit_flaeche">
 
@@ -20,24 +20,24 @@
         android:orientation="horizontal">
 
         <FrameLayout
-            android:layout_width="20dp"
+            android:layout_width="@dimen/bracket_sidebar_width"
             android:layout_height="match_parent">
 
             <TextView
                 android:id="@+id/tvBracketGroupLabel"
-                android:layout_width="68dp"
+                android:layout_width="@dimen/bracket_tile_height"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:gravity="center"
                 android:rotation="-90"
                 android:maxLines="1"
-                android:textSize="11dp"
+                android:textSize="@dimen/bracket_sidebar_text_size"
                 android:textColor="@color/grau_text_gedaempft"
                 tools:text="Gruppe A" />
         </FrameLayout>
 
         <View
-            android:layout_width="1dp"
+            android:layout_width="@dimen/bracket_divider_thickness"
             android:layout_height="match_parent"
             android:background="@color/grau_rahmen_dunkel" />
 
@@ -46,8 +46,8 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:paddingHorizontal="6dp"
-            android:paddingVertical="2dp">
+            android:paddingHorizontal="@dimen/bracket_group_pad_h"
+            android:paddingVertical="@dimen/bracket_group_pad_v">
 
             <!-- Row 1 -->
             <LinearLayout
@@ -60,9 +60,9 @@
 
                 <TextView
                     android:id="@+id/tvGroupRank1"
-                    android:layout_width="14dp"
+                    android:layout_width="@dimen/bracket_group_rank_width"
                     android:layout_height="wrap_content"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     tools:text="1." />
 
                 <TextView
@@ -70,34 +70,34 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     android:maxLines="1"
                     android:ellipsize="end"
                     tools:text="Spieler 1" />
 
                 <TextView
                     android:id="@+id/tvGroupPlayed1"
-                    android:layout_width="18dp"
+                    android:layout_width="@dimen/bracket_group_played_width"
                     android:layout_height="wrap_content"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     android:gravity="end|center_vertical"
                     android:fontFeatureSettings="tnum"
                     tools:text="2" />
 
                 <TextView
                     android:id="@+id/tvGroupDiff1"
-                    android:layout_width="26dp"
+                    android:layout_width="@dimen/bracket_group_diff_width"
                     android:layout_height="wrap_content"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     android:gravity="end|center_vertical"
                     android:fontFeatureSettings="tnum"
                     tools:text="+3" />
 
                 <TextView
                     android:id="@+id/tvGroupPoints1"
-                    android:layout_width="20dp"
+                    android:layout_width="@dimen/bracket_group_points_width"
                     android:layout_height="wrap_content"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     android:gravity="end|center_vertical"
                     android:fontFeatureSettings="tnum"
                     tools:text="4" />
@@ -114,9 +114,9 @@
 
                 <TextView
                     android:id="@+id/tvGroupRank2"
-                    android:layout_width="14dp"
+                    android:layout_width="@dimen/bracket_group_rank_width"
                     android:layout_height="wrap_content"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     tools:text="2." />
 
                 <TextView
@@ -124,34 +124,34 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     android:maxLines="1"
                     android:ellipsize="end"
                     tools:text="Spieler 2" />
 
                 <TextView
                     android:id="@+id/tvGroupPlayed2"
-                    android:layout_width="18dp"
+                    android:layout_width="@dimen/bracket_group_played_width"
                     android:layout_height="wrap_content"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     android:gravity="end|center_vertical"
                     android:fontFeatureSettings="tnum"
                     tools:text="2" />
 
                 <TextView
                     android:id="@+id/tvGroupDiff2"
-                    android:layout_width="26dp"
+                    android:layout_width="@dimen/bracket_group_diff_width"
                     android:layout_height="wrap_content"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     android:gravity="end|center_vertical"
                     android:fontFeatureSettings="tnum"
                     tools:text="+0" />
 
                 <TextView
                     android:id="@+id/tvGroupPoints2"
-                    android:layout_width="20dp"
+                    android:layout_width="@dimen/bracket_group_points_width"
                     android:layout_height="wrap_content"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     android:gravity="end|center_vertical"
                     android:fontFeatureSettings="tnum"
                     tools:text="2" />
@@ -168,9 +168,9 @@
 
                 <TextView
                     android:id="@+id/tvGroupRank3"
-                    android:layout_width="14dp"
+                    android:layout_width="@dimen/bracket_group_rank_width"
                     android:layout_height="wrap_content"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     tools:text="3." />
 
                 <TextView
@@ -178,34 +178,34 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     android:maxLines="1"
                     android:ellipsize="end"
                     tools:text="Spieler 3" />
 
                 <TextView
                     android:id="@+id/tvGroupPlayed3"
-                    android:layout_width="18dp"
+                    android:layout_width="@dimen/bracket_group_played_width"
                     android:layout_height="wrap_content"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     android:gravity="end|center_vertical"
                     android:fontFeatureSettings="tnum"
                     tools:text="2" />
 
                 <TextView
                     android:id="@+id/tvGroupDiff3"
-                    android:layout_width="26dp"
+                    android:layout_width="@dimen/bracket_group_diff_width"
                     android:layout_height="wrap_content"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     android:gravity="end|center_vertical"
                     android:fontFeatureSettings="tnum"
                     tools:text="-13" />
 
                 <TextView
                     android:id="@+id/tvGroupPoints3"
-                    android:layout_width="20dp"
+                    android:layout_width="@dimen/bracket_group_points_width"
                     android:layout_height="wrap_content"
-                    android:textSize="12dp"
+                    android:textSize="@dimen/bracket_group_text_size"
                     android:gravity="end|center_vertical"
                     android:fontFeatureSettings="tnum"
                     tools:text="0" />

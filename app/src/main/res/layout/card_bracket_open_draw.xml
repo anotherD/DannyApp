@@ -5,7 +5,7 @@
     style="@style/Widget.DannyApp.Card.Compact"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    app:cardElevation="@dimen/card_elevation_modern">
+    app:cardElevation="@dimen/bracket_card_elevation">
 
     <ScrollView
         android:id="@+id/scrollBracketOpenDraw"
@@ -16,15 +16,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/tour_content_spacing_medium">
+            android:padding="@dimen/bracket_open_draw_padding">
 
             <TextView
                 android:id="@+id/tvBracketOpenDrawInfo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/tour_content_spacing_small"
+                android:layout_marginBottom="@dimen/bracket_open_draw_info_margin_bottom"
                 android:textColor="@color/white"
-                android:textSize="@dimen/info_dialog_note_size"
+                android:textSize="@dimen/bracket_open_draw_info_size"
                 android:textStyle="bold" />
 
             <LinearLayout

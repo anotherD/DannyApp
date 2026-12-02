@@ -70,8 +70,10 @@ class TournamentBracketView @JvmOverloads constructor(
     private val gsGroupHeaderHeightPx: Float get() = resources.getDimension(R.dimen.bracket_gs_group_header_height)
     private fun getTotalHeaderHeightPx(): Float = if (isGrandSlamGroupStage()) baseHeaderHeightPx + gsGroupHeaderHeightPx else baseHeaderHeightPx
 
-    private val TILE_HEIGHT_DP = 68f
-    private val SLOT_HEIGHT_DP = 76f
+    private val tileHeightPx: Float get() = resources.getDimension(R.dimen.bracket_tile_height)
+    private val slotHeightPx: Float get() = resources.getDimension(R.dimen.bracket_slot_height)
+    private val contentTopOffsetPx: Float get() = resources.getDimension(R.dimen.bracket_content_top_offset)
+    private val contentBottomPaddingPx: Float get() = resources.getDimension(R.dimen.bracket_content_bottom_padding)
 
     private var selectedRoundIndex: Int = 0
     private var focusedRoundFloat: Float = 0f
@@ -95,12 +97,12 @@ class TournamentBracketView @JvmOverloads constructor(
     private val density: Float = resources.displayMetrics.density
     private val linePaintDefault = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.grau_rahmen_dunkel)
-        strokeWidth = 1.5f * density
+        strokeWidth = resources.getDimension(R.dimen.bracket_line_width_default)
         style = Paint.Style.STROKE
     }
     private val linePaintHighlight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.rot_haupt)
-        strokeWidth = 2.5f * density
+        strokeWidth = resources.getDimension(R.dimen.bracket_line_width_highlight)
         style = Paint.Style.STROKE
     }
     private val fadingEdgePaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -464,10 +466,10 @@ class TournamentBracketView @JvmOverloads constructor(
      *   verankert.
      */
     private fun computeIntegerFocusY(roundIndex: Int, matchIndex: Int, focusInt: Int): Float {
-        val tileHeight = TILE_HEIGHT_DP * density
-        val baseSlotHeight = SLOT_HEIGHT_DP * density
+        val tileHeight = tileHeightPx
+        val baseSlotHeight = slotHeightPx
         val headerHeight = getTotalHeaderHeightPx()
-        val paddingTopPx = paddingTop.toFloat() + headerHeight + 8f * density
+        val paddingTopPx = paddingTop.toFloat() + headerHeight + contentTopOffsetPx
 
         // ── Spezialregel 1: Verankerte Runde → immer auf Höhe des Ziel-Matches in der Folgerunde ──
         if (isAnchoredToNextRound(roundIndex)) {
@@ -514,7 +516,7 @@ class TournamentBracketView @JvmOverloads constructor(
                 val parentY = computeIntegerFocusY(roundIndex + 1, matchIndex / 2, focusInt)
                 val distanceToFocus = focusInt - roundIndex
                 val spreadFactor = 0.5f.pow(distanceToFocus + 1)
-                val verticalOffset = if (matchIndex % 2 == 0) -spreadFactor * SLOT_HEIGHT_DP * density else spreadFactor * SLOT_HEIGHT_DP * density
+                val verticalOffset = if (matchIndex % 2 == 0) -spreadFactor * slotHeightPx else spreadFactor * slotHeightPx
                 parentY + verticalOffset
             } else {
                 val targetMatchIndex = getTargetMatchIndex(roundIndex, matchIndex)
@@ -541,12 +543,12 @@ class TournamentBracketView @JvmOverloads constructor(
         val roundViews = matchViews.getOrNull(currentRoundInt) ?: return 0f
         if (roundViews.isEmpty()) return 0f
 
-        val tileHeight = TILE_HEIGHT_DP * density
+        val tileHeight = tileHeightPx
         // Maximum über alle Kacheln der Runde bilden, damit Vorrunden vollständig scrollbar sind
         val maxCenterY = roundViews.indices.maxOf { tileIndex ->
             computeMatchCenterY(currentRoundInt, tileIndex, focus)
         }
-        val totalContentHeight = maxCenterY + tileHeight / 2f + paddingBottom.toFloat() + 16f * density
+        val totalContentHeight = maxCenterY + tileHeight / 2f + paddingBottom.toFloat() + contentBottomPaddingPx
         return max(0f, totalContentHeight - height.toFloat())
     }
 
@@ -556,7 +558,7 @@ class TournamentBracketView @JvmOverloads constructor(
 
         val columnWidth = (viewWidth * 0.56f).toInt()
         val headerAreaHeight = getTotalHeaderHeightPx()
-        val infoCardHeightPx = if (viewHeight > 0) viewHeight - headerAreaHeight.toInt() - (16 * density).toInt() else (500 * density).toInt()
+        val infoCardHeightPx = if (viewHeight > 0) viewHeight - headerAreaHeight.toInt() - contentBottomPaddingPx.toInt() else (500 * density).toInt()
 
         val childWidthSpec = MeasureSpec.makeMeasureSpec(columnWidth, MeasureSpec.EXACTLY)
         val infoCardHeightSpec = MeasureSpec.makeMeasureSpec(infoCardHeightPx.coerceAtLeast((200 * density).toInt()), MeasureSpec.EXACTLY)
@@ -567,7 +569,7 @@ class TournamentBracketView @JvmOverloads constructor(
         for ((roundIndex, list) in matchViews.withIndex()) {
             val roundMatches = roundsMatches.getOrNull(roundIndex)
             val isOpenDraw = roundMatches.isNullOrEmpty() && (openDrawInfoMap.containsKey(roundIndex) || openEntrantsGroups.isNotEmpty() || isOpenDrawInfoVisible)
-            val tileH = (TILE_HEIGHT_DP * density).toInt()
+            val tileH = tileHeightPx.toInt()
             val childHeightSpec = MeasureSpec.makeMeasureSpec(tileH, MeasureSpec.EXACTLY)
             for (child in list) {
                 if (isOpenDraw) {
@@ -630,7 +632,7 @@ class TournamentBracketView @JvmOverloads constructor(
 
             val roundMatches = roundsMatches.getOrNull(roundIndex)
             val isOpenDraw = roundMatches.isNullOrEmpty() && (openDrawInfoMap.containsKey(roundIndex) || openEntrantsGroups.isNotEmpty() || isOpenDrawInfoVisible)
-            val tileHeight = TILE_HEIGHT_DP * density
+            val tileHeight = tileHeightPx
 
             val diff = focusedRoundFloat - roundIndex
             val scale = if (diff <= 0f) {
@@ -643,7 +645,7 @@ class TournamentBracketView @JvmOverloads constructor(
             for (matchIndex in views.indices) {
                 val childView = views[matchIndex]
                 if (isOpenDraw) {
-                    val childTop = (paddingTop + headerAreaHeight + 8f * density).toInt()
+                    val childTop = (paddingTop + headerAreaHeight + contentTopOffsetPx).toInt()
                     val childBottom = childTop + childView.measuredHeight
                     childView.layout(childLeft, childTop, childRight, childBottom)
                 } else {

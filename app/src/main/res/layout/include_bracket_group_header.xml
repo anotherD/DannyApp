@@ -2,12 +2,12 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="20dp"
+    android:layout_height="@dimen/bracket_gs_group_header_height"
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
     <View
-        android:layout_width="21dp"
+        android:layout_width="@dimen/bracket_group_header_sidebar_width"
         android:layout_height="match_parent" />
 
     <LinearLayout
@@ -16,10 +16,10 @@
         android:layout_weight="1"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="6dp">
+        android:paddingHorizontal="@dimen/bracket_group_pad_h">
 
         <View
-            android:layout_width="14dp"
+            android:layout_width="@dimen/bracket_group_rank_width"
             android:layout_height="match_parent" />
 
         <View
@@ -28,34 +28,34 @@
             android:layout_weight="1" />
 
         <TextView
-            android:layout_width="18dp"
+            android:layout_width="@dimen/bracket_group_played_width"
             android:layout_height="wrap_content"
             android:gravity="end|center_vertical"
             android:text="@string/group_table_header_played"
             android:textColor="@color/grau_text_gedaempft"
-            android:textSize="12dp"
+            android:textSize="@dimen/bracket_group_text_size"
             android:textStyle="bold"
             android:maxLines="1"
             android:fontFeatureSettings="tnum" />
 
         <TextView
-            android:layout_width="26dp"
+            android:layout_width="@dimen/bracket_group_diff_width"
             android:layout_height="wrap_content"
             android:gravity="end|center_vertical"
             android:text="@string/group_table_header_diff"
             android:textColor="@color/grau_text_gedaempft"
-            android:textSize="12dp"
+            android:textSize="@dimen/bracket_group_text_size"
             android:textStyle="bold"
             android:maxLines="1"
             android:fontFeatureSettings="tnum" />
 
         <TextView
-            android:layout_width="20dp"
+            android:layout_width="@dimen/bracket_group_points_width"
             android:layout_height="wrap_content"
             android:gravity="end|center_vertical"
             android:text="@string/group_table_header_points"
             android:textColor="@color/grau_text_gedaempft"
-            android:textSize="12dp"
+            android:textSize="@dimen/bracket_group_text_size"
             android:textStyle="bold"
             android:maxLines="1"
             android:fontFeatureSettings="tnum" />
