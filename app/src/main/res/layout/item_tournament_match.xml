@@ -136,7 +136,7 @@
         android:layout_height="wrap_content"
         android:background="@drawable/bg_match_index_badge"
         android:elevation="@dimen/action_button_elevation"
-        android:paddingHorizontal="@dimen/badge_padding_h"
+        android:paddingHorizontal="@dimen/match_card_badge_pad_h"
         android:paddingVertical="@dimen/match_badge_padding_v"
         android:textColor="@color/grau_text_gedaempft"
         android:textSize="@dimen/match_card_badge_size"
