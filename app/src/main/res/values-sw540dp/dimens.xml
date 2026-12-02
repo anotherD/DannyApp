@@ -3,7 +3,6 @@
 <resources>
     <!-- ==================== Allgemein – Karten, Buttons, Abstände & Overlays [curve=sqrt] ==================== -->
     <dimen name="screen_margin_h">12dp</dimen> <!-- [curve=linear] -->
-    <dimen name="content_max_width">485dp</dimen> <!-- [curve=sqrt] -->
     <dimen name="fading_edge_length">22.05dp</dimen>
     <dimen name="list_screen_padding">19.6dp</dimen>
 
@@ -52,6 +51,7 @@
     <!-- ==================== Karrieren & Profile [curve=sqrt] ==================== -->
     <dimen name="big_card_list_padding_v">19.6dp</dimen>
     <dimen name="big_card_list_empty_text_size">19.6dp</dimen>
+    <dimen name="big_card_list_content_max_width">485dp</dimen>
     <dimen name="manage_button_margin_bottom">29.39dp</dimen>
     <dimen name="manage_button_stroke_width">1.22dp</dimen>
     <dimen name="career_card_margin_bottom">14.7dp</dimen>
@@ -144,7 +144,7 @@
                          action_button_*, tournament_card_sim_*, info_dialog_note_size -->
 
     <!-- ==================== Ranglisten [curve=ultra_flat] ==================== -->
-    <dimen name="oom_content_max_width">432.95dp</dimen> <!-- [curve=ultra_flat] -->
+    <dimen name="oom_content_max_width">432.95dp</dimen>
     <dimen name="oom_chip_group_pad_v">8.75dp</dimen>
     <dimen name="oom_chip_spacing">8.75dp</dimen>
     <dimen name="oom_chip_text_size">15.31dp</dimen>
@@ -181,7 +181,7 @@
     <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom, overview_ranking_*, action_button_* -->
 
     <!-- ==================== Einstellungen & Spielerliste [curve=sqrt] ==================== -->
-    <dimen name="player_content_max_width">432.95dp</dimen> <!-- [curve=ultra_flat] -->
+    <dimen name="settings_content_max_width">485dp</dimen>
     <dimen name="settings_padding">19.6dp</dimen>
     <dimen name="settings_section_header_size">17.15dp</dimen>
     <dimen name="settings_section_header_margin">9.8dp</dimen>
@@ -189,6 +189,7 @@
     <dimen name="settings_item_text_size">19.6dp</dimen>
     <dimen name="settings_divider_margin_v">14.7dp</dimen>
 
+    <dimen name="player_content_max_width">485dp</dimen>
     <dimen name="players_sort_padding_top">9.8dp</dimen>
     <dimen name="players_sort_padding_bottom">4.9dp</dimen>
     <dimen name="players_sort_label_size">17.15dp</dimen>
@@ -204,7 +205,7 @@
     <dimen name="player_item_skill_height">29.39dp</dimen>
     <dimen name="player_item_skill_text_size">14.7dp</dimen>
     <dimen name="player_item_spacing">7.35dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h, content_max_width, oom_chip_*, card_stroke_thick -->
+    <!-- Nutzt außerdem: screen_margin_h, oom_chip_*, card_stroke_thick -->
 
     <!-- ==================== Dialoge & Info-Popups [curve=sqrt] ==================== -->
     <dimen name="dialog_padding">24.49dp</dimen>

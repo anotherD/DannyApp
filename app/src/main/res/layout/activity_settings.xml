@@ -18,36 +18,26 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar">
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintWidth_max="@dimen/settings_content_max_width">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:orientation="vertical"
             android:paddingHorizontal="@dimen/screen_margin_h"
             android:paddingVertical="@dimen/settings_padding">
 
             <!-- Section 1: Gameplay & Simulation -->
             <TextView
-                android:id="@+id/tvHeaderGameplay"
                 style="@style/Widget.DannyApp.Text.SettingsSectionHeader"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:text="@string/settings_section_gameplay"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintWidth_max="@dimen/content_max_width" />
+                android:text="@string/settings_section_gameplay" />
 
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardGameplay"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/settings_card_margin_bottom"
-                style="@style/Widget.DannyApp.Card"
-                app:layout_constraintTop_toBottomOf="@id/tvHeaderGameplay"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintWidth_max="@dimen/content_max_width">
+                style="@style/Widget.DannyApp.Card">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -79,26 +69,14 @@
 
             <!-- Section 2: Design -->
             <TextView
-                android:id="@+id/tvHeaderDesign"
                 style="@style/Widget.DannyApp.Text.SettingsSectionHeader"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:text="@string/settings_section_design"
-                app:layout_constraintTop_toBottomOf="@id/cardGameplay"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintWidth_max="@dimen/content_max_width" />
+                android:text="@string/settings_section_design" />
 
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardDesign"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/settings_card_margin_bottom"
-                style="@style/Widget.DannyApp.Card"
-                app:layout_constraintTop_toBottomOf="@id/tvHeaderDesign"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintWidth_max="@dimen/content_max_width">
+                style="@style/Widget.DannyApp.Card">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -118,26 +96,14 @@
 
             <!-- Section 3: Entwickler -->
             <TextView
-                android:id="@+id/tvHeaderDeveloper"
                 style="@style/Widget.DannyApp.Text.SettingsSectionHeader"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:text="@string/settings_section_developer"
-                app:layout_constraintTop_toBottomOf="@id/cardDesign"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintWidth_max="@dimen/content_max_width" />
+                android:text="@string/settings_section_developer" />
 
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardDeveloper"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/settings_card_margin_bottom"
-                style="@style/Widget.DannyApp.Card"
-                app:layout_constraintTop_toBottomOf="@id/tvHeaderDeveloper"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintWidth_max="@dimen/content_max_width">
+                style="@style/Widget.DannyApp.Card">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -158,26 +124,14 @@
             <!-- Profiles Card -->
             <include
                 android:id="@+id/cardProfiles"
-                layout="@layout/include_settings_nav_card"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/cardDeveloper"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintWidth_max="@dimen/content_max_width" />
+                layout="@layout/include_settings_nav_card" />
 
             <!-- Players Management Card -->
             <include
                 android:id="@+id/cardPlayers"
-                layout="@layout/include_settings_nav_card"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/cardProfiles"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintWidth_max="@dimen/content_max_width" />
+                layout="@layout/include_settings_nav_card" />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
     </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
