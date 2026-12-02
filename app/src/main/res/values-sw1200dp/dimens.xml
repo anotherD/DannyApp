@@ -107,6 +107,7 @@
                card_stroke_thick, sticky_card_elevation -->
 
     <!-- ==================== Turnieransicht & Matches [curve=medium] ==================== -->
+    <dimen name="tour_hero_max_width">1320dp</dimen> <!-- [curve=linear] --> <!-- Hiermit den Rand der Hero-Karte skalieren -->
     <dimen name="hero_margin_bottom">26.25dp</dimen>
     <dimen name="tour_hero_padding">34.99dp</dimen>
     <dimen name="tour_hero_title_size">39.37dp</dimen>
@@ -118,33 +119,34 @@
     <dimen name="tour_hero_highlight_size">34.99dp</dimen>
     <dimen name="tour_hero_icon_size">52.49dp</dimen>
 
-    <!-- ==================== Turnieransicht -> Matches [curve=flat] ==================== -->
-    <dimen name="tour_group_label_size">21.34dp</dimen>
-    <dimen name="tour_open_draw_info_size">24.39dp</dimen>
-    <dimen name="tour_content_spacing_tiny">4.57dp</dimen>
-    <dimen name="tour_content_spacing_small">9.14dp</dimen>
-    <dimen name="tour_content_spacing_medium">15.24dp</dimen>
-    <dimen name="bracket_gs_group_header_height">30.48dp</dimen>
+    <!-- ==================== Turnieransicht -> Matches [curve=ultra_flat] ==================== -->
+    <dimen name="tour_matches_max_width">866.1dp</dimen> <!-- [curve=medium] --> <!-- Hiermit den Rand der Match-Karten & Gruppentabelle skalieren -->
+    <dimen name="tour_group_label_size">18.25dp</dimen>
+    <dimen name="tour_open_draw_info_size">20.85dp</dimen>
+    <dimen name="tour_content_spacing_tiny">3.91dp</dimen>
+    <dimen name="tour_content_spacing_small">7.82dp</dimen>
+    <dimen name="tour_content_spacing_medium">13.03dp</dimen>
+    <dimen name="bracket_gs_group_header_height">26.07dp</dimen>
 
-    <dimen name="match_card_padding_h">18.29dp</dimen>
-    <dimen name="match_card_padding_v">15.24dp</dimen>
-    <dimen name="match_card_name_size">21.34dp</dimen>
-    <dimen name="match_card_score_size">27.43dp</dimen>
-    <dimen name="match_card_score_width">42.67dp</dimen>
-    <dimen name="match_card_divider_size">24.39dp</dimen>
-    <dimen name="match_card_badge_size">16.76dp</dimen>
-    <dimen name="match_badge_padding_v">1.52dp</dimen>
-    <dimen name="match_card_badge_pad_h">12.19dp</dimen>
+    <dimen name="match_card_padding_h">15.64dp</dimen>
+    <dimen name="match_card_padding_v">13.03dp</dimen>
+    <dimen name="match_card_name_size">18.25dp</dimen>
+    <dimen name="match_card_score_size">23.46dp</dimen>
+    <dimen name="match_card_score_width">36.49dp</dimen>
+    <dimen name="match_card_divider_size">20.85dp</dimen>
+    <dimen name="match_card_badge_size">14.34dp</dimen>
+    <dimen name="match_badge_padding_v">1.3dp</dimen>
+    <dimen name="match_card_badge_pad_h">10.43dp</dimen>
 
     <!-- Grand Slam Gruppentabelle -->
-    <dimen name="group_table_title_size">22.86dp</dimen>
-    <dimen name="group_table_rank_width">33.53dp</dimen>
-    <dimen name="group_table_played_width">54.87dp</dimen>
-    <dimen name="group_table_diff_width">51.82dp</dimen>
-    <dimen name="group_table_points_width">42.67dp</dimen>
-    <dimen name="group_table_header_text_size">18.29dp</dimen>
-    <dimen name="group_table_row_text_size">21.34dp</dimen>
-    <dimen name="group_table_row_padding_v">6.1dp</dimen>
+    <dimen name="group_table_title_size">19.55dp</dimen>
+    <dimen name="group_table_rank_width">28.67dp</dimen>
+    <dimen name="group_table_played_width">46.92dp</dimen>
+    <dimen name="group_table_diff_width">44.31dp</dimen>
+    <dimen name="group_table_points_width">36.49dp</dimen>
+    <dimen name="group_table_header_text_size">15.64dp</dimen>
+    <dimen name="group_table_row_text_size">18.25dp</dimen>
+    <dimen name="group_table_row_padding_v">5.21dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h,
                          tournament_spacing_tiny, tournament_spacing_small, tournament_spacing_medium,
                          list_screen_padding, Sektion Bottom FAB-Leiste, Sektion Filter- & Auswahl-Chips,

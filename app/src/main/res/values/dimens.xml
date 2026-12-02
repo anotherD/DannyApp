@@ -106,6 +106,7 @@
                card_stroke_thick, sticky_card_elevation -->
 
     <!-- ==================== Turnieransicht & Matches [curve=medium] ==================== -->
+    <dimen name="tour_hero_max_width">396dp</dimen> <!-- [curve=linear] --> <!-- Hiermit den Rand der Hero-Karte skalieren -->
     <dimen name="hero_margin_bottom">12dp</dimen>
     <dimen name="tour_hero_padding">16dp</dimen>
     <dimen name="tour_hero_title_size">18dp</dimen>
@@ -117,8 +118,10 @@
     <dimen name="tour_hero_highlight_size">16dp</dimen>
     <dimen name="tour_hero_icon_size">24dp</dimen>
 
-    <!-- ==================== Turnieransicht -> Matches [curve=flat] ==================== -->
+    <!-- ==================== Turnieransicht -> Matches [curve=ultra_flat] ==================== -->
+    <dimen name="tour_matches_max_width">396dp</dimen> <!-- [curve=medium] --> <!-- Hiermit den Rand der Match-Karten & Gruppentabelle skalieren -->
     <dimen name="tour_group_label_size">14dp</dimen>
+
     <dimen name="tour_open_draw_info_size">16dp</dimen>
     <dimen name="tour_content_spacing_tiny">3dp</dimen>
     <dimen name="tour_content_spacing_small">6dp</dimen>
