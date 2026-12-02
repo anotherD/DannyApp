@@ -39,9 +39,9 @@
     <dimen name="toolbar_breadcrumb_icon_size">14dp</dimen>
     <!-- Nutzt außerdem: fading_edge_length -->
 
-    <!-- ==================== Startseite [curve=linear] ==================== -->
+    <!-- ==================== Startseite [curve=medium] ==================== -->
     <dimen name="start_button_min_height">48dp</dimen>
-    <dimen name="start_button_min_width">180dp</dimen>
+    <dimen name="start_button_min_width">220dp</dimen>
     <dimen name="start_button_pad_h">20dp</dimen>
     <dimen name="start_button_stroke_width">1dp</dimen>
     <dimen name="start_button_elevation">4dp</dimen>

@@ -40,14 +40,14 @@
     <dimen name="toolbar_breadcrumb_icon_size">25.56dp</dimen>
     <!-- Nutzt außerdem: fading_edge_length -->
 
-    <!-- ==================== Startseite [curve=linear] ==================== -->
-    <dimen name="start_button_min_height">160dp</dimen>
-    <dimen name="start_button_min_width">600dp</dimen>
-    <dimen name="start_button_pad_h">66.67dp</dimen>
-    <dimen name="start_button_stroke_width">3.33dp</dimen>
-    <dimen name="start_button_elevation">13.33dp</dimen>
-    <dimen name="start_button_text_size">53.33dp</dimen>
-    <dimen name="start_button_spacing">33.33dp</dimen>
+    <!-- ==================== Startseite [curve=medium] ==================== -->
+    <dimen name="start_button_min_height">104.98dp</dimen>
+    <dimen name="start_button_min_width">481.16dp</dimen>
+    <dimen name="start_button_pad_h">43.74dp</dimen>
+    <dimen name="start_button_stroke_width">2.19dp</dimen>
+    <dimen name="start_button_elevation">8.75dp</dimen>
+    <dimen name="start_button_text_size">34.99dp</dimen>
+    <dimen name="start_button_spacing">21.87dp</dimen>
 
     <!-- ==================== Karrieren & Profile [curve=sqrt] ==================== -->
     <dimen name="big_card_list_padding_v">29.21dp</dimen>
