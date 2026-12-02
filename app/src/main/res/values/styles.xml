@@ -226,16 +226,17 @@
     <style name="Widget.DannyApp.Button.Start" parent="Widget.Material3.Button">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:paddingHorizontal">@dimen/action_button_pad_h</item>
+        <item name="android:minWidth">@dimen/start_button_min_width</item>
+        <item name="android:paddingHorizontal">@dimen/start_button_pad_h</item>
         <item name="android:layout_marginBottom">@dimen/start_button_spacing</item>
         <item name="android:minHeight">@dimen/start_button_min_height</item>
         <item name="android:textSize">@dimen/start_button_text_size</item>
         <item name="android:textStyle">bold</item>
         <item name="backgroundTint">@color/anthrazit_container_hoch</item>
         <item name="android:textColor">@color/grau_text_hell</item>
-        <item name="strokeWidth">@dimen/card_stroke_thin</item>
+        <item name="strokeWidth">@dimen/start_button_stroke_width</item>
         <item name="strokeColor">@color/app_subtitle_text_color</item>
-        <item name="android:elevation">@dimen/action_button_elevation</item>
+        <item name="android:elevation">@dimen/start_button_elevation</item>
         <item name="android:paddingVertical">0dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
@@ -279,6 +280,7 @@
     <style name="Widget.DannyApp.Button.Manage" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/manage_button_margin_bottom</item>
         <item name="android:minHeight">@dimen/manage_button_min_height</item>
         <item name="android:paddingHorizontal">@dimen/manage_button_pad_h</item>
         <item name="android:paddingVertical">0dp</item>
@@ -287,7 +289,7 @@
         <item name="android:textColor">@color/grau_text_hell</item>
         <item name="backgroundTint">@color/anthrazit_container_hoch</item>
         <item name="strokeColor">@color/grau_rahmen</item>
-        <item name="strokeWidth">@dimen/card_stroke_thin</item>
+        <item name="strokeWidth">@dimen/manage_button_stroke_width</item>
         <item name="icon">@drawable/ic_add</item>
         <item name="iconSize">@dimen/manage_button_icon_size</item>
         <item name="iconPadding">@dimen/manage_button_icon_padding</item>

@@ -7,12 +7,6 @@
     <dimen name="fading_edge_length">28.46dp</dimen>
     <dimen name="list_screen_padding">25.3dp</dimen>
 
-    <dimen name="list_bottom_padding_fab">113.84dp</dimen>
-    <dimen name="bottom_fab_bar_margin_bottom">25.3dp</dimen>
-    <dimen name="bottom_fab_bar_size">63.25dp</dimen>
-    <dimen name="bottom_fab_bar_icon_size">37.95dp</dimen>
-    <dimen name="bottom_fab_bar_spacing">50.6dp</dimen>
-
     <dimen name="primary_bottom_button_margin_bottom">37.95dp</dimen>
 
     <dimen name="card_stroke_thin">1.58dp</dimen>
@@ -37,23 +31,34 @@
 
     <dimen name="loading_overlay_text_size">25.3dp</dimen>
 
-    <!-- ==================== 2. Toolbar & Breadcrumbs [curve=sqrt] ==================== -->
+    <!-- ==================== 2. Bottom FAB-Leiste [curve=sqrt] ==================== -->
+    <dimen name="list_bottom_padding_fab">113.84dp</dimen>
+    <dimen name="bottom_fab_bar_margin_bottom">25.3dp</dimen>
+    <dimen name="bottom_fab_bar_size">63.25dp</dimen>
+    <dimen name="bottom_fab_bar_icon_size">37.95dp</dimen>
+    <dimen name="bottom_fab_bar_spacing">50.6dp</dimen>
+
+    <!-- ==================== 3. Toolbar & Breadcrumbs [curve=sqrt] ==================== -->
     <dimen name="toolbar_title_size">31.62dp</dimen>
     <dimen name="toolbar_subtitle_size">18.97dp</dimen>
     <dimen name="toolbar_min_height">88.54dp</dimen>
     <dimen name="toolbar_breadcrumb_icon_size">22.14dp</dimen>
     <!-- Nutzt außerdem: fading_edge_length -->
 
-    <!-- ==================== 3. Startseite [curve=linear] ==================== -->
+    <!-- ==================== 4. Startseite [curve=linear] ==================== -->
     <dimen name="start_button_min_height">120dp</dimen>
+    <dimen name="start_button_min_width">450dp</dimen>
+    <dimen name="start_button_pad_h">50dp</dimen>
+    <dimen name="start_button_stroke_width">2.5dp</dimen>
+    <dimen name="start_button_elevation">10dp</dimen>
     <dimen name="start_button_text_size">40dp</dimen>
     <dimen name="start_button_spacing">25dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h, list_screen_padding, card_stroke_thin, action_button_elevation -->
 
-    <!-- ==================== 4. Karrieren & Profile [curve=sqrt] ==================== -->
+    <!-- ==================== 5. Karrieren & Profile [curve=sqrt] ==================== -->
     <dimen name="big_card_list_padding_v">25.3dp</dimen>
     <dimen name="big_card_list_empty_text_size">25.3dp</dimen>
-    <dimen name="big_card_list_bottom_margin">37.95dp</dimen>
+    <dimen name="manage_button_margin_bottom">37.95dp</dimen>
+    <dimen name="manage_button_stroke_width">1.58dp</dimen>
     <dimen name="career_card_margin_bottom">18.97dp</dimen>
     <dimen name="career_card_padding">25.3dp</dimen>
     <dimen name="career_card_title_size">28.46dp</dimen>
@@ -69,14 +74,14 @@
     <dimen name="manage_button_elevation">6.32dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, card_stroke_thin -->
 
-    <!-- ==================== 5. Karriere-Übersicht [curve=linear] ==================== -->
+    <!-- ==================== 6. Karriere-Übersicht [curve=linear] ==================== -->
     <dimen name="overview_section_spacing">60dp</dimen>
     <dimen name="overview_ranking_label_size">30dp</dimen>
     <dimen name="overview_ranking_value_size">37.5dp</dimen>
     <dimen name="overview_ranking_cell_padding">15dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, tournament_card_*, action_button_* -->
 
-    <!-- ==================== 6. Saisonkalender [curve=sqrt] ==================== -->
+    <!-- ==================== 7. Saisonkalender [curve=sqrt] ==================== -->
     <dimen name="tournament_card_margin_bottom">12.65dp</dimen>
     <dimen name="tournament_card_padding">18.97dp</dimen>
     <dimen name="tournament_card_padding_active">28.46dp</dimen>
@@ -95,7 +100,7 @@
                bottom_fab_bar_margin_bottom, oom_chip_*, card_stroke_thin,
                card_stroke_thick, sticky_card_elevation, badge_* -->
 
-    <!-- ==================== 7. Turnieransicht & Matches [curve=flat] ==================== -->
+    <!-- ==================== 8. Turnieransicht & Matches [curve=flat] ==================== -->
     <dimen name="hero_margin_bottom">30dp</dimen> <!-- [curve=linear] -->
     <dimen name="tour_hero_padding">40dp</dimen> <!-- [curve=linear] -->
     <dimen name="tour_hero_title_size">45dp</dimen> <!-- [curve=linear] -->
@@ -136,7 +141,7 @@
                          card_stroke_hero, card_stroke_thick, card_stroke_thin, card_elevation_modern,
                          action_button_*, tournament_card_sim_*, info_dialog_note_size -->
 
-    <!-- ==================== 8. Ranglisten [curve=ultra_flat] ==================== -->
+    <!-- ==================== 9. Ranglisten [curve=ultra_flat] ==================== -->
     <dimen name="oom_content_max_width">484.44dp</dimen> <!-- [curve=ultra_flat] -->
     <dimen name="oom_chip_group_pad_v">9.79dp</dimen>
     <dimen name="oom_chip_spacing">9.79dp</dimen>
@@ -158,7 +163,7 @@
     <!-- Nutzt außerdem: screen_margin_h, list_screen_padding,
          card_stroke_thin, card_stroke_thick -->
 
-    <!-- ==================== 9. Saisonabschluss [curve=sqrt] ==================== -->
+    <!-- ==================== 10. Saisonabschluss [curve=sqrt] ==================== -->
     <dimen name="summary_padding">25.3dp</dimen>
     <dimen name="summary_header_size">31.62dp</dimen>
     <dimen name="summary_section_header_size">25.3dp</dimen>
@@ -173,7 +178,7 @@
     <dimen name="summary_major_row_spacing">6.32dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom, overview_ranking_*, action_button_* -->
 
-    <!-- ==================== 10. Einstellungen & Spielerliste [curve=sqrt] ==================== -->
+    <!-- ==================== 11. Einstellungen & Spielerliste [curve=sqrt] ==================== -->
     <dimen name="settings_padding">25.3dp</dimen>
     <dimen name="settings_section_header_size">22.14dp</dimen>
     <dimen name="settings_section_header_margin">12.65dp</dimen>
@@ -198,7 +203,7 @@
     <dimen name="player_item_spacing">9.49dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, overview_section_spacing, oom_chip_*, card_stroke_thick -->
 
-    <!-- ==================== 11. Dialoge & Info-Popups [curve=sqrt] ==================== -->
+    <!-- ==================== 12. Dialoge & Info-Popups [curve=sqrt] ==================== -->
     <dimen name="dialog_padding">31.62dp</dimen>
     <dimen name="dialog_title_size">31.62dp</dimen>
     <dimen name="dialog_message_text_size">23.72dp</dimen>
@@ -229,7 +234,7 @@
     <dimen name="info_dialog_spacing_medium">15.81dp</dimen>
     <!-- Nutzt außerdem: start_button_min_height -->
 
-    <!-- ==================== 12. Crash-Screen [curve=sqrt] ==================== -->
+    <!-- ==================== 13. Crash-Screen [curve=sqrt] ==================== -->
     <dimen name="crash_title_size">37.95dp</dimen>
     <dimen name="crash_subtitle_size">25.3dp</dimen>
     <dimen name="crash_message_size">23.72dp</dimen>
