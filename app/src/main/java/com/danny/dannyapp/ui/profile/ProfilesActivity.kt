@@ -1,7 +1,6 @@
 package com.danny.dannyapp.ui.profile
 
 import android.os.Bundle
-import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.activity.viewModels
@@ -13,9 +12,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.danny.dannyapp.R
 import com.danny.dannyapp.data.db.UserProfile
 import com.danny.dannyapp.ui.BaseActivity
-import com.danny.dannyapp.ui.UIHelper
 import com.danny.dannyapp.ui.navigation.AppScreen
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.danny.dannyapp.util.DialogHelper
 import kotlinx.coroutines.launch
 
 class ProfilesActivity : BaseActivity() {
@@ -82,17 +80,20 @@ class ProfilesActivity : BaseActivity() {
             } else {
                 getString(R.string.profile_delete_message, profile.name)
             }
-            MaterialAlertDialogBuilder(this@ProfilesActivity, R.style.ThemeOverlay_DannyApp_MaterialAlertDialog_Destructive)
-                .setTitle(getString(R.string.profile_delete_title))
-                .setMessage(message)
-                .setPositiveButton(getString(R.string.profile_delete_confirm)) { _, _ ->
+            DialogHelper.showMessageDialog(
+                context = this@ProfilesActivity,
+                title = getString(R.string.profile_delete_title),
+                message = message,
+                positiveButtonText = getString(R.string.profile_delete_confirm),
+                negativeButtonText = getString(R.string.dialog_cancel),
+                isDestructive = true,
+                onPositiveClick = {
                     lifecycleScope.launch {
                         viewModel.deleteUserProfile(profile.id)
                         showMessage(getString(R.string.profile_deleted_msg, profile.name))
                     }
                 }
-                .setNegativeButton(R.string.dialog_cancel, null)
-                .show()
+            )
         }
     }
 

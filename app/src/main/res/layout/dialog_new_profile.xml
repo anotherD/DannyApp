@@ -10,7 +10,7 @@
         android:id="@+id/tvDialogTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/profile_dialog_field_spacing"
+        android:layout_marginBottom="@dimen/dialog_field_spacing"
         android:text="@string/profiles_create_new"
         android:textSize="@dimen/dialog_title_size"
         android:textStyle="bold" />
@@ -18,11 +18,12 @@
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/profile_dialog_field_spacing">
+        android:layout_marginBottom="@dimen/dialog_field_spacing">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etProfileName"
             style="@style/Widget.DannyApp.TextInputEditText"
+            android:minHeight="@dimen/dialog_input_min_height"
             android:hint="@string/profiles_create_name_hint"
             android:inputType="textPersonName|textCapWords" />
 
@@ -31,11 +32,12 @@
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/profile_dialog_field_spacing">
+        android:layout_marginBottom="@dimen/dialog_field_spacing">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etPlayerName"
             style="@style/Widget.DannyApp.TextInputEditText"
+            android:minHeight="@dimen/dialog_input_min_height"
             android:hint="@string/profiles_create_player_name_hint"
             android:inputType="textPersonName|textCapWords" />
 
@@ -45,12 +47,13 @@
         style="@style/Widget.DannyApp.TextInputLayout.Dropdown"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/profile_dialog_field_spacing"
+        android:layout_marginBottom="@dimen/dialog_field_spacing"
         android:hint="@string/profiles_create_country_hint">
 
         <AutoCompleteTextView
             android:id="@+id/actvCountry"
             style="@style/Widget.DannyApp.AutoCompleteTextView.Dropdown"
+            android:minHeight="@dimen/dialog_input_min_height"
             android:hint="@string/profiles_create_country_hint" />
 
     </com.google.android.material.textfield.TextInputLayout>
@@ -62,6 +65,7 @@
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etProfileDescription"
             style="@style/Widget.DannyApp.TextInputEditText"
+            android:minHeight="@dimen/dialog_input_min_height"
             android:hint="@string/profiles_create_description_hint"
             android:inputType="textLongMessage|textCapSentences"
             android:maxLines="3" />

@@ -13,6 +13,7 @@ import com.danny.dannyapp.R
 import com.danny.dannyapp.data.db.UserProfile
 import com.danny.dannyapp.domain.model.Country
 import com.danny.dannyapp.ui.UIHelper
+import com.danny.dannyapp.util.DialogHelper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputEditText
@@ -77,6 +78,7 @@ object ProfileDialogs {
             .create()
 
         dialog.setOnShowListener {
+            DialogHelper.styleDialogButtons(dialog, isDestructive = false)
             val positiveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
             positiveButton?.setOnClickListener {
                 val profileName = etProfileName.text.toString().trim()
@@ -112,5 +114,6 @@ object ProfileDialogs {
         }
 
         dialog.show()
+        DialogHelper.configureDialogWindow(dialog)
     }
 }

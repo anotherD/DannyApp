@@ -24,6 +24,7 @@ import com.danny.dannyapp.ui.BaseActivity
 import com.danny.dannyapp.ui.navigation.AppScreen
 import com.danny.dannyapp.ui.profile.ProfileDialogs
 import com.danny.dannyapp.ui.profile.ProfilesViewModel
+import com.danny.dannyapp.util.DialogHelper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.launch
@@ -63,7 +64,7 @@ class CareersActivity : BaseActivity() {
                     getString(R.string.career_option_edit),
                     getString(R.string.career_option_delete)
                 )
-                MaterialAlertDialogBuilder(this)
+                val dialog = MaterialAlertDialogBuilder(this)
                     .setTitle(getString(R.string.career_options_title))
                     .setItems(options) { _, choiceIndex ->
                         when (choiceIndex) {
@@ -71,7 +72,12 @@ class CareersActivity : BaseActivity() {
                             1 -> showDeleteCareerDialog(careerWithProfile.career)
                         }
                     }
-                    .show()
+                    .create()
+                dialog.setOnShowListener {
+                    DialogHelper.styleDialogButtons(dialog)
+                }
+                dialog.show()
+                DialogHelper.configureDialogWindow(dialog)
             }
         )
         rvItems.adapter = careerAdapter
@@ -104,10 +110,13 @@ class CareersActivity : BaseActivity() {
         lifecycleScope.launch {
             val profiles = viewModel.getUserProfiles()
             if (profiles.isEmpty()) {
-                MaterialAlertDialogBuilder(this@CareersActivity)
-                    .setTitle(getString(R.string.career_create_no_profile_title))
-                    .setMessage(getString(R.string.career_create_no_profile_message))
-                    .setPositiveButton(getString(R.string.career_create_no_profile_button)) { _, _ ->
+                DialogHelper.showMessageDialog(
+                    context = this@CareersActivity,
+                    title = getString(R.string.career_create_no_profile_title),
+                    message = getString(R.string.career_create_no_profile_message),
+                    positiveButtonText = getString(R.string.career_create_no_profile_button),
+                    negativeButtonText = getString(R.string.dialog_cancel),
+                    onPositiveClick = {
                         ProfileDialogs.showProfileDialog(
                             context = this@CareersActivity,
                             anchorView = findViewById(android.R.id.content),
@@ -124,8 +133,7 @@ class CareersActivity : BaseActivity() {
                             }
                         )
                     }
-                    .setNegativeButton(R.string.dialog_cancel, null)
-                    .show()
+                )
             } else {
                 showNewCareerDialog(profiles)
             }
@@ -133,17 +141,20 @@ class CareersActivity : BaseActivity() {
     }
 
     private fun showDeleteCareerDialog(career: Career) {
-        MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_DannyApp_MaterialAlertDialog_Destructive)
-            .setTitle(getString(R.string.career_delete_title))
-            .setMessage(getString(R.string.career_delete_message, career.name))
-            .setPositiveButton(getString(R.string.career_delete_confirm)) { _, _ ->
+        DialogHelper.showMessageDialog(
+            context = this,
+            title = getString(R.string.career_delete_title),
+            message = getString(R.string.career_delete_message, career.name),
+            positiveButtonText = getString(R.string.career_delete_confirm),
+            negativeButtonText = getString(R.string.dialog_cancel),
+            isDestructive = true,
+            onPositiveClick = {
                 lifecycleScope.launch {
                     viewModel.deleteCareer(career.id)
                     showMessage(getString(R.string.career_deleted_msg, career.name))
                 }
             }
-            .setNegativeButton(R.string.dialog_cancel, null)
-            .show()
+        )
     }
 
     private fun showNewCareerDialog(profiles: List<UserProfile>) {
@@ -203,6 +214,7 @@ class CareersActivity : BaseActivity() {
             .create()
 
         dialog.setOnShowListener {
+            DialogHelper.styleDialogButtons(dialog, isDestructive = false)
             val positiveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
             positiveButton?.setOnClickListener {
                 val careerName = etCareerName.text.toString().trim()
@@ -253,6 +265,7 @@ class CareersActivity : BaseActivity() {
         }
 
         dialog.show()
+        DialogHelper.configureDialogWindow(dialog)
     }
 
     /**
@@ -272,6 +285,7 @@ class CareersActivity : BaseActivity() {
             .create()
 
         dialog.setOnShowListener {
+            DialogHelper.styleDialogButtons(dialog, isDestructive = false)
             val positiveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
             positiveButton?.setOnClickListener {
                 val newName = etEditCareerName.text.toString().trim()
@@ -296,5 +310,6 @@ class CareersActivity : BaseActivity() {
         }
 
         dialog.show()
+        DialogHelper.configureDialogWindow(dialog)
     }
 }

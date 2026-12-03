@@ -62,30 +62,12 @@
         android:gravity="center_vertical"
         android:layout_marginBottom="@dimen/dialog_field_spacing">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/careers_create_match_distance"
-            android:textSize="@dimen/dialog_label_size" />
-
-        <ImageView
-            android:id="@+id/btnMatchDistanceInfo"
-            android:layout_width="@dimen/dialog_info_icon_size"
-            android:layout_height="@dimen/dialog_info_icon_size"
-            android:layout_marginStart="@dimen/info_dialog_spacing_small"
-            android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
-            android:src="@drawable/ic_info"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true"
-            android:contentDescription="@string/match_distance_info_title"
-            app:tint="?attr/colorOnSurfaceVariant" />
-
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.DannyApp.TextInputLayout.Dropdown"
             android:layout_width="0dp"
             android:layout_weight="1"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:hint="@string/careers_create_match_distance" >
 
             <AutoCompleteTextView
                 android:id="@+id/autoCompleteMatchDistance"
@@ -93,13 +75,26 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
+        <ImageView
+            android:id="@+id/btnMatchDistanceInfo"
+            android:layout_width="@dimen/dialog_info_icon_size"
+            android:layout_height="@dimen/dialog_info_icon_size"
+            android:layout_marginStart="@dimen/info_dialog_spacing_medium"
+            android:layout_marginEnd="0dp"
+            android:src="@drawable/ic_info"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/match_distance_info_title"
+            app:tint="?attr/colorOnSurfaceVariant" />
+
     </LinearLayout>
 
     <com.google.android.material.checkbox.MaterialCheckBox
         android:id="@+id/cbPrefillOom"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="@dimen/dialog_dropdown_min_height"
+        android:minHeight="@dimen/dialog_input_min_height"
         android:paddingStart="@dimen/dialog_checkbox_text_padding"
         android:text="@string/careers_create_prefill_oom"
         android:textSize="@dimen/dialog_label_size"
@@ -110,7 +105,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/info_dialog_spacing_tiny"
-        android:minHeight="@dimen/dialog_dropdown_min_height"
+        android:minHeight="@dimen/dialog_input_min_height"
         android:paddingStart="@dimen/dialog_checkbox_text_padding"
         android:text="@string/careers_create_short_test_season"
         android:textSize="@dimen/dialog_label_size"

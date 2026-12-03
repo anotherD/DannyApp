@@ -288,6 +288,7 @@
     <!-- Nutzt außerdem: screen_margin_h, Sektion Filter- & Auswahl-Chips, card_stroke_thick -->
 
     <!-- ==================== Dialoge & Info-Popups [curve=medium] ==================== -->
+    <dimen name="dialog_max_width">935.67dp</dimen>
     <dimen name="dialog_padding">49.25dp</dimen>
     <dimen name="dialog_title_size">49.25dp</dimen>
     <dimen name="dialog_message_text_size">36.93dp</dimen>
@@ -301,10 +302,9 @@
     <dimen name="dialog_input_text_size">34.47dp</dimen>
     <dimen name="dialog_field_spacing">24.62dp</dimen>
     <dimen name="dialog_info_icon_size">54.17dp</dimen>
-    <dimen name="dialog_dropdown_min_height">108.34dp</dimen>
+    <dimen name="dialog_input_min_height">108.34dp</dimen>
     <dimen name="dialog_checkbox_text_padding">19.7dp</dimen>
     <dimen name="dialog_dropdown_item_padding_v">19.7dp</dimen>
-    <dimen name="profile_dialog_field_spacing">39.4dp</dimen>
 
     <dimen name="info_dialog_padding_h">44.32dp</dimen>
     <dimen name="info_dialog_padding_v">24.62dp</dimen>

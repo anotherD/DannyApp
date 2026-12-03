@@ -7,21 +7,19 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import com.danny.dannyapp.ui.UIHelper
-import com.google.android.material.snackbar.Snackbar
-import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.danny.dannyapp.R
 import com.danny.dannyapp.domain.enums.MatchDistancePreset
 import com.danny.dannyapp.domain.enums.TournamentEvent
 import com.danny.dannyapp.domain.usecase.ManualScoreResult
 import com.danny.dannyapp.domain.usecase.ScoreValidationError
+import com.danny.dannyapp.ui.UIHelper
 import com.danny.dannyapp.ui.model.EntrantGroupInfo
 import com.danny.dannyapp.ui.model.MatchUiModel
 import com.danny.dannyapp.ui.model.PrizeMoneyItem
+import com.danny.dannyapp.util.DialogHelper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.divider.MaterialDivider
+import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
@@ -78,12 +76,12 @@ object TournamentDialogs {
         tvHeader.text = totalPrize
         tvMatchDistance.text = context.getString(R.string.tournament_info_match_distance_format, context.getString(matchDistancePreset.labelResId))
 
-        when {
-            event == TournamentEvent.EUROPEAN_TOUR -> {
+        when (event) {
+            TournamentEvent.EUROPEAN_TOUR -> {
                 tvException.visibility = View.VISIBLE
                 tvException.text = context.getString(R.string.tournament_info_exception_et)
             }
-            event in listOf(TournamentEvent.PLAYERS_CHAMPIONSHIP, TournamentEvent.UK_OPEN, TournamentEvent.EUROPEAN_OPEN) -> {
+            in listOf(TournamentEvent.PLAYERS_CHAMPIONSHIP, TournamentEvent.UK_OPEN, TournamentEvent.EUROPEAN_OPEN) -> {
                 tvException.visibility = View.VISIBLE
                 tvException.text = context.getString(R.string.tournament_info_exception_pc_uk)
             }
@@ -136,11 +134,17 @@ object TournamentDialogs {
             override fun onTabReselected(tab: TabLayout.Tab?) {}
         })
 
-        MaterialAlertDialogBuilder(context)
+        val dialog = MaterialAlertDialogBuilder(context)
             .setTitle(context.getString(R.string.tournament_preview_prizes_title))
             .setView(dialogView)
             .setPositiveButton(context.getString(R.string.dialog_close), null)
-            .show()
+            .create()
+
+        dialog.setOnShowListener {
+            DialogHelper.styleDialogButtons(dialog)
+        }
+        dialog.show()
+        DialogHelper.configureDialogWindow(dialog)
     }
 
     private fun getQualificationRulesResId(event: TournamentEvent): Int {
@@ -191,7 +195,7 @@ object TournamentDialogs {
             arrayOf(manualScoreOption, liveGameOption)
         }
 
-        MaterialAlertDialogBuilder(context)
+        val dialog = MaterialAlertDialogBuilder(context)
             .setTitle(context.getString(R.string.user_match_control_title))
             .setItems(options) { _, which ->
                 val selectedOption = options[which]
@@ -202,7 +206,13 @@ object TournamentDialogs {
                 }
             }
             .setNegativeButton(context.getString(R.string.dialog_cancel), null)
-            .show()
+            .create()
+
+        dialog.setOnShowListener {
+            DialogHelper.styleDialogButtons(dialog)
+        }
+        dialog.show()
+        DialogHelper.configureDialogWindow(dialog)
     }
 
     /**
@@ -222,14 +232,20 @@ object TournamentDialogs {
             context.getString(R.string.user_match_choice_loss)
         )
 
-        MaterialAlertDialogBuilder(context)
+        val dialog = MaterialAlertDialogBuilder(context)
             .setTitle(context.getString(R.string.user_match_set_winner_title))
             .setItems(choices) { _, which ->
                 val userWins = (which == 0)
                 onSetWinner(matchModel.match.id, userWins)
             }
             .setNegativeButton(context.getString(R.string.dialog_cancel), null)
-            .show()
+            .create()
+
+        dialog.setOnShowListener {
+            DialogHelper.styleDialogButtons(dialog)
+        }
+        dialog.show()
+        DialogHelper.configureDialogWindow(dialog)
     }
 
     /**
@@ -270,6 +286,7 @@ object TournamentDialogs {
             .create()
 
         dialog.setOnShowListener {
+            DialogHelper.styleDialogButtons(dialog)
             dialog.getButton(DialogInterface.BUTTON_POSITIVE)?.setOnClickListener {
                 val p1 = etScoreP1.text.toString().toIntOrNull() ?: -1
                 val p2 = etScoreP2.text.toString().toIntOrNull() ?: -1
@@ -314,6 +331,7 @@ object TournamentDialogs {
             }
         }
         dialog.show()
+        DialogHelper.configureDialogWindow(dialog)
     }
 
     /**
@@ -322,10 +340,11 @@ object TournamentDialogs {
      * @param context Host context.
      */
     fun showLiveGameEnginePlaceholder(context: Context) {
-        MaterialAlertDialogBuilder(context)
-            .setTitle(context.getString(R.string.user_match_option_live_game))
-            .setMessage(context.getString(R.string.user_match_live_placeholder))
-            .setPositiveButton(context.getString(R.string.dialog_ok), null)
-            .show()
+        DialogHelper.showMessageDialog(
+            context = context,
+            title = context.getString(R.string.user_match_option_live_game),
+            message = context.getString(R.string.user_match_live_placeholder),
+            positiveButtonText = context.getString(R.string.dialog_ok)
+        )
     }
 }

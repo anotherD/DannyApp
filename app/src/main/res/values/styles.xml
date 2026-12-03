@@ -71,33 +71,37 @@
         <item name="windowSplashScreenAnimationDuration">11750</item>
         <item name="postSplashScreenTheme">@style/Theme.DannyApp</item>
     </style>
+
     <style name="Widget.DannyApp.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxStrokeWidth">@dimen/dialog_box_stroke_width</item>
         <item name="boxStrokeWidthFocused">@dimen/dialog_box_stroke_width_focused</item>
         <item name="hintTextAppearance">@style/TextAppearance.DannyApp.TextInputHint</item>
-        <item name="android:textColorHint">@color/eingabe_hint</item>
+        <item name="android:textColorHint">@color/grau_text_mittel</item>
+        <item name="hintTextColor">@color/grau_text_mittel</item>
+    </style>
+
+    <style name="Widget.DannyApp.TextInputEditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/dialog_input_min_height</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">@dimen/dialog_input_text_size</item>
     </style>
 
     <style name="Widget.DannyApp.TextInputLayout.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
         <item name="boxStrokeWidth">@dimen/dialog_box_stroke_width</item>
         <item name="boxStrokeWidthFocused">@dimen/dialog_box_stroke_width_focused</item>
         <item name="hintTextAppearance">@style/TextAppearance.DannyApp.TextInputHint</item>
-        <item name="android:textColorHint">@color/eingabe_hint</item>
+        <item name="android:textColorHint">@color/grau_text_mittel</item>
+        <item name="hintTextColor">@color/grau_text_mittel</item>
     </style>
 
     <style name="Widget.DannyApp.AutoCompleteTextView.Dropdown" parent="Widget.Material3.AutoCompleteTextView.OutlinedBox">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:inputType">none</item>
-        <item name="android:minHeight">@dimen/dialog_dropdown_min_height</item>
-        <item name="android:paddingVertical">@dimen/dialog_dropdown_item_padding_v</item>
-        <item name="android:textSize">@dimen/dialog_input_text_size</item>
-    </style>
-
-    <style name="Widget.DannyApp.TextInputEditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:maxLines">1</item>
+        <item name="android:minHeight">@dimen/dialog_input_min_height</item>
+<!--        <item name="android:paddingVertical">@dimen/dialog_dropdown_item_padding_v</item>-->
         <item name="android:textSize">@dimen/dialog_input_text_size</item>
     </style>
 

@@ -32,6 +32,7 @@
     <!-- Text- & Rahmen grau (reines Neutral-Grau) -->
     <color name="grau_rahmen_dunkel">#FF383838</color>
     <color name="grau_rahmen">#FF616161</color>
+    <color name="grau_text_mittel">#FF9E9E9E</color>
     <color name="grau_text_gedaempft">#FFBDBDBD</color>
     <color name="grau_sekundaer">#FFC4C4C4</color>
     <color name="grau_text_hell">#FFF5F5F5</color>

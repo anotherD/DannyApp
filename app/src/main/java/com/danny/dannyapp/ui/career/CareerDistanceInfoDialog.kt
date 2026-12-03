@@ -17,6 +17,7 @@ import com.danny.dannyapp.domain.enums.TournamentEvent
 import com.danny.dannyapp.ui.UIHelper
 import com.danny.dannyapp.ui.tournament.TournamentDetailMapper
 import com.danny.dannyapp.ui.tournament.TournamentUiHelper
+import com.danny.dannyapp.util.DialogHelper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
@@ -51,11 +52,17 @@ object CareerDistanceInfoDialog {
         val initialIndex = presets.indexOf(initialPreset).coerceAtLeast(0)
         viewPager.setCurrentItem(initialIndex, false)
 
-        MaterialAlertDialogBuilder(context)
+        val dialog = MaterialAlertDialogBuilder(context)
             .setTitle(context.getString(R.string.match_distance_info_title))
             .setView(dialogView)
             .setPositiveButton(context.getString(R.string.dialog_close), null)
-            .show()
+            .create()
+
+        dialog.setOnShowListener {
+            DialogHelper.styleDialogButtons(dialog)
+        }
+        dialog.show()
+        DialogHelper.configureDialogWindow(dialog)
     }
 
     private class CareerDistancePresetPagerAdapter(
