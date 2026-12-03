@@ -7,7 +7,8 @@
     android:layout_height="wrap_content"
     android:layout_marginTop="@dimen/player_item_margin_v"
     android:layout_marginBottom="@dimen/player_item_margin_v"
-    app:strokeWidth="@dimen/card_stroke_thick">
+    app:cardCornerRadius="@dimen/player_item_corner_radius"
+    app:strokeWidth="@dimen/player_item_stroke_width">
 
     <LinearLayout
         android:layout_width="match_parent"

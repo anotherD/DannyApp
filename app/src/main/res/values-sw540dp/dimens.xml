@@ -73,7 +73,9 @@
     <dimen name="manage_button_icon_size">24.49dp</dimen>
     <dimen name="manage_button_icon_padding">9.8dp</dimen>
     <dimen name="manage_button_elevation">4.9dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h, card_stroke_thin, primary_bottom_button_margin_bottom -->
+    <dimen name="career_card_corner_radius">14.7dp</dimen>
+    <dimen name="career_card_stroke_width">1.22dp</dimen>
+    <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom -->
 
     <!-- ==================== Karriere-Übersicht [curve=linear] ==================== -->
     <dimen name="overview_content_padding_v">14.7dp</dimen> <!-- [curve=sqrt] -->
@@ -151,6 +153,7 @@
 
     <!-- ==================== Turnieransicht -> Matches [curve=ultra_flat] ==================== -->
     <dimen name="tour_matches_max_width">515.41dp</dimen> <!-- [curve=medium] --> <!-- Hiermit den Rand der Match-Karten & Gruppentabelle skalieren -->
+    <dimen name="tour_round_index_elevation">4.37dp</dimen>
     <dimen name="tour_group_label_size">15.31dp</dimen>
 
     <dimen name="tour_open_draw_info_size">17.49dp</dimen>
@@ -285,7 +288,9 @@
     <dimen name="player_item_skill_height">29.39dp</dimen>
     <dimen name="player_item_skill_text_size">14.7dp</dimen>
     <dimen name="player_item_spacing">7.35dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h, Sektion Filter- & Auswahl-Chips, card_stroke_thick -->
+    <dimen name="player_item_corner_radius">9.8dp</dimen>
+    <dimen name="player_item_stroke_width">2.45dp</dimen>
+    <!-- Nutzt außerdem: screen_margin_h, Sektion Filter- & Auswahl-Chips -->
 
     <!-- ==================== Dialoge & Info-Popups [curve=medium] ==================== -->
     <dimen name="dialog_max_width">494.59dp</dimen>
