@@ -340,6 +340,7 @@
     <string name="live_match_average_label">Average</string>
     <string name="live_match_first9_label">First 9</string>
     <string name="live_match_checkout_label">Checkout</string>
+    <string name="live_match_checkout_percent_label">Checkout %</string>
     <string name="live_match_leg_start_format">Leg %d</string>
     <string name="live_match_dart_miss">MISS</string>
 </resources>

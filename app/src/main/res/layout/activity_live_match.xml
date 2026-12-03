@@ -27,7 +27,7 @@
             android:layout_weight="1"
             android:background="@color/anthrazit_container"
             android:orientation="vertical"
-            android:paddingBottom="@dimen/live_match_padding_v">
+            android:paddingBottom="@dimen/live_match_header_padding_v">
 
             <!-- Active red bar at top edge -->
             <View
@@ -40,9 +40,9 @@
                 android:id="@+id/tvPlayer1Name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/live_match_padding_v"
+                android:layout_marginTop="@dimen/live_match_header_padding_v"
                 android:gravity="center"
-                android:paddingHorizontal="@dimen/live_match_padding_h"
+                android:paddingHorizontal="@dimen/live_match_header_name_padding_h"
                 android:singleLine="true"
                 android:textColor="@color/grau_text_hell"
                 android:textSize="@dimen/live_match_header_name_size"
@@ -56,7 +56,7 @@
                 android:textColor="@color/grau_text_hell"
                 android:textSize="@dimen/live_match_header_score_size"
                 android:textStyle="bold"
-                tools:text="24" />
+                tools:text="359" />
         </LinearLayout>
 
         <!-- Player 2 Header Container (Inactive) -->
@@ -67,7 +67,7 @@
             android:layout_weight="1"
             android:background="@color/anthrazit_flaeche"
             android:orientation="vertical"
-            android:paddingBottom="@dimen/live_match_padding_v">
+            android:paddingBottom="@dimen/live_match_header_padding_v">
 
             <!-- Subtle gray top line -->
             <View
@@ -80,9 +80,9 @@
                 android:id="@+id/tvPlayer2Name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/live_match_padding_v"
+                android:layout_marginTop="@dimen/live_match_header_padding_v"
                 android:gravity="center"
-                android:paddingHorizontal="@dimen/live_match_padding_h"
+                android:paddingHorizontal="@dimen/live_match_header_name_padding_h"
                 android:singleLine="true"
                 android:textColor="@color/grau_text_gedaempft"
                 android:textSize="@dimen/live_match_header_name_size"
@@ -96,7 +96,7 @@
                 android:textColor="@color/grau_text_gedaempft"
                 android:textSize="@dimen/live_match_header_score_size"
                 android:textStyle="bold"
-                tools:text="66" />
+                tools:text="166" />
         </LinearLayout>
     </LinearLayout>
 
@@ -105,7 +105,7 @@
         android:id="@+id/layoutMiddleContent"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:paddingHorizontal="@dimen/live_match_padding_h"
+        android:paddingHorizontal="0dp"
         android:paddingVertical="@dimen/live_match_padding_v"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -148,6 +148,7 @@
                 android:id="@+id/layoutSetsLeft"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/live_match_history_item_padding_v"
                 android:orientation="vertical">
 
                 <TextView
@@ -194,7 +195,7 @@
                     android:gravity="center"
                     android:textColor="@color/grau_text_hell"
                     android:textSize="@dimen/live_match_stat_value_size"
-                    tools:text="51.70" />
+                    tools:text="123.40" />
 
                 <TextView
                     android:id="@+id/tvFirst9LabelLeft"
@@ -233,6 +234,25 @@
                     android:textColor="@color/grau_text_hell"
                     android:textSize="@dimen/live_match_stat_value_size"
                     tools:text="3/16" />
+
+                <TextView
+                    android:id="@+id/tvCheckoutPercentLabelLeft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/live_match_history_item_padding_v"
+                    android:gravity="center"
+                    android:text="@string/live_match_checkout_percent_label"
+                    android:textColor="@color/grau_text_gedaempft"
+                    android:textSize="@dimen/live_match_stat_label_size" />
+
+                <TextView
+                    android:id="@+id/tvCheckoutPecentLeft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/grau_text_hell"
+                    android:textSize="@dimen/live_match_stat_value_size"
+                    tools:text="19 %" />
             </LinearLayout>
 
             <!-- Leg Throw History RecyclerView -->
@@ -251,10 +271,10 @@
             android:id="@+id/containerCenter"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:paddingHorizontal="@dimen/live_match_padding_h"
+            android:paddingHorizontal="0dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/layoutStatsRight"
-            app:layout_constraintHorizontal_weight="2"
+            app:layout_constraintHorizontal_weight="5"
             app:layout_constraintStart_toEndOf="@id/layoutStatsLeft"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -408,13 +428,14 @@
                 android:textColor="@color/grau_text_hell"
                 android:textSize="@dimen/live_match_legs_sets_value_size"
                 android:textStyle="bold"
-                tools:text="2" />
+                tools:text="1" />
 
             <!-- Sets Group (hidden on pure leg matches) -->
             <LinearLayout
                 android:id="@+id/layoutSetsRight"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/live_match_history_item_padding_v"
                 android:orientation="vertical">
 
                 <TextView
@@ -434,7 +455,7 @@
                     android:textColor="@color/grau_text_hell"
                     android:textSize="@dimen/live_match_legs_sets_value_size"
                     android:textStyle="bold"
-                    tools:text="1" />
+                    tools:text="0" />
             </LinearLayout>
 
             <!-- Detailed Stats with top margin -->
@@ -499,7 +520,26 @@
                     android:gravity="center"
                     android:textColor="@color/grau_text_hell"
                     android:textSize="@dimen/live_match_stat_value_size"
-                    tools:text="19%" />
+                    tools:text="1/12" />
+
+                <TextView
+                    android:id="@+id/tvCheckoutPercentLabelRight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/live_match_history_item_padding_v"
+                    android:gravity="center"
+                    android:text="@string/live_match_checkout_percent_label"
+                    android:textColor="@color/grau_text_gedaempft"
+                    android:textSize="@dimen/live_match_stat_label_size" />
+
+                <TextView
+                    android:id="@+id/tvCheckoutPecentRight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/grau_text_hell"
+                    android:textSize="@dimen/live_match_stat_value_size"
+                    tools:text="8 %" />
             </LinearLayout>
 
             <!-- Leg Throw History RecyclerView -->
