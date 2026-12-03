@@ -8,14 +8,15 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical"
     android:paddingHorizontal="@dimen/screen_margin_h"
-    android:paddingVertical="@dimen/dialog_padding"
+    android:paddingTop="@dimen/crash_padding_v"
+    android:paddingBottom="@dimen/primary_bottom_button_margin_bottom"
     tools:context=".ui.CrashActivity">
 
     <TextView
         android:id="@+id/tvCrashTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/dialog_field_spacing"
+        android:layout_marginBottom="@dimen/crash_item_spacing"
         android:text="@string/crash_title"
         android:textColor="@color/rot_haupt"
         android:textSize="@dimen/crash_title_size"
@@ -92,7 +93,7 @@
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/dialog_field_spacing"
+            android:layout_marginBottom="@dimen/crash_item_spacing"
             android:text="@string/crash_copy_button"
             android:textColor="@color/grau_text_hell" />
 

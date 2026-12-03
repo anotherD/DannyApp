@@ -30,7 +30,7 @@
             android:id="@+id/tvOverlayMessage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dialog_padding"
+            android:layout_marginTop="@dimen/loading_overlay_spacing"
             android:gravity="center"
             android:textColor="@color/white"
             android:textSize="@dimen/loading_overlay_text_size"

@@ -305,7 +305,7 @@
     <style name="Widget.DannyApp.Button.Manage" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginBottom">@dimen/manage_button_margin_bottom</item>
+        <item name="android:layout_marginBottom">@dimen/primary_bottom_button_margin_bottom</item>
         <item name="android:minHeight">@dimen/manage_button_min_height</item>
         <item name="android:paddingHorizontal">@dimen/manage_button_pad_h</item>
         <item name="android:paddingVertical">0dp</item>

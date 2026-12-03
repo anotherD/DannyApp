@@ -24,6 +24,7 @@
     <dimen name="action_button_elevation">6.32dp</dimen>
 
     <dimen name="loading_overlay_text_size">25.3dp</dimen>
+    <dimen name="loading_overlay_spacing">31.62dp</dimen>
 
     <!-- ==================== Bottom FAB-Leiste [curve=sqrt] ==================== -->
     <dimen name="list_bottom_padding_fab">113.84dp</dimen>
@@ -58,7 +59,6 @@
     <dimen name="big_card_list_padding_v">25.3dp</dimen>
     <dimen name="big_card_list_empty_text_size">25.3dp</dimen>
     <dimen name="big_card_list_content_max_width">626.13dp</dimen>
-    <dimen name="manage_button_margin_bottom">37.95dp</dimen>
     <dimen name="manage_button_stroke_width">1.58dp</dimen>
     <dimen name="career_card_margin_bottom">18.97dp</dimen>
     <dimen name="career_card_padding">25.3dp</dimen>
@@ -73,7 +73,7 @@
     <dimen name="manage_button_icon_size">31.62dp</dimen>
     <dimen name="manage_button_icon_padding">12.65dp</dimen>
     <dimen name="manage_button_elevation">6.32dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h, card_stroke_thin -->
+    <!-- Nutzt außerdem: screen_margin_h, card_stroke_thin, primary_bottom_button_margin_bottom -->
 
     <!-- ==================== Karriere-Übersicht [curve=linear] ==================== -->
     <dimen name="overview_content_padding_v">18.97dp</dimen> <!-- [curve=sqrt] -->
@@ -240,6 +240,7 @@
          card_stroke_thin, card_stroke_thick, Sektion Filter- & Auswahl-Chips -->
 
     <!-- ==================== Saisonabschluss [curve=sqrt] ==================== -->
+    <dimen name="summary_content_max_width">718.38dp</dimen><!-- [curve=medium] -->
     <dimen name="summary_padding">25.3dp</dimen>
     <dimen name="summary_header_size">31.62dp</dimen>
     <dimen name="summary_section_header_size">25.3dp</dimen>
@@ -252,7 +253,6 @@
     <dimen name="summary_item_spacing_tiny">4.74dp</dimen>
     <dimen name="summary_item_spacing_small">9.49dp</dimen>
     <dimen name="summary_major_row_spacing">6.32dp</dimen>
-    <dimen name="summary_content_max_width">626.13dp</dimen>
     <dimen name="summary_card_corner_radius">18.97dp</dimen>
     <dimen name="summary_divider_thickness">1.58dp</dimen>
     <dimen name="summary_ranking_label_size">18.97dp</dimen>
@@ -287,35 +287,36 @@
     <dimen name="player_item_spacing">9.49dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, Sektion Filter- & Auswahl-Chips, card_stroke_thick -->
 
-    <!-- ==================== Dialoge & Info-Popups [curve=sqrt] ==================== -->
-    <dimen name="dialog_padding">31.62dp</dimen>
-    <dimen name="dialog_title_size">31.62dp</dimen>
-    <dimen name="dialog_message_text_size">23.72dp</dimen>
-    <dimen name="dialog_button_text_size">22.14dp</dimen>
-    <dimen name="dialog_button_pad_h">25.3dp</dimen>
-    <dimen name="dialog_button_pad_v">15.81dp</dimen>
-    <dimen name="dialog_input_hint_size">18.97dp</dimen>
-    <dimen name="dialog_box_stroke_width">1.58dp</dimen>
-    <dimen name="dialog_box_stroke_width_focused">3.16dp</dimen>
-    <dimen name="dialog_label_size">23.72dp</dimen>
-    <dimen name="dialog_input_text_size">22.14dp</dimen>
-    <dimen name="dialog_field_spacing">15.81dp</dimen>
-    <dimen name="dialog_info_icon_size">34.79dp</dimen>
-    <dimen name="dialog_dropdown_min_height">69.57dp</dimen>
-    <dimen name="dialog_checkbox_text_padding">12.65dp</dimen>
-    <dimen name="dialog_dropdown_item_padding_v">12.65dp</dimen>
-    <dimen name="profile_dialog_field_spacing">25.3dp</dimen>
+    <!-- ==================== Dialoge & Info-Popups [curve=medium] ==================== -->
+    <dimen name="dialog_padding">36.28dp</dimen>
+    <dimen name="dialog_title_size">36.28dp</dimen>
+    <dimen name="dialog_message_text_size">27.21dp</dimen>
+    <dimen name="dialog_button_text_size">25.4dp</dimen>
+    <dimen name="dialog_button_pad_h">29.03dp</dimen>
+    <dimen name="dialog_button_pad_v">18.14dp</dimen>
+    <dimen name="dialog_input_hint_size">21.77dp</dimen>
+    <dimen name="dialog_box_stroke_width">1.81dp</dimen>
+    <dimen name="dialog_box_stroke_width_focused">3.63dp</dimen>
+    <dimen name="dialog_label_size">27.21dp</dimen>
+    <dimen name="dialog_input_text_size">25.4dp</dimen>
+    <dimen name="dialog_field_spacing">18.14dp</dimen>
+    <dimen name="dialog_info_icon_size">39.91dp</dimen>
+    <dimen name="dialog_dropdown_min_height">79.82dp</dimen>
+    <dimen name="dialog_checkbox_text_padding">14.51dp</dimen>
+    <dimen name="dialog_dropdown_item_padding_v">14.51dp</dimen>
+    <dimen name="profile_dialog_field_spacing">29.03dp</dimen>
 
-    <dimen name="info_dialog_padding_h">28.46dp</dimen>
-    <dimen name="info_dialog_padding_v">15.81dp</dimen>
-    <dimen name="info_dialog_header_size">23.72dp</dimen>
-    <dimen name="info_dialog_body_size">22.14dp</dimen>
-    <dimen name="info_dialog_sub_size">20.55dp</dimen>
-    <dimen name="info_dialog_note_size">18.97dp</dimen>
-    <dimen name="info_dialog_pager_height">664.08dp</dimen>
-    <dimen name="info_dialog_spacing_tiny">4.74dp</dimen>
-    <dimen name="info_dialog_spacing_small">9.49dp</dimen>
-    <dimen name="info_dialog_spacing_medium">15.81dp</dimen>
+    <dimen name="info_dialog_padding_h">32.65dp</dimen>
+    <dimen name="info_dialog_padding_v">18.14dp</dimen>
+    <dimen name="info_dialog_header_size">27.21dp</dimen>
+    <dimen name="info_dialog_body_size">25.4dp</dimen>
+    <dimen name="info_dialog_sub_size">23.58dp</dimen>
+    <dimen name="info_dialog_note_size">21.77dp</dimen>
+    <dimen name="info_dialog_pager_height">761.92dp</dimen>
+    <dimen name="info_dialog_spacing_tiny">5.44dp</dimen>
+    <dimen name="info_dialog_spacing_small">10.88dp</dimen>
+    <dimen name="info_dialog_spacing_medium">18.14dp</dimen>
+    <dimen name="info_dialog_spacing_large">36.28dp</dimen>
     <!-- Nutzt außerdem: start_button_min_height -->
 
     <!-- ==================== Crash-Screen [curve=sqrt] ==================== -->
@@ -325,5 +326,7 @@
     <dimen name="crash_stacktrace_size">20.55dp</dimen>
     <dimen name="crash_box_padding">25.3dp</dimen>
     <dimen name="crash_section_spacing">25.3dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h, dialog_padding, dialog_field_spacing -->
+    <dimen name="crash_padding_v">31.62dp</dimen>
+    <dimen name="crash_item_spacing">15.81dp</dimen>
+    <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom -->
 </resources>
