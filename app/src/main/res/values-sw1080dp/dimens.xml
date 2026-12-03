@@ -335,4 +335,26 @@
     <dimen name="crash_padding_v">34.64dp</dimen>
     <dimen name="crash_item_spacing">17.32dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom -->
+
+    <!-- ==================== Live-Match [curve=linear] ==================== -->
+    <dimen name="live_match_header_name_size">60dp</dimen>
+    <dimen name="live_match_header_score_size">138dp</dimen>
+    <dimen name="live_match_active_bar_height">12dp</dimen>
+    <dimen name="live_match_legs_sets_label_size">33dp</dimen>
+    <dimen name="live_match_legs_sets_value_size">78dp</dimen>
+    <dimen name="live_match_stats_top_margin">42dp</dimen>
+    <dimen name="live_match_stat_label_size">33dp</dimen>
+    <dimen name="live_match_stat_value_size">45dp</dimen>
+    <dimen name="live_match_dart_card_corner_radius">24dp</dimen>
+    <dimen name="live_match_dart_score_size">78dp</dimen>
+    <dimen name="live_match_dart_sector_size">39dp</dimen>
+    <dimen name="live_match_dart_card_spacing">24dp</dimen>
+    <dimen name="live_match_history_score_size">54dp</dimen>
+    <dimen name="live_match_history_round_size">33dp</dimen>
+    <dimen name="live_match_history_circle_size">60dp</dimen>
+    <dimen name="live_match_history_leg_size">39dp</dimen>
+    <dimen name="live_match_padding_v">30dp</dimen>
+    <dimen name="live_match_padding_h">24dp</dimen>
+    <dimen name="live_match_card_padding_v">24dp</dimen>
+    <dimen name="live_match_history_item_padding_v">12dp</dimen>
 </resources>
