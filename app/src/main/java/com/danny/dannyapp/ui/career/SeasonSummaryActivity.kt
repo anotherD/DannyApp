@@ -84,32 +84,16 @@ class SeasonSummaryActivity : BaseActivity() {
         tvSeasonSummaryHeader = findViewById(R.id.tvSeasonSummaryHeader)
         tvSummaryUserPlayer = findViewById(R.id.tvSummaryUserPlayer)
         val viewSummaryOom = findViewById<View>(R.id.layoutSummaryOom)
-        viewSummaryOom.isClickable = false
-        viewSummaryOom.isFocusable = false
-        viewSummaryOom.background = null
-        viewSummaryOom.findViewById<TextView>(R.id.tvRankingLabel).text = getString(R.string.oom_tab_oom)
-        tvSummaryOom = viewSummaryOom.findViewById<TextView>(R.id.tvRankingValue)
+        tvSummaryOom = bindRankingCell(viewSummaryOom, getString(R.string.oom_tab_oom))
 
         val viewSummaryPtOom = findViewById<View>(R.id.layoutSummaryPtOom)
-        viewSummaryPtOom.isClickable = false
-        viewSummaryPtOom.isFocusable = false
-        viewSummaryPtOom.background = null
-        viewSummaryPtOom.findViewById<TextView>(R.id.tvRankingLabel).text = getString(R.string.oom_tab_pt)
-        tvSummaryPtOom = viewSummaryPtOom.findViewById<TextView>(R.id.tvRankingValue)
+        tvSummaryPtOom = bindRankingCell(viewSummaryPtOom, getString(R.string.oom_tab_pt))
 
         val viewSummaryPcOom = findViewById<View>(R.id.layoutSummaryPcOom)
-        viewSummaryPcOom.isClickable = false
-        viewSummaryPcOom.isFocusable = false
-        viewSummaryPcOom.background = null
-        viewSummaryPcOom.findViewById<TextView>(R.id.tvRankingLabel).text = getString(R.string.oom_tab_pc)
-        tvSummaryPcOom = viewSummaryPcOom.findViewById<TextView>(R.id.tvRankingValue)
+        tvSummaryPcOom = bindRankingCell(viewSummaryPcOom, getString(R.string.oom_tab_pc))
 
         val viewSummaryEtOom = findViewById<View>(R.id.layoutSummaryEtOom)
-        viewSummaryEtOom.isClickable = false
-        viewSummaryEtOom.isFocusable = false
-        viewSummaryEtOom.background = null
-        viewSummaryEtOom.findViewById<TextView>(R.id.tvRankingLabel).text = getString(R.string.oom_tab_et)
-        tvSummaryEtOom = viewSummaryEtOom.findViewById<TextView>(R.id.tvRankingValue)
+        tvSummaryEtOom = bindRankingCell(viewSummaryEtOom, getString(R.string.oom_tab_et))
 
         tvSummaryMatches = findViewById(R.id.tvSummaryMatches)
         tvSummaryBestResult = findViewById(R.id.tvSummaryBestResult)
@@ -324,6 +308,22 @@ class SeasonSummaryActivity : BaseActivity() {
                 }
             }
         }
+    }
+
+    private fun bindRankingCell(cellView: View, labelText: String): TextView {
+        cellView.isClickable = false
+        cellView.isFocusable = false
+        cellView.background = null
+        val padding = resources.getDimensionPixelSize(R.dimen.summary_ranking_cell_padding)
+        cellView.setPadding(padding, padding, padding, padding)
+
+        val tvLabel = cellView.findViewById<TextView>(R.id.tvRankingLabel)
+        tvLabel.text = labelText
+        tvLabel.setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.summary_ranking_label_size))
+
+        val tvValue = cellView.findViewById<TextView>(R.id.tvRankingValue)
+        tvValue.setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.summary_ranking_value_size))
+        return tvValue
     }
 
     companion object {

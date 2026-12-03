@@ -252,7 +252,13 @@
     <dimen name="summary_item_spacing_tiny">4.74dp</dimen>
     <dimen name="summary_item_spacing_small">9.49dp</dimen>
     <dimen name="summary_major_row_spacing">6.32dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom, overview_ranking_*, action_button_* -->
+    <dimen name="summary_content_max_width">626.13dp</dimen>
+    <dimen name="summary_card_corner_radius">18.97dp</dimen>
+    <dimen name="summary_divider_thickness">1.58dp</dimen>
+    <dimen name="summary_ranking_label_size">18.97dp</dimen>
+    <dimen name="summary_ranking_value_size">23.72dp</dimen>
+    <dimen name="summary_ranking_cell_padding">9.49dp</dimen>
+    <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom, action_button_* -->
 
     <!-- ==================== Einstellungen & Spielerliste [curve=sqrt] ==================== -->
     <dimen name="settings_content_max_width">626.13dp</dimen>
