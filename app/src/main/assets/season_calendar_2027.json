@@ -8,7 +8,7 @@
       "hostCity": "Milton Keynes"
     },
     {
-      "date": "28.\u201331.01.2027",
+      "date": "28.–31.01.2027",
       "name": "World Masters",
       "hostCountry": "ENG",
       "type": "WORLD_MASTERS",
@@ -55,7 +55,7 @@
       "date_source": "https://de.wikipedia.org/wiki/Qualifikationsturniere_f%C3%BCr_die_European_Darts_Tour_2027"
     },
     {
-      "date": "12.\u201314.02.2027",
+      "date": "12.–14.02.2027",
       "name": "Baltic Sea Darts Open",
       "hostCountry": "DEU",
       "type": "EUROPEAN_TOUR",
@@ -79,7 +79,7 @@
       "date_source": "https://de.wikipedia.org/wiki/PDC_Pro_Tour_2027"
     },
     {
-      "date": "19.\u201321.02.2027",
+      "date": "19.–21.02.2027",
       "name": "Poland Darts Open",
       "hostCountry": "POL",
       "type": "EUROPEAN_TOUR",
@@ -103,7 +103,7 @@
       "date_source": "https://de.wikipedia.org/wiki/PDC_Pro_Tour_2027"
     },
     {
-      "date": "26.\u201328.02.2027",
+      "date": "26.–28.02.2027",
       "name": "International Darts Open",
       "hostCountry": "DEU",
       "type": "EUROPEAN_TOUR",
@@ -111,7 +111,7 @@
       "date_source": "https://de.wikipedia.org/wiki/European_Darts_Tour_2027"
     },
     {
-      "date": "05.\u201307.03.2027",
+      "date": "05.–07.03.2027",
       "name": "UK Open",
       "hostCountry": "ENG",
       "type": "UK_OPEN",
@@ -167,7 +167,7 @@
       "date_source": "https://de.wikipedia.org/wiki/Qualifikationsturniere_f%C3%BCr_die_European_Darts_Tour_2027"
     },
     {
-      "date": "19.\u201321.03.2027",
+      "date": "19.–21.03.2027",
       "name": "Darts Grand Prix de France",
       "hostCountry": "FRA",
       "type": "EUROPEAN_TOUR",
@@ -175,7 +175,7 @@
       "date_source": "https://de.wikipedia.org/wiki/European_Darts_Tour_2027"
     },
     {
-      "date": "27.\u201329.03.2027",
+      "date": "27.–29.03.2027",
       "name": "German Darts Grand Prix",
       "hostCountry": "DEU",
       "type": "EUROPEAN_TOUR",
@@ -183,7 +183,7 @@
       "date_source": "https://de.wikipedia.org/wiki/European_Darts_Tour_2027"
     },
     {
-      "date": "02.\u201304.04.2027",
+      "date": "02.–04.04.2027",
       "name": "European Darts Grand Prix",
       "hostCountry": "DEU",
       "type": "EUROPEAN_TOUR",
@@ -223,7 +223,7 @@
       "date_source": "https://de.wikipedia.org/wiki/Qualifikationsturniere_f%C3%BCr_die_European_Darts_Tour_2027"
     },
     {
-      "date": "16.\u201318.04.2027",
+      "date": "16.–18.04.2027",
       "name": "European Darts Trophy",
       "hostCountry": "DEU",
       "type": "EUROPEAN_TOUR",
@@ -247,7 +247,7 @@
       "date_source": "https://de.wikipedia.org/wiki/PDC_Pro_Tour_2027"
     },
     {
-      "date": "07.\u201309.05.2027",
+      "date": "07.–09.05.2027",
       "name": "Austrian Darts Open",
       "hostCountry": "AUT",
       "type": "EUROPEAN_TOUR",
@@ -287,7 +287,7 @@
       "date_source": "https://de.wikipedia.org/wiki/PDC_Pro_Tour_2027"
     },
     {
-      "date": "21.\u201323.05.2027",
+      "date": "21.–23.05.2027",
       "name": "Czech Darts Open",
       "hostCountry": "CZE",
       "type": "EUROPEAN_TOUR",
@@ -343,7 +343,7 @@
       "date_source": "https://de.wikipedia.org/wiki/PDC_Pro_Tour_2027"
     },
     {
-      "date": "18.\u201320.06.2027",
+      "date": "18.–20.06.2027",
       "name": "European Open",
       "hostCountry": "AUT",
       "type": "EUROPEAN_OPEN",
@@ -383,7 +383,7 @@
       "date_source": "https://de.wikipedia.org/wiki/Qualifikationsturniere_f%C3%BCr_die_European_Darts_Tour_2027"
     },
     {
-      "date": "09.\u201311.07.2027",
+      "date": "09.–11.07.2027",
       "name": "German Darts Open",
       "hostCountry": "DEU",
       "type": "EUROPEAN_TOUR",
@@ -391,7 +391,7 @@
       "date_source": "https://de.wikipedia.org/wiki/European_Darts_Tour_2027"
     },
     {
-      "date": "17.\u201325.07.2027",
+      "date": "17.–25.07.2027",
       "name": "World Matchplay",
       "hostCountry": "ENG",
       "type": "WORLD_MATCHPLAY",
@@ -431,7 +431,7 @@
       "date_source": "https://de.wikipedia.org/wiki/PDC_Pro_Tour_2027"
     },
     {
-      "date": "27.\u201329.08.2027",
+      "date": "27.–29.08.2027",
       "name": "Slovak Darts Open",
       "hostCountry": "SVK",
       "type": "EUROPEAN_TOUR",
@@ -439,7 +439,7 @@
       "date_source": "https://de.wikipedia.org/wiki/European_Darts_Tour_2027"
     },
     {
-      "date": "03.\u201305.09.2027",
+      "date": "03.–05.09.2027",
       "name": "Belgian Darts Open",
       "hostCountry": "BEL",
       "type": "EUROPEAN_TOUR",
@@ -463,7 +463,7 @@
       "date_source": "https://de.wikipedia.org/wiki/PDC_Pro_Tour_2027"
     },
     {
-      "date": "10.\u201312.09.2027",
+      "date": "10.–12.09.2027",
       "name": "Swiss Darts Trophy",
       "hostCountry": "CHE",
       "type": "EUROPEAN_TOUR",
@@ -503,7 +503,7 @@
       "date_source": "https://de.wikipedia.org/wiki/Qualifikationsturniere_f%C3%BCr_die_European_Darts_Tour_2027"
     },
     {
-      "date": "27.09.\u201303.10.2027",
+      "date": "27.09.–03.10.2027",
       "name": "World Grand Prix",
       "hostCountry": "ENG",
       "type": "WORLD_GRAND_PRIX",
@@ -527,7 +527,7 @@
       "date_source": "https://de.wikipedia.org/wiki/PDC_Pro_Tour_2027"
     },
     {
-      "date": "08.\u201310.10.2027",
+      "date": "08.–10.10.2027",
       "name": "Hungarian Darts Trophy",
       "hostCountry": "HUN",
       "type": "EUROPEAN_TOUR",
@@ -535,7 +535,7 @@
       "date_source": "https://de.wikipedia.org/wiki/European_Darts_Tour_2027"
     },
     {
-      "date": "15.\u201317.10.2027",
+      "date": "15.–17.10.2027",
       "name": "Dutch Darts Championship",
       "hostCountry": "NLD",
       "type": "EUROPEAN_TOUR",
@@ -567,7 +567,7 @@
       "date_source": "https://darts-oche.com/pdc-calendar.html"
     },
     {
-      "date": "26.\u201331.10.2027",
+      "date": "26.–31.10.2027",
       "name": "European Championship",
       "hostCountry": "DEU",
       "type": "EUROPEAN_CHAMPIONSHIP",
@@ -575,7 +575,7 @@
       "date_source": "https://www.pdc.tv/news/2026/september/25/european-open-historic-french-event-headline-2027-pdc-calendar/"
     },
     {
-      "date": "06.\u201314.11.2027",
+      "date": "06.–14.11.2027",
       "name": "Grand Slam of Darts",
       "hostCountry": "ENG",
       "type": "GRAND_SLAM_OF_DARTS",
@@ -583,7 +583,7 @@
       "date_source": "https://www.pdc.tv/news/2026/september/25/european-open-historic-french-event-headline-2027-pdc-calendar/"
     },
     {
-      "date": "26.\u201328.11.2027",
+      "date": "26.–28.11.2027",
       "name": "Players Championship Finals",
       "hostCountry": "ENG",
       "type": "PLAYERS_CHAMPIONSHIP_FINALS",
@@ -599,7 +599,7 @@
       "date_source": "https://darts-oche.com/pdc-calendar.html"
     },
     {
-      "date": "10.\u201330.12.2027",
+      "date": "10.–30.12.2027",
       "name": "World Championship",
       "hostCountry": "ENG",
       "type": "WORLD_CHAMPIONSHIP",
@@ -758,12 +758,6 @@
           "RAPID": 3
         },
         "QUAL_R2": {
-          "COMPACT": 5,
-          "ORIGINAL": 11,
-          "SHORTENED": 9,
-          "RAPID": 3
-        },
-        "QUAL_PRELIM": {
           "COMPACT": 5,
           "ORIGINAL": 11,
           "SHORTENED": 9,
@@ -1090,12 +1084,6 @@
           "RAPID": 3
         },
         "QUAL_R2": {
-          "COMPACT": 5,
-          "ORIGINAL": 11,
-          "SHORTENED": 9,
-          "RAPID": 3
-        },
-        "QUAL_PRELIM": {
           "COMPACT": 5,
           "ORIGINAL": 11,
           "SHORTENED": 9,
@@ -1468,24 +1456,6 @@
             3
           ]
         },
-        "QUAL_PRELIM": {
-          "COMPACT": [
-            3,
-            3
-          ],
-          "ORIGINAL": [
-            5,
-            3
-          ],
-          "SHORTENED": [
-            3,
-            3
-          ],
-          "RAPID": [
-            3,
-            3
-          ]
-        },
         "QUAL_R3": {
           "COMPACT": [
             3,
@@ -1598,12 +1568,6 @@
           "RAPID": 3
         },
         "QUAL_R2": {
-          "COMPACT": 5,
-          "ORIGINAL": 11,
-          "SHORTENED": 9,
-          "RAPID": 3
-        },
-        "QUAL_PRELIM": {
           "COMPACT": 5,
           "ORIGINAL": 11,
           "SHORTENED": 9,

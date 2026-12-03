@@ -41,8 +41,11 @@ class DannyApp : Application() {
     override fun onCreate() {
         super.onCreate()
         setupUncaughtExceptionHandler()
-        TournamentConfigLoader.loadFromAssets(this)
-        setupGlobalDisplayWatcher()
+        val isCrashProcess = Application.getProcessName().endsWith(":crash")
+        if (!isCrashProcess) {
+            TournamentConfigLoader.loadFromAssets(this)
+            setupGlobalDisplayWatcher()
+        }
     }
 
     private fun setupGlobalDisplayWatcher() {
