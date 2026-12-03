@@ -150,7 +150,6 @@
     <dimen name="tour_matches_max_width">621.39dp</dimen> <!-- [curve=medium] --> <!-- Hiermit den Rand der Match-Karten & Gruppentabelle skalieren -->
     <dimen name="tour_round_index_elevation">4.66dp</dimen>
     <dimen name="tour_group_label_size">16.31dp</dimen>
-
     <dimen name="tour_open_draw_info_size">18.64dp</dimen>
     <dimen name="tour_content_spacing_tiny">3.49dp</dimen>
     <dimen name="tour_content_spacing_small">6.99dp</dimen>
@@ -163,6 +162,7 @@
     <dimen name="match_card_score_width">32.61dp</dimen>
     <dimen name="match_card_divider_size">18.64dp</dimen>
     <dimen name="match_card_badge_size">12.81dp</dimen>
+    <dimen name="match_card_corner_radius">13.98dp</dimen>
     <dimen name="match_badge_padding_v">1.16dp</dimen>
     <dimen name="match_card_badge_pad_h">9.32dp</dimen>
     <dimen name="match_card_stroke_width">1.16dp</dimen>
