@@ -66,7 +66,12 @@ class TournamentBracketView @JvmOverloads constructor(
         return grandSlamGroupStandings.isNotEmpty() && (firstMatchRoundKey == TournamentRound.GROUP.name)
     }
 
-    private val baseHeaderHeightPx: Float get() = resources.getDimension(R.dimen.bracket_header_area_height)
+    private val baseHeaderHeightPx: Float
+        get() {
+            val maxMeasuredChipHeight = headerViews.maxOfOrNull { it.measuredHeight.toFloat() }?.takeIf { it > 0f }
+                ?: resources.getDimension(R.dimen.chip_min_height)
+            return maxMeasuredChipHeight + 2f * resources.getDimension(R.dimen.chip_group_pad_v)
+        }
     private val gsGroupHeaderHeightPx: Float get() = resources.getDimension(R.dimen.bracket_gs_group_header_height)
     private fun getTotalHeaderHeightPx(): Float = if (isGrandSlamGroupStage()) baseHeaderHeightPx + gsGroupHeaderHeightPx else baseHeaderHeightPx
 
@@ -557,14 +562,19 @@ class TournamentBracketView @JvmOverloads constructor(
         val viewHeight = MeasureSpec.getSize(heightMeasureSpec)
 
         val columnWidth = (viewWidth * 0.56f).toInt()
+
+        val headerChildWidthSpec = MeasureSpec.makeMeasureSpec(columnWidth, MeasureSpec.AT_MOST)
+        val headerChildHeightSpec = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+
+        for (headerChild in headerViews) {
+            headerChild.measure(headerChildWidthSpec, headerChildHeightSpec)
+        }
+
         val headerAreaHeight = getTotalHeaderHeightPx()
         val infoCardHeightPx = if (viewHeight > 0) viewHeight - headerAreaHeight.toInt() - contentBottomPaddingPx.toInt() else (500 * density).toInt()
 
         val childWidthSpec = MeasureSpec.makeMeasureSpec(columnWidth, MeasureSpec.EXACTLY)
         val infoCardHeightSpec = MeasureSpec.makeMeasureSpec(infoCardHeightPx.coerceAtLeast((200 * density).toInt()), MeasureSpec.EXACTLY)
-
-        val headerChildWidthSpec = MeasureSpec.makeMeasureSpec(columnWidth, MeasureSpec.AT_MOST)
-        val headerChildHeightSpec = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
 
         for ((roundIndex, list) in matchViews.withIndex()) {
             val roundMatches = roundsMatches.getOrNull(roundIndex)
@@ -578,9 +588,6 @@ class TournamentBracketView @JvmOverloads constructor(
                     child.measure(childWidthSpec, childHeightSpec)
                 }
             }
-        }
-        for (headerChild in headerViews) {
-            headerChild.measure(headerChildWidthSpec, headerChildHeightSpec)
         }
         groupTableHeaderView?.let {
             val groupHeaderHeightSpec = MeasureSpec.makeMeasureSpec(gsGroupHeaderHeightPx.toInt(), MeasureSpec.EXACTLY)

@@ -37,7 +37,6 @@
     <dimen name="chip_spacing">9.57dp</dimen>
     <dimen name="chip_text_size">16.74dp</dimen>
     <dimen name="chip_min_height">43.05dp</dimen>
-    <dimen name="bracket_header_area_height">55.01dp</dimen><!-- Teil der Turnierbaumansicht -->
 
     <!-- ==================== Toolbar & Breadcrumbs [curve=sqrt] ==================== -->
     <dimen name="toolbar_title_size">25.82dp</dimen>
