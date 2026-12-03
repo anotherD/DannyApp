@@ -9,7 +9,8 @@ import com.danny.dannyapp.R
 
 data class LegHistoryItem(
     val roundNumber: Int,
-    val scoreText: String
+    val scoreText: String,
+    val isLegStart: Boolean = false
 )
 
 class LegHistoryAdapter(
@@ -17,6 +18,7 @@ class LegHistoryAdapter(
 ) : RecyclerView.Adapter<LegHistoryAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val tvLegStart: TextView = view.findViewById(R.id.tvHistoryLegStart)
         val tvRound: TextView = view.findViewById(R.id.tvHistoryRound)
         val tvScore: TextView = view.findViewById(R.id.tvHistoryScore)
     }
@@ -29,8 +31,18 @@ class LegHistoryAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
-        holder.tvRound.text = item.roundNumber.toString()
-        holder.tvScore.text = item.scoreText
+        if (item.isLegStart) {
+            holder.tvLegStart.visibility = View.VISIBLE
+            holder.tvLegStart.text = item.scoreText
+            holder.tvRound.visibility = View.GONE
+            holder.tvScore.visibility = View.GONE
+        } else {
+            holder.tvLegStart.visibility = View.GONE
+            holder.tvRound.visibility = View.VISIBLE
+            holder.tvRound.text = item.roundNumber.toString()
+            holder.tvScore.visibility = View.VISIBLE
+            holder.tvScore.text = item.scoreText
+        }
     }
 
     override fun getItemCount(): Int = items.size

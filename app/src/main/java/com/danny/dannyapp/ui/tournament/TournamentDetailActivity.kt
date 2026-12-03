@@ -622,6 +622,8 @@ class TournamentDetailActivity : BaseActivity() {
                 val intent = Intent(this, LiveMatchActivity::class.java).apply {
                     putExtra(LiveMatchActivity.EXTRA_MATCH_ID, match.match.id)
                     putExtra(LiveMatchActivity.EXTRA_CAREER_ID, careerId)
+                    putExtra(LiveMatchActivity.EXTRA_TOURNAMENT_ID, tournamentId)
+                    putExtra(LiveMatchActivity.EXTRA_CAREER_NAME, careerName)
                 }
                 startActivity(intent)
             }

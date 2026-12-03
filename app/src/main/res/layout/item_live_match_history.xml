@@ -7,9 +7,19 @@
     android:paddingVertical="@dimen/live_match_history_item_padding_v">
 
     <TextView
+        android:id="@+id/tvHistoryLegStart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/grau_text_gedaempft"
+        android:textSize="@dimen/live_match_history_leg_size"
+        android:visibility="gone" />
+
+    <TextView
         android:id="@+id/tvHistoryRound"
         android:layout_width="@dimen/live_match_history_circle_size"
         android:layout_height="@dimen/live_match_history_circle_size"
+        android:background="@drawable/bg_history_round_circle"
         android:gravity="center"
         android:textColor="@color/grau_text_gedaempft"
         android:textSize="@dimen/live_match_history_round_size" />
