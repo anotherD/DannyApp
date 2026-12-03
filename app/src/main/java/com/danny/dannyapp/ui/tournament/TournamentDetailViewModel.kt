@@ -130,7 +130,6 @@ class TournamentDetailViewModel(
     private val tournamentRepository = application.appContainer.tournamentRepository
     private val seasonRepository = application.appContainer.seasonRepository
     private val playerRepository = application.appContainer.playerRepository
-    private val getOrderOfMeritUseCase = application.appContainer.getOrderOfMeritUseCase
     private val careerRepository = application.appContainer.careerRepository
 
     private val completeMatchUseCase = application.appContainer.completeMatchUseCase
@@ -333,11 +332,7 @@ class TournamentDetailViewModel(
             }
         }
 
-
-
         val isUkOpenUngenerated = isOpenDrawRoundPending(event, currentRoundKey, dbMatchesForRound)
-        val season = seasonRepository.getSeasonById(tournament.seasonId)
-        val careerId = season.careerId
 
         val isOpenDrawEvent = (event == TournamentEvent.UK_OPEN || event == TournamentEvent.EUROPEAN_OPEN)
         val preloadedParticipants = if (isOpenDrawEvent) tournamentRepository.getParticipantsForTournament(currentTournamentId) else null
@@ -878,13 +873,6 @@ class TournamentDetailViewModel(
         if (matchesForRound.isNotEmpty()) return false
         val round = TournamentRound.fromKey(roundKey) ?: return false
         return event.isOpenDrawRound(round)
-    }
-
-    /**
-     * Ermittelt die Rundenabfolge für das angemeldete Event.
-     */
-    private fun getRoundSequence(event: TournamentEvent, allMatches: List<TournamentMatch> = emptyList()): List<TournamentRound> {
-        return QualificationHelper.getRoundSequence(event, allMatches)
     }
 
     /**
