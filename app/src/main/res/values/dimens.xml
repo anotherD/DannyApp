@@ -83,13 +83,15 @@
     <dimen name="overview_hero_meta_size">13dp</dimen>
     <dimen name="overview_hero_meta_spacing">4dp</dimen>
 
-    <!-- Grid mit OOM-, Kalendar-, Statistik-Links [curve=sqrt] -->
+    <!-- Grid mit OOM-, Kalendar-, Statistik-Links [curve=linear] -->
     <dimen name="overview_grid_max_width">396dp</dimen> <!-- [curve=linear] -->
+    <dimen name="overview_grid_shortcut_size">68dp</dimen>
+    <dimen name="overview_grid_spacing">8dp</dimen>
     <dimen name="overview_grid_card_stroke_width">1dp</dimen>
     <dimen name="overview_grid_card_corner_radius">12dp</dimen>
     <dimen name="overview_grid_divider_thickness">1dp</dimen>
-    <dimen name="overview_grid_ranking_label_size">12dp</dimen>
-    <dimen name="overview_grid_ranking_value_size">15dp</dimen>
+    <dimen name="overview_grid_ranking_label_size">11dp</dimen>
+    <dimen name="overview_grid_ranking_value_size">13dp</dimen>
     <dimen name="overview_grid_ranking_cell_padding">6dp</dimen>
 
     <!-- Nächstes/akuelles Turnier-Kachel [curve=sqrt] -->

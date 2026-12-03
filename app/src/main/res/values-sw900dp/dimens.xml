@@ -84,14 +84,16 @@
     <dimen name="overview_hero_meta_size">32.5dp</dimen>
     <dimen name="overview_hero_meta_spacing">10dp</dimen>
 
-    <!-- Grid mit OOM-, Kalendar-, Statistik-Links [curve=sqrt] -->
+    <!-- Grid mit OOM-, Kalendar-, Statistik-Links [curve=linear] -->
     <dimen name="overview_grid_max_width">990dp</dimen> <!-- [curve=linear] -->
-    <dimen name="overview_grid_card_stroke_width">1.58dp</dimen>
-    <dimen name="overview_grid_card_corner_radius">18.97dp</dimen>
-    <dimen name="overview_grid_divider_thickness">1.58dp</dimen>
-    <dimen name="overview_grid_ranking_label_size">18.97dp</dimen>
-    <dimen name="overview_grid_ranking_value_size">23.72dp</dimen>
-    <dimen name="overview_grid_ranking_cell_padding">9.49dp</dimen>
+    <dimen name="overview_grid_shortcut_size">170dp</dimen>
+    <dimen name="overview_grid_spacing">20dp</dimen>
+    <dimen name="overview_grid_card_stroke_width">2.5dp</dimen>
+    <dimen name="overview_grid_card_corner_radius">30dp</dimen>
+    <dimen name="overview_grid_divider_thickness">2.5dp</dimen>
+    <dimen name="overview_grid_ranking_label_size">27.5dp</dimen>
+    <dimen name="overview_grid_ranking_value_size">32.5dp</dimen>
+    <dimen name="overview_grid_ranking_cell_padding">15dp</dimen>
 
     <!-- Nächstes/akuelles Turnier-Kachel [curve=sqrt] -->
     <dimen name="overview_tournament_max_width">626.13dp</dimen>

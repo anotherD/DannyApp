@@ -89,14 +89,12 @@
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardShortcutCalendar"
                     style="@style/Widget.DannyApp.Card.OverviewGrid"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
+                    android:layout_width="@dimen/overview_grid_shortcut_size"
+                    android:layout_height="@dimen/overview_grid_shortcut_size"
                     android:clickable="true"
                     android:focusable="true"
-                    app:layout_constraintDimensionRatio="1:1"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintWidth_percent="0.21">
+                    app:layout_constraintTop_toTopOf="parent">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
@@ -121,15 +119,13 @@
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardShortcutStats"
                     style="@style/Widget.DannyApp.Card.OverviewGrid"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_marginTop="@dimen/overview_section_spacing"
+                    android:layout_width="@dimen/overview_grid_shortcut_size"
+                    android:layout_height="@dimen/overview_grid_shortcut_size"
+                    android:layout_marginTop="@dimen/overview_grid_spacing"
                     android:clickable="true"
                     android:focusable="true"
-                    app:layout_constraintDimensionRatio="1:1"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/cardShortcutCalendar"
-                    app:layout_constraintWidth_percent="0.21">
+                    app:layout_constraintTop_toBottomOf="@id/cardShortcutCalendar">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
@@ -156,7 +152,7 @@
                     style="@style/Widget.DannyApp.Card.OverviewGrid"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    android:layout_marginEnd="@dimen/overview_section_spacing"
+                    android:layout_marginEnd="@dimen/overview_grid_spacing"
                     app:layout_constraintBottom_toBottomOf="@id/cardShortcutStats"
                     app:layout_constraintEnd_toStartOf="@id/cardShortcutCalendar"
                     app:layout_constraintStart_toStartOf="parent"

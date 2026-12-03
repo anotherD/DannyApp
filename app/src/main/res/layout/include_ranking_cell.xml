@@ -18,7 +18,7 @@
         android:layout_height="wrap_content"
         android:textColor="?attr/colorOnSurfaceVariant"
         android:textSize="@dimen/overview_grid_ranking_label_size"
-        tools:text="#Order of Merit"/>
+        tools:text="Order of Merit"/>
 
     <TextView
         android:id="@+id/tvRankingValue"
@@ -27,5 +27,5 @@
         android:textColor="?attr/colorOnSurface"
         android:textSize="@dimen/overview_grid_ranking_value_size"
         android:textStyle="bold"
-        tools:text="#130 (€132.456)"/>
+        tools:text="#130 (€3.132.456)"/>
 </LinearLayout>
