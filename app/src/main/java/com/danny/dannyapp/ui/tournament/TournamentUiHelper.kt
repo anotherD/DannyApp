@@ -225,7 +225,7 @@ object TournamentUiHelper {
                 if (cardView != null) {
                     cardView.setCardBackgroundColor(ContextCompat.getColor(context, R.color.anthrazit_container_niedrig))
                     cardView.strokeColor = ContextCompat.getColor(context, R.color.grau_rahmen_dunkel)
-                    cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thin)
+                    cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_card_stroke_thin)
                 }
             }
             model.status == TournamentStatus.ACTIVE || model.isNextPlanned -> {
@@ -239,14 +239,14 @@ object TournamentUiHelper {
                 if (cardView != null) {
                     cardView.setCardBackgroundColor(ContextCompat.getColor(context, R.color.anthrazit_flaeche))
                     cardView.strokeColor = ContextCompat.getColor(context, R.color.grau_rahmen_dunkel)
-                    cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.card_stroke_thin)
+                    cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_card_stroke_thin)
                 }
             }
         }
 
         if (cardView != null) {
             if (model.status == TournamentStatus.ACTIVE) {
-                val elevationPx = context.resources.getDimension(R.dimen.sticky_card_elevation)
+                val elevationPx = context.resources.getDimension(R.dimen.tournament_card_elevation_active)
                 cardView.cardElevation = elevationPx
                 cardView.translationZ = elevationPx
             } else {
@@ -282,7 +282,7 @@ object TournamentUiHelper {
         context: Context,
         card: MaterialCardView,
         event: TournamentEvent,
-        @DimenRes strokeWidthResId: Int = R.dimen.card_stroke_thick
+        @DimenRes strokeWidthResId: Int = R.dimen.tournament_card_stroke_thick
     ) {
         val isMajor = event.isMajor
         val isQualifier = event.isQualifier

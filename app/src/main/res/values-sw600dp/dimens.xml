@@ -111,6 +111,11 @@
     <dimen name="badge_padding_h">10.33dp</dimen>
     <dimen name="badge_padding_v">5.16dp</dimen>
     <dimen name="badge_text_size">14.2dp</dimen>
+    <dimen name="tournament_list_max_width">551.95dp</dimen><!-- [curve=medium] -->
+    <dimen name="tournament_card_corner_radius">15.49dp</dimen>
+    <dimen name="tournament_card_stroke_thin">1.29dp</dimen>
+    <dimen name="tournament_card_stroke_thick">2.58dp</dimen>
+    <dimen name="tournament_card_elevation_active">20.66dp</dimen>
     <dimen name="tournament_card_margin_bottom">10.33dp</dimen>
     <dimen name="tournament_card_padding">15.49dp</dimen>
     <dimen name="tournament_card_padding_active">23.24dp</dimen>
@@ -126,8 +131,7 @@
     <dimen name="tournament_spacing_small">7.75dp</dimen>
     <dimen name="tournament_spacing_medium">12.91dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, Sektion Bottom FAB-Leiste,
-               Sektion Filter- & Auswahl-Chips, card_stroke_thin,
-               card_stroke_thick, sticky_card_elevation -->
+               Sektion Filter- & Auswahl-Chips -->
 
     <!-- ==================== Turnieransicht & Matches [curve=medium] ==================== -->
     <dimen name="tour_hero_max_width">660dp</dimen> <!-- [curve=linear] --> <!-- Hiermit den Rand der Hero-Karte skalieren -->

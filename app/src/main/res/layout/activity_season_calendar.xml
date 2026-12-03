@@ -74,6 +74,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/scrollCalendarFilterChips"
+        app:layout_constraintWidth_max="@dimen/tournament_list_max_width"
         tools:listitem="@layout/item_tournament" />
 
     <TextView
