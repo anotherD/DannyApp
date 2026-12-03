@@ -282,7 +282,7 @@ object TournamentUiHelper {
         context: Context,
         card: MaterialCardView,
         event: TournamentEvent,
-        @DimenRes strokeWidthResId: Int = R.dimen.tournament_card_stroke_thick
+        @DimenRes strokeWidthResId: Int? = R.dimen.tournament_card_stroke_thick
     ) {
         val isMajor = event.isMajor
         val isQualifier = event.isQualifier
@@ -297,7 +297,9 @@ object TournamentUiHelper {
             isEtQualifier -> R.color.badge_et_qualifier to R.color.surface_et_tint
             else -> R.color.grau_rahmen to R.color.surface_karte_aktiv
         }
-        card.strokeWidth = context.resources.getDimensionPixelSize(strokeWidthResId)
+        if (strokeWidthResId != null) {
+            card.strokeWidth = context.resources.getDimensionPixelSize(strokeWidthResId)
+        }
         card.strokeColor = ContextCompat.getColor(context, strokeColorRes)
         card.setCardBackgroundColor(ContextCompat.getColor(context, bgColorRes))
     }
@@ -328,6 +330,6 @@ object TournamentUiHelper {
         UIHelper.formatFlagAndText(tvHost, tournament.hostCountry, city)
 
         val event = TournamentEvent.valueOf(tournament.type)
-        applyTournamentEventCardStyle(context, headerCard, event, R.dimen.card_stroke_hero)
+        applyTournamentEventCardStyle(context, headerCard, event, strokeWidthResId = null)
     }
 }
