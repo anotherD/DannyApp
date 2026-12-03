@@ -183,20 +183,21 @@
         <item name="strokeWidth">@dimen/card_stroke_thin</item>
     </style>
 
-    <style name="Widget.DannyApp.Card.Overview" parent="Widget.DannyApp.Card">
-        <item name="cardCornerRadius">@dimen/overview_card_corner_radius</item>
-        <item name="strokeWidth">@dimen/overview_card_stroke_width</item>
+    <style name="Widget.DannyApp.Card.OverviewHero" parent="Widget.DannyApp.Card">
+        <item name="cardCornerRadius">@dimen/overview_hero_card_corner_radius</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceVariant</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="Widget.DannyApp.Card.OverviewGrid" parent="Widget.DannyApp.Card">
+        <item name="cardCornerRadius">@dimen/overview_grid_card_corner_radius</item>
+        <item name="strokeWidth">@dimen/overview_grid_card_stroke_width</item>
     </style>
 
     <style name="Widget.DannyApp.Card.Match" parent="Widget.DannyApp.Card">
         <item name="cardCornerRadius">@dimen/match_card_corner_radius</item>
         <item name="strokeWidth">@dimen/match_card_stroke_width</item>
         <item name="cardElevation">@dimen/match_card_elevation</item>
-    </style>
-
-    <style name="Widget.DannyApp.Card.Variant" parent="Widget.DannyApp.Card">
-        <item name="cardBackgroundColor">?attr/colorSurfaceVariant</item>
-        <item name="strokeWidth">0dp</item>
     </style>
 
     <style name="Widget.DannyApp.Card.Hero" parent="Widget.DannyApp.Card">

@@ -77,22 +77,21 @@
 
     <!-- ==================== Karriere-Übersicht [curve=linear] ==================== -->
     <dimen name="overview_hero_max_width">891dp</dimen> <!-- [curve=linear] -->
+    <dimen name="overview_hero_card_corner_radius">27dp</dimen>
     <dimen name="overview_hero_padding_v">36dp</dimen>
     <dimen name="overview_hero_padding_h">36dp</dimen>
-    <dimen name="overview_hero_player_max_size">63dp</dimen>
-    <dimen name="overview_hero_player_min_size">31.5dp</dimen>
-    <dimen name="overview_hero_meta_max_size">40.5dp</dimen>
-    <dimen name="overview_hero_meta_min_size">22.5dp</dimen>
+    <dimen name="overview_hero_player_size">45dp</dimen>
+    <dimen name="overview_hero_meta_size">29.25dp</dimen>
     <dimen name="overview_hero_meta_spacing">9dp</dimen>
 
     <!-- Grid mit OOM-, Kalendar-, Statistik-Links [curve=sqrt] -->
     <dimen name="overview_grid_max_width">891dp</dimen> <!-- [curve=linear] -->
-    <dimen name="overview_card_stroke_width">1.5dp</dimen>
-    <dimen name="overview_card_corner_radius">18dp</dimen>
+    <dimen name="overview_grid_card_stroke_width">1.5dp</dimen>
+    <dimen name="overview_grid_card_corner_radius">18dp</dimen>
     <dimen name="overview_grid_divider_thickness">1.5dp</dimen>
-    <dimen name="overview_ranking_label_size">18dp</dimen>
-    <dimen name="overview_ranking_value_size">22.5dp</dimen>
-    <dimen name="overview_ranking_cell_padding">9dp</dimen>
+    <dimen name="overview_grid_ranking_label_size">18dp</dimen>
+    <dimen name="overview_grid_ranking_value_size">22.5dp</dimen>
+    <dimen name="overview_grid_ranking_cell_padding">9dp</dimen>
 
     <!-- Nächstes/akuelles Turnier-Kachel [curve=sqrt] -->
     <dimen name="overview_tournament_max_width">594dp</dimen>
