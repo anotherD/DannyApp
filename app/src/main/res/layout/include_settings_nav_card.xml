@@ -7,7 +7,9 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/settings_card_margin_bottom"
     android:clickable="true"
-    android:focusable="true">
+    android:focusable="true"
+    app:cardCornerRadius="@dimen/settings_card_corner_radius"
+    app:strokeWidth="@dimen/settings_card_stroke_width">
 
     <TextView
         android:id="@+id/tvSettingsNavTitle"

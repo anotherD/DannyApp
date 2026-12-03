@@ -5,7 +5,9 @@
     style="@style/Widget.DannyApp.Card.Compact"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/info_dialog_spacing_small">
+    android:layout_marginBottom="@dimen/info_dialog_spacing_small"
+    app:cardCornerRadius="@dimen/info_dialog_card_corner_radius"
+    app:strokeWidth="@dimen/info_dialog_card_stroke_width">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
