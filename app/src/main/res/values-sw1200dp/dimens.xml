@@ -8,16 +8,9 @@
 
     <dimen name="primary_bottom_button_margin_bottom">43.82dp</dimen>
 
-    <dimen name="card_stroke_thin">1.83dp</dimen>
-    <dimen name="card_stroke_thick">3.65dp</dimen>
-    <dimen name="card_stroke_hero">5.48dp</dimen>
-    <dimen name="card_corner_radius">21.91dp</dimen>
-    <dimen name="card_corner_radius_small">14.61dp</dimen>
-    <dimen name="match_card_corner_radius">21.91dp</dimen>
-    <dimen name="card_elevation_modern">3.65dp</dimen>
-
     <dimen name="action_button_min_height">80.33dp</dimen>
     <dimen name="action_button_pad_h">36.51dp</dimen>
+    <dimen name="action_button_stroke_width">1.83dp</dimen>
     <dimen name="action_button_text_size">27.39dp</dimen>
     <dimen name="action_button_icon_size">36.51dp</dimen>
     <dimen name="action_button_icon_padding">14.61dp</dimen>
@@ -38,6 +31,8 @@
     <dimen name="chip_spacing">12.19dp</dimen>
     <dimen name="chip_text_size">21.34dp</dimen>
     <dimen name="chip_min_height">54.87dp</dimen>
+    <dimen name="chip_stroke_width_default">1.52dp</dimen>
+    <dimen name="chip_stroke_width_selected">3.05dp</dimen>
 
     <!-- ==================== Toolbar & Breadcrumbs [curve=sqrt] ==================== -->
     <dimen name="toolbar_title_size">36.51dp</dimen>
@@ -235,12 +230,14 @@
     <dimen name="oom_money_text_size">18.25dp</dimen>
     <dimen name="oom_card_corner_radius">10.43dp</dimen>
     <dimen name="oom_card_corner_radius_sticky">13.03dp</dimen>
+    <dimen name="oom_card_stroke_thin">1.3dp</dimen>
+    <dimen name="oom_card_stroke_thick">2.61dp</dimen>
     <dimen name="sticky_card_elevation">20.85dp</dimen>
     <dimen name="sticky_shadow_height">15.64dp</dimen>
     <dimen name="sticky_shadow_elevation">19.55dp</dimen>
     <dimen name="oom_item_spacing">7.82dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, list_screen_padding,
-         card_stroke_thin, card_stroke_thick, Sektion Filter- & Auswahl-Chips -->
+         Sektion Filter- & Auswahl-Chips -->
 
     <!-- ==================== Saisonabschluss [curve=sqrt] ==================== -->
     <dimen name="summary_content_max_width">866.1dp</dimen><!-- [curve=medium] -->
@@ -269,6 +266,8 @@
     <dimen name="settings_section_header_size">25.56dp</dimen>
     <dimen name="settings_section_header_margin">14.61dp</dimen>
     <dimen name="settings_card_margin_bottom">29.21dp</dimen>
+    <dimen name="settings_card_corner_radius">21.91dp</dimen>
+    <dimen name="settings_card_stroke_width">1.83dp</dimen>
     <dimen name="settings_item_text_size">29.21dp</dimen>
     <dimen name="settings_divider_margin_v">21.91dp</dimen>
 
@@ -318,6 +317,8 @@
     <dimen name="info_dialog_sub_size">28.43dp</dimen>
     <dimen name="info_dialog_note_size">26.25dp</dimen>
     <dimen name="info_dialog_pager_height">918.59dp</dimen>
+    <dimen name="info_dialog_card_corner_radius">17.5dp</dimen>
+    <dimen name="info_dialog_card_stroke_width">2.19dp</dimen>
     <dimen name="info_dialog_spacing_tiny">6.56dp</dimen>
     <dimen name="info_dialog_spacing_small">13.12dp</dimen>
     <dimen name="info_dialog_spacing_medium">21.87dp</dimen>
