@@ -225,10 +225,17 @@ class TournamentBracketView @JvmOverloads constructor(
     fun scrollToUserMatch(targetRoundIndex: Int) {
         if (roundsMatches.isEmpty()) return
         val clampedRoundIndex = targetRoundIndex.coerceIn(0, roundsMatches.lastIndex)
-        val userMatchIndex = roundsMatches.getOrNull(clampedRoundIndex)
-            ?.indexOfFirst { matchUiModel -> matchUiModel.isUserMatch }
-            ?: -1
-        if (userMatchIndex == -1) return
+        val targetTileIndex = if (clampedRoundIndex == 0 && isGrandSlamGroupStage()) {
+            val groupIndex = ('A'..'P').indexOfFirst { letter ->
+                grandSlamGroupStandings[letter.toString()]?.any { it.player.id == USER_ID } == true
+            }
+            groupIndex
+        } else {
+            roundsMatches.getOrNull(clampedRoundIndex)
+                ?.indexOfFirst { matchUiModel -> matchUiModel.isUserMatch }
+                ?: -1
+        }
+        if (targetTileIndex == -1) return
 
         val startFocusedRound = focusedRoundFloat
         val targetFocusedRound = clampedRoundIndex.toFloat()
@@ -237,7 +244,7 @@ class TournamentBracketView @JvmOverloads constructor(
         selectedRoundIndex = clampedRoundIndex
         updateHeaderStyles()
 
-        val targetCenterY = computeMatchCenterY(clampedRoundIndex, userMatchIndex, targetFocusedRound)
+        val targetCenterY = computeMatchCenterY(clampedRoundIndex, targetTileIndex, targetFocusedRound)
         val viewHeight = height.toFloat()
         val headerHeightPx = getTotalHeaderHeightPx()
         val availableHeight = viewHeight - headerHeightPx - paddingTop.toFloat() - paddingBottom.toFloat()

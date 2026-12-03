@@ -33,7 +33,6 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.divider.MaterialDivider
 import kotlin.math.abs
-import kotlin.math.min
 
 /**
  * UI helper class for [TournamentDetailActivity] to render open draw entrants,
@@ -292,18 +291,6 @@ object TournamentDetailUiHelper {
                     } else {
                         matchIndex
                     }
-                }
-            }
-            sizeCurr < sizeNext -> {
-                if (matchItem?.isCompleted == true && (matchItem.winnerId ?: 0L) > 0L) {
-                    val idx = roundMatchesNext.indexOfFirst { it.player1.id == matchItem.winnerId || it.player2.id == matchItem.winnerId }
-                    if (idx >= 0) return idx
-                }
-
-                if (sizeNext == 4) {
-                    min(3, sizeNext - 1)
-                } else {
-                    (sizeNext - sizeCurr + matchIndex).coerceIn(0, sizeNext - 1)
                 }
             }
             else -> matchIndex / 2

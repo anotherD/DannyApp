@@ -131,6 +131,8 @@ class TournamentDetailActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_tournament_detail)
 
+        selectedBoardFilterIndex = savedInstanceState?.getInt(STATE_SELECTED_BOARD_FILTER_INDEX, -2) ?: -2
+
         tournamentId = intent.getLongExtra(EXTRA_TOURNAMENT_ID, -1L)
         val intentCareerId = intent.getLongExtra(EXTRA_CAREER_ID, -1L)
         if (intentCareerId > 0L) {
@@ -161,6 +163,11 @@ class TournamentDetailActivity : BaseActivity() {
         } else {
             showMessage(getString(R.string.invalid_tournament_id), isError = true, duration = Snackbar.LENGTH_LONG)
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(STATE_SELECTED_BOARD_FILTER_INDEX, selectedBoardFilterIndex)
     }
 
     override fun onResume() {
@@ -455,7 +462,7 @@ class TournamentDetailActivity : BaseActivity() {
             }
 
             is TournamentDetailState.Error -> {
-                pbLoading.visibility = View.VISIBLE
+                pbLoading.visibility = View.GONE
                 cardTournamentHeader.visibility = View.GONE
                 layoutHeroActionRow.visibility = View.GONE
                 layoutTournamentContent.visibility = View.GONE
@@ -773,5 +780,6 @@ class TournamentDetailActivity : BaseActivity() {
         const val EXTRA_TOURNAMENT_ID = "extra_tournament_id"
         const val EXTRA_CAREER_ID = "extra_career_id"
         const val EXTRA_CAREER_NAME = "extra_career_name"
+        private const val STATE_SELECTED_BOARD_FILTER_INDEX = "state_selected_board_filter_index"
     }
 }

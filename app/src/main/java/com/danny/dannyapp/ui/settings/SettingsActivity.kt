@@ -45,22 +45,18 @@ class SettingsActivity : BaseActivity() {
         switchDebugMode.setOnCheckedChangeListener { _, isChecked ->
             debugMode = isChecked
             updateKeepScreenOn()
-            showMessage(R.string.config_saved)
         }
 
         switchAutoSimulateCpu.setOnCheckedChangeListener { _, isChecked ->
             autoSimulateCpu = isChecked
-            showMessage(R.string.config_saved)
         }
 
         switchAutoAdvanceRound.setOnCheckedChangeListener { _, isChecked ->
             autoAdvanceRound = isChecked
-            showMessage(R.string.config_saved)
         }
 
         switchModernMatchCard.setOnCheckedChangeListener { _, isChecked ->
             settingsManager.useModernMatchCardStyle = isChecked
-            showMessage(R.string.config_saved)
         }
 
         cardProfiles.setOnClickListener {
