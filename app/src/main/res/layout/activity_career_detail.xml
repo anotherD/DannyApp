@@ -25,16 +25,8 @@
             android:id="@+id/layoutCareerOverviewContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="@dimen/screen_margin_h">
-
-            <View
-                android:id="@+id/spacerTop"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                app:layout_constraintDimensionRatio="H,30:1"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+            android:paddingHorizontal="@dimen/screen_margin_h"
+            android:paddingVertical="@dimen/overview_content_padding_v">
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardPlayerOverview"
@@ -43,334 +35,259 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/spacerTop">
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="@dimen/overview_hero_max_width">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <View
-                        android:id="@+id/spacerPlayerCardTop"
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        app:layout_constraintDimensionRatio="H,20:1"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="@dimen/overview_hero_padding_h"
+                    android:paddingVertical="@dimen/overview_hero_padding_v">
 
                     <TextView
                         android:id="@+id/tvCareerOverviewPlayer"
                         android:layout_width="0dp"
-                        android:layout_height="0dp"
+                        android:layout_height="wrap_content"
                         android:gravity="center"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        app:autoSizeMaxTextSize="56dp"
-                        app:autoSizeMinTextSize="14dp"
+                        app:autoSizeMaxTextSize="@dimen/overview_hero_player_max_size"
+                        app:autoSizeMinTextSize="@dimen/overview_hero_player_min_size"
                         app:autoSizeTextType="uniform"
-                        app:layout_constraintDimensionRatio="H,13:1"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/spacerPlayerCardTop"
+                        app:layout_constraintTop_toTopOf="parent"
                         tools:text="🇩🇪 Maximilian von Mustermann" />
 
                     <TextView
                         android:id="@+id/tvCareerOverviewMeta"
                         android:layout_width="0dp"
-                        android:layout_height="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/overview_hero_meta_spacing"
                         android:ellipsize="end"
                         android:gravity="center"
                         android:maxLines="1"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        app:autoSizeMaxTextSize="36dp"
-                        app:autoSizeMinTextSize="10dp"
+                        app:autoSizeMaxTextSize="@dimen/overview_hero_meta_max_size"
+                        app:autoSizeMinTextSize="@dimen/overview_hero_meta_min_size"
                         app:autoSizeTextType="uniform"
-                        app:layout_constraintBottom_toTopOf="@id/spacerPlayerCardBottom"
-                        app:layout_constraintDimensionRatio="H,20:1"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/tvCareerOverviewPlayer"
                         tools:text="Profil: Pro Player • Saison 1 • Level 5" />
 
-                    <View
-                        android:id="@+id/spacerPlayerCardBottom"
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintDimensionRatio="H,20:1"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/tvCareerOverviewMeta" />
-
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <View
-                android:id="@+id/spacerHeaderToRankings"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                app:layout_constraintDimensionRatio="H,30:1"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardPlayerOverview" />
-
-            <View
-                android:id="@+id/spacerRankingsToShortcuts"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                app:layout_constraintDimensionRatio="1:1"
-                app:layout_constraintEnd_toStartOf="@id/cardShortcutCalendar"
-                app:layout_constraintTop_toTopOf="@id/cardShortcutCalendar"
-                app:layout_constraintWidth_percent="0.025" />
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardShortcutCalendar"
-                style="@style/Widget.DannyApp.Card"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:clickable="true"
-                android:focusable="true"
-                app:layout_constraintDimensionRatio="1:1"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/spacerHeaderToRankings"
-                app:layout_constraintWidth_percent="0.21">
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-
-                    <ImageView
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:contentDescription="@string/cd_open_season_calendar"
-                        android:src="@drawable/ic_calendar"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintDimensionRatio="1:1"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintWidth_percent="0.55"
-                        app:tint="?attr/colorOnSurface" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <View
-                android:id="@+id/spacerShortcutsVertical"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                app:layout_constraintDimensionRatio="H,8.4:1"
-                app:layout_constraintEnd_toEndOf="@id/cardShortcutCalendar"
-                app:layout_constraintStart_toStartOf="@id/cardShortcutCalendar"
-                app:layout_constraintTop_toBottomOf="@id/cardShortcutCalendar" />
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardShortcutStats"
-                style="@style/Widget.DannyApp.Card"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:clickable="true"
-                android:focusable="true"
-                app:layout_constraintDimensionRatio="1:1"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="@id/cardShortcutCalendar"
-                app:layout_constraintTop_toBottomOf="@id/spacerShortcutsVertical"
-                app:layout_constraintWidth_percent="0.21">
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-
-                    <ImageView
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:contentDescription="@string/cd_open_statistics"
-                        android:src="@drawable/ic_stats"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintDimensionRatio="1:1"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintWidth_percent="0.55"
-                        app:tint="?attr/colorOnSurfaceVariant" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardOverviewRankings"
-                style="@style/Widget.DannyApp.Card"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                app:layout_constraintBottom_toBottomOf="@id/cardShortcutStats"
-                app:layout_constraintEnd_toStartOf="@id/spacerRankingsToShortcuts"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@id/cardShortcutCalendar">
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-
-                    <View
-                        android:id="@+id/dividerVertical"
-                        android:layout_width="1dp"
-                        android:layout_height="0dp"
-                        android:background="@color/grau_rahmen_dunkel"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintHeight_percent="0.72"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <View
-                        android:id="@+id/dividerHorizontal"
-                        android:layout_width="0dp"
-                        android:layout_height="1dp"
-                        android:background="@color/grau_rahmen_dunkel"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintWidth_percent="0.86" />
-
-                    <include
-                        android:id="@+id/layoutOverviewRankOom"
-                        layout="@layout/include_ranking_cell"
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        app:layout_constraintBottom_toTopOf="@id/dividerHorizontal"
-                        app:layout_constraintEnd_toStartOf="@id/dividerVertical"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <include
-                        android:id="@+id/layoutOverviewRankPt"
-                        layout="@layout/include_ranking_cell"
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        app:layout_constraintBottom_toTopOf="@id/dividerHorizontal"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@id/dividerVertical"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <include
-                        android:id="@+id/layoutOverviewRankPc"
-                        layout="@layout/include_ranking_cell"
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toStartOf="@id/dividerVertical"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/dividerHorizontal" />
-
-                    <include
-                        android:id="@+id/layoutOverviewRankEt"
-                        layout="@layout/include_ranking_cell"
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@id/dividerVertical"
-                        app:layout_constraintTop_toBottomOf="@id/dividerHorizontal" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <View
-                android:id="@+id/spacerRankingsToTournament"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                app:layout_constraintDimensionRatio="H,30:1"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardShortcutStats" />
-
-            <TextView
-                android:id="@+id/tvSectionTitleTournament"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:gravity="center_vertical|start"
-                android:maxLines="1"
-                android:text="@string/current_or_next_tournament"
-                android:textStyle="bold"
-                app:autoSizeMaxTextSize="44dp"
-                app:autoSizeMinTextSize="14dp"
-                app:autoSizeTextType="uniform"
-                app:layout_constraintDimensionRatio="H,17:1"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/spacerRankingsToTournament" />
-
-            <View
-                android:id="@+id/spacerTitleToTournament"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                app:layout_constraintDimensionRatio="H,28:1"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvSectionTitleTournament" />
-
-            <FrameLayout
-                android:id="@+id/containerActiveTournament"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/layoutOverviewGrid"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/overview_section_spacing"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/spacerTitleToTournament" />
+                app:layout_constraintTop_toBottomOf="@id/cardPlayerOverview"
+                app:layout_constraintWidth_max="@dimen/overview_grid_max_width">
 
-            <TextView
-                android:id="@+id/tvNoActiveTournament"
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardShortcutCalendar"
+                    style="@style/Widget.DannyApp.Card.Overview"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.21">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <ImageView
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:contentDescription="@string/cd_open_season_calendar"
+                            android:src="@drawable/ic_calendar"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintDimensionRatio="1:1"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintWidth_percent="0.55"
+                            app:tint="?attr/colorOnSurface" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardShortcutStats"
+                    style="@style/Widget.DannyApp.Card.Overview"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="@dimen/overview_section_spacing"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/cardShortcutCalendar"
+                    app:layout_constraintWidth_percent="0.21">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <ImageView
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:contentDescription="@string/cd_open_statistics"
+                            android:src="@drawable/ic_stats"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintDimensionRatio="1:1"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintWidth_percent="0.55"
+                            app:tint="?attr/colorOnSurfaceVariant" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardOverviewRankings"
+                    style="@style/Widget.DannyApp.Card.Overview"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginEnd="@dimen/overview_section_spacing"
+                    app:layout_constraintBottom_toBottomOf="@id/cardShortcutStats"
+                    app:layout_constraintEnd_toStartOf="@id/cardShortcutCalendar"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/cardShortcutCalendar">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <View
+                            android:id="@+id/dividerVertical"
+                            android:layout_width="@dimen/overview_grid_divider_thickness"
+                            android:layout_height="0dp"
+                            android:background="@color/grau_rahmen_dunkel"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintHeight_percent="0.72"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <View
+                            android:id="@+id/dividerHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="@dimen/overview_grid_divider_thickness"
+                            android:background="@color/grau_rahmen_dunkel"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintWidth_percent="0.86" />
+
+                        <include
+                            android:id="@+id/layoutOverviewRankOom"
+                            layout="@layout/include_ranking_cell"
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toTopOf="@id/dividerHorizontal"
+                            app:layout_constraintEnd_toStartOf="@id/dividerVertical"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <include
+                            android:id="@+id/layoutOverviewRankPt"
+                            layout="@layout/include_ranking_cell"
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toTopOf="@id/dividerHorizontal"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@id/dividerVertical"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <include
+                            android:id="@+id/layoutOverviewRankPc"
+                            layout="@layout/include_ranking_cell"
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@id/dividerVertical"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/dividerHorizontal" />
+
+                        <include
+                            android:id="@+id/layoutOverviewRankEt"
+                            layout="@layout/include_ranking_cell"
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@id/dividerVertical"
+                            app:layout_constraintTop_toBottomOf="@id/dividerHorizontal" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutOverviewTournamentSection"
                 android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:gravity="center"
-                android:maxLines="2"
-                android:text="@string/no_active_or_next_tournament"
-                android:textColor="?attr/colorOnSurfaceVariant"
-                android:visibility="gone"
-                app:autoSizeMaxTextSize="34dp"
-                app:autoSizeMinTextSize="11dp"
-                app:autoSizeTextType="uniform"
-                app:layout_constraintDimensionRatio="H,14:1"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/spacerTitleToTournament"
-                tools:visibility="visible" />
-
-            <View
-                android:id="@+id/spacerTournamentToEndSeason"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                app:layout_constraintDimensionRatio="H,28:1"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvNoActiveTournament" />
-
-            <Button
-                android:id="@+id/btnEndSeason"
-                style="@style/Widget.DannyApp.Button.AdvanceGame"
-                android:text="@string/btn_end_season"
-                android:visibility="gone"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/spacerTournamentToEndSeason"
-                tools:visibility="visible" />
-
-            <androidx.constraintlayout.widget.Barrier
-                android:id="@+id/barrierTournamentBottom"
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:barrierDirection="bottom"
-                app:constraint_referenced_ids="containerActiveTournament,tvNoActiveTournament,btnEndSeason" />
-
-            <View
-                android:id="@+id/spacerBottom"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintDimensionRatio="H,30:1"
+                android:layout_marginTop="@dimen/overview_section_spacing"
+                android:orientation="vertical"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/barrierTournamentBottom" />
+                app:layout_constraintTop_toBottomOf="@id/layoutOverviewGrid"
+                app:layout_constraintWidth_max="@dimen/overview_tournament_max_width">
+
+                <TextView
+                    android:id="@+id/tvSectionTitleTournament"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical|start"
+                    android:maxLines="1"
+                    android:text="@string/current_or_next_tournament"
+                    android:textSize="@dimen/overview_section_title_size"
+                    android:textStyle="bold" />
+
+                <FrameLayout
+                    android:id="@+id/containerActiveTournament"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/overview_section_title_spacing" />
+
+                <TextView
+                    android:id="@+id/tvNoActiveTournament"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/overview_section_title_spacing"
+                    android:gravity="center"
+                    android:maxLines="2"
+                    android:text="@string/no_active_or_next_tournament"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="@dimen/overview_empty_text_size"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <Button
+                    android:id="@+id/btnEndSeason"
+                    style="@style/Widget.DannyApp.Button.AdvanceGame"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/overview_end_season_margin_top"
+                    android:text="@string/btn_end_season"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+            </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>

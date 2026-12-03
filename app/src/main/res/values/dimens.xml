@@ -75,10 +75,33 @@
     <!-- Nutzt außerdem: screen_margin_h, card_stroke_thin -->
 
     <!-- ==================== Karriere-Übersicht [curve=linear] ==================== -->
-    <dimen name="overview_section_spacing">24dp</dimen>
+    <dimen name="overview_hero_max_width">396dp</dimen> <!-- [curve=linear] -->
+    <dimen name="overview_hero_padding_v">16dp</dimen>
+    <dimen name="overview_hero_padding_h">16dp</dimen>
+    <dimen name="overview_hero_player_max_size">28dp</dimen>
+    <dimen name="overview_hero_player_min_size">14dp</dimen>
+    <dimen name="overview_hero_meta_max_size">18dp</dimen>
+    <dimen name="overview_hero_meta_min_size">10dp</dimen>
+    <dimen name="overview_hero_meta_spacing">4dp</dimen>
+
+    <!-- Grid mit OOM-, Kalendar-, Statistik-Links [curve=sqrt] -->
+    <dimen name="overview_grid_max_width">396dp</dimen> <!-- [curve=linear] -->
+    <dimen name="overview_card_stroke_width">1dp</dimen>
+    <dimen name="overview_card_corner_radius">12dp</dimen>
+    <dimen name="overview_grid_divider_thickness">1dp</dimen>
     <dimen name="overview_ranking_label_size">12dp</dimen>
     <dimen name="overview_ranking_value_size">15dp</dimen>
     <dimen name="overview_ranking_cell_padding">6dp</dimen>
+
+    <!-- Nächstes/akuelles Turnier-Kachel [curve=sqrt] -->
+    <dimen name="overview_tournament_max_width">396dp</dimen>
+    <dimen name="overview_content_padding_v">12dp</dimen>
+    <dimen name="overview_section_spacing">16dp</dimen>
+    <dimen name="overview_section_title_size">18dp</dimen>
+    <dimen name="overview_section_title_spacing">10dp</dimen>
+    <dimen name="overview_empty_text_size">15dp</dimen>
+    <dimen name="overview_end_season_margin_top">12dp</dimen>
+
     <!-- Nutzt außerdem: screen_margin_h, tournament_card_*, action_button_* -->
 
     <!-- ==================== Saisonkalender [curve=sqrt] ==================== -->

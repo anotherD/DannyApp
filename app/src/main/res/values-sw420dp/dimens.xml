@@ -76,10 +76,33 @@
     <!-- Nutzt außerdem: screen_margin_h, card_stroke_thin -->
 
     <!-- ==================== Karriere-Übersicht [curve=linear] ==================== -->
-    <dimen name="overview_section_spacing">28dp</dimen>
-    <dimen name="overview_ranking_label_size">14dp</dimen>
-    <dimen name="overview_ranking_value_size">17.5dp</dimen>
-    <dimen name="overview_ranking_cell_padding">7dp</dimen>
+    <dimen name="overview_hero_max_width">462dp</dimen> <!-- [curve=linear] -->
+    <dimen name="overview_hero_padding_v">18.67dp</dimen>
+    <dimen name="overview_hero_padding_h">18.67dp</dimen>
+    <dimen name="overview_hero_player_max_size">32.67dp</dimen>
+    <dimen name="overview_hero_player_min_size">16.33dp</dimen>
+    <dimen name="overview_hero_meta_max_size">21dp</dimen>
+    <dimen name="overview_hero_meta_min_size">11.67dp</dimen>
+    <dimen name="overview_hero_meta_spacing">4.67dp</dimen>
+
+    <!-- Grid mit OOM-, Kalendar-, Statistik-Links [curve=sqrt] -->
+    <dimen name="overview_grid_max_width">462dp</dimen> <!-- [curve=linear] -->
+    <dimen name="overview_card_stroke_width">1.08dp</dimen>
+    <dimen name="overview_card_corner_radius">12.96dp</dimen>
+    <dimen name="overview_grid_divider_thickness">1.08dp</dimen>
+    <dimen name="overview_ranking_label_size">12.96dp</dimen>
+    <dimen name="overview_ranking_value_size">16.2dp</dimen>
+    <dimen name="overview_ranking_cell_padding">6.48dp</dimen>
+
+    <!-- Nächstes/akuelles Turnier-Kachel [curve=sqrt] -->
+    <dimen name="overview_tournament_max_width">427.73dp</dimen>
+    <dimen name="overview_content_padding_v">12.96dp</dimen>
+    <dimen name="overview_section_spacing">17.28dp</dimen>
+    <dimen name="overview_section_title_size">19.44dp</dimen>
+    <dimen name="overview_section_title_spacing">10.8dp</dimen>
+    <dimen name="overview_empty_text_size">16.2dp</dimen>
+    <dimen name="overview_end_season_margin_top">12.96dp</dimen>
+
     <!-- Nutzt außerdem: screen_margin_h, tournament_card_*, action_button_* -->
 
     <!-- ==================== Saisonkalender [curve=sqrt] ==================== -->

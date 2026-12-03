@@ -183,6 +183,11 @@
         <item name="strokeWidth">@dimen/card_stroke_thin</item>
     </style>
 
+    <style name="Widget.DannyApp.Card.Overview" parent="Widget.DannyApp.Card">
+        <item name="cardCornerRadius">@dimen/overview_card_corner_radius</item>
+        <item name="strokeWidth">@dimen/overview_card_stroke_width</item>
+    </style>
+
     <style name="Widget.DannyApp.Card.Match" parent="Widget.DannyApp.Card">
         <item name="cardCornerRadius">@dimen/match_card_corner_radius</item>
         <item name="strokeWidth">@dimen/match_card_stroke_width</item>
