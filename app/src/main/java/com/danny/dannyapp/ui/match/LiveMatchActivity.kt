@@ -114,14 +114,17 @@ class LiveMatchActivity : BaseActivity() {
         findViewById<TextView>(R.id.tvDart3Sector).text = "T19"
 
         // Dummy Dartboard Hits (T20, T20, T19)
-        val dartboardView = findViewById<DartboardView>(R.id.dartboardView)
-        dartboardView?.setDarts(
-            listOf(
-                DartHitPoint(0.01f, -0.60f),  // T20
-                DartHitPoint(-0.02f, -0.59f), // T20
-                DartHitPoint(-0.18f, 0.57f)   // T19
-            )
+        val hits = listOf(
+            DartHitPoint(0.01f, -0.60f),  // T20
+            DartHitPoint(-0.02f, -0.59f), // T20
+            DartHitPoint(-0.18f, 0.57f)   // T19
         )
+        val dartboardView = findViewById<DartboardView>(R.id.dartboardView)
+        dartboardView?.setDarts(hits)
+
+        findViewById<DartZoomView>(R.id.zoomDart1)?.setDartHit(hits.getOrNull(0))
+        findViewById<DartZoomView>(R.id.zoomDart2)?.setDartHit(hits.getOrNull(1))
+        findViewById<DartZoomView>(R.id.zoomDart3)?.setDartHit(hits.getOrNull(2))
 
         // Dummy Throw History
         val dummyHistoryLeft = listOf(

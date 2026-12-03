@@ -69,6 +69,7 @@
     <color name="skill_level_10">#FFFFD700</color>
 
     <!-- Dartboard Colors -->
+    <color name="dartboard_red">#FFD32F2F</color>
     <color name="dartboard_green">#FF2E7D32</color>
     <color name="dartboard_creme">#FFE0D8C8</color>
     <color name="dartboard_wire">#FFCCCCCC</color>
