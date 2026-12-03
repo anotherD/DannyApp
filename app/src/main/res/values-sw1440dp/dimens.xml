@@ -337,24 +337,31 @@
     <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom -->
 
     <!-- ==================== Live-Match [curve=linear] ==================== -->
+    <dimen name="live_match_header_padding_v">32dp</dimen>
     <dimen name="live_match_header_name_size">80dp</dimen>
-    <dimen name="live_match_header_score_size">184dp</dimen>
+    <dimen name="live_match_header_name_padding_h">24dp</dimen>
+    <dimen name="live_match_header_score_size">288dp</dimen>
     <dimen name="live_match_active_bar_height">16dp</dimen>
-    <dimen name="live_match_legs_sets_label_size">44dp</dimen>
-    <dimen name="live_match_legs_sets_value_size">104dp</dimen>
+
+    <dimen name="live_match_legs_sets_label_size">36dp</dimen>
+    <dimen name="live_match_legs_sets_value_size">96dp</dimen>
+
     <dimen name="live_match_stats_top_margin">56dp</dimen>
-    <dimen name="live_match_stat_label_size">44dp</dimen>
-    <dimen name="live_match_stat_value_size">60dp</dimen>
+    <dimen name="live_match_stat_label_size">32dp</dimen>
+    <dimen name="live_match_stat_value_size">48dp</dimen>
+
     <dimen name="live_match_dart_card_corner_radius">32dp</dimen>
     <dimen name="live_match_dart_score_size">104dp</dimen>
     <dimen name="live_match_dart_sector_size">52dp</dimen>
     <dimen name="live_match_dart_card_spacing">32dp</dimen>
-    <dimen name="live_match_history_score_size">72dp</dimen>
-    <dimen name="live_match_history_round_size">44dp</dimen>
-    <dimen name="live_match_history_circle_size">80dp</dimen>
-    <dimen name="live_match_history_leg_size">52dp</dimen>
+
     <dimen name="live_match_padding_v">40dp</dimen>
-    <dimen name="live_match_padding_h">32dp</dimen>
+    <dimen name="live_match_history_score_size">60dp</dimen>
+    <dimen name="live_match_history_round_size">32dp</dimen>
+    <dimen name="live_match_history_circle_size">52dp</dimen>
+    <dimen name="live_match_history_leg_size">44dp</dimen>
+
+    <dimen name="live_match_padding_h">4dp</dimen>
     <dimen name="live_match_card_padding_v">32dp</dimen>
     <dimen name="live_match_history_item_padding_v">16dp</dimen>
 </resources>
