@@ -249,6 +249,7 @@ class GrandSlamQualificationResolver(
         persistToDb: Boolean = true
     ): TournamentQualificationResult = withContext(Dispatchers.IO) {
         val existingPlayerIds = storedParticipants.map { it.playerId }.toSet()
+        val existingByPlayerId = storedParticipants.associateBy { it.playerId }
         val targetCount = TournamentEvent.GRAND_SLAM_OF_DARTS.targetParticipantCount
         val neededQualifierCount = (targetCount - storedParticipants.size).coerceAtLeast(0)
 
@@ -277,6 +278,7 @@ class GrandSlamQualificationResolver(
 
         val finalParticipants = pot1.mapIndexed { index, playerId ->
             TournamentParticipant(
+                id = existingByPlayerId[playerId]?.id ?: 0L,
                 tournamentId = tournamentId,
                 playerId = playerId,
                 seedNumber = index + 1,
@@ -284,12 +286,14 @@ class GrandSlamQualificationResolver(
             )
         } + pot2.map { playerId ->
             TournamentParticipant(
+                id = existingByPlayerId[playerId]?.id ?: 0L,
                 tournamentId = tournamentId,
                 playerId = playerId,
                 qualificationType = "POT_2"
             )
         } + pot3.map { playerId ->
             TournamentParticipant(
+                id = existingByPlayerId[playerId]?.id ?: 0L,
                 tournamentId = tournamentId,
                 playerId = playerId,
                 qualificationType = "POT_3"

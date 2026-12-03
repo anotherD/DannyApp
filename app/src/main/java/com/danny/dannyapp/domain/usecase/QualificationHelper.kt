@@ -87,7 +87,7 @@ object QualificationHelper {
 
     /**
      * Sortiert eine Liste von Spieler-IDs nach dem Rang in der Order of Merit aufsteigend.
-     * Nicht gerankte Spieler ohne Eintrag in der Order of Merit werden zufällig geordnet.
+     * Nicht gerankte Spieler ohne Eintrag in der Order of Merit werden nach Spieler-ID deterministisch geordnet.
      */
     fun sortPlayerIdsByOom(
         playerIds: List<Long>,
@@ -96,8 +96,7 @@ object QualificationHelper {
         val oomMap = oomEntries.associateBy { it.playerId }
 
         return playerIds
-            .shuffled()
-            .sortedBy { oomMap[it]?.rank ?: Int.MAX_VALUE }
+            .sortedWith(compareBy<Long> { oomMap[it]?.rank ?: Int.MAX_VALUE }.thenBy { it })
     }
 
     /**

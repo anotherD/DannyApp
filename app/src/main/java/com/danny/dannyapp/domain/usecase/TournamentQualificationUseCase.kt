@@ -2,7 +2,6 @@ package com.danny.dannyapp.domain.usecase
 
 import com.danny.dannyapp.data.db.CareerRepository
 import com.danny.dannyapp.data.db.PLACEHOLDER_OPEN_DRAW_ID
-import com.danny.dannyapp.data.db.PLACEHOLDER_QUAL_PRELIM_BASE_ID
 import com.danny.dannyapp.data.db.Player
 import com.danny.dannyapp.data.db.PlayerRepository
 import com.danny.dannyapp.data.db.SeasonRepository
@@ -53,9 +52,7 @@ data class QualifierFieldSplit(
     val boardSizePerBoard: Int,
     val byePlayers: List<Long>,
     val seedCount: Int
-) {
-    val directR1Players: List<Long> get() = byePlayers
-}
+)
 
 /**
  * Strukturiertes Ergebnis der Qualifikations- und Teilnehmerpool-Ermittlung
@@ -251,9 +248,8 @@ class TournamentQualificationUseCase(
             )
         }
 
-        if (persistToDb && result.participants.isNotEmpty()) {
-            val existing = tournamentRepository.getParticipantsForTournament(tournamentId)
-            val existingIds = existing.map { it.playerId }.toSet()
+        if (persistToDb && result.participants.isNotEmpty() && event != TournamentEvent.GRAND_SLAM_OF_DARTS) {
+            val existingIds = tournamentRepository.getParticipantsForTournament(tournamentId).map { it.playerId }.toSet()
             val toInsert = result.participants.distinctBy { it.playerId }.filterNot { it.playerId in existingIds }
             if (toInsert.isNotEmpty()) {
                 tournamentRepository.insertParticipants(toInsert)
@@ -734,28 +730,6 @@ class TournamentQualificationUseCase(
             qualifierIds = unseededPool,
             participants = allParticipants
         )
-    }
-
-    /**
-     * Resolves the target board index for a preliminary round qualifier match.
-     */
-    fun resolvePrelimTargetBoard(
-        qualR1Matches: List<TournamentMatch>,
-        prelimMatchIndex: Int,
-        winnerId: Long?,
-        boardCount: Int
-    ): Int {
-        val r1MatchesPerBoard = if (boardCount > 0 && qualR1Matches.isNotEmpty()) {
-            qualR1Matches.size / boardCount
-        } else {
-            4
-        }
-        val placeholderId = PLACEHOLDER_QUAL_PRELIM_BASE_ID - prelimMatchIndex
-        val r1Match = qualR1Matches.firstOrNull { r1 ->
-            r1.player1Id == placeholderId || r1.player2Id == placeholderId ||
-                (winnerId != null && (r1.player1Id == winnerId || r1.player2Id == winnerId))
-        }
-        return r1Match?.let { it.matchIndex / r1MatchesPerBoard } ?: (prelimMatchIndex % boardCount)
     }
 
     /**

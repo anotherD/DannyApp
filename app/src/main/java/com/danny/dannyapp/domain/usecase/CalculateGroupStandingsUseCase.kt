@@ -72,6 +72,9 @@ class CalculateGroupStandingsUseCase {
                 }
             }
 
+            // Zufälliger Tie-Breaker für die deterministische Auflösung von Gleichständen in der Gruppentabelle.
+            val randomTieBreaker = playerIds.shuffled().mapIndexed { index, id -> id to index }.toMap()
+
             // Build the list of entries.
             val entries = playerIds.map { id ->
                 val s = statsMap[id] ?: Stats()
@@ -90,7 +93,7 @@ class CalculateGroupStandingsUseCase {
                 compareByDescending<GroupStandingEntry> { it.wins }
                     .thenByDescending { it.legDiff }
                     .thenByDescending { it.legsWon }
-                    .thenBy { it.playerId }
+                    .thenBy { requireNotNull(randomTieBreaker[it.playerId]) }
             ).mapIndexed { index, entry ->
                 entry.copy(rank = index + 1)
             }
