@@ -67,23 +67,23 @@ class DartboardView @JvmOverloads constructor(
 
     private val paintGreen = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = Color.parseColor("#2E7D32")
+        color = ContextCompat.getColor(context, R.color.dartboard_green)
     }
 
     private val paintDarkSingle = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = Color.parseColor("#1C1C1C")
+        color = ContextCompat.getColor(context, R.color.dartboard_dark_single)
     }
 
     private val paintCremeSingle = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = Color.parseColor("#FFE0D8C8")
+        color = ContextCompat.getColor(context, R.color.dartboard_creme)
     }
 
     private val paintWire = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1.2f.dpToPx()
-        color = Color.parseColor("#CCCCCC")
+        color = ContextCompat.getColor(context, R.color.dartboard_wire)
     }
 
     private val paintNumberText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -94,12 +94,12 @@ class DartboardView @JvmOverloads constructor(
 
     private val paintGlowOuter = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = Color.parseColor("#80FFD700")
+        color = ContextCompat.getColor(context, R.color.dartboard_hit_glow)
     }
 
     private val paintGlowInner = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = Color.parseColor("#FFFFD700")
+        color = ContextCompat.getColor(context, R.color.dartboard_hit_core)
     }
 
     private val paintHitCenter = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -110,7 +110,7 @@ class DartboardView @JvmOverloads constructor(
     private val paintCrosshair = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1f.dpToPx()
-        color = Color.parseColor("#60FFFFFF")
+        color = ContextCompat.getColor(context, R.color.dartboard_crosshair)
     }
 
     private val pathTileClip = Path()

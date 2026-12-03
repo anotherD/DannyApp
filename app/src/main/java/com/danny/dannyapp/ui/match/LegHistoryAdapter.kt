@@ -8,18 +8,18 @@ import androidx.recyclerview.widget.RecyclerView
 import com.danny.dannyapp.R
 
 data class LegHistoryItem(
-    val roundNumber: Int,
-    val scoreText: String,
-    val isLegStart: Boolean = false
+    val dartCount: Int,
+    val scoreText: String
 )
 
 class LegHistoryAdapter(
-    private val items: List<LegHistoryItem>
+    private val items: List<LegHistoryItem>,
+    private val isRightSide: Boolean = false
 ) : RecyclerView.Adapter<LegHistoryAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val tvLegStart: TextView = view.findViewById(R.id.tvHistoryLegStart)
-        val tvRound: TextView = view.findViewById(R.id.tvHistoryRound)
+        val tvRoundLeft: TextView = view.findViewById(R.id.tvHistoryRoundLeft)
+        val tvRoundRight: TextView = view.findViewById(R.id.tvHistoryRoundRight)
         val tvScore: TextView = view.findViewById(R.id.tvHistoryScore)
     }
 
@@ -31,17 +31,15 @@ class LegHistoryAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
-        if (item.isLegStart) {
-            holder.tvLegStart.visibility = View.VISIBLE
-            holder.tvLegStart.text = item.scoreText
-            holder.tvRound.visibility = View.GONE
-            holder.tvScore.visibility = View.GONE
+        holder.tvScore.text = item.scoreText
+        if (isRightSide) {
+            holder.tvRoundLeft.visibility = View.GONE
+            holder.tvRoundRight.visibility = View.VISIBLE
+            holder.tvRoundRight.text = item.dartCount.toString()
         } else {
-            holder.tvLegStart.visibility = View.GONE
-            holder.tvRound.visibility = View.VISIBLE
-            holder.tvRound.text = item.roundNumber.toString()
-            holder.tvScore.visibility = View.VISIBLE
-            holder.tvScore.text = item.scoreText
+            holder.tvRoundRight.visibility = View.GONE
+            holder.tvRoundLeft.visibility = View.VISIBLE
+            holder.tvRoundLeft.text = item.dartCount.toString()
         }
     }
 

@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.danny.dannyapp.R
 import com.danny.dannyapp.data.db.USER_ID
 import com.danny.dannyapp.domain.enums.MatchFormatType
+import com.danny.dannyapp.domain.enums.MatchDistancePreset
 import com.danny.dannyapp.domain.enums.TournamentEvent
 import com.danny.dannyapp.ui.BaseActivity
 import com.danny.dannyapp.ui.UIHelper
@@ -67,6 +68,10 @@ class LiveMatchActivity : BaseActivity() {
             titleOverride = getString(R.string.live_match_title)
         )
 
+        toolbar?.post {
+            toolbar?.translationY = -toolbar!!.height.toFloat()
+        }
+
         setupDummyData()
         loadMatchData(matchId, careerId)
     }
@@ -96,7 +101,9 @@ class LiveMatchActivity : BaseActivity() {
         findViewById<TextView>(R.id.tvFirst9Left).text = "65.07"
         findViewById<TextView>(R.id.tvFirst9Right).text = "65.07"
         findViewById<TextView>(R.id.tvCheckoutLeft).text = "3/16"
-        findViewById<TextView>(R.id.tvCheckoutRight).text = "19%"
+        findViewById<TextView>(R.id.tvCheckoutPercentLeft).text = "19%"
+        findViewById<TextView>(R.id.tvCheckoutRight).text = "1/12"
+        findViewById<TextView>(R.id.tvCheckoutPercentRight).text = "8%"
 
         // Dummy 3 Darts Cards
         findViewById<TextView>(R.id.tvDart1Score).text = "60"
@@ -118,27 +125,26 @@ class LiveMatchActivity : BaseActivity() {
 
         // Dummy Throw History
         val dummyHistoryLeft = listOf(
-            LegHistoryItem(1, "140"),
-            LegHistoryItem(2, "100"),
-            LegHistoryItem(3, "180"),
-            LegHistoryItem(4, "57")
+            LegHistoryItem(3, "140"),
+            LegHistoryItem(6, "100"),
+            LegHistoryItem(9, "180"),
+            LegHistoryItem(12, "57")
         )
         val dummyHistoryRight = listOf(
-            LegHistoryItem(1, "100"),
-            LegHistoryItem(2, "140"),
-            LegHistoryItem(3, "60"),
-            LegHistoryItem(4, "100"),
-            LegHistoryItem(5, "35"),
-            LegHistoryItem(0, "Leg 5", isLegStart = true)
+            LegHistoryItem(3, "100"),
+            LegHistoryItem(6, "140"),
+            LegHistoryItem(9, "60"),
+            LegHistoryItem(12, "100"),
+            LegHistoryItem(15, "35")
         )
 
         val rvLeft = findViewById<RecyclerView>(R.id.rvHistoryLeft)
         rvLeft.layoutManager = LinearLayoutManager(this)
-        rvLeft.adapter = LegHistoryAdapter(dummyHistoryLeft)
+        rvLeft.adapter = LegHistoryAdapter(dummyHistoryLeft, isRightSide = false)
 
         val rvRight = findViewById<RecyclerView>(R.id.rvHistoryRight)
         rvRight.layoutManager = LinearLayoutManager(this)
-        rvRight.adapter = LegHistoryAdapter(dummyHistoryRight)
+        rvRight.adapter = LegHistoryAdapter(dummyHistoryRight, isRightSide = true)
     }
 
     private fun loadMatchData(matchId: Long, careerId: Long) {
@@ -150,7 +156,8 @@ class LiveMatchActivity : BaseActivity() {
                 val careerWithProfile = appContainer.careerRepository.getCareerById(careerId)
 
                 val event = TournamentEvent.valueOf(tournament.type)
-                val matchDistance = event.getMatchDistanceByRoundKey(match.round)
+                val preset = MatchDistancePreset.fromName(careerWithProfile.career.matchDistancePreset)
+                val matchDistance = event.getMatchDistanceByRoundKey(match.round, preset)
                 val isLegOnly = (matchDistance.format == MatchFormatType.LEGS)
 
                 val layoutSetsLeft = findViewById<View>(R.id.layoutSetsLeft)

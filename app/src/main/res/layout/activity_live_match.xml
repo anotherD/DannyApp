@@ -246,7 +246,7 @@
                     android:textSize="@dimen/live_match_stat_label_size" />
 
                 <TextView
-                    android:id="@+id/tvCheckoutPecentLeft"
+                    android:id="@+id/tvCheckoutPercentLeft"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
@@ -533,7 +533,7 @@
                     android:textSize="@dimen/live_match_stat_label_size" />
 
                 <TextView
-                    android:id="@+id/tvCheckoutPecentRight"
+                    android:id="@+id/tvCheckoutPercentRight"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
@@ -558,7 +558,7 @@
     <include
         android:id="@+id/toolbar"
         layout="@layout/include_toolbar"
-        android:visibility="gone"
+        android:visibility="invisible"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
