@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import com.danny.dannyapp.R
 
 enum class TournamentRound(@get:StringRes val displayNameResId: Int) {
-    QUAL_PRELIM(R.string.round_qual_prelim),
     QUAL_R1(R.string.round_qual_r1),
     QUAL_R2(R.string.round_qual_r2),
     QUAL_R3(R.string.round_qual_r3),
@@ -43,7 +42,7 @@ enum class TournamentRound(@get:StringRes val displayNameResId: Int) {
         }
 
         fun isQualifierRoundKey(roundKey: String): Boolean {
-            return roundKey == QUAL_FINAL.name || roundKey == QUAL_PRELIM.name || parseQualifierRoundNumber(roundKey) != null
+            return roundKey == QUAL_FINAL.name || parseQualifierRoundNumber(roundKey) != null
         }
 
         fun buildQualifierRoundSequenceKeys(boardSizePerBoard: Int): List<String> {

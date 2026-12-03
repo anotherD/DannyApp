@@ -33,7 +33,6 @@ object TournamentUiHelper {
         val qualNumber = TournamentRound.parseQualifierRoundNumber(roundKey)
         if (qualNumber != null) return "R$qualNumber"
         return when (roundKey) {
-            TournamentRound.QUAL_PRELIM.name -> "PRE"
             TournamentRound.QUAL_R1.name, TournamentRound.R1_160.name -> "R1"
             TournamentRound.QUAL_R2.name, TournamentRound.R2_128.name -> "R2"
             TournamentRound.QUAL_R3.name, TournamentRound.R3_96.name -> "R3"

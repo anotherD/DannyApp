@@ -5,8 +5,6 @@ import com.danny.dannyapp.R
 import com.danny.dannyapp.data.db.CareerWithProfile
 import com.danny.dannyapp.data.db.PLACEHOLDER_OPEN_DRAW_ID
 import com.danny.dannyapp.data.db.PLACEHOLDER_PREVIOUS_WINNER_ID
-import com.danny.dannyapp.data.db.PLACEHOLDER_QUAL_PRELIM_BASE_ID
-import com.danny.dannyapp.data.db.PLACEHOLDER_QUAL_PRELIM_MIN_ID
 import com.danny.dannyapp.data.db.PLACEHOLDER_GROUP_WINNER_BASE_ID
 import com.danny.dannyapp.data.db.PLACEHOLDER_GROUP_WINNER_MIN_ID
 import com.danny.dannyapp.data.db.Player
@@ -73,11 +71,6 @@ object TournamentDetailMapper {
                     val sourceLabel = "${TournamentUiHelper.getRoundPrefix(prevRoundKey)}-${2 * matchIndex + if (isPlayer1) 1 else 2}"
                     context.getString(R.string.tournament_placeholder_winner, sourceLabel)
                 }
-            }
-            playerId <= PLACEHOLDER_QUAL_PRELIM_BASE_ID && playerId > PLACEHOLDER_QUAL_PRELIM_MIN_ID -> {
-                val prelimIndex = (PLACEHOLDER_QUAL_PRELIM_BASE_ID - playerId).toInt() + 1
-                val sourceLabel = "${TournamentUiHelper.getRoundPrefix(TournamentRound.QUAL_PRELIM.name)}-$prelimIndex"
-                context.getString(R.string.tournament_placeholder_winner, sourceLabel)
             }
             playerId <= PLACEHOLDER_GROUP_WINNER_BASE_ID && playerId > PLACEHOLDER_GROUP_WINNER_MIN_ID -> {
                 val groupIndex = (PLACEHOLDER_GROUP_WINNER_BASE_ID - playerId).toInt()

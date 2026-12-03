@@ -32,18 +32,11 @@ object QualificationHelper {
                 ?: error("TournamentConfigLoader wurde nicht initialisiert")
             val eventConfig = config.events[event]
                 ?: error("Keine Event-Konfiguration für $event gefunden")
-            val definedRounds = eventConfig.definedRounds
-                .filter { it != TournamentRound.QUAL_PRELIM }
-                .ifEmpty { eventConfig.definedRounds }
-            return definedRounds.map { it.name }
+            return eventConfig.definedRounds.map { it.name }
         }
 
         val presentRoundKeys = allMatches.map { it.round }.toSet()
         val sortedKeys = mutableListOf<String>()
-
-        if (presentRoundKeys.contains(TournamentRound.QUAL_PRELIM.name)) {
-            sortedKeys.add(TournamentRound.QUAL_PRELIM.name)
-        }
 
         val prelimRounds = presentRoundKeys
             .mapNotNull { roundKey ->

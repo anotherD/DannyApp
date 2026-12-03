@@ -84,7 +84,6 @@ enum class TournamentEvent(val totalPrizeFund: Double) {
     fun getRoundSequence(): List<TournamentRound> {
         return when (this) {
             QUALIFIER_ET, QUALIFIER_GRAND_SLAM, QUALIFIER_WM, QUALIFIER_WORLD_MASTERS -> listOf(
-                TournamentRound.QUAL_PRELIM,
                 TournamentRound.QUAL_R1,
                 TournamentRound.QUAL_R2,
                 TournamentRound.QUAL_R3,
@@ -123,7 +122,7 @@ enum class TournamentEvent(val totalPrizeFund: Double) {
     }
 
     /**
-     * Liefert den Gesamtpreisgeld-Topf aus der zentralen JSON-Konfiguration.
+     * Liefert die Gesamtpreisgeld-Topf aus der zentralen JSON-Konfiguration.
      * Fallback auf den eingebauten Wert, falls die Konfiguration noch nicht geladen wurde.
      */
     val effectiveTotalPrizeFund: Double
@@ -169,22 +168,7 @@ enum class TournamentEvent(val totalPrizeFund: Double) {
         val eventConfig = config.events[this]
             ?: error("Keine Event-Konfiguration für $this gefunden")
 
-        val allDefinedRounds = eventConfig.definedRounds
-        val definedList = allDefinedRounds
-            .filter { it != TournamentRound.QUAL_PRELIM }
-            .ifEmpty { allDefinedRounds }
-
-        if (roundKey == TournamentRound.QUAL_PRELIM.name) {
-            val roundToUse = if (TournamentRound.QUAL_PRELIM in allDefinedRounds) {
-                TournamentRound.QUAL_PRELIM
-            } else {
-                definedList.first()
-            }
-            val presetMap = eventConfig.distances[roundToUse]
-                ?: error("Keine Match-Distanzen für Runde $roundToUse in Event $this gefunden")
-            return presetMap[preset]
-                ?: error("Keine Match-Distanz für Preset $preset in Runde $roundToUse in Event $this gefunden")
-        }
+        val definedList = eventConfig.definedRounds
 
         val targetIndex: Int = if (roundKey == TournamentRound.QUAL_FINAL.name) {
             definedList.lastIndex
