@@ -12,6 +12,7 @@ import com.danny.dannyapp.ui.career.CareerDetailActivity
 import com.danny.dannyapp.ui.career.CareersActivity
 import com.danny.dannyapp.ui.career.SeasonSummaryActivity
 import com.danny.dannyapp.ui.tournament.SeasonCalendarActivity
+import com.danny.dannyapp.ui.match.LiveMatchActivity
 import com.danny.dannyapp.ui.oom.OrderOfMeritActivity
 import com.danny.dannyapp.ui.profile.ProfilesActivity
 import com.danny.dannyapp.ui.settings.SettingsActivity
@@ -35,7 +36,8 @@ enum class AppScreen(
     SEASON_SUMMARY(SeasonSummaryActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.season_summary_title, includeInBreadcrumb = false),
     SEASON_CALENDAR(SeasonCalendarActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.nav_calendar, breadcrumbIconResId = R.drawable.ic_calendar),
     ORDER_OF_MERIT(OrderOfMeritActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.nav_oom),
-    TOURNAMENT_DETAIL(TournamentDetailActivity::class.java, parent = SEASON_CALENDAR, titleResId = R.string.tournament_detail);
+    TOURNAMENT_DETAIL(TournamentDetailActivity::class.java, parent = SEASON_CALENDAR, titleResId = R.string.tournament_detail),
+    LIVE_MATCH(LiveMatchActivity::class.java, parent = TOURNAMENT_DETAIL, titleResId = R.string.live_match_title);
 
     fun buildBreadcrumb(context: Context, dynamicLabels: Map<AppScreen, String> = emptyMap()): CharSequence? {
         val ancestors = mutableListOf<AppScreen>()

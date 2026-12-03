@@ -183,7 +183,7 @@ object TournamentDialogs {
         debugMode: Boolean,
         onSetWinner: (MatchUiModel) -> Unit,
         onManualScore: (MatchUiModel) -> Unit,
-        onLiveGame: () -> Unit
+        onLiveGame: (MatchUiModel) -> Unit
     ) {
         val setWinnerOption = context.getString(R.string.user_match_option_set_winner)
         val manualScoreOption = context.getString(R.string.user_match_option_manual_score)
@@ -202,7 +202,7 @@ object TournamentDialogs {
                 when (selectedOption) {
                     setWinnerOption -> onSetWinner(matchModel)
                     manualScoreOption -> onManualScore(matchModel)
-                    liveGameOption -> onLiveGame()
+                    liveGameOption -> onLiveGame(matchModel)
                 }
             }
             .setNegativeButton(context.getString(R.string.dialog_cancel), null)
@@ -332,19 +332,5 @@ object TournamentDialogs {
         }
         dialog.show()
         DialogHelper.configureDialogWindow(dialog)
-    }
-
-    /**
-     * Shows a placeholder dialog for live game engine integration.
-     *
-     * @param context Host context.
-     */
-    fun showLiveGameEnginePlaceholder(context: Context) {
-        DialogHelper.showMessageDialog(
-            context = context,
-            title = context.getString(R.string.user_match_option_live_game),
-            message = context.getString(R.string.user_match_live_placeholder),
-            positiveButtonText = context.getString(R.string.dialog_ok)
-        )
     }
 }

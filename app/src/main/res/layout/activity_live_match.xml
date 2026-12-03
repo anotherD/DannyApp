@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/liveMatchRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/anthrazit_hintergrund"
+    tools:context=".ui.match.LiveMatchActivity">
+
+    <!-- Top Header: 2 equal-width columns (Player 1 Left, Player 2 Right) -->
+    <LinearLayout
+        android:id="@+id/layoutHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Player 1 Header Container (Active) -->
+        <LinearLayout
+            android:id="@+id/containerPlayer1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@color/anthrazit_container"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/live_match_padding_v">
+
+            <!-- Active red bar at top edge -->
+            <View
+                android:id="@+id/viewActiveBarLeft"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/live_match_active_bar_height"
+                android:background="@color/rot_haupt" />
+
+            <TextView
+                android:id="@+id/tvPlayer1Name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/live_match_padding_v"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/live_match_padding_h"
+                android:singleLine="true"
+                android:textColor="@color/grau_text_hell"
+                android:textSize="@dimen/live_match_header_name_size"
+                tools:text="Luke Littler" />
+
+            <TextView
+                android:id="@+id/tvPlayer1Score"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/grau_text_hell"
+                android:textSize="@dimen/live_match_header_score_size"
+                android:textStyle="bold"
+                tools:text="24" />
+        </LinearLayout>
+
+        <!-- Player 2 Header Container (Inactive) -->
+        <LinearLayout
+            android:id="@+id/containerPlayer2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@color/anthrazit_flaeche"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/live_match_padding_v">
+
+            <!-- Subtle gray top line -->
+            <View
+                android:id="@+id/viewActiveBarRight"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/live_match_active_bar_height"
+                android:background="@color/grau_rahmen_dunkel" />
+
+            <TextView
+                android:id="@+id/tvPlayer2Name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/live_match_padding_v"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/live_match_padding_h"
+                android:singleLine="true"
+                android:textColor="@color/grau_text_gedaempft"
+                android:textSize="@dimen/live_match_header_name_size"
+                tools:text="Luke Humphries" />
+
+            <TextView
+                android:id="@+id/tvPlayer2Score"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/grau_text_gedaempft"
+                android:textSize="@dimen/live_match_header_score_size"
+                android:textStyle="bold"
+                tools:text="66" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Middle Section: 3 Columns (Left Stats | Center Column | Right Stats) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutMiddleContent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:paddingHorizontal="@dimen/live_match_padding_h"
+        android:paddingVertical="@dimen/live_match_padding_v"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutHeader">
+
+        <!-- Left Stats Column (Narrow) -->
+        <LinearLayout
+            android:id="@+id/layoutStatsLeft"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/containerCenter"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tvLegsLabelLeft"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/live_match_legs_label"
+                android:textColor="@color/grau_text_gedaempft"
+                android:textSize="@dimen/live_match_legs_sets_label_size" />
+
+            <TextView
+                android:id="@+id/tvLegsLeft"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/grau_text_hell"
+                android:textSize="@dimen/live_match_legs_sets_value_size"
+                android:textStyle="bold"
+                tools:text="2" />
+
+            <!-- Sets Group (hidden on pure leg matches) -->
+            <LinearLayout
+                android:id="@+id/layoutSetsLeft"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvSetsLabelLeft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/live_match_sets_label"
+                    android:textColor="@color/grau_text_gedaempft"
+                    android:textSize="@dimen/live_match_legs_sets_label_size" />
+
+                <TextView
+                    android:id="@+id/tvSetsLeft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/grau_text_hell"
+                    android:textSize="@dimen/live_match_legs_sets_value_size"
+                    android:textStyle="bold"
+                    tools:text="1" />
+            </LinearLayout>
+
+            <!-- Detailed Stats with top margin -->
+            <LinearLayout
+                android:id="@+id/layoutStatsGroupLeft"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/live_match_stats_top_margin"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvAverageLabelLeft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/live_match_average_label"
+                    android:textColor="@color/grau_text_gedaempft"
+                    android:textSize="@dimen/live_match_stat_label_size" />
+
+                <TextView
+                    android:id="@+id/tvAverageLeft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/grau_text_hell"
+                    android:textSize="@dimen/live_match_stat_value_size"
+                    tools:text="51.70" />
+
+                <TextView
+                    android:id="@+id/tvFirst9LabelLeft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/live_match_history_item_padding_v"
+                    android:gravity="center"
+                    android:text="@string/live_match_first9_label"
+                    android:textColor="@color/grau_text_gedaempft"
+                    android:textSize="@dimen/live_match_stat_label_size" />
+
+                <TextView
+                    android:id="@+id/tvFirst9Left"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/grau_text_hell"
+                    android:textSize="@dimen/live_match_stat_value_size"
+                    tools:text="65.07" />
+
+                <TextView
+                    android:id="@+id/tvCheckoutLabelLeft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/live_match_history_item_padding_v"
+                    android:gravity="center"
+                    android:text="@string/live_match_checkout_label"
+                    android:textColor="@color/grau_text_gedaempft"
+                    android:textSize="@dimen/live_match_stat_label_size" />
+
+                <TextView
+                    android:id="@+id/tvCheckoutLeft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/grau_text_hell"
+                    android:textSize="@dimen/live_match_stat_value_size"
+                    tools:text="3/16" />
+            </LinearLayout>
+
+            <!-- Leg Throw History RecyclerView -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvHistoryLeft"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/live_match_history_item_padding_v"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:scrollbars="vertical" />
+        </LinearLayout>
+
+        <!-- Center Column (Wide) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/containerCenter"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:paddingHorizontal="@dimen/live_match_padding_h"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/layoutStatsRight"
+            app:layout_constraintHorizontal_weight="2"
+            app:layout_constraintStart_toEndOf="@id/layoutStatsLeft"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- Dartboard Container (Top) -->
+            <FrameLayout
+                android:id="@+id/containerDartboard"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toTopOf="@id/layoutDartCards"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- 3 Dart Cards (Bottom) -->
+            <LinearLayout
+                android:id="@+id/layoutDartCards"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <!-- Card Dart 1 -->
+                <LinearLayout
+                    android:id="@+id/cardDart1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_dart_card_red"
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/live_match_card_padding_v">
+
+                    <TextView
+                        android:id="@+id/tvDart1Score"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/live_match_dart_score_size"
+                        android:textStyle="bold"
+                        tools:text="60" />
+
+                    <TextView
+                        android:id="@+id/tvDart1Sector"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/live_match_dart_sector_size"
+                        tools:text="T20" />
+                </LinearLayout>
+
+                <!-- Card Dart 2 -->
+                <LinearLayout
+                    android:id="@+id/cardDart2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_dart_card_red"
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/live_match_card_padding_v">
+
+                    <TextView
+                        android:id="@+id/tvDart2Score"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/live_match_dart_score_size"
+                        android:textStyle="bold"
+                        tools:text="60" />
+
+                    <TextView
+                        android:id="@+id/tvDart2Sector"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/live_match_dart_sector_size"
+                        tools:text="T20" />
+                </LinearLayout>
+
+                <!-- Card Dart 3 -->
+                <LinearLayout
+                    android:id="@+id/cardDart3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_dart_card_red"
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/live_match_card_padding_v">
+
+                    <TextView
+                        android:id="@+id/tvDart3Score"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/live_match_dart_score_size"
+                        android:textStyle="bold"
+                        tools:text="57" />
+
+                    <TextView
+                        android:id="@+id/tvDart3Sector"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/live_match_dart_sector_size"
+                        tools:text="T19" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Right Stats Column (Narrow) -->
+        <LinearLayout
+            android:id="@+id/layoutStatsRight"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@id/containerCenter"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tvLegsLabelRight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/live_match_legs_label"
+                android:textColor="@color/grau_text_gedaempft"
+                android:textSize="@dimen/live_match_legs_sets_label_size" />
+
+            <TextView
+                android:id="@+id/tvLegsRight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/grau_text_hell"
+                android:textSize="@dimen/live_match_legs_sets_value_size"
+                android:textStyle="bold"
+                tools:text="2" />
+
+            <!-- Sets Group (hidden on pure leg matches) -->
+            <LinearLayout
+                android:id="@+id/layoutSetsRight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvSetsLabelRight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/live_match_sets_label"
+                    android:textColor="@color/grau_text_gedaempft"
+                    android:textSize="@dimen/live_match_legs_sets_label_size" />
+
+                <TextView
+                    android:id="@+id/tvSetsRight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/grau_text_hell"
+                    android:textSize="@dimen/live_match_legs_sets_value_size"
+                    android:textStyle="bold"
+                    tools:text="1" />
+            </LinearLayout>
+
+            <!-- Detailed Stats with top margin -->
+            <LinearLayout
+                android:id="@+id/layoutStatsGroupRight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/live_match_stats_top_margin"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvAverageLabelRight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/live_match_average_label"
+                    android:textColor="@color/grau_text_gedaempft"
+                    android:textSize="@dimen/live_match_stat_label_size" />
+
+                <TextView
+                    android:id="@+id/tvAverageRight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/grau_text_hell"
+                    android:textSize="@dimen/live_match_stat_value_size"
+                    tools:text="51.70" />
+
+                <TextView
+                    android:id="@+id/tvFirst9LabelRight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/live_match_history_item_padding_v"
+                    android:gravity="center"
+                    android:text="@string/live_match_first9_label"
+                    android:textColor="@color/grau_text_gedaempft"
+                    android:textSize="@dimen/live_match_stat_label_size" />
+
+                <TextView
+                    android:id="@+id/tvFirst9Right"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/grau_text_hell"
+                    android:textSize="@dimen/live_match_stat_value_size"
+                    tools:text="65.07" />
+
+                <TextView
+                    android:id="@+id/tvCheckoutLabelRight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/live_match_history_item_padding_v"
+                    android:gravity="center"
+                    android:text="@string/live_match_checkout_label"
+                    android:textColor="@color/grau_text_gedaempft"
+                    android:textSize="@dimen/live_match_stat_label_size" />
+
+                <TextView
+                    android:id="@+id/tvCheckoutRight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/grau_text_hell"
+                    android:textSize="@dimen/live_match_stat_value_size"
+                    tools:text="19%" />
+            </LinearLayout>
+
+            <!-- Leg Throw History RecyclerView -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvHistoryRight"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/live_match_history_item_padding_v"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:scrollbars="vertical" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Overlaid Toolbar (hidden by default, animated on swipe down) -->
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/include_toolbar"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

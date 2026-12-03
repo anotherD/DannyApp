@@ -23,6 +23,7 @@ import com.danny.dannyapp.domain.enums.TournamentEvent
 import com.danny.dannyapp.ui.BaseActivity
 import com.danny.dannyapp.ui.UIHelper
 import com.danny.dannyapp.ui.enums.RoundStatus
+import com.danny.dannyapp.ui.match.LiveMatchActivity
 import com.danny.dannyapp.ui.model.EntrantGroupInfo
 import com.danny.dannyapp.ui.model.GrandSlamGroupItem
 import com.danny.dannyapp.ui.model.MatchUiModel
@@ -617,7 +618,13 @@ class TournamentDetailActivity : BaseActivity() {
             debugMode = debugMode,
             onSetWinner = { showSetWinnerDialog(it) },
             onManualScore = { showManualScoreInputDialog(it) },
-            onLiveGame = { showLiveGameEnginePlaceholder() }
+            onLiveGame = { match ->
+                val intent = Intent(this, LiveMatchActivity::class.java).apply {
+                    putExtra(LiveMatchActivity.EXTRA_MATCH_ID, match.match.id)
+                    putExtra(LiveMatchActivity.EXTRA_CAREER_ID, careerId)
+                }
+                startActivity(intent)
+            }
         )
     }
 
@@ -636,10 +643,6 @@ class TournamentDetailActivity : BaseActivity() {
                 viewModel.setManualUserMatchScore(matchId, p1, p2)
             }
         )
-    }
-
-    private fun showLiveGameEnginePlaceholder() {
-        TournamentDialogs.showLiveGameEnginePlaceholder(this)
     }
 
     private fun setupQualifierBoardFilterChips(

@@ -332,4 +332,14 @@
     <string name="season_summary_relegated_none">Keine Tour-Card-Absteiger</string>
     <string name="btn_start_user_match">Match starten</string>
     <string name="user_match_not_ready_yet">Die Bühne ist noch nicht frei. Bitte lass erst die anderen Spieler ihre Matches beenden.</string>
+
+    <!-- Live Match -->
+    <string name="live_match_title">Live Match</string>
+    <string name="live_match_legs_label">Legs</string>
+    <string name="live_match_sets_label">Sets</string>
+    <string name="live_match_average_label">Average</string>
+    <string name="live_match_first9_label">First 9</string>
+    <string name="live_match_checkout_label">Checkout</string>
+    <string name="live_match_leg_start_format">Leg %d</string>
+    <string name="live_match_dart_miss">MISS</string>
 </resources>
