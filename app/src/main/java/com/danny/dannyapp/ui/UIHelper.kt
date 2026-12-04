@@ -547,102 +547,106 @@ object UIHelper {
 
         val fadePaint = Paint(Paint.ANTI_ALIAS_FLAG)
 
-        /**
-         * Erstellt den Fade-Drawable, der über `scrollableView.overlay` gezeichnet wird.
-         * Bounds werden beim ersten Layout und bei jedem Layout-Change aktuell gehalten.
-         */
-        val fadeDrawable = object : Drawable() {
-
-            override fun draw(canvas: Canvas) {
-                if (scrollableView.width <= 0 || scrollableView.height <= 0) return
-
-                // Bounds direkt vor dem Zeichnen explizit aktualisieren
-                setBounds(0, 0, scrollableView.width, scrollableView.height)
-
-                val fadePx = scrollableView.resources
-                    .getDimensionPixelSize(R.dimen.fading_edge_length).toFloat()
-                val w = scrollableView.width.toFloat()
-                val h = scrollableView.height.toFloat()
-
-                val colorSolid = ContextCompat.getColor(scrollableView.context, R.color.anthrazit_hintergrund)
-                val midColor   = ColorUtils.setAlphaComponent(colorSolid, 150)   // ~35 % Deckkraft
-                val colorTransp = ColorUtils.setAlphaComponent(colorSolid, 0)
-
-                val translateY = if (scrollableView is ScrollView || scrollableView is NestedScrollView) scrollableView.scrollY.toFloat() else 0f
-
-                canvas.withTranslation(y = translateY) {
-                    // ── Oberer Verlauf ──────────────────────────────────────────────────────────
-                    if (scrollableView.canScrollVertically(-1)) {
-                        val scrollOffset = getVerticalScrollOffset(scrollableView).toFloat()
-                        val alphaFraction = (scrollOffset / fadePx).coerceIn(0f, 1f)
-
-                        fadePaint.shader = LinearGradient(
-                            0f, 0f, 0f, fadePx,
-                            intArrayOf(colorSolid, midColor, colorTransp),
-                            floatArrayOf(0f, 0.35f, 1f),
-                            Shader.TileMode.CLAMP
-                        )
-                        fadePaint.alpha = (255 * alphaFraction).toInt()
-                        canvas.drawRect(0f, 0f, w, fadePx, fadePaint)
-                    }
-
-                    // ── Unterer Verlauf ─────────────────────────────────────────────────────────
-                    if (scrollableView.canScrollVertically(1)) {
-                        val scrollRange  = getVerticalScrollRange(scrollableView).toFloat()
-                        val scrollExtent = getVerticalScrollExtent(scrollableView).toFloat()
-                        val scrollOffset = getVerticalScrollOffset(scrollableView).toFloat()
-                        val remaining = (scrollRange - scrollExtent - scrollOffset).coerceAtLeast(0f)
-                        val alphaFraction = (remaining / fadePx).coerceIn(0f, 1f)
-
-                        fadePaint.shader = LinearGradient(
-                            0f, h - fadePx, 0f, h,
-                            intArrayOf(colorTransp, midColor, colorSolid),
-                            floatArrayOf(0f, 0.35f, 1f),
-                            Shader.TileMode.CLAMP
-                        )
-                        fadePaint.alpha = (255 * alphaFraction).toInt()
-                        canvas.drawRect(0f, h - fadePx, w, h, fadePaint)
-                    }
-                }
-
-                // Alpha zurücksetzen, damit nachfolgende draw-Aufrufe nicht beeinflusst werden
-                fadePaint.alpha = 255
-            }
-
-            override fun setAlpha(alpha: Int) { /* nicht benötigt */ }
-            override fun setColorFilter(cf: ColorFilter?) { /* nicht benötigt */ }
-            @Deprecated("Deprecated in Java")
-            override fun getOpacity() = PixelFormat.TRANSLUCENT
-        }
-
-        // Vor dem Hinzufügen des Overlays explizit die Bounds auf (0, 0, width, height) setzen
-        fadeDrawable.setBounds(0, 0, scrollableView.width, scrollableView.height)
-        scrollableView.overlay.add(fadeDrawable)
-
-        // Bounds bei jedem OnLayoutChangeListener aktualisieren und invalidieren
-        scrollableView.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-            fadeDrawable.setBounds(0, 0, scrollableView.width, scrollableView.height)
-            fadeDrawable.invalidateSelf()
-            scrollableView.invalidate()
-        }
-
-        // Scroll-Listener je View-Typ
         when (scrollableView) {
             is RecyclerView -> {
-                scrollableView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-                    override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                        fadeDrawable.invalidateSelf()
-                        scrollableView.invalidate()
+                scrollableView.addItemDecoration(object : RecyclerView.ItemDecoration() {
+                    override fun onDrawOver(c: Canvas, parent: RecyclerView, state: RecyclerView.State) {
+                        super.onDrawOver(c, parent, state)
+                        drawVerticalEdgeFade(c, parent, fadePaint)
                     }
                 })
             }
             is ScrollView, is NestedScrollView -> {
+                /**
+                 * Erstellt den Fade-Drawable, der über `scrollableView.overlay` gezeichnet wird.
+                 * Bounds werden beim ersten Layout und bei jedem Layout-Change aktuell gehalten.
+                 */
+                val fadeDrawable = object : Drawable() {
+
+                    override fun draw(canvas: Canvas) {
+                        if (scrollableView.width <= 0 || scrollableView.height <= 0) return
+
+                        // Bounds direkt vor dem Zeichnen explizit aktualisieren
+                        setBounds(0, 0, scrollableView.width, scrollableView.height)
+                        drawVerticalEdgeFade(canvas, scrollableView, fadePaint)
+                    }
+
+                    override fun setAlpha(alpha: Int) { /* nicht benötigt */ }
+                    override fun setColorFilter(cf: ColorFilter?) { /* nicht benötigt */ }
+                    @Deprecated("Deprecated in Java")
+                    override fun getOpacity() = PixelFormat.TRANSLUCENT
+                }
+
+                // Vor dem Hinzufügen des Overlays explizit die Bounds auf (0, 0, width, height) setzen
+                fadeDrawable.setBounds(0, 0, scrollableView.width, scrollableView.height)
+                scrollableView.overlay.add(fadeDrawable)
+
+                // Bounds bei jedem OnLayoutChangeListener aktualisieren und invalidieren
+                scrollableView.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                    fadeDrawable.setBounds(0, 0, scrollableView.width, scrollableView.height)
+                    fadeDrawable.invalidateSelf()
+                    scrollableView.invalidate()
+                }
+
                 scrollableView.setOnScrollChangeListener { _, _, _, _, _ ->
                     fadeDrawable.invalidateSelf()
                     scrollableView.invalidate()
                 }
             }
         }
+    }
+
+    private fun drawVerticalEdgeFade(canvas: Canvas, scrollableView: View, fadePaint: Paint) {
+        if (scrollableView.width <= 0 || scrollableView.height <= 0) return
+
+        val fadePx = scrollableView.resources
+            .getDimensionPixelSize(R.dimen.fading_edge_length).toFloat()
+        val w = scrollableView.width.toFloat()
+        val h = scrollableView.height.toFloat()
+
+        val colorSolid = ContextCompat.getColor(scrollableView.context, R.color.anthrazit_hintergrund)
+        val midColor   = ColorUtils.setAlphaComponent(colorSolid, 150)   // ~35 % Deckkraft
+        val colorTransp = ColorUtils.setAlphaComponent(colorSolid, 0)
+
+        val translateY = if (scrollableView is ScrollView || scrollableView is NestedScrollView) scrollableView.scrollY.toFloat() else 0f
+
+        canvas.withTranslation(y = translateY) {
+            // ── Oberer Verlauf ──────────────────────────────────────────────────────────
+            if (scrollableView.canScrollVertically(-1)) {
+                val scrollOffset = getVerticalScrollOffset(scrollableView).toFloat()
+                val alphaFraction = (scrollOffset / fadePx).coerceIn(0f, 1f)
+
+                fadePaint.shader = LinearGradient(
+                    0f, 0f, 0f, fadePx,
+                    intArrayOf(colorSolid, midColor, colorTransp),
+                    floatArrayOf(0f, 0.35f, 1f),
+                    Shader.TileMode.CLAMP
+                )
+                fadePaint.alpha = (255 * alphaFraction).toInt()
+                canvas.drawRect(0f, 0f, w, fadePx, fadePaint)
+            }
+
+            // ── Unterer Verlauf ─────────────────────────────────────────────────────────
+            if (scrollableView.canScrollVertically(1)) {
+                val scrollRange  = getVerticalScrollRange(scrollableView).toFloat()
+                val scrollExtent = getVerticalScrollExtent(scrollableView).toFloat()
+                val scrollOffset = getVerticalScrollOffset(scrollableView).toFloat()
+                val remaining = (scrollRange - scrollExtent - scrollOffset).coerceAtLeast(0f)
+                val alphaFraction = (remaining / fadePx).coerceIn(0f, 1f)
+
+                fadePaint.shader = LinearGradient(
+                    0f, h - fadePx, 0f, h,
+                    intArrayOf(colorTransp, midColor, colorSolid),
+                    floatArrayOf(0f, 0.35f, 1f),
+                    Shader.TileMode.CLAMP
+                )
+                fadePaint.alpha = (255 * alphaFraction).toInt()
+                canvas.drawRect(0f, h - fadePx, w, h, fadePaint)
+            }
+        }
+
+        // Alpha zurücksetzen, damit nachfolgende draw-Aufrufe nicht beeinflusst werden
+        fadePaint.alpha = 255
     }
 
     /**
