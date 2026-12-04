@@ -60,6 +60,7 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
         rvOom.layoutManager = layoutManager
         adapter = OrderOfMeritAdapter()
         rvOom.adapter = adapter
+        UIHelper.attachVerticalEdgeFade(rvOom)
 
         rvOom.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
