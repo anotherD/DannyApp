@@ -6,10 +6,30 @@ import android.content.Context
 import android.content.Intent
 import android.hardware.display.DisplayManager
 import android.view.Display
+import java.lang.ref.WeakReference
 
 object ExternalDisplayHelper {
 
     private const val EXTRA_TARGET_DISPLAY_ID = "extra_target_display_id"
+
+    private var activeExternalActivity: WeakReference<Activity>? = null
+
+    fun registerExternalActivity(activity: Activity) {
+        if (isOnExternalDisplay(activity)) {
+            activeExternalActivity = WeakReference(activity)
+        }
+    }
+
+    fun unregisterExternalActivity(activity: Activity) {
+        if (activeExternalActivity?.get() === activity) {
+            activeExternalActivity = null
+        }
+    }
+
+    fun hasActiveExternalActivity(): Boolean {
+        val ext = activeExternalActivity?.get() ?: return false
+        return !ext.isFinishing && !ext.isDestroyed && isOnExternalDisplay(ext)
+    }
 
     fun findExternalDisplay(context: Context): Display? {
         val displayManager = context.getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager ?: return null

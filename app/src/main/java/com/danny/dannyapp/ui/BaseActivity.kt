@@ -170,6 +170,10 @@ abstract class BaseActivity : AppCompatActivity() {
 
         val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this)
         if (externalDisplay != null && !ExternalDisplayHelper.isOnExternalDisplay(this)) {
+            if (ExternalDisplayHelper.hasActiveExternalActivity()) {
+                finish()
+                return
+            }
             isMovingDisplay = true
             ExternalDisplayHelper.moveActivityToDisplay(this, externalDisplay.displayId)
             return
@@ -206,6 +210,7 @@ abstract class BaseActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        ExternalDisplayHelper.registerExternalActivity(this)
         updateSystemBarsForDisplay()
     }
 
@@ -261,6 +266,7 @@ abstract class BaseActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        ExternalDisplayHelper.unregisterExternalActivity(this)
         val vto = window.decorView.viewTreeObserver
         if (vto.isAlive) {
             vto.removeOnGlobalLayoutListener(globalLayoutListener)
