@@ -256,13 +256,14 @@ class CareersActivity : BaseActivity() {
                         matchDistancePreset = selectedMatchDistancePreset.name
                     )
                     lifecycleScope.launch {
+                        scrollToTopOnNextSubmit = true
                         when (val result = viewModel.saveCareer(newCareer, prefillOom, shortTestSeason)) {
                             is SaveCareerResult.Success -> {
-                                scrollToTopOnNextSubmit = true
                                 showMessage(getString(R.string.careers_career_created, result.careerName, result.level))
                                 dialog.dismiss()
                             }
                             is SaveCareerResult.Error -> {
+                                scrollToTopOnNextSubmit = false
                                 UIHelper.showSnackbar((dialog.window ?: return@launch).decorView, result.message, isError = true, duration = Snackbar.LENGTH_LONG)
                             }
                         }

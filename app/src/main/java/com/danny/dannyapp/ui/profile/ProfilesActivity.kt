@@ -108,10 +108,12 @@ class ProfilesActivity : BaseActivity() {
             context = this,
             anchorView = findViewById(android.R.id.content),
             onSave = { name, playerName, countryCode, description ->
-                viewModel.saveUserProfile(name, playerName, countryCode, description)
-            },
-            onSuccess = { _ ->
                 scrollToTopOnNextSubmit = true
+                val result = viewModel.saveUserProfile(name, playerName, countryCode, description)
+                if (result !is SaveProfileResult.Success) {
+                    scrollToTopOnNextSubmit = false
+                }
+                result
             }
         )
     }
