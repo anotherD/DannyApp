@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.core.view.doOnLayout
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import com.danny.dannyapp.R
@@ -41,6 +42,33 @@ object CareerDistanceInfoDialog {
         val presets = MatchDistancePreset.entries
         val adapter = CareerDistancePresetPagerAdapter(context, presets)
         viewPager.adapter = adapter
+        viewPager.offscreenPageLimit = presets.size
+
+        viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                adapter.isSyncingScroll = true
+                try {
+                    adapter.activeScrollViews.forEach { scrollView ->
+                        scrollView.scrollTo(0, adapter.sharedScrollY)
+                    }
+                } finally {
+                    adapter.isSyncingScroll = false
+                }
+            }
+
+            override fun onPageScrollStateChanged(state: Int) {
+                super.onPageScrollStateChanged(state)
+                adapter.isSyncingScroll = true
+                try {
+                    adapter.activeScrollViews.forEach { scrollView ->
+                        scrollView.scrollTo(0, adapter.sharedScrollY)
+                    }
+                } finally {
+                    adapter.isSyncingScroll = false
+                }
+            }
+        })
 
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->
             tab.text = context.getString(presets[position].labelResId)
@@ -67,9 +95,9 @@ object CareerDistanceInfoDialog {
         private val presets: List<MatchDistancePreset>
     ) : RecyclerView.Adapter<CareerDistancePresetPagerAdapter.PresetViewHolder>() {
 
-        private var sharedScrollY: Int = 0
-        private val activeScrollViews = mutableSetOf<ScrollView>()
-        private var isSyncingScroll = false
+        var sharedScrollY: Int = 0
+        val activeScrollViews = mutableSetOf<ScrollView>()
+        var isSyncingScroll = false
 
         private val categories = listOf(
             TournamentCategoryInfo(R.string.career_distance_category_world_masters, TournamentEvent.WORLD_MASTERS),
@@ -146,7 +174,7 @@ object CareerDistanceInfoDialog {
             holder.scrollView.removeAllViews()
             holder.scrollView.addView(contentLayout)
 
-            holder.scrollView.post {
+            contentLayout.doOnLayout {
                 isSyncingScroll = true
                 try {
                     holder.scrollView.scrollTo(0, sharedScrollY)
