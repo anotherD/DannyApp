@@ -32,60 +32,49 @@ class DartboardRenderer(private val context: Context) {
 
     val paintNumberRingBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.dartboard_border)
     }
 
     val paintRed = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.dartboard_red)
     }
 
     val paintGreen = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.dartboard_green)
     }
 
     val paintDarkSingle = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.dartboard_dark_single)
     }
 
     val paintCremeSingle = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.dartboard_creme)
     }
 
     val paintWire = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1.2f.dpToPx()
-        color = ContextCompat.getColor(context, R.color.dartboard_wire)
     }
 
     val paintNumberText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.dartboard_numbers)
         textAlign = Paint.Align.CENTER
         isFakeBoldText = true
     }
 
     val paintGlowOuter = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.dartboard_hit_glow)
     }
 
     val paintGlowInner = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.dartboard_hit_core)
     }
 
     val paintHitCenter = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, android.R.color.black)
     }
 
     val paintCrosshair = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1f.dpToPx()
-        color = ContextCompat.getColor(context, R.color.dartboard_hit_crosshair)
     }
 
     init {
@@ -93,11 +82,7 @@ class DartboardRenderer(private val context: Context) {
     }
 
     fun refreshColors() {
-        val useAlt = try {
-            context.appContainer.settingsManager.useAlternativeDartboardColors
-        } catch (e: Exception) {
-            false
-        }
+        val useAlt = context.appContainer.settingsManager.useAlternativeDartboardColors
         paintRed.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_red else R.color.dartboard_red)
         paintGreen.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_green else R.color.dartboard_green)
         paintDarkSingle.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_dark_single else R.color.dartboard_dark_single)
