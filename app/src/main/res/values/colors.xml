@@ -77,7 +77,6 @@
     <color name="dartboard_hit_glow">#80FFD700</color>
     <color name="dartboard_hit_core">#FFFFD700</color>
     <color name="dartboard_hit_center">@color/black</color>
-    <color name="dartboard_hit_crosshair">#60FFFFFF</color>
     <color name="dartboard_numbers">@color/white</color>
     <color name="dartboard_border">@color/anthrazit_tief</color>
 
@@ -89,7 +88,6 @@
     <color name="dartboard_alt_hit_glow">@color/rot_haupt</color>
     <color name="dartboard_alt_hit_core">@color/rot_hell</color>
     <color name="dartboard_alt_hit_center">@color/black</color>
-    <color name="dartboard_alt_hit_crosshair">#60FFFFFF</color>
     <color name="dartboard_alt_numbers">@color/anthrazit_container_hoechst</color>
     <color name="dartboard_alt_border">@color/anthrazit_hintergrund</color>
 

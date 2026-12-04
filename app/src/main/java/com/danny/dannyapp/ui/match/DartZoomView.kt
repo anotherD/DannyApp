@@ -84,10 +84,6 @@ class DartZoomView @JvmOverloads constructor(
 
             canvas.restore()
 
-            // Subtiles Fadenkreuz in Zoom-Kachel
-            val chSize = 6f.dpToPx()
-            canvas.drawLine(tileCx - chSize, tileCy, tileCx + chSize, tileCy, renderer.paintCrosshair)
-            canvas.drawLine(tileCx, tileCy - chSize, tileCx, tileCy + chSize, renderer.paintCrosshair)
 
             // Leuchtender Einschlagpunkt genau in der Kachel-Mitte
             renderer.drawHitMarker(canvas, tileCx, tileCy)

@@ -72,10 +72,6 @@ class DartboardRenderer(private val context: Context) {
         style = Paint.Style.FILL
     }
 
-    val paintCrosshair = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = 1f.dpToPx()
-    }
 
     init {
         refreshColors()
@@ -93,7 +89,6 @@ class DartboardRenderer(private val context: Context) {
         paintGlowOuter.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_hit_glow else R.color.dartboard_hit_glow)
         paintGlowInner.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_hit_core else R.color.dartboard_hit_core)
         paintHitCenter.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_hit_center else R.color.dartboard_hit_center)
-        paintCrosshair.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_hit_crosshair else R.color.dartboard_hit_crosshair)
     }
 
     private val rectArc = RectF()
