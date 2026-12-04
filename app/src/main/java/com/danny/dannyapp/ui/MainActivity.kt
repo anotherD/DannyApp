@@ -1,15 +1,17 @@
 package com.danny.dannyapp.ui
 
+import android.animation.ObjectAnimator
 import android.os.Bundle
 import android.view.View
-import android.view.animation.AnticipateOvershootInterpolator
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
 import android.webkit.WebView
 import android.widget.Button
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
+import androidx.core.splashscreen.SplashScreen
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.core.splashscreen.SplashScreenViewProvider
 import androidx.core.view.isVisible
 import com.danny.dannyapp.R
 import com.danny.dannyapp.ui.career.CareersActivity
@@ -36,12 +38,12 @@ class MainActivity : BaseActivity() {
         val btnCareers: Button = findViewById(R.id.btnCareers)
 
         // Start-Choreografie nur beim ersten Öffnen (nicht nach Bildschirm-Drehung) abspielen
-//        if (savedInstanceState == null) {
-//            setupWalkOnEntranceAnimation(
-//                splashScreen = splashScreen,
-//                buttons = listOf(btnOpenScolia, btnCareers)
-//            )
-//        }
+        if (savedInstanceState == null) {
+            setupWalkOnEntranceAnimation(
+                splashScreen = splashScreen,
+                buttons = listOf(btnOpenScolia, btnCareers)
+            )
+        }
 
         // Set up the toolbar for the start screen – no back button.
         setupNavigationToolbar(AppScreen.HOME, titleOverride = "", rootViewId = R.id.main)
@@ -75,137 +77,135 @@ class MainActivity : BaseActivity() {
 
     /**
      * Choreografie beim App-Start:
-     * 1. Splash-Icon fliegt zur Position von "WALK-ON" und morpht in den Titel.
-     * 2. Bühnenbild ("stage") knallt mit Wucht ("Rumms, da bin ich!") ins Bild.
-     * 3. Untertitel und Buttons blenden gestaffelt ein.
+     * 1. Morph vom Splash-Icon zum kleinen Titel in der Bildschirmmitte.
+     * 2. Aufsteigen & gleichmäßiges Aufblasen auf Endgröße.
+     * 3. „Rumms, da bin ich!“ des Bühnenbildes + Wackeln des Titels.
+     * 4. Untertitel & Buttons einblenden.
      */
-//    private fun setupWalkOnEntranceAnimation(
-//        splashScreen: androidx.core.splashscreen.SplashScreen,
-//        buttons: List<View>
-//    ) {
-//        val tvAppTitle: View = findViewById(R.id.tvAppTitle)
-//        val ivCardImage: View = findViewById(R.id.ivCardImage)
-//        val layoutSubtitle: View = findViewById(R.id.layoutSubtitle)
-//
-//        // Alle Start-Elemente zunächst unsichtbar / in Ausgangsposition bringen
-//        tvAppTitle.alpha = 0f
-//        tvAppTitle.scaleX = 0.72f
-//        tvAppTitle.scaleY = 0.72f
-//
-//        ivCardImage.alpha = 0f
-//        ivCardImage.scaleX = 1.28f
-//        ivCardImage.scaleY = 1.28f
-//
-//        layoutSubtitle.alpha = 0f
-//        layoutSubtitle.translationY = 16f
-//
-//        buttons.forEach { btn ->
-//            btn.alpha = 0f
-//            btn.translationY = 24f
-//        }
-//
-//        var animationStarted = false
-//
-//        splashScreen.setOnExitAnimationListener { splashScreenView ->
-//            animationStarted = true
-//            val splashRoot = splashScreenView.view
-//            val iconView = splashScreenView.iconView
-//
-//            // Ziel-Mittelpunkt von "WALK-ON" auf dem Bildschirm bestimmen
-//            val titleLoc = IntArray(2)
-//            tvAppTitle.getLocationOnScreen(titleLoc)
-//            val targetCenterX = titleLoc[0] + tvAppTitle.width / 2f
-//            val targetCenterY = titleLoc[1] + tvAppTitle.height / 2f
-//
-//            // Schritt 1: Dart-Icon fliegt hoch zur "WALK-ON"-Position und blendet in den Titel über
-//            val iconLoc = IntArray(2)
-//            iconView.getLocationOnScreen(iconLoc)
-//            val iconCenterX = iconLoc[0] + iconView.width / 2f
-//            val iconCenterY = iconLoc[1] + iconView.height / 2f
-//
-//            val deltaX = if (tvAppTitle.width > 0) targetCenterX - iconCenterX else 0f
-//            val deltaY = if (tvAppTitle.height > 0) targetCenterY - iconCenterY else -450f
-//
-//            iconView.animate()
-//                .translationX(deltaX)
-//                .translationY(deltaY)
-//                .scaleX(0.55f)
-//                .scaleY(0.55f)
-//                .rotation(-3f)
-//                .alpha(0f)
-//                .setDuration(4200L)
-//                .setInterpolator(DecelerateInterpolator())
-//                .start()
-//
-//            // Splash-Hintergrund weich ausblenden, während "WALK-ON" erscheint
-//            splashRoot.animate()
-//                .alpha(0f)
-//                .setStartDelay(1400L)
-//                .setDuration(600L)
-//                .withEndAction { splashScreenView.remove() }
-//                .start()
-//
-//            // "WALK-ON" Titel erscheint an genau der Zielstelle und rastet ein
-//            tvAppTitle.animate()
-//                .alpha(1f)
-//                .scaleX(1f)
-//                .scaleY(1f)
-//                .setStartDelay(1600L)
-//                .setDuration(720L)
-//                .setInterpolator(AnticipateOvershootInterpolator())
-////                .setInterpolator(OvershootInterpolator(1.3f))
-//                .start()
-//
-//            // Schritt 2: "Rumms, da bin ich!" – Hero-Bild knallt ins Bild
-//            ivCardImage.animate()
-//                .alpha(1f)
-//                .scaleX(1f)
-//                .scaleY(1f)
-//                .setStartDelay(4600L)
-//                .setDuration(340L)
-//                .setInterpolator(OvershootInterpolator(1.6f))
-//                .start()
-//
-//            // Schritt 3a: Untertitel fadet kurz danach ein
-//            layoutSubtitle.animate()
-//                .alpha(1f)
-//                .translationY(0f)
-//                .setStartDelay(7400L)
-//                .setDuration(3000L)
-//                .setInterpolator(DecelerateInterpolator())
-//                .start()
-//
-//            // Schritt 3b: Buttons faden gestaffelt von oben nach unten ein
-//            buttons.forEachIndexed { index, btn ->
-//                btn.animate()
-//                    .alpha(1f)
-//                    .translationY(0f)
-//                    .setStartDelay(8400L + index * 70L)
-//                    .setDuration(2800L)
-//                    .setInterpolator(DecelerateInterpolator())
-//                    .start()
-//            }
-//        }
-//
-//        // Sicherheits-Fallback (falls Android Studio den System-Splash beim Warmstart überspringt)
-//        window.decorView.postDelayed({
-//            if (!animationStarted) {
-//                tvAppTitle.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(300L).start()
-//                ivCardImage.animate()
-//                    .alpha(1f).scaleX(1f).scaleY(1f)
-//                    .setStartDelay(2200L).setDuration(3400L)
-//                    .setInterpolator(OvershootInterpolator(1.6f)).start()
-//                layoutSubtitle.animate()
-//                    .alpha(1f).translationY(0f)
-//                    .setStartDelay(4800L).setDuration(2800L).start()
-//                buttons.forEachIndexed { index, btn ->
-//                    btn.animate()
-//                        .alpha(1f).translationY(0f)
-//                        .setStartDelay(5600L + index * 700L).setDuration(2600L).start()
-//                }
-//            }
-//        }, 2500L)
-//    }
+    private fun setupWalkOnEntranceAnimation(
+        splashScreen: SplashScreen,
+        buttons: List<View>
+    ) {
+        val tvAppTitle: View = findViewById(R.id.tvAppTitle)
+        val ivCardImage: View = findViewById(R.id.ivCardImage)
+        val layoutSubtitle: View = findViewById(R.id.layoutSubtitle)
+
+        tvAppTitle.post {
+            val targetRotation = tvAppTitle.rotation
+            val titleLoc = IntArray(2)
+            tvAppTitle.getLocationOnScreen(titleLoc)
+            val targetCenterY = titleLoc[1] + tvAppTitle.height / 2f
+            val decorHeight = window.decorView.height.toFloat()
+            val startTranslationY = decorHeight / 2f - targetCenterY
+
+            tvAppTitle.alpha = 0f
+            tvAppTitle.translationY = startTranslationY
+            tvAppTitle.scaleX = INITIAL_TITLE_SCALE
+            tvAppTitle.scaleY = INITIAL_TITLE_SCALE
+            tvAppTitle.rotation = 0f
+
+            ivCardImage.alpha = 0f
+            ivCardImage.scaleX = INITIAL_CARD_SCALE
+            ivCardImage.scaleY = INITIAL_CARD_SCALE
+
+            layoutSubtitle.alpha = 0f
+            layoutSubtitle.translationY = INITIAL_TRANSLATION_Y
+
+            buttons.forEach { btn ->
+                btn.alpha = 0f
+                btn.translationY = INITIAL_TRANSLATION_Y
+            }
+
+            var animationStarted = false
+
+            val startAnimation: (SplashScreenViewProvider?) -> Unit = { splashScreenView ->
+                if (!animationStarted) {
+                    animationStarted = true
+
+                    splashScreenView?.iconView?.animate()
+                        ?.alpha(0f)
+                        ?.scaleX(ICON_EXIT_SCALE)
+                        ?.scaleY(ICON_EXIT_SCALE)
+                        ?.setDuration(ICON_EXIT_DURATION)
+                        ?.start()
+
+                    splashScreenView?.view?.animate()
+                        ?.alpha(0f)
+                        ?.setStartDelay(SPLASH_ROOT_DELAY)
+                        ?.setDuration(SPLASH_ROOT_DURATION)
+                        ?.withEndAction { splashScreenView.remove() }
+                        ?.start()
+
+                    // Phase 1: Title fade in at center
+                    tvAppTitle.animate()
+                        .alpha(1f)
+                        .setStartDelay(TITLE_FADE_IN_DELAY)
+                        .setDuration(TITLE_FADE_IN_DURATION)
+                        .start()
+
+                    // Phase 2: Move up & scale to 1f
+                    tvAppTitle.animate()
+                        .translationY(0f)
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .setStartDelay(TITLE_MOVE_UP_DELAY)
+                        .setDuration(TITLE_MOVE_UP_DURATION)
+                        .setInterpolator(DecelerateInterpolator())
+                        .start()
+
+                    // Phase 3: Card image pop in + title wobble
+                    ivCardImage.animate()
+                        .alpha(1f)
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .setStartDelay(CARD_POP_DELAY)
+                        .setDuration(CARD_POP_DURATION)
+                        .setInterpolator(OvershootInterpolator(OVERSHOOT_TENSION))
+                        .start()
+
+                    ObjectAnimator.ofFloat(
+                        tvAppTitle,
+                        View.ROTATION,
+                        0f, 5f, -6f, 2f, -4.5f, targetRotation
+                    ).apply {
+                        startDelay = TITLE_WOBBLE_DELAY
+                        duration = TITLE_WOBBLE_DURATION
+                        start()
+                    }
+
+                    // Phase 4: Subtitle & Buttons
+                    layoutSubtitle.animate()
+                        .alpha(1f)
+                        .translationY(0f)
+                        .setStartDelay(SUBTITLE_DELAY)
+                        .setDuration(SUBTITLE_DURATION)
+                        .setInterpolator(DecelerateInterpolator())
+                        .start()
+
+                    buttons.forEachIndexed { index, btn ->
+                        btn.animate()
+                            .alpha(1f)
+                            .translationY(0f)
+                            .setStartDelay(BUTTONS_BASE_DELAY + index * BUTTONS_STAGGER_DELAY)
+                            .setDuration(BUTTONS_DURATION)
+                            .setInterpolator(DecelerateInterpolator())
+                            .start()
+                    }
+                }
+            }
+
+            splashScreen.setOnExitAnimationListener { splashScreenView ->
+                startAnimation(splashScreenView)
+            }
+
+            // Warmstart-Fallback
+            tvAppTitle.postDelayed({
+                if (!animationStarted) {
+                    startAnimation(null)
+                }
+            }, WARMSTART_FALLBACK_DELAY)
+        }
+    }
 
     /**
      * Shows the Scolia browser view and configures the toolbar.
@@ -233,5 +233,38 @@ class MainActivity : BaseActivity() {
         toolbar?.title = ""
         toolbar?.navigationIcon = null
         toolbar?.setNavigationOnClickListener(null)
+    }
+
+    companion object {
+        private const val INITIAL_TITLE_SCALE = 0.42f
+        private const val INITIAL_CARD_SCALE = 1.28f
+        private const val INITIAL_TRANSLATION_Y = 20f
+
+        private const val ICON_EXIT_SCALE = 0.7f
+        private const val ICON_EXIT_DURATION = 4500L
+
+        private const val SPLASH_ROOT_DELAY = 250L
+        private const val SPLASH_ROOT_DURATION = 350L
+
+        private const val TITLE_FADE_IN_DELAY = 360L
+        private const val TITLE_FADE_IN_DURATION = 2000L
+
+        private const val TITLE_MOVE_UP_DELAY = 600L
+        private const val TITLE_MOVE_UP_DURATION = 4000L
+
+        private const val CARD_POP_DELAY = 4800L
+        private const val CARD_POP_DURATION = 140L
+        private const val OVERSHOOT_TENSION = 1.6f
+        private const val TITLE_WOBBLE_DELAY = 4800L
+        private const val TITLE_WOBBLE_DURATION = 1040L
+
+        private const val SUBTITLE_DELAY = 4500L
+        private const val SUBTITLE_DURATION = 700L
+
+        private const val BUTTONS_BASE_DELAY = 6000L
+        private const val BUTTONS_STAGGER_DELAY = 450L
+        private const val BUTTONS_DURATION = 350L
+
+        private const val WARMSTART_FALLBACK_DELAY = 400L
     }
 }
