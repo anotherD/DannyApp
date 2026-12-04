@@ -47,19 +47,6 @@
         <include layout="@layout/include_sticky_user_row" />
     </com.google.android.material.card.MaterialCardView>
 
-    <View
-        android:id="@+id/shadowStickyTop"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/sticky_shadow_height"
-        android:layout_marginHorizontal="@dimen/oom_item_spacing"
-        android:background="@drawable/shadow_sticky_top"
-        android:elevation="@dimen/sticky_shadow_elevation"
-        android:visibility="invisible"
-        app:layout_constraintTop_toBottomOf="@id/cardStickyUserTop"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:visibility="visible" />
-
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardStickyUserBottom"
         android:layout_width="0dp"
@@ -76,18 +63,5 @@
 
         <include layout="@layout/include_sticky_user_row" />
     </com.google.android.material.card.MaterialCardView>
-
-    <View
-        android:id="@+id/shadowStickyBottom"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/sticky_shadow_height"
-        android:layout_marginHorizontal="@dimen/oom_item_spacing"
-        android:background="@drawable/shadow_sticky_bottom"
-        android:elevation="@dimen/sticky_shadow_elevation"
-        android:visibility="invisible"
-        app:layout_constraintBottom_toTopOf="@id/cardStickyUserBottom"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:visibility="visible" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -543,6 +543,7 @@ object UIHelper {
 
         // Natives Fading deaktivieren
         scrollableView.isVerticalFadingEdgeEnabled = false
+        scrollableView.setWillNotDraw(false)
 
         val fadePaint = Paint(Paint.ANTI_ALIAS_FLAG)
 
@@ -564,7 +565,7 @@ object UIHelper {
                 val h = scrollableView.height.toFloat()
 
                 val colorSolid = ContextCompat.getColor(scrollableView.context, R.color.anthrazit_hintergrund)
-                val midColor   = ColorUtils.setAlphaComponent(colorSolid, 90)   // ~35 % Deckkraft
+                val midColor   = ColorUtils.setAlphaComponent(colorSolid, 150)   // ~35 % Deckkraft
                 val colorTransp = ColorUtils.setAlphaComponent(colorSolid, 0)
 
                 val translateY = if (scrollableView is ScrollView || scrollableView is NestedScrollView) scrollableView.scrollY.toFloat() else 0f
@@ -578,7 +579,7 @@ object UIHelper {
                         fadePaint.shader = LinearGradient(
                             0f, 0f, 0f, fadePx,
                             intArrayOf(colorSolid, midColor, colorTransp),
-                            floatArrayOf(0f, 0.45f, 1f),
+                            floatArrayOf(0f, 0.35f, 1f),
                             Shader.TileMode.CLAMP
                         )
                         fadePaint.alpha = (255 * alphaFraction).toInt()
@@ -596,7 +597,7 @@ object UIHelper {
                         fadePaint.shader = LinearGradient(
                             0f, h - fadePx, 0f, h,
                             intArrayOf(colorTransp, midColor, colorSolid),
-                            floatArrayOf(0f, 0.45f, 1f),
+                            floatArrayOf(0f, 0.35f, 1f),
                             Shader.TileMode.CLAMP
                         )
                         fadePaint.alpha = (255 * alphaFraction).toInt()
@@ -622,6 +623,7 @@ object UIHelper {
         scrollableView.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
             fadeDrawable.setBounds(0, 0, scrollableView.width, scrollableView.height)
             fadeDrawable.invalidateSelf()
+            scrollableView.invalidate()
         }
 
         // Scroll-Listener je View-Typ
@@ -630,12 +632,14 @@ object UIHelper {
                 scrollableView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
                     override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                         fadeDrawable.invalidateSelf()
+                        scrollableView.invalidate()
                     }
                 })
             }
             is ScrollView, is NestedScrollView -> {
                 scrollableView.setOnScrollChangeListener { _, _, _, _, _ ->
                     fadeDrawable.invalidateSelf()
+                    scrollableView.invalidate()
                 }
             }
         }

@@ -24,13 +24,11 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
     private lateinit var tvEmptyOom: TextView
 
     private lateinit var cardStickyUserTop: MaterialCardView
-    private lateinit var shadowStickyTop: View
     private lateinit var tvStickyRankTop: TextView
     private lateinit var tvStickyPlayerNameTop: TextView
     private lateinit var tvStickyPrizeMoneyTop: TextView
 
     private lateinit var cardStickyUserBottom: MaterialCardView
-    private lateinit var shadowStickyBottom: View
     private lateinit var tvStickyRankBottom: TextView
     private lateinit var tvStickyPlayerNameBottom: TextView
     private lateinit var tvStickyPrizeMoneyBottom: TextView
@@ -49,13 +47,11 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
         tvEmptyOom = view.findViewById(R.id.tvEmptyOom)
 
         cardStickyUserTop = view.findViewById(R.id.cardStickyUserTop)
-        shadowStickyTop = view.findViewById(R.id.shadowStickyTop)
         tvStickyRankTop = cardStickyUserTop.findViewById(R.id.tvStickyRank)
         tvStickyPlayerNameTop = cardStickyUserTop.findViewById(R.id.tvStickyPlayerName)
         tvStickyPrizeMoneyTop = cardStickyUserTop.findViewById(R.id.tvStickyPrizeMoney)
 
         cardStickyUserBottom = view.findViewById(R.id.cardStickyUserBottom)
-        shadowStickyBottom = view.findViewById(R.id.shadowStickyBottom)
         tvStickyRankBottom = cardStickyUserBottom.findViewById(R.id.tvStickyRank)
         tvStickyPlayerNameBottom = cardStickyUserBottom.findViewById(R.id.tvStickyPlayerName)
         tvStickyPrizeMoneyBottom = cardStickyUserBottom.findViewById(R.id.tvStickyPrizeMoney)
@@ -119,13 +115,11 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
                 tvStickyPrizeMoneyTop.text = moneyText
 
                 cardStickyUserTop.visibility = View.VISIBLE
-                shadowStickyTop.visibility = View.VISIBLE
                 cardStickyUserTop.setOnClickListener {
                     layoutManager.scrollToPositionWithOffset(userIndex, rvOom.height / 2 - 100)
                 }
 
                 cardStickyUserBottom.visibility = View.INVISIBLE
-                shadowStickyBottom.visibility = View.INVISIBLE
             }
             userIndex > lastVisible -> {
                 val rankText = getString(R.string.rank_format, userEntry.rank)
@@ -136,13 +130,11 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
                 tvStickyPrizeMoneyBottom.text = moneyText
 
                 cardStickyUserBottom.visibility = View.VISIBLE
-                shadowStickyBottom.visibility = View.VISIBLE
                 cardStickyUserBottom.setOnClickListener {
                     layoutManager.scrollToPositionWithOffset(userIndex, rvOom.height / 2 - 100)
                 }
 
                 cardStickyUserTop.visibility = View.INVISIBLE
-                shadowStickyTop.visibility = View.INVISIBLE
             }
             else -> {
                 hideAllStickyViews()
@@ -152,9 +144,7 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
 
     private fun hideAllStickyViews() {
         cardStickyUserTop.visibility = View.INVISIBLE
-        shadowStickyTop.visibility = View.INVISIBLE
         cardStickyUserBottom.visibility = View.INVISIBLE
-        shadowStickyBottom.visibility = View.INVISIBLE
     }
 
     private fun observeData() {

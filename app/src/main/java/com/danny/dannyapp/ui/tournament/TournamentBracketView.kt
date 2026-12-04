@@ -818,7 +818,7 @@ class TournamentBracketView @JvmOverloads constructor(
         val maxScroll = maxScrollYForCurrentFocus()
         val backgroundColor = ContextCompat.getColor(context, R.color.anthrazit_hintergrund)
         val transparentColor = ColorUtils.setAlphaComponent(backgroundColor, 0)
-        val midColor = ColorUtils.setAlphaComponent(backgroundColor, 90)
+        val midColor = ColorUtils.setAlphaComponent(backgroundColor, 150)
 
         if (scrollYOffset > 0.5f) {
             val topAlphaFraction = (scrollYOffset / fadingEdgeLength).coerceIn(0f, 1f)
@@ -826,7 +826,7 @@ class TournamentBracketView @JvmOverloads constructor(
                 0f, clipTop,
                 0f, clipTop + fadingEdgeLength,
                 intArrayOf(backgroundColor, midColor, transparentColor),
-                floatArrayOf(0f, 0.45f, 1f),
+                floatArrayOf(0f, 0.35f, 1f),
                 Shader.TileMode.CLAMP
             )
             fadingEdgePaint.shader = topShader
@@ -841,7 +841,7 @@ class TournamentBracketView @JvmOverloads constructor(
                 0f, height.toFloat() - fadingEdgeLength,
                 0f, height.toFloat(),
                 intArrayOf(transparentColor, midColor, backgroundColor),
-                floatArrayOf(0f, 0.45f, 1f),
+                floatArrayOf(0f, 0.35f, 1f),
                 Shader.TileMode.CLAMP
             )
             fadingEdgePaint.shader = bottomShader
