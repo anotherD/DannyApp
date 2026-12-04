@@ -37,6 +37,7 @@ class CareersActivity : BaseActivity() {
     private lateinit var rvItems: RecyclerView
     private lateinit var tvEmptyList: TextView
     private lateinit var btnCreateItem: Button
+    private var scrollToTopOnNextSubmit = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -93,7 +94,12 @@ class CareersActivity : BaseActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.careersState.collect { careers ->
-                    careerAdapter.submitList(careers)
+                    careerAdapter.submitList(careers) {
+                        if (scrollToTopOnNextSubmit) {
+                            scrollToTopOnNextSubmit = false
+                            rvItems.scrollToPosition(0)
+                        }
+                    }
                     if (careers.isEmpty()) {
                         rvItems.visibility = RecyclerView.GONE
                         tvEmptyList.visibility = TextView.VISIBLE
@@ -252,6 +258,7 @@ class CareersActivity : BaseActivity() {
                     lifecycleScope.launch {
                         when (val result = viewModel.saveCareer(newCareer, prefillOom, shortTestSeason)) {
                             is SaveCareerResult.Success -> {
+                                scrollToTopOnNextSubmit = true
                                 showMessage(getString(R.string.careers_career_created, result.careerName, result.level))
                                 dialog.dismiss()
                             }

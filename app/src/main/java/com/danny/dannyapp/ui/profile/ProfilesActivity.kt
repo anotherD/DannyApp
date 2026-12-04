@@ -23,6 +23,7 @@ class ProfilesActivity : BaseActivity() {
     private lateinit var rvItems: RecyclerView
     private lateinit var tvEmptyList: TextView
     private lateinit var btnCreateItem: Button
+    private var scrollToTopOnNextSubmit = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,7 +60,12 @@ class ProfilesActivity : BaseActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.profilesState.collect { profiles ->
-                    profileAdapter.submitList(profiles)
+                    profileAdapter.submitList(profiles) {
+                        if (scrollToTopOnNextSubmit) {
+                            scrollToTopOnNextSubmit = false
+                            rvItems.scrollToPosition(0)
+                        }
+                    }
                     if (profiles.isEmpty()) {
                         rvItems.visibility = RecyclerView.GONE
                         tvEmptyList.visibility = TextView.VISIBLE
@@ -103,6 +109,9 @@ class ProfilesActivity : BaseActivity() {
             anchorView = findViewById(android.R.id.content),
             onSave = { name, playerName, countryCode, description ->
                 viewModel.saveUserProfile(name, playerName, countryCode, description)
+            },
+            onSuccess = { _ ->
+                scrollToTopOnNextSubmit = true
             }
         )
     }
