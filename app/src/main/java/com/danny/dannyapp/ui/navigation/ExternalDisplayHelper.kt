@@ -5,16 +5,11 @@ import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
 import android.hardware.display.DisplayManager
-import android.os.SystemClock
 import android.view.Display
 
 object ExternalDisplayHelper {
 
     private const val EXTRA_TARGET_DISPLAY_ID = "extra_target_display_id"
-    private const val MOVE_DEBOUNCE_MS = 600L
-
-    private var lastMoveTimestampMs = 0L
-    private var lastTargetDisplayId = Display.INVALID_DISPLAY
 
     fun findExternalDisplay(context: Context): Display? {
         val displayManager = context.getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager ?: return null
@@ -45,23 +40,14 @@ object ExternalDisplayHelper {
     }
 
     fun moveActivityToDisplay(activity: Activity, targetDisplayId: Int) {
-        if (activity.isFinishing || activity.isDestroyed) return
-
         val currentDisplayId = activity.display?.displayId ?: Display.DEFAULT_DISPLAY
-        if (currentDisplayId == targetDisplayId) return
-
-        val now = SystemClock.elapsedRealtime()
-        if (targetDisplayId == lastTargetDisplayId && (now - lastMoveTimestampMs) < MOVE_DEBOUNCE_MS) {
+        if (currentDisplayId == targetDisplayId) {
             return
         }
-        lastMoveTimestampMs = now
-        lastTargetDisplayId = targetDisplayId
 
         val intent = Intent(activity.intent).apply {
             setClass(activity, activity::class.java)
-            action = null
-            categories?.toList()?.forEach { removeCategory(it) }
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
             putExtra(EXTRA_TARGET_DISPLAY_ID, targetDisplayId)
         }
 
@@ -70,6 +56,15 @@ object ExternalDisplayHelper {
         }
 
         activity.startActivity(intent, options.toBundle())
-        activity.finish()
+
+        if (targetDisplayId != Display.DEFAULT_DISPLAY) {
+            if (activity.isTaskRoot) {
+                activity.finishAndRemoveTask()
+            } else {
+                activity.finish()
+            }
+        } else {
+            activity.finish()
+        }
     }
 }
