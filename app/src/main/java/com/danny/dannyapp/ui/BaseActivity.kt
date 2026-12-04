@@ -2,8 +2,8 @@ package com.danny.dannyapp.ui
 
 import android.app.ActivityOptions
 import android.content.Intent
-import android.content.pm.ActivityInfo
 import android.os.Bundle
+import android.view.Display
 import android.view.View
 import android.view.ViewTreeObserver
 import androidx.activity.enableEdgeToEdge
@@ -132,16 +132,6 @@ abstract class BaseActivity : AppCompatActivity() {
         )
         super.onCreate(savedInstanceState)
 
-        val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this)
-        if (externalDisplay != null && !ExternalDisplayHelper.isOnExternalDisplay(this)) {
-            ExternalDisplayHelper.moveActivityToDisplay(this, externalDisplay.displayId)
-            return
-        }
-
-        if (ExternalDisplayHelper.isOnExternalDisplay(this)) {
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LOCKED
-        }
-
         updateSystemBarsForDisplay()
 
         lifecycleScope.launch {
@@ -168,17 +158,19 @@ abstract class BaseActivity : AppCompatActivity() {
 
     override fun startActivity(intent: Intent?, options: Bundle?) {
         var finalOptions = options
-        val ext = ExternalDisplayHelper.findExternalDisplay(this)
-        if (ext != null) {
-            val hasLaunchDisplayId = options != null && options.containsKey("android.activity.launchDisplayId")
-            if (!hasLaunchDisplayId) {
-                val displayOptions = ActivityOptions.makeBasic().apply {
-                    launchDisplayId = ext.displayId
-                }.toBundle()
-                finalOptions = if (options != null) {
-                    Bundle(options).apply { putAll(displayOptions) }
-                } else {
-                    displayOptions
+        if (!settingsManager.debugMode && ExternalDisplayHelper.isOnExternalDisplay(this)) {
+            val currentDisplayId = this.display?.displayId
+            if (currentDisplayId != null && currentDisplayId != Display.DEFAULT_DISPLAY) {
+                val hasLaunchDisplayId = options != null && options.containsKey("android.activity.launchDisplayId")
+                if (!hasLaunchDisplayId) {
+                    val displayOptions = ActivityOptions.makeBasic().apply {
+                        launchDisplayId = currentDisplayId
+                    }.toBundle()
+                    finalOptions = if (options != null) {
+                        Bundle(options).apply { putAll(displayOptions) }
+                    } else {
+                        displayOptions
+                    }
                 }
             }
         }

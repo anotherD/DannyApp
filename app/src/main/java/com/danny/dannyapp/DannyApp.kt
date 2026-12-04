@@ -28,9 +28,35 @@ class DannyApp : Application() {
     private var activeResumedActivity: WeakReference<Activity>? = null
 
     private val globalDisplayListener = object : DisplayManager.DisplayListener {
-        override fun onDisplayAdded(displayId: Int) = syncCurrentActivityDisplay()
-        override fun onDisplayRemoved(displayId: Int) = syncCurrentActivityDisplay()
-        override fun onDisplayChanged(displayId: Int) = syncCurrentActivityDisplay()
+        override fun onDisplayAdded(displayId: Int) {
+            handleDisplayAddedOrChanged()
+        }
+
+        override fun onDisplayChanged(displayId: Int) {
+            handleDisplayAddedOrChanged()
+        }
+
+        override fun onDisplayRemoved(displayId: Int) {
+            ExternalDisplayHelper.clearRoutedDisplay(displayId)
+            val activity = activeResumedActivity?.get() ?: return
+            if (activity.isFinishing || activity.isDestroyed) return
+            if (activity.display?.displayId == displayId || ExternalDisplayHelper.isOnExternalDisplay(activity)) {
+                ExternalDisplayHelper.moveActivityToDisplay(activity, Display.DEFAULT_DISPLAY)
+            }
+        }
+
+        private fun handleDisplayAddedOrChanged() {
+            if (appContainer.settingsManager.debugMode) return
+            val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this@DannyApp) ?: return
+            if (!ExternalDisplayHelper.isDisplayRouted(externalDisplay.displayId)) {
+                ExternalDisplayHelper.markDisplayRouted(externalDisplay.displayId)
+                val activity = activeResumedActivity?.get() ?: return
+                if (activity.isFinishing || activity.isDestroyed) return
+                if (!ExternalDisplayHelper.isOnExternalDisplay(activity)) {
+                    ExternalDisplayHelper.moveActivityToDisplay(activity, externalDisplay.displayId)
+                }
+            }
+        }
     }
 
     /**
@@ -53,7 +79,6 @@ class DannyApp : Application() {
             override fun onActivityResumed(activity: Activity) {
                 if (activity is CrashActivity) return
                 activeResumedActivity = WeakReference(activity)
-                syncCurrentActivityDisplay()
             }
 
             override fun onActivityPaused(activity: Activity) {
@@ -71,18 +96,6 @@ class DannyApp : Application() {
 
         val displayManager = getSystemService(DISPLAY_SERVICE) as? DisplayManager
         displayManager?.registerDisplayListener(globalDisplayListener, Handler(Looper.getMainLooper()))
-    }
-
-    private fun syncCurrentActivityDisplay() {
-        val activity = activeResumedActivity?.get() ?: return
-        if (activity.isFinishing || activity.isDestroyed) return
-
-        val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this)
-        if (externalDisplay != null && !ExternalDisplayHelper.isOnExternalDisplay(activity)) {
-            ExternalDisplayHelper.moveActivityToDisplay(activity, externalDisplay.displayId)
-        } else if (externalDisplay == null && ExternalDisplayHelper.isOnExternalDisplay(activity)) {
-            ExternalDisplayHelper.moveActivityToDisplay(activity, Display.DEFAULT_DISPLAY)
-        }
     }
 
     /**
