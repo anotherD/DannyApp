@@ -3,7 +3,7 @@
 <resources>
     <!-- ==================== Allgemein – Karten, Buttons, Abstände & Overlays [curve=sqrt] ==================== -->
     <dimen name="screen_margin_h">18dp</dimen> <!-- [curve=linear] -->
-    <dimen name="fading_edge_length">27dp</dimen>
+    <dimen name="fading_edge_length">48dp</dimen>
     <dimen name="list_screen_padding">24dp</dimen>
 
     <dimen name="primary_bottom_button_margin_bottom">36dp</dimen>
@@ -233,8 +233,6 @@
     <dimen name="oom_card_stroke_thin">1.2dp</dimen>
     <dimen name="oom_card_stroke_thick">2.39dp</dimen>
     <dimen name="sticky_card_elevation">19.12dp</dimen>
-    <dimen name="sticky_shadow_height">14.34dp</dimen>
-    <dimen name="sticky_shadow_elevation">17.93dp</dimen>
     <dimen name="oom_item_spacing">7.17dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, list_screen_padding,
          Sektion Filter- & Auswahl-Chips -->
