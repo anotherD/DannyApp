@@ -169,13 +169,11 @@ abstract class BaseActivity : AppCompatActivity() {
     private fun applyDisplayMode() {
         val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
         if (ExternalDisplayManager.isExternalDisplayActive.value) {
-            requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
             windowInsetsController.systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             windowInsetsController.hide(WindowInsetsCompat.Type.systemBars())
             window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         } else {
-            requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
             windowInsetsController.show(WindowInsetsCompat.Type.systemBars())
             window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
