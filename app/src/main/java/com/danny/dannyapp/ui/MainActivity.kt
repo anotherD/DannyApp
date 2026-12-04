@@ -9,6 +9,7 @@ import android.webkit.WebView
 import android.widget.Button
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
+import androidx.core.animation.doOnEnd
 import androidx.core.splashscreen.SplashScreen
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.splashscreen.SplashScreenViewProvider
@@ -122,6 +123,8 @@ class MainActivity : BaseActivity() {
                 if (!animationStarted) {
                     animationStarted = true
 
+                    tvAppTitle.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+
                     splashScreenView?.iconView?.animate()
                         ?.alpha(0f)
                         ?.scaleX(ICON_EXIT_SCALE)
@@ -166,10 +169,14 @@ class MainActivity : BaseActivity() {
                     ObjectAnimator.ofFloat(
                         tvAppTitle,
                         View.ROTATION,
-                        0f, 5f, -6f, 2f, -4.5f, targetRotation
+                        0f, 6f, -8f, 2f, -4.5f, 0.25f, -2.75f, -0.75f, -2f, -1.25f, targetRotation
                     ).apply {
                         startDelay = TITLE_WOBBLE_DELAY
                         duration = TITLE_WOBBLE_DURATION
+                        interpolator = DecelerateInterpolator()
+                        doOnEnd {
+                            tvAppTitle.setLayerType(View.LAYER_TYPE_NONE, null)
+                        }
                         start()
                     }
 
@@ -256,14 +263,14 @@ class MainActivity : BaseActivity() {
         private const val CARD_POP_DURATION = 140L
         private const val OVERSHOOT_TENSION = 1.6f
         private const val TITLE_WOBBLE_DELAY = 4800L
-        private const val TITLE_WOBBLE_DURATION = 1040L
+        private const val TITLE_WOBBLE_DURATION = 1400L
 
-        private const val SUBTITLE_DELAY = 4500L
+        private const val SUBTITLE_DELAY = 6000L
         private const val SUBTITLE_DURATION = 700L
 
         private const val BUTTONS_BASE_DELAY = 6000L
-        private const val BUTTONS_STAGGER_DELAY = 450L
-        private const val BUTTONS_DURATION = 350L
+        private const val BUTTONS_STAGGER_DELAY = 900L
+        private const val BUTTONS_DURATION = 700L
 
         private const val WARMSTART_FALLBACK_DELAY = 400L
     }
