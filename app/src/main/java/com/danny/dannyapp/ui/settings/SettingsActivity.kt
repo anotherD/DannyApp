@@ -19,6 +19,7 @@ class SettingsActivity : BaseActivity() {
     private lateinit var switchAutoSimulateCpu: MaterialSwitch
     private lateinit var switchAutoAdvanceRound: MaterialSwitch
     private lateinit var switchModernMatchCard: MaterialSwitch
+    private lateinit var switchAlternativeDartboardColors: MaterialSwitch
     private lateinit var cardProfiles: MaterialCardView
     private lateinit var cardPlayers: MaterialCardView
 
@@ -31,6 +32,7 @@ class SettingsActivity : BaseActivity() {
         switchAutoSimulateCpu = findViewById(R.id.switchAutoSimulateCpu)
         switchAutoAdvanceRound = findViewById(R.id.switchAutoAdvanceRound)
         switchModernMatchCard = findViewById(R.id.switchModernMatchCard)
+        switchAlternativeDartboardColors = findViewById(R.id.switchAlternativeDartboardColors)
         cardProfiles = findViewById(R.id.cardProfiles)
         cardPlayers = findViewById(R.id.cardPlayers)
 
@@ -41,6 +43,7 @@ class SettingsActivity : BaseActivity() {
         switchAutoSimulateCpu.isChecked = autoSimulateCpu
         switchAutoAdvanceRound.isChecked = autoAdvanceRound
         switchModernMatchCard.isChecked = settingsManager.useModernMatchCardStyle
+        switchAlternativeDartboardColors.isChecked = settingsManager.useAlternativeDartboardColors
 
         switchDebugMode.setOnCheckedChangeListener { _, isChecked ->
             debugMode = isChecked
@@ -57,6 +60,10 @@ class SettingsActivity : BaseActivity() {
 
         switchModernMatchCard.setOnCheckedChangeListener { _, isChecked ->
             settingsManager.useModernMatchCardStyle = isChecked
+        }
+
+        switchAlternativeDartboardColors.setOnCheckedChangeListener { _, isChecked ->
+            settingsManager.useAlternativeDartboardColors = isChecked
         }
 
         cardProfiles.setOnClickListener {

@@ -27,6 +27,11 @@ class DartZoomView @JvmOverloads constructor(
         invalidate()
     }
 
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        renderer.refreshColors()
+    }
+
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
         val width = measuredWidth
@@ -35,6 +40,7 @@ class DartZoomView @JvmOverloads constructor(
     }
 
     override fun onDraw(canvas: Canvas) {
+        renderer.refreshColors()
         super.onDraw(canvas)
 
         val viewW = width.toFloat()

@@ -95,6 +95,18 @@
                         android:text="@string/settings_modern_match_card"
                         android:textSize="@dimen/settings_item_text_size" />
 
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/settings_divider_margin_v" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchAlternativeDartboardColors"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_alternative_dartboard_colors"
+                        android:textSize="@dimen/settings_item_text_size" />
+
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

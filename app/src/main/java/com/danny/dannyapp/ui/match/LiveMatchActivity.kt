@@ -275,6 +275,14 @@ class LiveMatchActivity : BaseActivity() {
         handler.postDelayed(hideToolbarRunnable!!, TOOLBAR_AUTO_HIDE_DELAY_MS)
     }
 
+    override fun onResume() {
+        super.onResume()
+        findViewById<DartboardView>(R.id.dartboardView)?.invalidate()
+        findViewById<DartZoomView>(R.id.zoomDart1)?.invalidate()
+        findViewById<DartZoomView>(R.id.zoomDart2)?.invalidate()
+        findViewById<DartZoomView>(R.id.zoomDart3)?.invalidate()
+    }
+
     override fun onDestroy() {
         hideToolbarRunnable?.let { handler.removeCallbacks(it) }
         super.onDestroy()

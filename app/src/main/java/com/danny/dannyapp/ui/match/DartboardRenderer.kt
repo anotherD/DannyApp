@@ -6,6 +6,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import androidx.core.content.ContextCompat
 import com.danny.dannyapp.R
+import com.danny.dannyapp.appContainer
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -31,7 +32,7 @@ class DartboardRenderer(private val context: Context) {
 
     val paintNumberRingBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.anthrazit_tief)
+        color = ContextCompat.getColor(context, R.color.dartboard_border)
     }
 
     val paintRed = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -61,7 +62,7 @@ class DartboardRenderer(private val context: Context) {
     }
 
     val paintNumberText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, android.R.color.white)
+        color = ContextCompat.getColor(context, R.color.dartboard_numbers)
         textAlign = Paint.Align.CENTER
         isFakeBoldText = true
     }
@@ -84,7 +85,25 @@ class DartboardRenderer(private val context: Context) {
     val paintCrosshair = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1f.dpToPx()
-        color = ContextCompat.getColor(context, R.color.dartboard_crosshair)
+        color = ContextCompat.getColor(context, R.color.dartboard_hit_crosshair)
+    }
+
+    init {
+        refreshColors()
+    }
+
+    fun refreshColors() {
+        val useAlt = try {
+            context.appContainer.settingsManager.useAlternativeDartboardColors
+        } catch (e: Exception) {
+            false
+        }
+        paintRed.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_red else R.color.dartboard_red)
+        paintGreen.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_green else R.color.dartboard_green)
+        paintDarkSingle.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_dark_single else R.color.dartboard_dark_single)
+        paintCremeSingle.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_creme else R.color.dartboard_creme)
+        paintNumberRingBg.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_border else R.color.dartboard_border)
+        paintNumberText.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_numbers else R.color.dartboard_numbers)
     }
 
     private val rectArc = RectF()

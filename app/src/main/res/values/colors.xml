@@ -72,9 +72,22 @@
     <color name="dartboard_red">#FFD32F2F</color>
     <color name="dartboard_green">#FF2E7D32</color>
     <color name="dartboard_creme">#FFE0D8C8</color>
+    <color name="dartboard_dark_single">#FF1C1C1C</color>
     <color name="dartboard_wire">#FFCCCCCC</color>
     <color name="dartboard_hit_glow">#80FFD700</color>
     <color name="dartboard_hit_core">#FFFFD700</color>
-    <color name="dartboard_crosshair">#60FFFFFF</color>
-    <color name="dartboard_dark_single">#FF1C1C1C</color>
+    <color name="dartboard_hit_crosshair">#60FFFFFF</color>
+    <color name="dartboard_numbers">@color/white</color>
+    <color name="dartboard_border">@color/anthrazit_tief</color>
+
+    <color name="dartboard_alt_red">@color/anthrazit_container_hoechst</color>
+    <color name="dartboard_alt_green">@color/anthrazit_hintergrund</color>
+    <color name="dartboard_alt_creme">@color/anthrazit_container_hoechst</color>
+    <color name="dartboard_alt_dark_single">@color/anthrazit_hintergrund</color>
+    <color name="dartboard_alt_hit_glow">@color/rot_haupt</color>
+    <color name="dartboard_alt_hit_core">@color/rot_hell</color>
+    <color name="dartboard_alt_hit_crosshair">#60FFFFFF</color>
+    <color name="dartboard_alt_numbers">@color/anthrazit_container_hoechst</color>
+    <color name="dartboard_alt_border">@color/anthrazit_hintergrund</color>
+
 </resources>
