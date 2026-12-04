@@ -1,6 +1,8 @@
 package com.danny.dannyapp.ui
 
+import android.app.ActivityOptions
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.view.View
 import android.view.ViewTreeObserver
@@ -20,7 +22,7 @@ import com.danny.dannyapp.AppContainer
 import com.danny.dannyapp.DannyApp
 import com.danny.dannyapp.R
 import com.danny.dannyapp.ui.navigation.AppScreen
-import com.danny.dannyapp.ui.navigation.ExternalDisplayManager
+import com.danny.dannyapp.ui.navigation.ExternalDisplayHelper
 import com.danny.dannyapp.ui.settings.SettingsActivity
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.snackbar.Snackbar
@@ -130,20 +132,23 @@ abstract class BaseActivity : AppCompatActivity() {
         )
         super.onCreate(savedInstanceState)
 
-        applyDisplayMode()
+        val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this)
+        if (externalDisplay != null && !ExternalDisplayHelper.isOnExternalDisplay(this)) {
+            ExternalDisplayHelper.moveActivityToDisplay(this, externalDisplay.displayId)
+            return
+        }
+
+        if (ExternalDisplayHelper.isOnExternalDisplay(this)) {
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LOCKED
+        }
+
+        updateSystemBarsForDisplay()
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch {
-                    ExternalDisplayManager.isExternalDisplayActive.collect {
-                        applyDisplayMode()
-                    }
-                }
-                launch {
-                    appContainer.errorEvents.collect { message ->
-                        showMessage(message, isError = true, duration = Snackbar.LENGTH_INDEFINITE)
-                        appContainer.consumeErrorEvent()
-                    }
+                appContainer.errorEvents.collect { message ->
+                    showMessage(message, isError = true, duration = Snackbar.LENGTH_INDEFINITE)
+                    appContainer.consumeErrorEvent()
                 }
             }
         }
@@ -156,25 +161,51 @@ abstract class BaseActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        applyDisplayMode()
+        updateSystemBarsForDisplay()
+    }
+
+    override fun startActivity(intent: Intent?, options: Bundle?) {
+        var finalOptions = options
+        val ext = ExternalDisplayHelper.findExternalDisplay(this)
+        if (ext != null) {
+            val hasLaunchDisplayId = options != null && options.containsKey("android.activity.launchDisplayId")
+            if (!hasLaunchDisplayId) {
+                val displayOptions = ActivityOptions.makeBasic().apply {
+                    launchDisplayId = ext.displayId
+                }.toBundle()
+                finalOptions = if (options != null) {
+                    Bundle(options).apply { putAll(displayOptions) }
+                } else {
+                    displayOptions
+                }
+            }
+        }
+        super.startActivity(intent, finalOptions)
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) {
-            applyDisplayMode()
+            updateSystemBarsForDisplay()
         }
     }
 
-    private fun applyDisplayMode() {
+    private fun updateSystemBarsForDisplay() {
         val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
-        if (ExternalDisplayManager.isExternalDisplayActive.value) {
+        if (ExternalDisplayHelper.isOnExternalDisplay(this)) {
             windowInsetsController.systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             windowInsetsController.hide(WindowInsetsCompat.Type.systemBars())
-            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         } else {
             windowInsetsController.show(WindowInsetsCompat.Type.systemBars())
+        }
+        updateKeepScreenOn()
+    }
+
+    fun updateKeepScreenOn() {
+        if (ExternalDisplayHelper.isOnExternalDisplay(this) || settingsManager.debugMode) {
+            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        } else {
             window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
     }
@@ -247,9 +278,10 @@ abstract class BaseActivity : AppCompatActivity() {
             val initialBottom = toolbar?.paddingBottom ?: 0
 
             ViewCompat.setOnApplyWindowInsetsListener(rootView) { _, windowInsets ->
-                if (ExternalDisplayManager.isExternalDisplayActive.value) {
-                    toolbar?.setPadding(initialLeft, 0, initialRight, initialBottom)
-                    rootView.setPadding(0, 0, 0, 0)
+                if (ExternalDisplayHelper.isOnExternalDisplay(this)) {
+                    val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
+                    toolbar?.setPadding(initialLeft, cutoutInsets.top, initialRight, initialBottom)
+                    rootView.setPadding(cutoutInsets.left, 0, cutoutInsets.right, cutoutInsets.bottom)
                 } else {
                     val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
                     toolbar?.setPadding(initialLeft, insets.top, initialRight, initialBottom)
