@@ -1,6 +1,8 @@
 package com.danny.dannyapp.ui
 
+import android.content.Context
 import android.content.res.ColorStateList
+import android.view.inputmethod.InputMethodManager
 import android.graphics.Canvas
 import android.graphics.ColorFilter
 import android.graphics.LinearGradient
@@ -686,11 +688,14 @@ object UIHelper {
      * Richtet ein AutoCompleteTextView so ein, dass sowohl bei Klick als auch bei Fokus-Erhalt das Dropdown-Menü angezeigt wird.
      */
     fun setupDropdownAutoComplete(autoCompleteTextView: AutoCompleteTextView) {
+        val imm = autoCompleteTextView.context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
         autoCompleteTextView.setOnClickListener {
+            imm?.hideSoftInputFromWindow(autoCompleteTextView.windowToken, 0)
             autoCompleteTextView.showDropDown()
         }
         autoCompleteTextView.setOnFocusChangeListener { _, hasFocus ->
             if (hasFocus) {
+                imm?.hideSoftInputFromWindow(autoCompleteTextView.windowToken, 0)
                 autoCompleteTextView.showDropDown()
             }
         }

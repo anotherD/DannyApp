@@ -24,7 +24,8 @@
             android:id="@+id/etCareerName"
             style="@style/Widget.DannyApp.TextInputEditText"
             android:hint="@string/careers_create_name_hint"
-            android:inputType="textPersonName|textCapWords" />
+            android:inputType="textPersonName|textCapWords"
+            android:imeOptions="actionDone" />
 
     </com.google.android.material.textfield.TextInputLayout>
 

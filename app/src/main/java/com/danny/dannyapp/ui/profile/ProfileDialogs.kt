@@ -49,6 +49,7 @@ object ProfileDialogs {
         val countryDisplayList = countries.map { "${it.flagEmoji}  ${it.displayName}" }
         val countryAdapter = ArrayAdapter(context, R.layout.item_dropdown, countryDisplayList)
         actvCountry.setAdapter(countryAdapter)
+        UIHelper.setupDropdownAutoComplete(actvCountry)
 
         var selectedCountryCode = existingProfile?.countryCode ?: Country.DEFAULT_USER_CODE
         val countryIndex = if (isEdit) {

@@ -25,7 +25,8 @@
             style="@style/Widget.DannyApp.TextInputEditText"
             android:minHeight="@dimen/dialog_input_min_height"
             android:hint="@string/profiles_create_name_hint"
-            android:inputType="textPersonName|textCapWords" />
+            android:inputType="textPersonName|textCapWords"
+            android:imeOptions="actionDone" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -39,7 +40,8 @@
             style="@style/Widget.DannyApp.TextInputEditText"
             android:minHeight="@dimen/dialog_input_min_height"
             android:hint="@string/profiles_create_player_name_hint"
-            android:inputType="textPersonName|textCapWords" />
+            android:inputType="textPersonName|textCapWords"
+            android:imeOptions="actionDone" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -68,7 +70,8 @@
             android:minHeight="@dimen/dialog_input_min_height"
             android:hint="@string/profiles_create_description_hint"
             android:inputType="textLongMessage|textCapSentences"
-            android:maxLines="3" />
+            android:maxLines="3"
+            android:imeOptions="actionDone" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
