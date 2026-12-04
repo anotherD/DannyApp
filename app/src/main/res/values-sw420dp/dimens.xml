@@ -316,6 +316,7 @@
     <dimen name="info_dialog_body_size">15.48dp</dimen>
     <dimen name="info_dialog_sub_size">14.37dp</dimen>
     <dimen name="info_dialog_note_size">13.26dp</dimen>
+    <dimen name="distance_table_col_width">37.58dp</dimen>
     <dimen name="info_dialog_pager_height">464.26dp</dimen>
     <dimen name="info_dialog_card_corner_radius">8.84dp</dimen>
     <dimen name="info_dialog_card_stroke_width">1.11dp</dimen>
