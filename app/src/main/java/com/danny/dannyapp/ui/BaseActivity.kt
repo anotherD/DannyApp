@@ -132,6 +132,12 @@ abstract class BaseActivity : AppCompatActivity() {
         )
         super.onCreate(savedInstanceState)
 
+        val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this)
+        if (externalDisplay != null && !ExternalDisplayHelper.isOnExternalDisplay(this)) {
+            ExternalDisplayHelper.moveActivityToDisplay(this, externalDisplay.displayId)
+            return
+        }
+
         updateSystemBarsForDisplay()
 
         lifecycleScope.launch {
@@ -158,7 +164,7 @@ abstract class BaseActivity : AppCompatActivity() {
 
     override fun startActivity(intent: Intent?, options: Bundle?) {
         var finalOptions = options
-        if (!settingsManager.debugMode && ExternalDisplayHelper.isOnExternalDisplay(this)) {
+        if (ExternalDisplayHelper.isOnExternalDisplay(this)) {
             val currentDisplayId = this.display?.displayId
             if (currentDisplayId != null && currentDisplayId != Display.DEFAULT_DISPLAY) {
                 val hasLaunchDisplayId = options != null && options.containsKey("android.activity.launchDisplayId")
