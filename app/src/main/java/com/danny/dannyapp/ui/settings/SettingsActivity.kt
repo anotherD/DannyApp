@@ -47,7 +47,6 @@ class SettingsActivity : BaseActivity() {
 
         switchDebugMode.setOnCheckedChangeListener { _, isChecked ->
             debugMode = isChecked
-            updateKeepScreenOn()
         }
 
         switchAutoSimulateCpu.setOnCheckedChangeListener { _, isChecked ->
