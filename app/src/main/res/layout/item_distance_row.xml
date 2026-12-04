@@ -3,6 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginVertical="@dimen/info_dialog_spacing_tiny"
+    android:gravity="center_vertical"
     android:orientation="horizontal">
 
     <TextView
@@ -16,13 +17,47 @@
         android:textColor="?attr/colorOnSurfaceVariant" />
 
     <TextView
-        android:id="@+id/tvDistanceValue"
-        android:layout_width="wrap_content"
+        android:id="@+id/tvDistanceOriginal"
+        android:layout_width="@dimen/distance_table_col_width"
         android:layout_height="wrap_content"
         android:ellipsize="end"
+        android:fontFeatureSettings="tnum"
+        android:gravity="center"
         android:maxLines="1"
-        android:textSize="@dimen/info_dialog_sub_size"
-        android:textStyle="bold"
-        android:textColor="?attr/colorOnSurface" />
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="@dimen/info_dialog_sub_size" />
+
+    <TextView
+        android:id="@+id/tvDistanceShortened"
+        android:layout_width="@dimen/distance_table_col_width"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFeatureSettings="tnum"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="@dimen/info_dialog_sub_size" />
+
+    <TextView
+        android:id="@+id/tvDistanceCompact"
+        android:layout_width="@dimen/distance_table_col_width"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFeatureSettings="tnum"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="@dimen/info_dialog_sub_size" />
+
+    <TextView
+        android:id="@+id/tvDistanceRapid"
+        android:layout_width="@dimen/distance_table_col_width"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFeatureSettings="tnum"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="@dimen/info_dialog_sub_size" />
 
 </LinearLayout>

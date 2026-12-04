@@ -288,6 +288,14 @@
     <string name="careers_create_match_distance">Match-Distanz</string>
     <string name="match_distance_info_title">Match-Distanzen im Überblick</string>
     <string name="match_distance_info_description">Lege vor Karrierestart fest, wie lang Matches in allen Turnieren gespielt werden. Diese Einstellung gilt dauerhaft für die gesamte Karriere.</string>
+    <string name="match_distance_legend">Spalten: O = Original (100 %) • V = Verkürzt (75 %) • K = Kompakt (50 %) • R = Rapid (25 %)\nWerte: Best-of Legs bzw. Best-of Sets/Legs</string>
+    <string name="match_distance_col_original">O</string>
+    <string name="match_distance_col_shortened">V</string>
+    <string name="match_distance_col_compact">K</string>
+    <string name="match_distance_col_rapid">R</string>
+    <string name="match_distance_note_two_clear_legs">2 Legs Vorsprung (im Entscheidungssatz bzw. Leg-Format)</string>
+    <string name="match_distance_note_double_in_out_two_clear">Double In/Out • 2 Legs Vorsprung im Entscheidungssatz</string>
+    <string name="match_distance_sets_compact_format">%1$d/%2$d</string>
     <string name="tournament_info_match_distance_format">Match-Distanz: %1$s</string>
 
     <!-- Career Distance Categories -->

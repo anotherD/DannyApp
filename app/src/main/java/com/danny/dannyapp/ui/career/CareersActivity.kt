@@ -204,7 +204,7 @@ class CareersActivity : BaseActivity() {
         }
 
         btnMatchDistanceInfo.setOnClickListener {
-            CareerDistanceInfoDialog.show(this, selectedMatchDistancePreset)
+            CareerDistanceInfoDialog.show(this, selectedPreset = selectedMatchDistancePreset)
         }
 
         val dialog = MaterialAlertDialogBuilder(this)
