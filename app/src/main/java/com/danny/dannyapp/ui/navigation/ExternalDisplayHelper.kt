@@ -9,6 +9,20 @@ import android.view.Display
 
 object ExternalDisplayHelper {
 
+    private val routedDisplayIds = mutableSetOf<Int>()
+
+    fun isDisplayRouted(displayId: Int): Boolean = synchronized(routedDisplayIds) {
+        routedDisplayIds.contains(displayId)
+    }
+
+    fun markDisplayRouted(displayId: Int): Unit = synchronized(routedDisplayIds) {
+        routedDisplayIds.add(displayId)
+    }
+
+    fun clearRoutedDisplay(displayId: Int): Unit = synchronized(routedDisplayIds) {
+        routedDisplayIds.remove(displayId)
+    }
+
     fun findExternalDisplay(context: Context): Display? {
         val displayManager = context.getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager ?: return null
 
@@ -43,7 +57,7 @@ object ExternalDisplayHelper {
 
         val intent = Intent(activity.intent).apply {
             setClass(activity, activity::class.java)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
 
         val options = ActivityOptions.makeBasic().apply {
@@ -51,11 +65,6 @@ object ExternalDisplayHelper {
         }
 
         activity.startActivity(intent, options.toBundle())
-
-        if (activity.isTaskRoot) {
-            activity.finishAndRemoveTask()
-        } else {
-            activity.finish()
-        }
+        activity.finish()
     }
 }

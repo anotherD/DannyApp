@@ -29,27 +29,32 @@ class DannyApp : Application() {
 
     private val globalDisplayListener = object : DisplayManager.DisplayListener {
         override fun onDisplayAdded(displayId: Int) {
-            syncCurrentActivityDisplay()
+            handleDisplayAddedOrChanged()
         }
 
         override fun onDisplayChanged(displayId: Int) {
-            syncCurrentActivityDisplay()
+            handleDisplayAddedOrChanged()
         }
 
         override fun onDisplayRemoved(displayId: Int) {
-            syncCurrentActivityDisplay()
+            ExternalDisplayHelper.clearRoutedDisplay(displayId)
+            val activity = activeResumedActivity?.get() ?: return
+            if (activity.isFinishing || activity.isDestroyed) return
+            if (ExternalDisplayHelper.isOnExternalDisplay(activity)) {
+                ExternalDisplayHelper.moveActivityToDisplay(activity, Display.DEFAULT_DISPLAY)
+            }
         }
     }
 
-    private fun syncCurrentActivityDisplay() {
-        val activity = activeResumedActivity?.get() ?: return
-        if (activity.isFinishing || activity.isDestroyed) return
-
-        val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this)
-        if (externalDisplay != null && !ExternalDisplayHelper.isOnExternalDisplay(activity)) {
-            ExternalDisplayHelper.moveActivityToDisplay(activity, externalDisplay.displayId)
-        } else if (externalDisplay == null && ExternalDisplayHelper.isOnExternalDisplay(activity)) {
-            ExternalDisplayHelper.moveActivityToDisplay(activity, Display.DEFAULT_DISPLAY)
+    private fun handleDisplayAddedOrChanged() {
+        val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this@DannyApp) ?: return
+        if (!ExternalDisplayHelper.isDisplayRouted(externalDisplay.displayId)) {
+            ExternalDisplayHelper.markDisplayRouted(externalDisplay.displayId)
+            val activity = activeResumedActivity?.get() ?: return
+            if (activity.isFinishing || activity.isDestroyed) return
+            if (!ExternalDisplayHelper.isOnExternalDisplay(activity)) {
+                ExternalDisplayHelper.moveActivityToDisplay(activity, externalDisplay.displayId)
+            }
         }
     }
 
@@ -73,7 +78,6 @@ class DannyApp : Application() {
             override fun onActivityResumed(activity: Activity) {
                 if (activity is CrashActivity) return
                 activeResumedActivity = WeakReference(activity)
-                syncCurrentActivityDisplay()
             }
 
             override fun onActivityPaused(activity: Activity) {

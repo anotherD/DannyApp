@@ -132,12 +132,6 @@ abstract class BaseActivity : AppCompatActivity() {
         )
         super.onCreate(savedInstanceState)
 
-        val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this)
-        if (externalDisplay != null && !ExternalDisplayHelper.isOnExternalDisplay(this)) {
-            ExternalDisplayHelper.moveActivityToDisplay(this, externalDisplay.displayId)
-            return
-        }
-
         updateSystemBarsForDisplay()
 
         lifecycleScope.launch {
