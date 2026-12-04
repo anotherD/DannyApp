@@ -10,7 +10,7 @@ import kotlin.system.exitProcess
 
 /**
  * Custom Application class responsible for global initialization, uncaught exception handling,
- * and centralized external display routing via [ExternalDisplayManager].
+ * and external display detection initialization via [ExternalDisplayManager].
  */
 class DannyApp : Application() {
 
@@ -28,12 +28,8 @@ class DannyApp : Application() {
         val isCrashProcess = Application.getProcessName().endsWith(":crash")
         if (!isCrashProcess) {
             TournamentConfigLoader.loadFromAssets(this)
-            setupGlobalDisplayWatcher()
+            ExternalDisplayManager.init(this)
         }
-    }
-
-    private fun setupGlobalDisplayWatcher() {
-        ExternalDisplayManager.init(this)
     }
 
     /**

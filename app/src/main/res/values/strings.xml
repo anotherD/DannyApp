@@ -351,11 +351,4 @@
     <string name="live_match_checkout_label">Checkout</string>
     <string name="live_match_checkout_percent_label">Checkout %</string>
     <string name="live_match_dart_miss">MISS</string>
-
-    <!-- Display Diagnostic Overlay -->
-    <string name="display_diagnostic_act">ActDisplay: %1$d (%2$s)</string>
-    <string name="display_diagnostic_ext">ExtDisplay: %1$s (%2$s)</string>
-    <string name="display_diagnostic_last_event">LastEvent: %1$s</string>
-    <string name="display_diagnostic_overlay_format">%1$s | %2$s | %3$s</string>
-    <string name="display_diagnostic_none">Keins</string>
 </resources>
