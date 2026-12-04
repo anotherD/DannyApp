@@ -104,6 +104,11 @@ class DartboardRenderer(private val context: Context) {
         paintCremeSingle.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_creme else R.color.dartboard_creme)
         paintNumberRingBg.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_border else R.color.dartboard_border)
         paintNumberText.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_numbers else R.color.dartboard_numbers)
+        paintWire.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_wire else R.color.dartboard_wire)
+        paintGlowOuter.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_hit_glow else R.color.dartboard_hit_glow)
+        paintGlowInner.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_hit_core else R.color.dartboard_hit_core)
+        paintHitCenter.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_hit_center else R.color.dartboard_hit_center)
+        paintCrosshair.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_hit_crosshair else R.color.dartboard_hit_crosshair)
     }
 
     private val rectArc = RectF()
@@ -211,9 +216,12 @@ class DartboardRenderer(private val context: Context) {
     }
 
     fun drawHitMarker(canvas: Canvas, px: Float, py: Float) {
-        canvas.drawCircle(px, py, 6.5f.dpToPx(), paintGlowOuter)
-        canvas.drawCircle(px, py, 3.5f.dpToPx(), paintGlowInner)
-        canvas.drawCircle(px, py, 1.2f.dpToPx(), paintHitCenter)
+        val rGlow = context.resources.getDimension(R.dimen.live_match_hit_glow_radius)
+        val rCore = context.resources.getDimension(R.dimen.live_match_hit_core_radius)
+        val rCenter = context.resources.getDimension(R.dimen.live_match_hit_center_radius)
+        canvas.drawCircle(px, py, rGlow, paintGlowOuter)
+        canvas.drawCircle(px, py, rCore, paintGlowInner)
+        canvas.drawCircle(px, py, rCenter, paintHitCenter)
     }
 
     private fun Float.dpToPx(): Float = this * context.resources.displayMetrics.density
