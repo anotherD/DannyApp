@@ -111,7 +111,7 @@ Wenn du `initial_placements.csv` in den Assets bearbeitest:
 
 ### 5.2 UI-Paketstruktur & Helper (`ui/`)
 * **`ui/UIHelper.kt`**: Zentrale Helper für Flaggen-Rendering (`formatFlagAndText`), dynamische Namenskürzungen (`bindSmartPlayerName`) und Match-Kachel-Stile (`applyMatchCardStyle`).
-* **`ui/navigation/`**: Zentraler Navigationsbaum (`AppScreen`) für Up-Navigation, Breadcrumbs und Menü-Sichtbarkeit.
+* **`ui/navigation/`**: Zentraler Navigationsbaum (`AppScreen`) für Up-Navigation, Breadcrumbs, Menü-Sichtbarkeit sowie `ExternalDisplayHelper` (Routing von Activities auf verbundene externe Displays via `launchDisplayId`, Ausblenden der Systemleisten, `FLAG_KEEP_SCREEN_ON` sowie Schutz laufender externer Sessions vor versehentlichen Launcher-Starts auf dem Hauptdisplay).
 * **`ui/career/`**: Karrieren-Übersicht, Detailansicht und Pager.
 * **`ui/profile/`**: Profilverwaltung und -auswahl.
 * **`ui/oom/`**: Order of Merit Container, Fragmente und Adapter.

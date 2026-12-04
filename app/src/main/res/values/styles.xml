@@ -86,6 +86,7 @@
         <item name="android:minHeight">@dimen/dialog_input_min_height</item>
         <item name="android:maxLines">1</item>
         <item name="android:textSize">@dimen/dialog_input_text_size</item>
+        <item name="android:imeOptions">actionDone</item>
     </style>
 
     <style name="Widget.DannyApp.TextInputLayout.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
