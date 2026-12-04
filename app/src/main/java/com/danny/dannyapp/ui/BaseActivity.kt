@@ -1,11 +1,11 @@
 package com.danny.dannyapp.ui
 
-import android.app.ActivityOptions
 import android.content.Intent
 import android.os.Bundle
-import android.view.Display
 import android.view.View
+import android.view.ViewGroup
 import android.view.ViewTreeObserver
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
@@ -22,7 +22,8 @@ import com.danny.dannyapp.AppContainer
 import com.danny.dannyapp.DannyApp
 import com.danny.dannyapp.R
 import com.danny.dannyapp.ui.navigation.AppScreen
-import com.danny.dannyapp.ui.navigation.ExternalDisplayHelper
+import com.danny.dannyapp.ui.navigation.DisplayDiagnosticState
+import com.danny.dannyapp.ui.navigation.ExternalDisplayManager
 import com.danny.dannyapp.ui.settings.SettingsActivity
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.snackbar.Snackbar
@@ -133,6 +134,7 @@ abstract class BaseActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         updateSystemBarsForDisplay()
+        setupDisplayDiagnosticObserver()
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -144,8 +146,6 @@ abstract class BaseActivity : AppCompatActivity() {
         }
 
         // Zentraler vertikaler Edge-Fade fuer alle ScrollViews/RecyclerViews im gesamten Hierarchy.
-        // Der OnGlobalLayoutListener und OnScrollChangedListener erfassen auch nachtraeglich
-        // instanziierte ViewPager2-Fragmente (z.B. OrderOfMeritFragment beim Wischen).
         val vto = window.decorView.viewTreeObserver
         vto.addOnGlobalLayoutListener(globalLayoutListener)
         vto.addOnScrollChangedListener(scrollChangedListener)
@@ -154,26 +154,11 @@ abstract class BaseActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         updateSystemBarsForDisplay()
+        updateDisplayDiagnosticOverlay()
     }
 
     override fun startActivity(intent: Intent?, options: Bundle?) {
-        var finalOptions = options
-        if (ExternalDisplayHelper.isOnExternalDisplay(this)) {
-            val currentDisplayId = this.display?.displayId
-            if (currentDisplayId != null && currentDisplayId != Display.DEFAULT_DISPLAY) {
-                val hasLaunchDisplayId = options != null && options.containsKey("android.activity.launchDisplayId")
-                if (!hasLaunchDisplayId) {
-                    val displayOptions = ActivityOptions.makeBasic().apply {
-                        launchDisplayId = currentDisplayId
-                    }.toBundle()
-                    finalOptions = if (options != null) {
-                        Bundle(options).apply { putAll(displayOptions) }
-                    } else {
-                        displayOptions
-                    }
-                }
-            }
-        }
+        val finalOptions = ExternalDisplayManager.buildActivityOptionsForCurrentDisplay(this, options)
         super.startActivity(intent, finalOptions)
     }
 
@@ -186,7 +171,7 @@ abstract class BaseActivity : AppCompatActivity() {
 
     private fun updateSystemBarsForDisplay() {
         val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
-        if (ExternalDisplayHelper.isOnExternalDisplay(this)) {
+        if (ExternalDisplayManager.isOnExternalDisplay(this)) {
             windowInsetsController.systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             windowInsetsController.hide(WindowInsetsCompat.Type.systemBars())
@@ -197,11 +182,78 @@ abstract class BaseActivity : AppCompatActivity() {
     }
 
     fun updateKeepScreenOn() {
-        if (ExternalDisplayHelper.isOnExternalDisplay(this) || settingsManager.debugMode) {
+        if (ExternalDisplayManager.isOnExternalDisplay(this) || settingsManager.debugMode) {
             window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         } else {
             window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
+    }
+
+    private fun setupDisplayDiagnosticObserver() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                ExternalDisplayManager.diagnosticState.collect { diagnosticState ->
+                    updateDisplayDiagnosticOverlayText(diagnosticState)
+                }
+            }
+        }
+    }
+
+    private fun updateDisplayDiagnosticOverlay() {
+        val contentView = findViewById<ViewGroup>(android.R.id.content) ?: return
+        var overlayView = contentView.findViewById<TextView>(R.id.tv_display_diagnostic_overlay)
+
+        if (settingsManager.debugMode) {
+            if (overlayView == null) {
+                overlayView = layoutInflater.inflate(
+                    R.layout.include_display_diagnostic_overlay,
+                    contentView,
+                    false
+                ) as TextView
+                contentView.addView(overlayView)
+            }
+            overlayView.visibility = View.VISIBLE
+            updateDisplayDiagnosticOverlayText(ExternalDisplayManager.diagnosticState.value)
+        } else {
+            overlayView?.visibility = View.GONE
+        }
+    }
+
+    private fun updateDisplayDiagnosticOverlayText(state: DisplayDiagnosticState) {
+        val contentView = findViewById<ViewGroup>(android.R.id.content) ?: return
+        val overlayView = contentView.findViewById<TextView>(R.id.tv_display_diagnostic_overlay) ?: return
+        if (!settingsManager.debugMode) {
+            overlayView.visibility = View.GONE
+            return
+        }
+        overlayView.visibility = View.VISIBLE
+
+        val activeDisplayString = getString(
+            R.string.display_diagnostic_act,
+            state.activeActivityDisplayId,
+            state.activeDisplaySize
+        )
+        val externalDisplayIdString = if (state.externalDisplayId != null) {
+            "#${state.externalDisplayId}"
+        } else {
+            getString(R.string.display_diagnostic_none)
+        }
+        val externalDisplayString = getString(
+            R.string.display_diagnostic_ext,
+            externalDisplayIdString,
+            state.externalDisplayInfo
+        )
+        val lastEventString = getString(
+            R.string.display_diagnostic_last_event,
+            state.lastEventLog
+        )
+
+        overlayView.text = getString(
+            R.string.display_diagnostic_overlay_format,
+            activeDisplayString,
+            externalDisplayString,
+            lastEventString
+        )
     }
 
     override fun onDestroy() {
@@ -272,10 +324,9 @@ abstract class BaseActivity : AppCompatActivity() {
             val initialBottom = toolbar?.paddingBottom ?: 0
 
             ViewCompat.setOnApplyWindowInsetsListener(rootView) { _, windowInsets ->
-                if (ExternalDisplayHelper.isOnExternalDisplay(this)) {
-                    val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
-                    toolbar?.setPadding(initialLeft, cutoutInsets.top, initialRight, initialBottom)
-                    rootView.setPadding(cutoutInsets.left, 0, cutoutInsets.right, cutoutInsets.bottom)
+                if (ExternalDisplayManager.isOnExternalDisplay(this)) {
+                    toolbar?.setPadding(initialLeft, 0, initialRight, initialBottom)
+                    rootView.setPadding(0, 0, 0, 0)
                 } else {
                     val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
                     toolbar?.setPadding(initialLeft, insets.top, initialRight, initialBottom)
@@ -302,6 +353,4 @@ abstract class BaseActivity : AppCompatActivity() {
             onBackPressedDispatcher.onBackPressed()
         }
     }
-
-
 }
