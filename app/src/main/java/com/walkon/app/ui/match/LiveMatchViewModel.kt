@@ -109,6 +109,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 _player1Ui.value = p1Ui
                 _player2Ui.value = p2Ui
 
+                tournamentRepository.clearThrowsForMatch(matchId)
+
                 matchEngine.startMatch(match.player1Id, match.player2Id, higherRankedPlayerId, matchDistance)
 
                 if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
@@ -266,7 +268,14 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 val score = res.score
                 val isBullseye = (sector == "Bull" || score == 50)
                 val isDouble = sector.startsWith("D")
-                DartThrowInput(sector = sector, score = score, isDouble = isDouble, isBullseye = isBullseye)
+                DartThrowInput(
+                    sector = sector,
+                    score = score,
+                    isDouble = isDouble,
+                    isBullseye = isBullseye,
+                    hitX = res.hitPoint.x,
+                    hitY = res.hitPoint.y
+                )
             }
 
             val evaluation = matchEngine.evaluateCurrentTurn(validDarts)
@@ -292,7 +301,14 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             val score = result.score
             val isBullseye = (sector == "Bull" || score == 50)
             val isDouble = sector.startsWith("D")
-            DartThrowInput(sector = sector, score = score, isDouble = isDouble, isBullseye = isBullseye)
+            DartThrowInput(
+                sector = sector,
+                score = score,
+                isDouble = isDouble,
+                isBullseye = isBullseye,
+                hitX = result.hitPoint.x,
+                hitY = result.hitPoint.y
+            )
         }
 
         val evaluation = matchEngine.evaluateCurrentTurn(dartInputs)
@@ -319,19 +335,53 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             val score = result.score
             val isBullseye = (sector == "Bull" || score == 50)
             val isDouble = sector.startsWith("D")
-            DartThrowInput(sector = sector, score = score, isDouble = isDouble, isBullseye = isBullseye)
+            DartThrowInput(
+                sector = sector,
+                score = score,
+                isDouble = isDouble,
+                isBullseye = isBullseye,
+                hitX = result.hitPoint.x,
+                hitY = result.hitPoint.y
+            )
         }
 
-        matchEngine.commitTurn(dartInputs, checkoutDartsInTurn = checkoutDarts)
+        val committedRecords = matchEngine.commitTurn(dartInputs, checkoutDartsInTurn = checkoutDarts)
         _currentTurnDarts.value = arrayOfNulls(3)
         _activeDartInputIndex.value = null
 
-        if (matchEngine.state.value.phase == MatchPhase.MATCH_FINISHED) {
-            finalizeMatch()
+        viewModelScope.launch {
+            try {
+                val entities = committedRecords.map { rec ->
+                    com.walkon.app.data.db.MatchThrowEntity(
+                        matchId = currentMatchId,
+                        playerId = rec.playerId,
+                        setNumber = rec.setNumber,
+                        legNumber = rec.legNumber,
+                        turnIndex = rec.turnIndex,
+                        dartIndex = rec.dartIndex,
+                        sector = rec.sector,
+                        score = rec.score,
+                        hitX = rec.hitX,
+                        hitY = rec.hitY,
+                        remainingBefore = rec.remainingBefore,
+                        remainingAfter = rec.remainingAfter,
+                        isBust = rec.isBust,
+                        isCheckout = rec.isCheckout,
+                        isCheckoutAttempt = rec.isCheckoutAttempt
+                    )
+                }
+                tournamentRepository.appendMatchThrows(entities)
+            } catch (e: Exception) {
+                getApplication<Application>().appContainer.reportError("LiveMatchViewModel appendMatchThrows", e)
+            }
+
+            if (matchEngine.state.value.phase == MatchPhase.MATCH_FINISHED) {
+                finalizeMatch()
+            }
         }
     }
 
-    private fun finalizeMatch() {
+    private suspend fun finalizeMatch() {
         val matchState = matchEngine.state.value
         val p1Stats = matchState.player1Stats
         val p2Stats = matchState.player2Stats
@@ -339,24 +389,52 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         val p1Score = if (isLegFormat) p1Stats.legsWon else p1Stats.setsWon
         val p2Score = if (isLegFormat) p2Stats.legsWon else p2Stats.setsWon
 
-        viewModelScope.launch {
-            try {
-                completeMatchUseCase.completeManualMatch(currentMatchId, p1Score, p2Score)
-            } catch (e: Exception) {
-                getApplication<Application>().appContainer.reportError("LiveMatchViewModel Match-Abschluss", e)
-            }
+        try {
+            completeMatchUseCase.completeManualMatch(currentMatchId, p1Score, p2Score)
 
-            val winnerId = matchState.winnerId
-            val winnerName = if (winnerId == p1Stats.playerId) _player1Ui.value?.name ?: "" else _player2Ui.value?.name ?: ""
-            _uiEvent.emit(
-                LiveMatchUiEvent.ShowMatchFinishedDialog(
-                    winnerName = winnerName,
-                    p1Score = p1Score,
-                    p2Score = p2Score,
-                    p1Avg = p1Stats.threeDartAverage,
-                    p2Avg = p2Stats.threeDartAverage
-                )
+            val p1Entity = com.walkon.app.data.db.MatchPlayerStatsEntity(
+                matchId = currentMatchId,
+                playerId = p1Stats.playerId,
+                threeDartAverage = p1Stats.threeDartAverage,
+                first9Average = p1Stats.first9Average,
+                totalPointsScored = p1Stats.totalPointsScored,
+                totalDartsThrown = p1Stats.totalDartsThrown,
+                count100Plus = p1Stats.count100Plus,
+                count140Plus = p1Stats.count140Plus,
+                count180 = p1Stats.count180,
+                highFinish = p1Stats.highFinish,
+                checkoutAttempts = p1Stats.checkoutAttempts,
+                checkoutsHit = p1Stats.checkoutsHit
             )
+            val p2Entity = com.walkon.app.data.db.MatchPlayerStatsEntity(
+                matchId = currentMatchId,
+                playerId = p2Stats.playerId,
+                threeDartAverage = p2Stats.threeDartAverage,
+                first9Average = p2Stats.first9Average,
+                totalPointsScored = p2Stats.totalPointsScored,
+                totalDartsThrown = p2Stats.totalDartsThrown,
+                count100Plus = p2Stats.count100Plus,
+                count140Plus = p2Stats.count140Plus,
+                count180 = p2Stats.count180,
+                highFinish = p2Stats.highFinish,
+                checkoutAttempts = p2Stats.checkoutAttempts,
+                checkoutsHit = p2Stats.checkoutsHit
+            )
+            tournamentRepository.saveMatchPlayerStats(listOf(p1Entity, p2Entity))
+        } catch (e: Exception) {
+            getApplication<Application>().appContainer.reportError("LiveMatchViewModel Match-Abschluss", e)
         }
+
+        val winnerId = matchState.winnerId
+        val winnerName = if (winnerId == p1Stats.playerId) _player1Ui.value?.name ?: "" else _player2Ui.value?.name ?: ""
+        _uiEvent.emit(
+            LiveMatchUiEvent.ShowMatchFinishedDialog(
+                winnerName = winnerName,
+                p1Score = p1Score,
+                p2Score = p2Score,
+                p1Avg = p1Stats.threeDartAverage,
+                p2Avg = p2Stats.threeDartAverage
+            )
+        )
     }
 }

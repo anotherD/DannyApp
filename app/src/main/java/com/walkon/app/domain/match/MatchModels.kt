@@ -14,7 +14,9 @@ data class DartThrowInput(
     val sector: String,
     val score: Int,
     val isDouble: Boolean,
-    val isBullseye: Boolean
+    val isBullseye: Boolean,
+    val hitX: Float? = null,
+    val hitY: Float? = null
 ) {
     /**
      * Checks if this dart is a valid double-out finish (Double ring or Bullseye).
@@ -157,6 +159,8 @@ data class TurnEvaluation(
  * @property setStarterId Player ID who threw first in the current set.
  * @property matchDistance Target distance configuration for legs/sets.
  * @property winnerId Player ID of the match winner during [MatchPhase.MATCH_FINISHED], null otherwise.
+ * @property currentSetNumber Current set number (1-based).
+ * @property currentLegNumber Current leg number in the active set or match (1-based).
  */
 data class MatchState(
     val phase: MatchPhase,
@@ -167,7 +171,9 @@ data class MatchState(
     val legStarterId: Long,
     val setStarterId: Long,
     val matchDistance: MatchDistance,
-    val winnerId: Long?
+    val winnerId: Long?,
+    val currentSetNumber: Int = 1,
+    val currentLegNumber: Int = 1
 ) {
     /**
      * Returns the [PlayerMatchStats] for the currently active player.
@@ -192,3 +198,24 @@ data class MatchState(
         }
     }
 }
+
+/**
+ * Record of a single committed dart throw within a turn.
+ */
+data class CommittedDartRecord(
+    val playerId: Long,
+    val setNumber: Int,
+    val legNumber: Int,
+    val turnIndex: Int,
+    val dartIndex: Int,
+    val sector: String,
+    val score: Int,
+    val hitX: Float?,
+    val hitY: Float?,
+    val remainingBefore: Int,
+    val remainingAfter: Int,
+    val isBust: Boolean,
+    val isCheckout: Boolean,
+    val isCheckoutAttempt: Boolean
+)
+

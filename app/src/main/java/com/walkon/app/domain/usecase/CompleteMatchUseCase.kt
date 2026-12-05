@@ -123,6 +123,27 @@ class CompleteMatchUseCase(
             )
 
             tournamentRepository.updateMatch(updatedMatch)
+
+            val career = getCareerForSeason(tournament.seasonId)
+            val skill1 = getPlayerSkill(match.player1Id)
+            val skill2 = getPlayerSkill(match.player2Id)
+            val (player1LegsWon, player2LegsWon) = estimateLegsWon(
+                player1Score = player1Score,
+                player2Score = player2Score,
+                matchDistance = matchDistance
+            )
+            val statsEntities = generateSimulatedPlayerStats(
+                matchId = updatedMatch.id,
+                player1Id = match.player1Id,
+                player2Id = match.player2Id,
+                skill1 = skill1,
+                skill2 = skill2,
+                careerLevel = career.level,
+                player1LegsWon = player1LegsWon,
+                player2LegsWon = player2LegsWon
+            )
+            tournamentRepository.saveMatchPlayerStats(statsEntities)
+
             advanceTournamentRoundUseCase.propagateWinnerOnMatchCompleted(updatedMatch)
             true
         }
@@ -159,7 +180,7 @@ class CompleteMatchUseCase(
 
             val player1WinProbability = skill1.toDouble() / (skill1 + skill2)
 
-            val (player1Score, player2Score, winnerId) = when (matchDistance.format) {
+            val simResult = when (matchDistance.format) {
                 MatchFormatType.LEGS -> simulateLegsMatch(
                     matchDistance = matchDistance,
                     player1WinProbability = player1WinProbability,
@@ -177,14 +198,28 @@ class CompleteMatchUseCase(
             }
 
             val updatedMatch = match.copy(
-                player1Score = player1Score,
-                player2Score = player2Score,
-                winnerId = winnerId,
+                player1Score = simResult.player1Score,
+                player2Score = simResult.player2Score,
+                winnerId = simResult.winnerId,
                 isCompleted = true,
                 completedAt = System.currentTimeMillis()
             )
 
             tournamentRepository.updateMatch(updatedMatch)
+
+            val career = getCareerForSeason(tournament.seasonId)
+            val statsEntities = generateSimulatedPlayerStats(
+                matchId = updatedMatch.id,
+                player1Id = match.player1Id,
+                player2Id = match.player2Id,
+                skill1 = skill1,
+                skill2 = skill2,
+                careerLevel = career.level,
+                player1LegsWon = simResult.player1LegsWon,
+                player2LegsWon = simResult.player2LegsWon
+            )
+            tournamentRepository.saveMatchPlayerStats(statsEntities)
+
             advanceTournamentRoundUseCase.propagateWinnerOnMatchCompleted(updatedMatch)
             updatedMatch
         }
@@ -247,13 +282,21 @@ class CompleteMatchUseCase(
         return isPlayer1Real && isPlayer2Real
     }
 
+    private data class MatchSimulationResult(
+        val player1Score: Int,
+        val player2Score: Int,
+        val winnerId: Long,
+        val player1LegsWon: Int,
+        val player2LegsWon: Int
+    )
+
     private fun simulateLegsMatch(
         matchDistance: MatchDistance,
         player1WinProbability: Double,
         player1Id: Long,
         player2Id: Long,
         random: Random = Random.Default
-    ): Triple<Int, Int, Long> {
+    ): MatchSimulationResult {
         val targetLegs = (matchDistance.bestOf / 2) + 1
         var player1Legs = 0
         var player2Legs = 0
@@ -265,23 +308,23 @@ class CompleteMatchUseCase(
             if (matchDistance.twoClearLegsRule) {
                 val maxLegs = targetLegs + 3
                 if (player1Legs >= targetLegs && player1Legs - player2Legs >= 2) {
-                    return Triple(player1Legs, player2Legs, player1Id)
+                    return MatchSimulationResult(player1Legs, player2Legs, player1Id, player1Legs, player2Legs)
                 }
                 if (player2Legs >= targetLegs && player2Legs - player1Legs >= 2) {
-                    return Triple(player1Legs, player2Legs, player2Id)
+                    return MatchSimulationResult(player1Legs, player2Legs, player2Id, player1Legs, player2Legs)
                 }
                 if (player1Legs == maxLegs) {
-                    return Triple(player1Legs, player2Legs, player1Id)
+                    return MatchSimulationResult(player1Legs, player2Legs, player1Id, player1Legs, player2Legs)
                 }
                 if (player2Legs == maxLegs) {
-                    return Triple(player1Legs, player2Legs, player2Id)
+                    return MatchSimulationResult(player1Legs, player2Legs, player2Id, player1Legs, player2Legs)
                 }
             } else {
                 if (player1Legs == targetLegs) {
-                    return Triple(player1Legs, player2Legs, player1Id)
+                    return MatchSimulationResult(player1Legs, player2Legs, player1Id, player1Legs, player2Legs)
                 }
                 if (player2Legs == targetLegs) {
-                    return Triple(player1Legs, player2Legs, player2Id)
+                    return MatchSimulationResult(player1Legs, player2Legs, player2Id, player1Legs, player2Legs)
                 }
             }
         }
@@ -293,11 +336,13 @@ class CompleteMatchUseCase(
         player1Id: Long,
         player2Id: Long,
         random: Random = Random.Default
-    ): Triple<Int, Int, Long> {
+    ): MatchSimulationResult {
         val targetSets = (matchDistance.bestOf / 2) + 1
         val legsPerSet = matchDistance.legsPerSet
         var player1Sets = 0
         var player2Sets = 0
+        var player1TotalLegs = 0
+        var player2TotalLegs = 0
 
         while (player1Sets < targetSets && player2Sets < targetSets) {
             val isDecidingSet = (player1Sets == targetSets - 1 && player2Sets == targetSets - 1 && matchDistance.twoClearLegsRule)
@@ -310,7 +355,13 @@ class CompleteMatchUseCase(
 
             while (!setEnded) {
                 val player1WinsLeg = random.nextDouble() < player1WinProbability
-                if (player1WinsLeg) player1Legs++ else player2Legs++
+                if (player1WinsLeg) {
+                    player1Legs++
+                    player1TotalLegs++
+                } else {
+                    player2Legs++
+                    player2TotalLegs++
+                }
 
                 if (isDecidingSet) {
                     val maxLegs = targetLegsInSet + 3
@@ -342,12 +393,126 @@ class CompleteMatchUseCase(
         }
 
         val winnerId = if (player1Sets == targetSets) player1Id else player2Id
-        return Triple(player1Sets, player2Sets, winnerId)
+        return MatchSimulationResult(
+            player1Score = player1Sets,
+            player2Score = player2Sets,
+            winnerId = winnerId,
+            player1LegsWon = player1TotalLegs,
+            player2LegsWon = player2TotalLegs
+        )
+    }
+
+    private suspend fun getCareerForSeason(seasonId: Long): com.walkon.app.data.db.Career {
+        val season = seasonRepository.getSeasonById(seasonId)
+        val careerWithProfile = careerRepository.getCareerById(season.careerId)
+        return careerWithProfile.career
     }
 
     private suspend fun getCareerMatchDistancePreset(seasonId: Long): MatchDistancePreset {
-        val season = seasonRepository.getSeasonById(seasonId)
-        val careerWithProfile = careerRepository.getCareerById(season.careerId)
-        return MatchDistancePreset.fromName(careerWithProfile.career.matchDistancePreset)
+        val career = getCareerForSeason(seasonId)
+        return MatchDistancePreset.fromName(career.matchDistancePreset)
+    }
+
+    private fun estimateLegsWon(
+        player1Score: Int,
+        player2Score: Int,
+        matchDistance: MatchDistance
+    ): Pair<Int, Int> {
+        return if (matchDistance.format == MatchFormatType.LEGS) {
+            Pair(player1Score, player2Score)
+        } else {
+            val legsPerSet = matchDistance.legsPerSet
+            val targetLegsInSet = (legsPerSet / 2) + 1
+            val p1Est = player1Score * targetLegsInSet + player2Score * (targetLegsInSet / 2)
+            val p2Est = player2Score * targetLegsInSet + player1Score * (targetLegsInSet / 2)
+            Pair(maxOf(0, p1Est), maxOf(0, p2Est))
+        }
+    }
+
+    private fun generateSimulatedPlayerStats(
+        matchId: Long,
+        player1Id: Long,
+        player2Id: Long,
+        skill1: Int,
+        skill2: Int,
+        careerLevel: Int,
+        player1LegsWon: Int,
+        player2LegsWon: Int
+    ): List<com.walkon.app.data.db.MatchPlayerStatsEntity> {
+        val totalLegs = maxOf(1, player1LegsWon + player2LegsWon)
+        val baseTargetAvg = 22.0 + careerLevel * 3.0
+
+        val p1TargetAvg = baseTargetAvg + (skill1 - SkillLevel.DEFAULT.value) * 1.5 + Random.nextDouble(-2.0, 2.0)
+        val p2TargetAvg = baseTargetAvg + (skill2 - SkillLevel.DEFAULT.value) * 1.5 + Random.nextDouble(-2.0, 2.0)
+
+        val p1Stats = buildSimulatedStats(
+            matchId = matchId,
+            playerId = player1Id,
+            targetAverage = p1TargetAvg.coerceIn(30.0, 115.0),
+            legsWon = player1LegsWon,
+            totalLegs = totalLegs
+        )
+
+        val p2Stats = buildSimulatedStats(
+            matchId = matchId,
+            playerId = player2Id,
+            targetAverage = p2TargetAvg.coerceIn(30.0, 115.0),
+            legsWon = player2LegsWon,
+            totalLegs = totalLegs
+        )
+
+        return listOf(p1Stats, p2Stats)
+    }
+
+    private fun buildSimulatedStats(
+        matchId: Long,
+        playerId: Long,
+        targetAverage: Double,
+        legsWon: Int,
+        totalLegs: Int
+    ): com.walkon.app.data.db.MatchPlayerStatsEntity {
+        val estDartsPerLeg = ((501.0 / targetAverage) * 3.0).coerceIn(11.0, 45.0)
+        val totalDarts = (estDartsPerLeg * totalLegs).toInt().coerceAtLeast(totalLegs * 9)
+        val totalPoints = ((totalDarts.toDouble() / 3.0) * targetAverage).toInt().coerceAtLeast(0)
+        val threeDartAverage = if (totalDarts > 0) Math.round(((totalPoints.toDouble() / totalDarts) * 3.0) * 100.0) / 100.0 else 0.0
+
+        val f9Offset = Random.nextDouble(1.0, 5.0)
+        val first9Average = Math.round((threeDartAverage + f9Offset).coerceAtMost(120.0) * 100.0) / 100.0
+
+        val turns = totalDarts / 3
+        val count180 = (turns * (targetAverage / 1000.0) * Random.nextDouble(0.5, 1.5)).toInt()
+        val count140Plus = (turns * (targetAverage / 250.0) * Random.nextDouble(0.7, 1.3)).toInt().coerceAtLeast(count180)
+        val count100Plus = (turns * (targetAverage / 120.0) * Random.nextDouble(0.8, 1.2)).toInt().coerceAtLeast(count140Plus)
+
+        val highFinish = if (legsWon > 0) {
+            val maxFinishProb = (targetAverage / 100.0).coerceIn(0.1, 0.9)
+            if (Random.nextDouble() < maxFinishProb) {
+                Random.nextInt(40, 171)
+            } else {
+                Random.nextInt(16, 80)
+            }
+        } else {
+            0
+        }
+
+        val checkoutsHit = legsWon
+        val estCheckoutPct = (targetAverage * 0.4).coerceIn(15.0, 60.0) / 100.0
+        val baseAttempts = if (estCheckoutPct > 0.0) (checkoutsHit / estCheckoutPct).toInt() else checkoutsHit
+        val checkoutAttempts = maxOf(checkoutsHit, baseAttempts + Random.nextInt(0, maxOf(1, totalLegs)))
+
+        return com.walkon.app.data.db.MatchPlayerStatsEntity(
+            matchId = matchId,
+            playerId = playerId,
+            threeDartAverage = threeDartAverage,
+            first9Average = first9Average,
+            totalPointsScored = totalPoints,
+            totalDartsThrown = totalDarts,
+            count100Plus = count100Plus,
+            count140Plus = count140Plus,
+            count180 = count180,
+            highFinish = highFinish,
+            checkoutAttempts = checkoutAttempts,
+            checkoutsHit = checkoutsHit
+        )
     }
 }

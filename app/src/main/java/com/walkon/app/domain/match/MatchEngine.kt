@@ -66,7 +66,9 @@ class MatchEngine(
             legStarterId = higherRankedPlayerId,
             setStarterId = higherRankedPlayerId,
             matchDistance = matchDistance,
-            winnerId = null
+            winnerId = null,
+            currentSetNumber = 1,
+            currentLegNumber = 1
         )
     }
 
@@ -228,8 +230,9 @@ class MatchEngine(
      *
      * @param darts List of 1 to 3 dart inputs.
      * @param checkoutDartsInTurn Number of darts in this turn thrown at a double/checkout target (0..3).
+     * @return List of [CommittedDartRecord] representing the darts thrown in this turn.
      */
-    fun commitTurn(darts: List<DartThrowInput>, checkoutDartsInTurn: Int = 0) {
+    fun commitTurn(darts: List<DartThrowInput>, checkoutDartsInTurn: Int = 0): List<CommittedDartRecord> {
         val currentState = _state.value
         check(currentState.phase == MatchPhase.IN_PROGRESS) {
             "Aufnahme kann nicht gespeichert werden, wenn die Match-Phase ${currentState.phase} ist."
@@ -258,9 +261,20 @@ class MatchEngine(
         var isBust = false
         var isCheckout = false
 
+        data class IntermediateDart(
+            val dart: DartThrowInput,
+            val remainingBefore: Int,
+            val remainingAfter: Int,
+            val isDartBust: Boolean,
+            val isDartCheckout: Boolean
+        )
+
+        val intermediateDarts = mutableListOf<IntermediateDart>()
+
         for (i in darts.indices) {
             val dart = darts[i]
             dartsUsed = i + 1
+            val remBefore = remaining
 
             val points = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT && !isDoubledIn) {
                 if (dart.isValidDoubleIn()) {
@@ -274,19 +288,74 @@ class MatchEngine(
             }
 
             scoredInTurn += points
-            remaining -= points
+            val tempRemaining = remBefore - points
 
-            if (remaining < 0 || remaining == 1 || (remaining == 0 && !dart.isValidDoubleOut())) {
+            if (tempRemaining < 0 || tempRemaining == 1 || (tempRemaining == 0 && !dart.isValidDoubleOut())) {
                 isBust = true
                 scoredInTurn = 0
                 remaining = startScore
+                intermediateDarts.add(
+                    IntermediateDart(
+                        dart = dart,
+                        remainingBefore = remBefore,
+                        remainingAfter = startScore,
+                        isDartBust = true,
+                        isDartCheckout = false
+                    )
+                )
                 break
             }
 
-            if (remaining == 0 && dart.isValidDoubleOut()) {
+            if (tempRemaining == 0 && dart.isValidDoubleOut()) {
                 isCheckout = true
+                remaining = 0
+                intermediateDarts.add(
+                    IntermediateDart(
+                        dart = dart,
+                        remainingBefore = remBefore,
+                        remainingAfter = 0,
+                        isDartBust = false,
+                        isDartCheckout = true
+                    )
+                )
                 break
             }
+
+            remaining = tempRemaining
+            intermediateDarts.add(
+                IntermediateDart(
+                    dart = dart,
+                    remainingBefore = remBefore,
+                    remainingAfter = tempRemaining,
+                    isDartBust = false,
+                    isDartCheckout = false
+                )
+            )
+        }
+
+        val turnIndex = activeStats.history.size + 1
+        val setNumber = currentState.currentSetNumber
+        val legNumber = currentState.currentLegNumber
+
+        val checkoutStartIndex = intermediateDarts.size - checkoutDartsInTurn
+        val committedRecords = intermediateDarts.mapIndexed { index, intermediate ->
+            val isCheckoutAttempt = index >= checkoutStartIndex && isOneDartCheckoutPossible(intermediate.remainingBefore)
+            CommittedDartRecord(
+                playerId = activeId,
+                setNumber = setNumber,
+                legNumber = legNumber,
+                turnIndex = turnIndex,
+                dartIndex = index + 1,
+                sector = intermediate.dart.sector,
+                score = intermediate.dart.score,
+                hitX = intermediate.dart.hitX,
+                hitY = intermediate.dart.hitY,
+                remainingBefore = intermediate.remainingBefore,
+                remainingAfter = intermediate.remainingAfter,
+                isBust = intermediate.isDartBust,
+                isCheckout = intermediate.isDartCheckout,
+                isCheckoutAttempt = isCheckoutAttempt
+            )
         }
 
         val dartsInLegBefore = activeStats.history.size * 3
@@ -351,7 +420,7 @@ class MatchEngine(
                     activePlayerId = nextActiveId
                 )
             }
-            return
+            return committedRecords
         }
 
         // Handle Checkout & Leg/Set/Match Progression
@@ -393,7 +462,8 @@ class MatchEngine(
                     player1Stats = resetP1,
                     player2Stats = resetP2,
                     legStarterId = nextLegStarterId,
-                    activePlayerId = nextLegStarterId
+                    activePlayerId = nextLegStarterId,
+                    currentLegNumber = currentState.currentLegNumber + 1
                 )
             }
         } else {
@@ -443,7 +513,9 @@ class MatchEngine(
                         player2Stats = resetP2,
                         setStarterId = nextSetStarterId,
                         legStarterId = nextSetStarterId,
-                        activePlayerId = nextSetStarterId
+                        activePlayerId = nextSetStarterId,
+                        currentSetNumber = currentState.currentSetNumber + 1,
+                        currentLegNumber = 1
                     )
                 }
             } else {
@@ -455,10 +527,12 @@ class MatchEngine(
                     player1Stats = resetP1,
                     player2Stats = resetP2,
                     legStarterId = nextLegStarterId,
-                    activePlayerId = nextLegStarterId
+                    activePlayerId = nextLegStarterId,
+                    currentLegNumber = currentState.currentLegNumber + 1
                 )
             }
         }
+        return committedRecords
     }
 
     private companion object {
