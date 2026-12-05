@@ -171,6 +171,14 @@ class LiveMatchActivity : BaseActivity() {
         findViewById<DartZoomView>(R.id.zoomDart2)?.setDartHit(currentTurnDarts[1]?.hitPoint)
         findViewById<DartZoomView>(R.id.zoomDart3)?.setDartHit(currentTurnDarts[2]?.hitPoint)
 
+        val tvInputHint = findViewById<TextView>(R.id.tvInputDartHint)
+        if (activeDartInputIndex != null) {
+            val summary = "${currentTurnDarts[0]?.sector ?: "-"}  |  ${currentTurnDarts[1]?.sector ?: "-"}  |  ${currentTurnDarts[2]?.sector ?: "-"}"
+            tvInputHint.text = getString(R.string.live_match_input_dart_hint, activeDartInputIndex!! + 1, summary)
+        } else {
+            tvInputHint.text = ""
+        }
+
         val allSet = currentTurnDarts.all { it != null }
         findViewById<View>(R.id.btnTurnDone).visibility = if (allSet) View.VISIBLE else View.GONE
     }

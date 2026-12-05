@@ -356,4 +356,5 @@
     <string name="live_match_dart_miss">MISS</string>
     <string name="live_match_dart_placeholder">-</string>
     <string name="live_match_turn_done">Fertig</string>
+    <string name="live_match_input_dart_hint">Dart %1$d / 3  (%2$s)</string>
 </resources>

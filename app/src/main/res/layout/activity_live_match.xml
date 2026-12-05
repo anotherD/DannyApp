@@ -603,10 +603,11 @@
         android:layout_height="0dp"
         android:background="@color/overlay_scrim"
         android:clickable="true"
+        android:elevation="12dp"
         android:focusable="true"
         android:padding="@dimen/live_match_input_overlay_padding"
         android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@id/layoutDartCards"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/layoutHeader">
@@ -615,11 +616,24 @@
             android:id="@+id/inputDartboardView"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/tvInputDartHint"
             app:layout_constraintDimensionRatio="1:1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvInputDartHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/live_match_card_padding_v"
+            android:textColor="@color/white"
+            android:textSize="@dimen/live_match_dart_score_size"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="Dart 1 / 3  (T20 | - | -)" />
 
         <ImageButton
             android:id="@+id/btnCloseDartInput"
@@ -628,6 +642,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/dialog_close"
             android:padding="@dimen/live_match_close_button_padding"
+            android:src="@drawable/ic_close"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
