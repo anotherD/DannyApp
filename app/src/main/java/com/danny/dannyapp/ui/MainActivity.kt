@@ -224,6 +224,6 @@ class MainActivity : BaseActivity() {
 
         private const val BUTTONS_BASE_DELAY = 7000L
         private const val BUTTONS_STAGGER_DELAY = 500L
-        private const val BUTTONS_DURATION = 1800L
+        private const val BUTTONS_DURATION = 1200L
     }
 }
