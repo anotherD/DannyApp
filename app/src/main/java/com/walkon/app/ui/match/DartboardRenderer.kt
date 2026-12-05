@@ -17,6 +17,15 @@ class DartboardRenderer(private val context: Context) {
     companion object {
         val SECTORS = intArrayOf(20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5)
         const val ZOOM_SCALE = 3.5f
+
+        // Eingabe-Board Radien (normiert auf rDouble = 1.0f)
+        const val INPUT_R_BULLSEYE = 0.12f
+        const val INPUT_R_OUTER_BULL = 0.24f
+        const val INPUT_R_INNER_SINGLE = 0.50f
+        const val INPUT_R_TRIPLE_OUTER = 0.62f
+        const val INPUT_R_OUTER_SINGLE = 0.88f
+        const val INPUT_R_DOUBLE_OUTER = 1.00f
+        const val INPUT_R_NUMBER_RING = 1.22f
     }
 
     val paintContainerBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -100,18 +109,45 @@ class DartboardRenderer(private val context: Context) {
         isZoomView: Boolean,
         dartHits: List<DartHitPoint> = emptyList()
     ) {
+        drawBoardWithRadii(
+            canvas = canvas,
+            cx = cx,
+            cy = cy,
+            rDouble = rDouble,
+            rNumRing = rDouble * 1.32f,
+            rOuterSingle = rDouble * 0.95f,
+            rTripleOuter = rDouble * 0.63f,
+            rTripleInner = rDouble * 0.58f,
+            rInnerSingle = rDouble * 0.58f,
+            rOuterBull = rDouble * 0.094f,
+            rBullseye = rDouble * 0.037f,
+            isZoomView = isZoomView,
+            dartHits = dartHits
+        )
+    }
+
+    /**
+     * Zeichnet das Dartboard mit anpassbaren Ring-Radien (z. B. für das vergrößerte Eingabe-Board).
+     */
+    fun drawBoardWithRadii(
+        canvas: Canvas,
+        cx: Float,
+        cy: Float,
+        rDouble: Float,
+        rNumRing: Float,
+        rOuterSingle: Float,
+        rTripleOuter: Float,
+        rTripleInner: Float,
+        rInnerSingle: Float,
+        rOuterBull: Float,
+        rBullseye: Float,
+        isZoomView: Boolean,
+        dartHits: List<DartHitPoint> = emptyList()
+    ) {
         val originalStrokeWidth = paintWire.strokeWidth
         if (isZoomView) {
             paintWire.strokeWidth = 1.2f.dpToPx() / ZOOM_SCALE
         }
-
-        val rNumRing = rDouble * 1.32f
-        val rOuterSingle = rDouble * 0.95f
-        val rTripleOuter = rDouble * 0.63f
-        val rTripleInner = rDouble * 0.58f
-        val rInnerSingle = rDouble * 0.58f
-        val rOuterBull = rDouble * 0.094f
-        val rBullseye = rDouble * 0.037f
 
         // 1. Schwarzen Zahlenring-Hintergrund
         canvas.drawCircle(cx, cy, rNumRing, paintNumberRingBg)
@@ -151,7 +187,7 @@ class DartboardRenderer(private val context: Context) {
 
         // 9. Zahlen im Zahlenring
         paintNumberText.textSize = rDouble * 0.15f
-        val rNumbers = rDouble * 1.15f
+        val rNumbers = rNumRing - (rNumRing - rDouble) / 2f
         val textYOffset = (paintNumberText.descent() + paintNumberText.ascent()) / 2f
 
         for (i in 0..19) {
