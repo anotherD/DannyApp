@@ -357,9 +357,9 @@
     <string name="live_match_dart_placeholder">-</string>
     <string name="live_match_turn_done">Fertig</string>
     <string name="live_match_input_dart_hint">Dart %1$d / 3  (%2$s)</string>
+    <string name="live_match_input_player_turn">%1$s wirft – Dart %2$d / 3  (%3$s)</string>
 
     <!-- Live Match Bull-Off & Dialogs -->
-    <string name="live_match_bull_off_title">Ausbullen</string>
     <string name="live_match_bull_off_throw_prompt">Ausbullen (Runde %1$d): Wirf auf Bull</string>
     <string name="live_match_bull_off_cpu_first">%1$s wirft zuerst beim Ausbullen: %2$s</string>
     <string name="live_match_bull_off_tie">Gleichstand (%1$s vs. %2$s) – Reihenfolge wechselt!</string>

@@ -34,6 +34,7 @@ sealed interface LiveMatchUiEvent {
         val p1Avg: Double,
         val p2Avg: Double
     ) : LiveMatchUiEvent
+    data class ShowMessage(val text: String) : LiveMatchUiEvent
 }
 
 class LiveMatchViewModel(application: Application) : AndroidViewModel(application) {
@@ -132,7 +133,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         if (currentThrower != USER_ID) {
             // CPU Throw
             val cpuScore = generateCpuBullOffScore()
-            matchEngine.submitBullOffThrow(cpuScore)
+            submitBullOffThrowWithFeedback(cpuScore)
 
             val updatedState = matchEngine.state.value
             if (updatedState.phase == MatchPhase.BULL_OFF) {
@@ -156,6 +157,59 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    private fun formatBullScore(score: Int): String {
+        val context = getApplication<Application>()
+        return when (score) {
+            50 -> context.getString(R.string.live_match_bull_score_50)
+            25 -> context.getString(R.string.live_match_bull_score_25)
+            else -> context.getString(R.string.live_match_bull_score_0)
+        }
+    }
+
+    private fun submitBullOffThrowWithFeedback(rawScore: Int) {
+        val currentState = matchEngine.state.value
+        val bullOff = currentState.bullOffState ?: return
+        val isSecondThrow = bullOff.firstThrowScore != null
+        val score1 = bullOff.firstThrowScore
+
+        val normalizedScore = when (rawScore) {
+            50 -> 50
+            25 -> 25
+            else -> 0
+        }
+
+        matchEngine.submitBullOffThrow(rawScore)
+
+        val newState = matchEngine.state.value
+        val context = getApplication<Application>()
+
+        if (isSecondThrow) {
+            if (score1 == normalizedScore) {
+                val tieText = context.getString(
+                    R.string.live_match_bull_off_tie,
+                    formatBullScore(score1),
+                    formatBullScore(normalizedScore)
+                )
+                viewModelScope.launch {
+                    _uiEvent.emit(LiveMatchUiEvent.ShowMessage(tieText))
+                }
+            }
+        }
+
+        if (currentState.phase == MatchPhase.BULL_OFF && newState.phase == MatchPhase.IN_PROGRESS) {
+            val winnerId = newState.activePlayerId
+            val winnerName = if (winnerId == newState.player1Stats.playerId) {
+                _player1Ui.value?.name ?: ""
+            } else {
+                _player2Ui.value?.name ?: ""
+            }
+            val winnerText = context.getString(R.string.live_match_bull_off_winner, winnerName)
+            viewModelScope.launch {
+                _uiEvent.emit(LiveMatchUiEvent.ShowMessage(winnerText))
+            }
+        }
+    }
+
     private fun updateBullOffStatusText() {
         val state = matchEngine.state.value
         val bullOff = state.bullOffState ?: return
@@ -170,11 +224,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             } else {
                 _player2Ui.value?.name ?: ""
             }
-            val scoreText = when (firstScore) {
-                50 -> context.getString(R.string.live_match_bull_score_50)
-                25 -> context.getString(R.string.live_match_bull_score_25)
-                else -> context.getString(R.string.live_match_bull_score_0)
-            }
+            val scoreText = formatBullScore(firstScore)
             val cpuFirstMsg = context.getString(R.string.live_match_bull_off_cpu_first, cpuName, scoreText)
             val promptMsg = context.getString(R.string.live_match_bull_off_throw_prompt, round)
             _bullOffStatusText.value = "$cpuFirstMsg\n$promptMsg"
@@ -199,7 +249,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     fun onDartSelected(result: DartInputResult) {
         val currentState = matchEngine.state.value
         if (currentState.phase == MatchPhase.BULL_OFF) {
-            matchEngine.submitBullOffThrow(result.score)
+            submitBullOffThrowWithFeedback(result.score)
             if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
                 handleBullOffPhase()
             } else {

@@ -106,20 +106,14 @@ class LiveMatchActivity : BaseActivity() {
 
     private fun observeViewModel() {
         lifecycleScope.launch {
-            viewModel.player1Ui.collect { p1Ui ->
-                if (p1Ui != null) {
-                    val tvP1Name = findViewById<TextView>(R.id.tvPlayer1Name)
-                    UIHelper.bindSmartPlayerName(tvP1Name, p1Ui, isLeft = true)
-                }
+            viewModel.player1Ui.collect { _ ->
+                updatePlayerNames(viewModel.matchEngine.state.value)
             }
         }
 
         lifecycleScope.launch {
-            viewModel.player2Ui.collect { p2Ui ->
-                if (p2Ui != null) {
-                    val tvP2Name = findViewById<TextView>(R.id.tvPlayer2Name)
-                    UIHelper.bindSmartPlayerName(tvP2Name, p2Ui, isLeft = false)
-                }
+            viewModel.player2Ui.collect { _ ->
+                updatePlayerNames(viewModel.matchEngine.state.value)
             }
         }
 
@@ -156,12 +150,32 @@ class LiveMatchActivity : BaseActivity() {
                 when (event) {
                     is LiveMatchUiEvent.ShowCheckoutDartsDialog -> showCheckoutDartsDialog(event)
                     is LiveMatchUiEvent.ShowMatchFinishedDialog -> showMatchFinishedDialog(event)
+                    is LiveMatchUiEvent.ShowMessage -> showMessage(event.text)
                 }
             }
         }
     }
 
+    private fun updatePlayerNames(matchState: MatchState?) {
+        val p1Ui = viewModel.player1Ui.value
+        val p2Ui = viewModel.player2Ui.value
+        val legStarterId = matchState?.legStarterId ?: -1L
+
+        val tvP1Name = findViewById<TextView>(R.id.tvPlayer1Name)
+        val tvP2Name = findViewById<TextView>(R.id.tvPlayer2Name)
+
+        if (p1Ui != null) {
+            val name = if (p1Ui.id == legStarterId && legStarterId > 0L) "• ${p1Ui.name}" else p1Ui.name
+            UIHelper.bindSmartPlayerName(tvP1Name, p1Ui.copy(name = name), isLeft = true)
+        }
+        if (p2Ui != null) {
+            val name = if (p2Ui.id == legStarterId && legStarterId > 0L) "• ${p2Ui.name}" else p2Ui.name
+            UIHelper.bindSmartPlayerName(tvP2Name, p2Ui.copy(name = name), isLeft = false)
+        }
+    }
+
     private fun renderMatchState(matchState: MatchState) {
+        updatePlayerNames(matchState)
         val p1Stats = matchState.player1Stats
         val p2Stats = matchState.player2Stats
         val activeId = matchState.activePlayerId
@@ -336,11 +350,23 @@ class LiveMatchActivity : BaseActivity() {
         findViewById<DartZoomView>(R.id.zoomDart3)?.setDartHit(darts.getOrNull(2)?.hitPoint)
 
         val tvInputHint = findViewById<TextView>(R.id.tvInputDartHint)
-        if (activeIndex != null) {
-            val summary = "${darts.getOrNull(0)?.sector ?: "-"}  |  ${darts.getOrNull(1)?.sector ?: "-"}  |  ${darts.getOrNull(2)?.sector ?: "-"}"
-            tvInputHint.text = getString(R.string.live_match_input_dart_hint, activeIndex + 1, summary)
-        } else {
+        val matchState = viewModel.matchEngine.state.value
+        if (matchState.phase == MatchPhase.BULL_OFF) {
+            tvInputHint.visibility = View.GONE
             tvInputHint.text = ""
+        } else {
+            tvInputHint.visibility = View.VISIBLE
+            if (activeIndex != null) {
+                val activePlayerName = if (matchState.activePlayerId == viewModel.player1Ui.value?.id) {
+                    viewModel.player1Ui.value?.name ?: ""
+                } else {
+                    viewModel.player2Ui.value?.name ?: ""
+                }
+                val summary = "${darts.getOrNull(0)?.sector ?: "-"}  |  ${darts.getOrNull(1)?.sector ?: "-"}  |  ${darts.getOrNull(2)?.sector ?: "-"}"
+                tvInputHint.text = getString(R.string.live_match_input_player_turn, activePlayerName, activeIndex + 1, summary)
+            } else {
+                tvInputHint.text = ""
+            }
         }
     }
 
