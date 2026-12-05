@@ -9,7 +9,7 @@ import com.walkon.app.data.db.CareerWithProfile
 import com.walkon.app.data.db.Player
 import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentMatch
-import com.walkon.app.data.db.TournamentPlacement
+import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.usecase.TournamentPhaseState
@@ -97,7 +97,7 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
     private suspend fun buildTournamentUiModels(
         tournaments: List<Tournament>,
         matchesList: List<TournamentMatch>,
-        placementsList: List<TournamentPlacement>,
+        placementsList: List<TournamentParticipant>,
         allPlayers: Map<Long, Player>,
         careerWithProfile: CareerWithProfile
     ): List<TournamentUiModel> {

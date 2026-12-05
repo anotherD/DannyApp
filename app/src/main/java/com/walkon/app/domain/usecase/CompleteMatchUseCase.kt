@@ -75,7 +75,8 @@ class CompleteMatchUseCase(
                 player1Score = player1Score,
                 player2Score = player2Score,
                 winnerId = winnerId,
-                isCompleted = true
+                isCompleted = true,
+                completedAt = System.currentTimeMillis()
             )
 
             tournamentRepository.updateMatch(updatedMatch)
@@ -117,7 +118,8 @@ class CompleteMatchUseCase(
                 player1Score = player1Score,
                 player2Score = player2Score,
                 winnerId = winnerId,
-                isCompleted = true
+                isCompleted = true,
+                completedAt = System.currentTimeMillis()
             )
 
             tournamentRepository.updateMatch(updatedMatch)
@@ -178,7 +180,8 @@ class CompleteMatchUseCase(
                 player1Score = player1Score,
                 player2Score = player2Score,
                 winnerId = winnerId,
-                isCompleted = true
+                isCompleted = true,
+                completedAt = System.currentTimeMillis()
             )
 
             tournamentRepository.updateMatch(updatedMatch)

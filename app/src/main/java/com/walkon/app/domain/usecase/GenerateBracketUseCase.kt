@@ -2,7 +2,6 @@ package com.walkon.app.domain.usecase
 
 import com.walkon.app.data.db.SeasonRepository
 import com.walkon.app.data.db.TournamentMatch
-import com.walkon.app.data.db.TournamentPlacement
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
@@ -68,17 +67,14 @@ class GenerateBracketUseCase(
             val uniqueParticipants = participants.distinctBy { it.playerId }
 
             if (strategy.awardsPrizeMoneyAndPlacements) {
-                val initialPlacements = uniqueParticipants.map { participant ->
+                for (participant in uniqueParticipants) {
                     val (reachedRound, initialPrize) = event.resolveInitialPlacement(participant.qualificationType)
-                    TournamentPlacement(
+                    tournamentRepository.upsertPlayerPlacement(
                         tournamentId = tournamentId,
                         playerId = participant.playerId,
                         reachedRound = reachedRound.name,
                         prizeMoney = initialPrize
                     )
-                }
-                if (initialPlacements.isNotEmpty()) {
-                    tournamentRepository.insertPlacements(initialPlacements)
                 }
             }
 

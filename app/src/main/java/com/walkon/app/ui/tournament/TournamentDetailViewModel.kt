@@ -469,8 +469,9 @@ class TournamentDetailViewModel(
         } else PlayerUiInfo(name = getApplication<Application>().getString(R.string.player_name_unknown), countryCode = Country.DEFAULT_CODE)
 
         val userPlacement = tournamentRepository.getPlacementsListForTournament(tournament.id).find { it.playerId == USER_ID }
-        val userReachedRoundText = if (userPlacement != null) {
-            TournamentUiHelper.getDisplayRoundName(userPlacement.reachedRound, getApplication())
+        val userReachedRound = userPlacement?.reachedRound
+        val userReachedRoundText = if (userReachedRound != null) {
+            TournamentUiHelper.getDisplayRoundName(userReachedRound, getApplication())
         } else getApplication<Application>().getString(R.string.tournament_review_not_qualified)
 
         val userEarnedPrizeMoneyText = if (userPlacement != null && userPlacement.prizeMoney > 0) {

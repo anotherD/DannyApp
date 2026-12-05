@@ -2,7 +2,7 @@ package com.walkon.app.domain.usecase
 
 import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentMatch
-import com.walkon.app.data.db.TournamentPlacement
+import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
@@ -51,7 +51,7 @@ class GetTournamentSummaryUseCase {
     fun buildSeasonSummaries(
         tournaments: List<Tournament>,
         matchesByTournament: Map<Long, List<TournamentMatch>>,
-        placementsByTournament: Map<Long, List<TournamentPlacement>>,
+        placementsByTournament: Map<Long, List<TournamentParticipant>>,
         activeRoundsByTournament: Map<Long, TournamentRound?>
     ): List<TournamentSummary> {
         // Sort by the defined order field.
@@ -97,7 +97,7 @@ class GetTournamentSummaryUseCase {
             }
 
             // User specific data.
-            val userPlacement = placements.find { it.playerId == USER_ID }
+            val userPlacement = placements.find { it.playerId == USER_ID && it.reachedRound != null }
             val userReachedRound = userPlacement?.reachedRound
             val userPrizeMoney = userPlacement?.prizeMoney ?: 0.0
 

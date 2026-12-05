@@ -3,11 +3,10 @@ package com.walkon.app.domain.usecase
 import com.walkon.app.data.db.PlayerRepository
 import com.walkon.app.data.db.SeasonRepository
 import com.walkon.app.data.db.Tournament
-import com.walkon.app.data.db.TournamentPlacement
+import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.TournamentEvent
-import com.walkon.app.domain.enums.TournamentRound
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Locale
@@ -130,14 +129,15 @@ class InitializeCareerOomUseCase(
             placementSumMap[key] = currentSum + entry.prizeMoney
         }
 
-        val placementsToInsert = mutableListOf<TournamentPlacement>()
+        val placementsToInsert = mutableListOf<TournamentParticipant>()
         for ((key, sumPrizeMoney) in placementSumMap) {
             val (playerId, _, tournamentId) = key
             placementsToInsert.add(
-                TournamentPlacement(
+                TournamentParticipant(
                     tournamentId = tournamentId,
                     playerId = playerId,
-                    reachedRound = TournamentRound.WINNER.name,
+                    qualificationType = "HISTORICAL",
+                    reachedRound = "HISTORICAL",
                     prizeMoney = sumPrizeMoney,
                 )
             )
@@ -171,10 +171,11 @@ class InitializeCareerOomUseCase(
                         val share = seasonPrizeMoney * (event.effectiveTotalPrizeFund / totalWeight)
                         if (share > 0.0) {
                             placementsToInsert.add(
-                                TournamentPlacement(
+                                TournamentParticipant(
                                     tournamentId = tournament.id,
                                     playerId = player.id,
-                                    reachedRound = TournamentRound.WINNER.name,
+                                    qualificationType = "HISTORICAL",
+                                    reachedRound = "HISTORICAL",
                                     prizeMoney = share,
                                 )
                             )

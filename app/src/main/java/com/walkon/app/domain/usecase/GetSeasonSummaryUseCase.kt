@@ -6,7 +6,7 @@ import com.walkon.app.data.db.PlayerRepository
 import com.walkon.app.data.db.Season
 import com.walkon.app.data.db.SeasonRepository
 import com.walkon.app.data.db.Tournament
-import com.walkon.app.data.db.TournamentPlacement
+import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.OrderOfMeritType
@@ -82,7 +82,7 @@ class GetSeasonSummaryUseCase(
         val playerMap = allPlayers.associateBy { it.id }
 
         val userMainPlacements = seasonPlacements.filter { placement ->
-            if (placement.playerId != USER_ID) return@filter false
+            if (placement.playerId != USER_ID || placement.reachedRound == null) return@filter false
             val t = tournamentMap[placement.tournamentId] ?: return@filter false
             val event = TournamentEvent.valueOf(t.type)
             !event.isQualifier
@@ -107,8 +107,9 @@ class GetSeasonSummaryUseCase(
         )
 
         val bestPlacement = userMainPlacements.maxWithOrNull(
-            compareBy<TournamentPlacement> { roundRankMap[it.reachedRound] ?: 0 }
-                .thenBy { it.prizeMoney }
+            compareBy<TournamentParticipant> { participant ->
+                participant.reachedRound?.let { roundRankMap[it] } ?: 0
+            }.thenBy { it.prizeMoney }
         )
 
         val bestTournamentName = bestPlacement?.let { tournamentMap[it.tournamentId]?.name }
@@ -229,7 +230,7 @@ class GetSeasonSummaryUseCase(
         currentSeasonId: Long,
         seasons: List<Season>,
         postSeasonOom: List<OrderOfMeritEntry>,
-        seasonPlacements: List<TournamentPlacement>,
+        seasonPlacements: List<TournamentParticipant>,
         playerMap: Map<Long, Player>,
         userName: String,
         userCountryCode: String,
