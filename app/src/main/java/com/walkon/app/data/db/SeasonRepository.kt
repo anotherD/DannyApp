@@ -78,6 +78,15 @@ class SeasonRepository(
                 override fun getParticipantsFlowForSeasons(seasonIds: List<Long>): Flow<List<TournamentParticipant>> = kotlinx.coroutines.flow.flowOf(emptyList())
                 override suspend fun insertParticipants(participants: List<TournamentParticipant>) {}
                 override suspend fun updateParticipant(participant: TournamentParticipant) {}
+            },
+            null,
+            object : MatchStatsDao {
+                override suspend fun insertMatchPlayerStats(stats: List<MatchPlayerStatsEntity>) {}
+                override suspend fun getStatsForMatch(matchId: Long): List<MatchPlayerStatsEntity> = emptyList()
+                override fun getStatsFlowForPlayer(playerId: Long): Flow<List<MatchPlayerStatsEntity>> = kotlinx.coroutines.flow.flowOf(emptyList())
+                override suspend fun insertMatchThrows(throws: List<MatchThrowEntity>) {}
+                override suspend fun getThrowsForMatch(matchId: Long): List<MatchThrowEntity> = emptyList()
+                override suspend fun deleteThrowsForMatch(matchId: Long) {}
             }
         )
     )

@@ -21,6 +21,9 @@ import com.walkon.app.data.db.TournamentMatchDao
 import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.TournamentParticipantDao
 import com.walkon.app.data.db.TournamentRepository
+import com.walkon.app.data.db.MatchStatsDao
+import com.walkon.app.data.db.MatchPlayerStatsEntity
+import com.walkon.app.data.db.MatchThrowEntity
 import com.walkon.app.domain.config.TournamentConfigLoader
 import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.OrderOfMeritType
@@ -42,6 +45,7 @@ class FullSeasonSimulationTest {
     private lateinit var tournamentDao: InMemoryTournamentDao
     private lateinit var tournamentMatchDao: InMemoryTournamentMatchDao
     private lateinit var tournamentParticipantDao: InMemoryTournamentParticipantDao
+    private lateinit var matchStatsDao: InMemoryMatchStatsDao
 
     private lateinit var playerRepository: PlayerRepository
     private lateinit var tournamentRepository: TournamentRepository
@@ -125,11 +129,14 @@ class FullSeasonSimulationTest {
         tournamentMatchDao = InMemoryTournamentMatchDao()
         tournamentParticipantDao = InMemoryTournamentParticipantDao(tournamentDao)
 
+        matchStatsDao = InMemoryMatchStatsDao()
         playerRepository = PlayerRepository(playerDao)
         tournamentRepository = TournamentRepository(
             tournamentDao = tournamentDao,
             tournamentMatchDao = tournamentMatchDao,
-            tournamentParticipantDao = tournamentParticipantDao
+            tournamentParticipantDao = tournamentParticipantDao,
+            database = null,
+            matchStatsDao = matchStatsDao
         )
         seasonRepository = SeasonRepository(
             seasonDao = seasonDao,
@@ -590,6 +597,32 @@ class FullSeasonSimulationTest {
         override suspend fun updateParticipant(participant: TournamentParticipant) {
             participantsList.removeIf { it.id == participant.id }
             participantsList.add(participant)
+        }
+    }
+
+    private class InMemoryMatchStatsDao : MatchStatsDao {
+        val statsList = mutableListOf<MatchPlayerStatsEntity>()
+        val throwsList = mutableListOf<MatchThrowEntity>()
+
+        override suspend fun insertMatchPlayerStats(stats: List<MatchPlayerStatsEntity>) {
+            statsList.addAll(stats)
+        }
+
+        override suspend fun getStatsForMatch(matchId: Long): List<MatchPlayerStatsEntity> =
+            statsList.filter { it.matchId == matchId }
+
+        override fun getStatsFlowForPlayer(playerId: Long): Flow<List<MatchPlayerStatsEntity>> =
+            flowOf(statsList.filter { it.playerId == playerId })
+
+        override suspend fun insertMatchThrows(throws: List<MatchThrowEntity>) {
+            throwsList.addAll(throws)
+        }
+
+        override suspend fun getThrowsForMatch(matchId: Long): List<MatchThrowEntity> =
+            throwsList.filter { it.matchId == matchId }
+
+        override suspend fun deleteThrowsForMatch(matchId: Long) {
+            throwsList.removeIf { it.matchId == matchId }
         }
     }
 }

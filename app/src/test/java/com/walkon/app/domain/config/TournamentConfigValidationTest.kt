@@ -7,6 +7,9 @@ import com.walkon.app.data.db.TournamentMatchDao
 import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.TournamentParticipantDao
 import com.walkon.app.data.db.TournamentRepository
+import com.walkon.app.data.db.MatchStatsDao
+import com.walkon.app.data.db.MatchPlayerStatsEntity
+import com.walkon.app.data.db.MatchThrowEntity
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.usecase.BracketGenerator
 import com.walkon.app.domain.usecase.GenerateSeasonCalendarUseCase
@@ -84,7 +87,16 @@ class TournamentConfigValidationTest {
             override suspend fun updateParticipant(participant: TournamentParticipant) {}
         }
 
-        val tournamentRepository = TournamentRepository(dummyDao, dummyMatchDao, dummyParticipantDao)
+        val dummyMatchStatsDao = object : MatchStatsDao {
+            override suspend fun insertMatchPlayerStats(stats: List<MatchPlayerStatsEntity>) {}
+            override suspend fun getStatsForMatch(matchId: Long): List<MatchPlayerStatsEntity> = emptyList()
+            override fun getStatsFlowForPlayer(playerId: Long): Flow<List<MatchPlayerStatsEntity>> = kotlinx.coroutines.flow.flowOf(emptyList())
+            override suspend fun insertMatchThrows(throws: List<MatchThrowEntity>) {}
+            override suspend fun getThrowsForMatch(matchId: Long): List<MatchThrowEntity> = emptyList()
+            override suspend fun deleteThrowsForMatch(matchId: Long) {}
+        }
+
+        val tournamentRepository = TournamentRepository(dummyDao, dummyMatchDao, dummyParticipantDao, null, dummyMatchStatsDao)
         val calendarUseCase = GenerateSeasonCalendarUseCase(tournamentRepository)
         val tournaments = calendarUseCase.createSeasonCalendar(1L)
         assertTrue("Generierte Turniere dürfen nicht leer sein", tournaments.isNotEmpty())

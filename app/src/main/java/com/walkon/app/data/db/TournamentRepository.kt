@@ -12,7 +12,7 @@ class TournamentRepository(
     private val tournamentMatchDao: TournamentMatchDao,
     private val tournamentParticipantDao: TournamentParticipantDao,
     private val database: AppDatabase? = null,
-    private val matchStatsDao: MatchStatsDao = NoOpMatchStatsDao,
+    private val matchStatsDao: MatchStatsDao,
 ) {
 
     /**
@@ -251,13 +251,4 @@ class TournamentRepository(
         require(matchId > 0L) { "Ungültige Match-ID: $matchId" }
         matchStatsDao.deleteThrowsForMatch(matchId)
     }
-}
-
-private object NoOpMatchStatsDao : MatchStatsDao {
-    override suspend fun insertMatchPlayerStats(stats: List<MatchPlayerStatsEntity>) {}
-    override suspend fun getStatsForMatch(matchId: Long): List<MatchPlayerStatsEntity> = emptyList()
-    override fun getStatsFlowForPlayer(playerId: Long): Flow<List<MatchPlayerStatsEntity>> = flowOf(emptyList())
-    override suspend fun insertMatchThrows(throws: List<MatchThrowEntity>) {}
-    override suspend fun getThrowsForMatch(matchId: Long): List<MatchThrowEntity> = emptyList()
-    override suspend fun deleteThrowsForMatch(matchId: Long) {}
 }
