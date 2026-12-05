@@ -56,6 +56,9 @@ object BotThrowGenerator {
                     darts.add(dart)
                     isDoubledIn = true
                     currentRemaining -= 40
+                    if (isBust(currentRemaining, isDouble = true)) {
+                        return@repeat
+                    }
                 } else {
                     val missVal = random.nextDouble()
                     val dart = when {
@@ -162,11 +165,8 @@ object BotThrowGenerator {
             val toLeave40 = remaining - 40
             return TargetSpec.SingleTarget(toLeave40)
         }
-        // 61..100
         val sub32 = remaining - 32
-        if (sub32 in 1..20) return TargetSpec.SingleTarget(sub32)
-        if (remaining >= 60) return TargetSpec.TripleTarget(20)
-        return TargetSpec.SingleTarget((remaining / 2).coerceIn(1, 20))
+        return if (sub32 in 1..20) TargetSpec.SingleTarget(sub32) else TargetSpec.TripleTarget(20)
     }
 
     private fun simulateSetupThrow(target: TargetSpec, targetAverage: Double, random: Random): DartThrowInput {

@@ -42,8 +42,9 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - [ ] **Code-Refactoring & Turnierbaum-Stabilisierung:**
     - [ ] Turnier-UI und Turnierbaum-Ansicht (`TournamentBracketView`) nach Code-Bereinigung vollständig stabilisieren und Darstellungs-/Ausrichtungs-Bugs beheben.
 - [ ] **Live-Match & Scolia-Anbindung:**
-    - [ ] User-Match Live-Ansicht (Scoreboard, Restpunkte, Legs/Sets gemäß `MatchDistance` & Double-In/Out).
-    - [ ] Spielsteuerung & Match-Engine (Wurf-Verarbeitung, Bot-Wurf-Timing, Caller/SoundPool-Engine).
+    - [x] User-Match Live-Ansicht (Scoreboard, Restpunkte, Legs/Sets gemäß `MatchDistance` & Double-In/Out, manuelle Eingabe über Touch-Dartboard).
+    - [x] Spielsteuerung & Match-Engine (PDC-Ausbullen, Wurf-Verarbeitung, Bot-Wurf-Engine mit konfigurierbarer Verzögerung, Persistenz in Room).
+    - [ ] Caller / SoundPool-Engine im Live-Match.
     - [ ] Scolia-Steuerung (Match starten, beenden, neustarten, Reconnect & Fehlerbehandlung).
 - [ ] **Saison-Abschluss & Folgesaisons (Basis):**
     - [x] Berechnung der Tour Cards für Saison N+1 anhand der 2-Jahres-Order-of-Merit (Top 64 behalten Card, 2. Jahr verfällt).

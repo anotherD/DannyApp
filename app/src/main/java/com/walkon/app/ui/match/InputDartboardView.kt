@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import com.walkon.app.domain.match.DartThrowInput
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -19,6 +20,22 @@ data class DartInputResult(
     val score: Int,
     val hitPoint: DartHitPoint
 )
+
+/**
+ * Wandelt ein [DartInputResult] in ein [DartThrowInput] um.
+ */
+fun DartInputResult.toDartThrowInput(): DartThrowInput {
+    val isBullseye = (sector == "Bull" || score == 50)
+    val isDouble = sector.startsWith("D")
+    return DartThrowInput(
+        sector = sector,
+        score = score,
+        isDouble = isDouble,
+        isBullseye = isBullseye,
+        hitX = hitPoint.x,
+        hitY = hitPoint.y
+    )
+}
 
 /**
  * Interaktives, vergrößertes Eingabe-Dartboard für manuelle Würfe gemäß Live-Match-Fachkonzept.

@@ -116,15 +116,15 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 val p1Ui = if (match.player1Id == USER_ID) {
                     UIHelper.createUserPlayerUiInfo(careerWithProfile)
                 } else if (match.player1Id > 0L) {
-                    val p = playerRepository.getPlayerById(match.player1Id)
-                    UIHelper.createCpuPlayerUiInfo(match.player1Id, p)
+                    val player = playerRepository.getPlayerById(match.player1Id)
+                    UIHelper.createCpuPlayerUiInfo(match.player1Id, player)
                 } else null
 
                 val p2Ui = if (match.player2Id == USER_ID) {
                     UIHelper.createUserPlayerUiInfo(careerWithProfile)
                 } else if (match.player2Id > 0L) {
-                    val p = playerRepository.getPlayerById(match.player2Id)
-                    UIHelper.createCpuPlayerUiInfo(match.player2Id, p)
+                    val player = playerRepository.getPlayerById(match.player2Id)
+                    UIHelper.createCpuPlayerUiInfo(match.player2Id, player)
                 } else null
 
                 _player1Ui.value = p1Ui
@@ -139,8 +139,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 } else if (matchEngine.state.value.phase == MatchPhase.IN_PROGRESS) {
                     triggerBotTurnIfNeeded()
                 }
-            } catch (e: Exception) {
-                getApplication<Application>().appContainer.reportError("LiveMatchViewModel Initialisierung", e)
+            } catch (exception: Exception) {
+                getApplication<Application>().appContainer.reportError("LiveMatchViewModel Initialisierung", exception)
             }
         }
     }
@@ -275,20 +275,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         _activeDartInputIndex.value = null
     }
 
-    private fun DartInputResult.toDartThrowInput(): DartThrowInput {
-        val sector = this.sector
-        val score = this.score
-        val isBullseye = (sector == "Bull" || score == 50)
-        val isDouble = sector.startsWith("D")
-        return DartThrowInput(
-            sector = sector,
-            score = score,
-            isDouble = isDouble,
-            isBullseye = isBullseye,
-            hitX = this.hitPoint.x,
-            hitY = this.hitPoint.y
-        )
-    }
+
 
     fun onDartSelected(result: DartInputResult) {
         if (_isBotTurnActive.value) return
@@ -384,8 +371,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                     )
                 }
                 tournamentRepository.appendMatchThrows(entities)
-            } catch (e: Exception) {
-                getApplication<Application>().appContainer.reportError("LiveMatchViewModel appendMatchThrows", e)
+            } catch (exception: Exception) {
+                getApplication<Application>().appContainer.reportError("LiveMatchViewModel appendMatchThrows", exception)
             }
 
             if (matchEngine.state.value.phase == MatchPhase.MATCH_FINISHED) {
@@ -443,9 +430,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 delay(settingsManager.botDelayTakeoutMs)
                 _isBotTurnActive.value = false
                 commitTurnAndPersist(plan.darts, plan.checkoutDartsInTurn)
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
-                getApplication<Application>().appContainer.reportError("LiveMatchViewModel BotTurn", e)
+            } catch (exception: Exception) {
+                if (exception is CancellationException) throw exception
+                getApplication<Application>().appContainer.reportError("LiveMatchViewModel BotTurn", exception)
                 _isBotTurnActive.value = false
             }
         }
@@ -493,8 +480,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 )
                 tournamentRepository.saveMatchPlayerStats(listOf(p1Entity, p2Entity))
             }
-        } catch (e: Exception) {
-            getApplication<Application>().appContainer.reportError("LiveMatchViewModel Match-Abschluss", e)
+        } catch (exception: Exception) {
+            getApplication<Application>().appContainer.reportError("LiveMatchViewModel Match-Abschluss", exception)
         }
 
         val winnerId = matchState.winnerId

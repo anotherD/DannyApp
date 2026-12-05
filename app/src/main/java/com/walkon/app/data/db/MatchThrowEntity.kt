@@ -58,12 +58,12 @@ data class MatchThrowEntity(
     val createdAt: Long = System.currentTimeMillis()
 ) {
     init {
-        require(matchId > 0L) { "Match ID must be positive, got $matchId" }
-        require(setNumber >= 1) { "Set number must be >= 1, got $setNumber" }
-        require(legNumber >= 1) { "Leg number must be >= 1, got $legNumber" }
-        require(turnIndex >= 1) { "Turn index must be >= 1, got $turnIndex" }
-        require(dartIndex in 1..3) { "Dart index must be in 1..3, got $dartIndex" }
-        require(sector.isNotBlank()) { "Sector must not be blank" }
-        require(score in 0..60) { "Score must be in 0..60, got $score" }
+        require(matchId > 0L) { "Match-ID muss positiv sein, war $matchId" }
+        require(setNumber >= 1) { "Satznummer muss >= 1 sein, war $setNumber" }
+        require(legNumber >= 1) { "Leg-Nummer muss >= 1 sein, war $legNumber" }
+        require(turnIndex >= 1) { "Aufnahme-Index muss >= 1 sein, war $turnIndex" }
+        require(dartIndex in 1..3) { "Dart-Index muss zwischen 1 und 3 liegen, war $dartIndex" }
+        require(sector.isNotBlank()) { "Sektor darf nicht leer sein" }
+        require(score in 0..60) { "Punkte müssen zwischen 0 und 60 liegen, war $score" }
     }
 }

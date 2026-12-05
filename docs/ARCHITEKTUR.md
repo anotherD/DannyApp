@@ -29,7 +29,8 @@ Die App folgt dem **Model-View-ViewModel (MVVM)** Muster mit **Kotlin Coroutines
 
 * **Lokale Datenbank (`data/db/AppDatabase.kt`):** Alle Room-Entitäten, DAOs, Repositories und Migrationen liegen zentral im Paket `data/db/`.
 * **Saison-Konfiguration (`assets/season_calendar_2027.json` & `TournamentConfigLoader`):** Single Source of Truth für alle Saisonturniere, Austragungsorte, Runden-Preisgelder und Match-Distanzen (inkl. Fail-Fast-Validierung beim Laden).
-* **Eingefrorene Turnier-Setzlisten (`tournament_participants`):** Beim Turnierstart (`GenerateBracketUseCase`) – bzw. bei vorgeschalteten Qualifiern bereits beim Qualifier-Start (`PreQualifyMainTournamentUseCase`) – werden qualifizierte Teilnehmer und ihre Setzlistenposition gespeichert, damit sich der Turnierbaum während eines laufenden Turniers nicht mehr verschiebt.
+* **Eingefrorene Turnier-Setzlisten (`tournament_participants`):** Beim Turnierstart (`GenerateBracketUseCase`) – bzw. bei vorgeschalteten Qualifiern bereits beim Qualifier-Start (`PreQualifyMainTournamentUseCase`) – werden qualifizierte Teilnehmer, ihre Setzlistenposition sowie erreichte Runden und Preisgelder gespeichert, damit sich der Turnierbaum während eines laufenden Turniers nicht mehr verschiebt.
+* **Match-Statistiken & Einzelwürfe (`match_player_stats` & `match_throws`):** Aggregierte Spielerstatistiken (Averages, 100+/140+/180er, High Finish, Checkouts) werden für alle abgeschlossenen Matches in `match_player_stats` gespeichert; bei gespielten Live-Matches wird zusätzlich jeder geworfene Dart einzeln nach Aufnahme-Abschluss in `match_throws` protokolliert.
 * **Globale Konventionen:**
     * `USER_ID = -1L`: Feste ID für den menschlichen Spieler in Tour Cards, Matches und Preisgeld-Platzierungen.
     * `SkillLevel`: Spielstärken von `1` bis `10` (Default: `5`).
@@ -108,6 +109,7 @@ Wenn du `initial_placements.csv` in den Assets bearbeitest:
 * **`GetSeasonSummaryUseCase`**: Berechnet nach Abschluss aller Saisonturniere die persönliche Bilanz (Endplatzierungen, Match-Bilanz, bestes Ergebnis, Tour-Card-Status) sowie die Saison-Highlights (Weltmeister, Major-Sieger, OOM-Spitzenreiter, Aufsteiger der Saison).
 * **`AdvanceSeasonUseCase`**: Schließt die aktuelle Saison atomar in einer Transaktion ab, vergibt die 128 Tour Cards für Saison N+1 (Top 64 OOM + Q-School-Simulation), aktualisiert `Career.season` sowie optional `Career.level` und erzeugt den neuen Saisonkalender.
 * **`GetPlayersUseCase`**: Reaktiver Zugriff auf sortierte Spielerlisten für die Spielerkonfiguration (`SettingsPlayersActivity`).
+* **`MatchEngine` & `BotThrowGenerator` (`domain/match/`)**: Zentrale 501-Match-Engine (PDC-Ausbullen, Double-In/Double-Out, vorzeitiges Leg-Ende, Live-Statistiken) sowie konfigurierbare Bot-Wurf-Generierung.
 
 ### 5.2 UI-Paketstruktur & Helper (`ui/`)
 * **`ui/UIHelper.kt`**: Zentrale Helper für Flaggen-Rendering (`formatFlagAndText`), dynamische Namenskürzungen (`bindSmartPlayerName`) und Match-Kachel-Stile (`applyMatchCardStyle`).

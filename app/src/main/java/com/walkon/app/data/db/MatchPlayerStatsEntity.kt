@@ -52,14 +52,14 @@ data class MatchPlayerStatsEntity(
     val createdAt: Long = System.currentTimeMillis()
 ) {
     init {
-        require(matchId > 0L) { "Match ID must be positive, got $matchId" }
-        require(totalPointsScored >= 0) { "Total points scored cannot be negative, got $totalPointsScored" }
-        require(totalDartsThrown >= 0) { "Total darts thrown cannot be negative, got $totalDartsThrown" }
-        require(threeDartAverage >= 0.0) { "Three-dart average cannot be negative, got $threeDartAverage" }
-        require(first9Average >= 0.0) { "First-9 average cannot be negative, got $first9Average" }
-        require(checkoutsHit >= 0) { "Checkouts hit cannot be negative, got $checkoutsHit" }
+        require(matchId > 0L) { "Match-ID muss positiv sein, war $matchId" }
+        require(totalPointsScored >= 0) { "Gesamtpunktzahl darf nicht negativ sein, war $totalPointsScored" }
+        require(totalDartsThrown >= 0) { "Anzahl geworfener Darts darf nicht negativ sein, war $totalDartsThrown" }
+        require(threeDartAverage >= 0.0) { "3-Dart-Average darf nicht negativ sein, war $threeDartAverage" }
+        require(first9Average >= 0.0) { "First-9-Average darf nicht negativ sein, war $first9Average" }
+        require(checkoutsHit >= 0) { "Erfolgreiche Checkouts dürfen nicht negativ sein, war $checkoutsHit" }
         require(checkoutAttempts >= checkoutsHit) {
-            "Checkout attempts ($checkoutAttempts) cannot be less than checkouts hit ($checkoutsHit)"
+            "Checkout-Versuche ($checkoutAttempts) dürfen nicht kleiner sein als erfolgreiche Checkouts ($checkoutsHit)"
         }
     }
 }

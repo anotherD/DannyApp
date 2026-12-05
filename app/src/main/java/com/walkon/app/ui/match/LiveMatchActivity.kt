@@ -10,7 +10,9 @@ import android.view.View
 import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.Chip
@@ -109,65 +111,62 @@ class LiveMatchActivity : BaseActivity() {
 
     private fun observeViewModel() {
         lifecycleScope.launch {
-            viewModel.player1Ui.collect { _ ->
-                updatePlayerNames()
-            }
-        }
-
-        lifecycleScope.launch {
-            viewModel.player2Ui.collect { _ ->
-                updatePlayerNames()
-            }
-        }
-
-        lifecycleScope.launch {
-            viewModel.matchEngine.state.collect { matchState ->
-                renderMatchState(matchState)
-            }
-        }
-
-        lifecycleScope.launch {
-            viewModel.currentTurnDarts.collect { darts ->
-                updateDartCardsUi(darts, viewModel.activeDartInputIndex.value)
-                updateTurnDoneButton(darts, viewModel.matchEngine.state.value)
-            }
-        }
-
-        lifecycleScope.launch {
-            viewModel.activeDartInputIndex.collect { activeIndex ->
-                updateDartCardsUi(viewModel.currentTurnDarts.value, activeIndex)
-                val overlay = findViewById<View>(R.id.layoutDartInputOverlay)
-                overlay.visibility = if (activeIndex != null) View.VISIBLE else View.GONE
-            }
-        }
-
-        lifecycleScope.launch {
-            viewModel.bullOffStatusText.collect { statusText ->
-                val tvTitle = findViewById<TextView>(R.id.tvInputOverlayTitle)
-                tvTitle.text = statusText
-            }
-        }
-
-        lifecycleScope.launch {
-            viewModel.isBotTurnActive.collect { isBotActive ->
-                findViewById<View>(R.id.cardDart1).isEnabled = !isBotActive
-                findViewById<View>(R.id.cardDart2).isEnabled = !isBotActive
-                findViewById<View>(R.id.cardDart3).isEnabled = !isBotActive
-
-                if (isBotActive) {
-                    findViewById<View>(R.id.btnTurnDone).visibility = View.GONE
-                } else {
-                    updateTurnDoneButton(viewModel.currentTurnDarts.value, viewModel.matchEngine.state.value)
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.player1Ui.collect { _ ->
+                        updatePlayerNames()
+                    }
                 }
-            }
-        }
+                launch {
+                    viewModel.player2Ui.collect { _ ->
+                        updatePlayerNames()
+                    }
+                }
+                launch {
+                    viewModel.matchEngine.state.collect { matchState ->
+                        renderMatchState(matchState)
+                    }
+                }
+                launch {
+                    viewModel.currentTurnDarts.collect { darts ->
+                        updateDartCardsUi(darts, viewModel.activeDartInputIndex.value)
+                        updateTurnDoneButton(darts, viewModel.matchEngine.state.value)
+                    }
+                }
+                launch {
+                    viewModel.activeDartInputIndex.collect { activeIndex ->
+                        updateDartCardsUi(viewModel.currentTurnDarts.value, activeIndex)
+                        val overlay = findViewById<View>(R.id.layoutDartInputOverlay)
+                        overlay.visibility = if (activeIndex != null) View.VISIBLE else View.GONE
+                    }
+                }
+                launch {
+                    viewModel.bullOffStatusText.collect { statusText ->
+                        val tvTitle = findViewById<TextView>(R.id.tvInputOverlayTitle)
+                        tvTitle.text = statusText
+                    }
+                }
+                launch {
+                    viewModel.isBotTurnActive.collect { isBotActive ->
+                        findViewById<View>(R.id.cardDart1).isEnabled = !isBotActive
+                        findViewById<View>(R.id.cardDart2).isEnabled = !isBotActive
+                        findViewById<View>(R.id.cardDart3).isEnabled = !isBotActive
 
-        lifecycleScope.launch {
-            viewModel.uiEvent.collect { event ->
-                when (event) {
-                    is LiveMatchUiEvent.ShowCheckoutDartsDialog -> showCheckoutDartsDialog(event)
-                    is LiveMatchUiEvent.ShowMatchFinishedDialog -> showMatchFinishedDialog(event)
-                    is LiveMatchUiEvent.ShowMessage -> showMessage(event.text)
+                        if (isBotActive) {
+                            findViewById<View>(R.id.btnTurnDone).visibility = View.GONE
+                        } else {
+                            updateTurnDoneButton(viewModel.currentTurnDarts.value, viewModel.matchEngine.state.value)
+                        }
+                    }
+                }
+                launch {
+                    viewModel.uiEvent.collect { event ->
+                        when (event) {
+                            is LiveMatchUiEvent.ShowCheckoutDartsDialog -> showCheckoutDartsDialog(event)
+                            is LiveMatchUiEvent.ShowMatchFinishedDialog -> showMatchFinishedDialog(event)
+                            is LiveMatchUiEvent.ShowMessage -> showMessage(event.text)
+                        }
+                    }
                 }
             }
         }
@@ -307,13 +306,7 @@ class LiveMatchActivity : BaseActivity() {
         val allSet = darts.all { it != null }
 
         val isFinishedEarly = if (validResults.isNotEmpty()) {
-            val dartInputs = validResults.map { result ->
-                val sector = result.sector
-                val score = result.score
-                val isBullseye = (sector == "Bull" || score == 50)
-                val isDouble = sector.startsWith("D")
-                DartThrowInput(sector = sector, score = score, isDouble = isDouble, isBullseye = isBullseye)
-            }
+            val dartInputs = validResults.map { it.toDartThrowInput() }
             viewModel.matchEngine.evaluateCurrentTurn(dartInputs).isFinishedEarly
         } else {
             false
@@ -445,7 +438,7 @@ class LiveMatchActivity : BaseActivity() {
         val dialog = MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_WalkOn_MaterialAlertDialog)
             .setTitle(R.string.live_match_finished_title)
             .setMessage(message)
-            .setPositiveButton(R.string.dialog_close) { _, _ -> finish() }
+            .setPositiveButton(R.string.dialog_close, null)
             .setOnDismissListener { finish() }
             .setCancelable(false)
             .create()
