@@ -6,108 +6,12 @@ import androidx.core.content.edit
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.walkon.app.domain.model.Country
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-
-val MIGRATION_12_13 = object : Migration(12, 13) {
-    override fun migrate(db: SupportSQLiteDatabase) {
-        db.execSQL("""
-            CREATE TABLE IF NOT EXISTS `tournaments` (
-                `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-                `season_id` INTEGER NOT NULL,
-                `name` TEXT NOT NULL,
-                `type` TEXT NOT NULL,
-                `order` INTEGER NOT NULL,
-                `is_completed` INTEGER NOT NULL,
-                FOREIGN KEY(`season_id`) REFERENCES `seasons`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
-            )
-        """)
-        db.execSQL("CREATE INDEX IF NOT EXISTS `index_tournaments_season_id` ON `tournaments` (`season_id`)")
-
-        db.execSQL("""
-            CREATE TABLE IF NOT EXISTS `tournament_matches` (
-                `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-                `tournament_id` INTEGER NOT NULL,
-                `round` TEXT NOT NULL,
-                `match_index` INTEGER NOT NULL,
-                `player_1_id` INTEGER NOT NULL,
-                `player_2_id` INTEGER NOT NULL,
-                `player_1_score` INTEGER NOT NULL,
-                `player_2_score` INTEGER NOT NULL,
-                `winner_id` INTEGER,
-                `is_completed` INTEGER NOT NULL,
-                `group_name` TEXT,
-                FOREIGN KEY(`tournament_id`) REFERENCES `tournaments`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
-            )
-        """)
-        db.execSQL("CREATE INDEX IF NOT EXISTS `index_tournament_matches_tournament_id` ON `tournament_matches` (`tournament_id`)")
-        db.execSQL("CREATE INDEX IF NOT EXISTS `index_tournament_matches_player_1_id` ON `tournament_matches` (`player_1_id`)")
-        db.execSQL("CREATE INDEX IF NOT EXISTS `index_tournament_matches_player_2_id` ON `tournament_matches` (`player_2_id`)")
-
-        db.execSQL("""
-            CREATE TABLE IF NOT EXISTS `tournament_placements` (
-                `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-                `tournament_id` INTEGER NOT NULL,
-                `player_id` INTEGER NOT NULL,
-                `reached_round` TEXT NOT NULL,
-                `prize_money` REAL NOT NULL,
-                FOREIGN KEY(`tournament_id`) REFERENCES `tournaments`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
-            )
-        """)
-        db.execSQL("CREATE INDEX IF NOT EXISTS `index_tournament_placements_tournament_id` ON `tournament_placements` (`tournament_id`)")
-        db.execSQL("CREATE INDEX IF NOT EXISTS `index_tournament_placements_player_id` ON `tournament_placements` (`player_id`)")
-    }
-}
-
-val MIGRATION_13_14 = object : Migration(13, 14) {
-    override fun migrate(db: SupportSQLiteDatabase) {
-        db.execSQL("ALTER TABLE tournaments ADD COLUMN host_country TEXT")
-    }
-}
-
-val MIGRATION_14_15 = object : Migration(14, 15) {
-    override fun migrate(db: SupportSQLiteDatabase) {
-        db.execSQL("ALTER TABLE user_profiles ADD COLUMN player_name TEXT NOT NULL DEFAULT ''")
-        db.execSQL("ALTER TABLE user_profiles ADD COLUMN country_code TEXT NOT NULL DEFAULT 'DEU'")
-        db.execSQL("UPDATE user_profiles SET player_name = name WHERE player_name = '' OR player_name IS NULL")
-    }
-}
-
-val MIGRATION_15_16 = object : Migration(15, 16) {
-    override fun migrate(db: SupportSQLiteDatabase) {
-        db.execSQL("""
-            CREATE TABLE IF NOT EXISTS `tournament_participants` (
-                `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-                `tournament_id` INTEGER NOT NULL,
-                `player_id` INTEGER NOT NULL,
-                `seed_number` INTEGER,
-                `qualification_type` TEXT,
-                FOREIGN KEY(`tournament_id`) REFERENCES `tournaments`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
-            )
-        """)
-        db.execSQL("CREATE INDEX IF NOT EXISTS `index_tournament_participants_tournament_id` ON `tournament_participants` (`tournament_id`)")
-        db.execSQL("CREATE INDEX IF NOT EXISTS `index_tournament_participants_player_id` ON `tournament_participants` (`player_id`)")
-        db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_tournament_participants_tournament_id_player_id` ON `tournament_participants` (`tournament_id`, `player_id`)")
-    }
-}
-
-val MIGRATION_16_17 = object : Migration(16, 17) {
-    override fun migrate(db: SupportSQLiteDatabase) {
-        db.execSQL("ALTER TABLE tournaments ADD COLUMN host_city TEXT")
-    }
-}
-
-/** Migration: Speichert die aktuell aktive Turnierrunde direkt am Turnier als persistente Single Source of Truth. */
-val MIGRATION_17_18 = object : Migration(17, 18) {
-    override fun migrate(db: SupportSQLiteDatabase) {
-        db.execSQL("ALTER TABLE tournaments ADD COLUMN current_round TEXT")
-    }
-}
 
 @Database(
     entities = [
@@ -121,7 +25,7 @@ val MIGRATION_17_18 = object : Migration(17, 18) {
         TournamentPlacement::class,
         TournamentParticipant::class
     ],
-    version = 20,
+    version = 1,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -149,7 +53,6 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "walkon_database"
                 )
-                .addMigrations(MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18)
                 // TODO: Implement proper database migrations before production release to avoid data loss
                 .fallbackToDestructiveMigration(true)
                 .addCallback(DatabaseCallback(context.applicationContext))
