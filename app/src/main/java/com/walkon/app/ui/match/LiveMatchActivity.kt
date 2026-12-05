@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.widget.TextView
@@ -12,6 +13,8 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
 import com.walkon.app.domain.enums.MatchFormatType
@@ -107,13 +110,13 @@ class LiveMatchActivity : BaseActivity() {
     private fun observeViewModel() {
         lifecycleScope.launch {
             viewModel.player1Ui.collect { _ ->
-                updatePlayerNames(viewModel.matchEngine.state.value)
+                updatePlayerNames()
             }
         }
 
         lifecycleScope.launch {
             viewModel.player2Ui.collect { _ ->
-                updatePlayerNames(viewModel.matchEngine.state.value)
+                updatePlayerNames()
             }
         }
 
@@ -156,26 +159,23 @@ class LiveMatchActivity : BaseActivity() {
         }
     }
 
-    private fun updatePlayerNames(matchState: MatchState?) {
+    private fun updatePlayerNames() {
         val p1Ui = viewModel.player1Ui.value
         val p2Ui = viewModel.player2Ui.value
-        val legStarterId = matchState?.legStarterId ?: -1L
 
         val tvP1Name = findViewById<TextView>(R.id.tvPlayer1Name)
         val tvP2Name = findViewById<TextView>(R.id.tvPlayer2Name)
 
         if (p1Ui != null) {
-            val name = if (p1Ui.id == legStarterId && legStarterId > 0L) "• ${p1Ui.name}" else p1Ui.name
-            UIHelper.bindSmartPlayerName(tvP1Name, p1Ui.copy(name = name), isLeft = true)
+            UIHelper.bindSmartPlayerName(tvP1Name, p1Ui, isLeft = true)
         }
         if (p2Ui != null) {
-            val name = if (p2Ui.id == legStarterId && legStarterId > 0L) "• ${p2Ui.name}" else p2Ui.name
-            UIHelper.bindSmartPlayerName(tvP2Name, p2Ui.copy(name = name), isLeft = false)
+            UIHelper.bindSmartPlayerName(tvP2Name, p2Ui, isLeft = false)
         }
     }
 
     private fun renderMatchState(matchState: MatchState) {
-        updatePlayerNames(matchState)
+        updatePlayerNames()
         val p1Stats = matchState.player1Stats
         val p2Stats = matchState.player2Stats
         val activeId = matchState.activePlayerId
@@ -357,13 +357,8 @@ class LiveMatchActivity : BaseActivity() {
         } else {
             tvInputHint.visibility = View.VISIBLE
             if (activeIndex != null) {
-                val activePlayerName = if (matchState.activePlayerId == viewModel.player1Ui.value?.id) {
-                    viewModel.player1Ui.value?.name ?: ""
-                } else {
-                    viewModel.player2Ui.value?.name ?: ""
-                }
                 val summary = "${darts.getOrNull(0)?.sector ?: "-"}  |  ${darts.getOrNull(1)?.sector ?: "-"}  |  ${darts.getOrNull(2)?.sector ?: "-"}"
-                tvInputHint.text = getString(R.string.live_match_input_player_turn, activePlayerName, activeIndex + 1, summary)
+                tvInputHint.text = getString(R.string.live_match_input_dart_hint, activeIndex + 1, summary)
             } else {
                 tvInputHint.text = ""
             }
@@ -371,22 +366,48 @@ class LiveMatchActivity : BaseActivity() {
     }
 
     private fun showCheckoutDartsDialog(event: LiveMatchUiEvent.ShowCheckoutDartsDialog) {
+        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_checkout_darts, null)
+        val chipGroup = dialogView.findViewById<ChipGroup>(R.id.chipGroupCheckoutDarts)
+
         val minDarts = if (event.isCheckout) 1 else 0
         val maxDarts = event.maxDarts
-        val options = (minDarts..maxDarts).toList()
-        val optionLabels = options.map { count ->
-            if (count == 1) {
+        var selectedCheckoutDarts = minDarts
+
+        val chipMap = mutableMapOf<Int, Pair<Chip, Int>>()
+
+        for (count in minDarts..maxDarts) {
+            val chip = LayoutInflater.from(this).inflate(R.layout.item_control_chip, chipGroup, false) as Chip
+            val chipId = View.generateViewId()
+            chip.id = chipId
+            chip.text = if (count == 1) {
                 getString(R.string.live_match_checkout_darts_option_single)
             } else {
                 getString(R.string.live_match_checkout_darts_option, count)
             }
-        }.toTypedArray()
+            chip.isCheckable = true
+            val isSelected = (count == minDarts)
+            chip.isChecked = isSelected
+            UIHelper.styleSelectionChip(chip, isSelected)
+            chipGroup.addView(chip)
+            chipMap[chipId] = Pair(chip, count)
+        }
+
+        chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+            val checkedId = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
+            chipMap.forEach { (id, pair) ->
+                val (chip, count) = pair
+                val isSelected = (id == checkedId)
+                if (isSelected) {
+                    selectedCheckoutDarts = count
+                }
+                UIHelper.styleSelectionChip(chip, isSelected)
+            }
+        }
 
         val dialog = MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_WalkOn_MaterialAlertDialog)
             .setTitle(R.string.live_match_checkout_darts_title)
-            .setMessage(R.string.live_match_checkout_darts_message)
-            .setItems(optionLabels) { _, which ->
-                val selectedCheckoutDarts = options[which]
+            .setView(dialogView)
+            .setPositiveButton(R.string.dialog_ok) { _, _ ->
                 viewModel.confirmTurnWithCheckoutDarts(selectedCheckoutDarts)
             }
             .setCancelable(false)

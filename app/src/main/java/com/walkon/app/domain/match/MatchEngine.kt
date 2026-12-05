@@ -208,7 +208,7 @@ class MatchEngine(
                 )
             }
 
-            if (currentHasDoubledIn && isCheckableFinish(remaining)) {
+            if (dartsUsed < 3 && currentHasDoubledIn && isCheckableFinish(remaining)) {
                 canHaveCheckoutDarts = true
             }
         }
