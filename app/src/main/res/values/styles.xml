@@ -218,6 +218,7 @@
         <item name="android:layout_marginHorizontal">@dimen/screen_margin_h</item>
         <item name="android:layout_marginTop">@dimen/screen_margin_h</item>
         <item name="android:layout_marginBottom">@dimen/hero_margin_bottom</item>
+        <item name="cardCornerRadius">@dimen/overview_hero_card_corner_radius</item>
         <item name="strokeWidth">@dimen/tour_hero_stroke_width</item>
         <item name="cardElevation">@dimen/tour_hero_elevation</item>
     </style>
