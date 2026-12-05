@@ -1,0 +1,493 @@
+package com.walkon.app.domain.match
+
+import com.walkon.app.domain.enums.MatchFormatType
+import com.walkon.app.domain.model.MatchDistance
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/**
+ * Core engine managing the state and domain logic for a 501 Darts match.
+ *
+ * Implements PDC rules including Bull-Off, 501 scoring, Double-In / Double-Out formats,
+ * legs/sets progression with optional two-clear-legs rules, and live player match statistics.
+ */
+class MatchEngine(
+    player1Id: Long? = null,
+    player2Id: Long? = null,
+    higherRankedPlayerId: Long? = null,
+    matchDistance: MatchDistance? = null
+) {
+    private val _state = MutableStateFlow(createInitialPlaceholderState())
+    val state: StateFlow<MatchState> = _state.asStateFlow()
+
+    init {
+        if (player1Id != null && player2Id != null && higherRankedPlayerId != null && matchDistance != null) {
+            startMatch(player1Id, player2Id, higherRankedPlayerId, matchDistance)
+        }
+    }
+
+    /**
+     * Initializes and starts a new match with the given players and match distance.
+     *
+     * @param player1Id ID of player 1.
+     * @param player2Id ID of player 2.
+     * @param higherRankedPlayerId ID of the higher-ranked player who throws first in Bull-Off.
+     * @param matchDistance Configuration of sets, legs, format, and tie-break rules.
+     */
+    fun startMatch(
+        player1Id: Long,
+        player2Id: Long,
+        higherRankedPlayerId: Long,
+        matchDistance: MatchDistance
+    ) {
+        require(player1Id != player2Id) {
+            "Player 1 ($player1Id) and Player 2 ($player2Id) must have different IDs."
+        }
+        require(higherRankedPlayerId == player1Id || higherRankedPlayerId == player2Id) {
+            "Higher ranked player ($higherRankedPlayerId) must be either player 1 ($player1Id) or player 2 ($player2Id)."
+        }
+
+        val secondThrowerId = if (higherRankedPlayerId == player1Id) player2Id else player1Id
+        val initialBullOff = BullOffState(
+            firstThrowerId = higherRankedPlayerId,
+            secondThrowerId = secondThrowerId,
+            currentThrowerId = higherRankedPlayerId,
+            firstThrowScore = null,
+            roundNumber = 1
+        )
+
+        _state.value = MatchState(
+            phase = MatchPhase.BULL_OFF,
+            bullOffState = initialBullOff,
+            player1Stats = PlayerMatchStats(playerId = player1Id, remainingScore = 501),
+            player2Stats = PlayerMatchStats(playerId = player2Id, remainingScore = 501),
+            activePlayerId = higherRankedPlayerId,
+            legStarterId = higherRankedPlayerId,
+            setStarterId = higherRankedPlayerId,
+            matchDistance = matchDistance,
+            winnerId = null
+        )
+    }
+
+    /**
+     * Submits a single throw during the PDC Bull-Off phase.
+     *
+     * Scores are normalized: Bullseye (50) -> 50, Outer Bull (25) -> 25, everything else -> 0 (MISS).
+     *
+     * @param rawScore Raw score achieved on the bull-off throw.
+     */
+    fun submitBullOffThrow(rawScore: Int) {
+        val currentState = _state.value
+        check(currentState.phase == MatchPhase.BULL_OFF) {
+            "Cannot submit bull-off throw when match phase is ${currentState.phase}"
+        }
+        val currentBullOff = checkNotNull(currentState.bullOffState) {
+            "BullOffState must not be null during BULL_OFF phase"
+        }
+
+        val normalizedScore = when (rawScore) {
+            50 -> 50
+            25 -> 25
+            else -> 0
+        }
+
+        if (currentBullOff.firstThrowScore == null) {
+            // First throw of the round
+            _state.value = currentState.copy(
+                bullOffState = currentBullOff.copy(
+                    firstThrowScore = normalizedScore,
+                    currentThrowerId = currentBullOff.secondThrowerId
+                )
+            )
+        } else {
+            // Second throw of the round
+            val score1 = currentBullOff.firstThrowScore
+            val score2 = normalizedScore
+
+            if (score1 > score2) {
+                val winnerId = currentBullOff.firstThrowerId
+                _state.value = currentState.copy(
+                    phase = MatchPhase.IN_PROGRESS,
+                    bullOffState = null,
+                    activePlayerId = winnerId,
+                    legStarterId = winnerId,
+                    setStarterId = winnerId
+                )
+            } else if (score2 > score1) {
+                val winnerId = currentBullOff.secondThrowerId
+                _state.value = currentState.copy(
+                    phase = MatchPhase.IN_PROGRESS,
+                    bullOffState = null,
+                    activePlayerId = winnerId,
+                    legStarterId = winnerId,
+                    setStarterId = winnerId
+                )
+            } else {
+                // Tie (score1 == score2) -> Start new round with reversed throw order
+                val newFirstThrower = currentBullOff.secondThrowerId
+                val newSecondThrower = currentBullOff.firstThrowerId
+                _state.value = currentState.copy(
+                    bullOffState = BullOffState(
+                        firstThrowerId = newFirstThrower,
+                        secondThrowerId = newSecondThrower,
+                        currentThrowerId = newFirstThrower,
+                        firstThrowScore = null,
+                        roundNumber = currentBullOff.roundNumber + 1
+                    )
+                )
+            }
+        }
+    }
+
+    /**
+     * Evaluates a turn of up to 3 darts for the active player without modifying state.
+     *
+     * @param darts List of 1 to 3 dart inputs.
+     * @return [TurnEvaluation] result including bust/checkout state, predicted remaining score, and checkout dart availability.
+     */
+    fun evaluateCurrentTurn(darts: List<DartThrowInput>): TurnEvaluation {
+        val currentState = _state.value
+        check(currentState.phase == MatchPhase.IN_PROGRESS) {
+            "Cannot evaluate turn when match phase is ${currentState.phase}"
+        }
+        require(darts.isNotEmpty()) { "Darts list must not be empty." }
+        require(darts.size <= 3) { "Darts list size must not exceed 3 (was ${darts.size})." }
+
+        val activeStats = currentState.activePlayerStats
+        val format = currentState.matchDistance.format
+        val startScore = activeStats.remainingScore
+
+        var remaining = startScore
+        var currentHasDoubledIn = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT) {
+            activeStats.hasDoubledIn
+        } else {
+            true
+        }
+
+        var canHaveCheckoutDarts = currentHasDoubledIn && isCheckableFinish(startScore)
+
+        for (i in darts.indices) {
+            val dart = darts[i]
+            val dartsUsed = i + 1
+
+            val points = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT && !currentHasDoubledIn) {
+                if (dart.isValidDoubleIn()) {
+                    currentHasDoubledIn = true
+                    dart.score
+                } else {
+                    0
+                }
+            } else {
+                dart.score
+            }
+
+            remaining -= points
+
+            val isBust = remaining < 0 || remaining == 1 || (remaining == 0 && !dart.isValidDoubleOut())
+            if (isBust) {
+                return TurnEvaluation(
+                    isFinishedEarly = dartsUsed < 3,
+                    isCheckout = false,
+                    isBust = true,
+                    previewRemaining = startScore,
+                    dartsUsed = dartsUsed,
+                    canHaveCheckoutDarts = canHaveCheckoutDarts
+                )
+            }
+
+            val isCheckout = remaining == 0 && dart.isValidDoubleOut()
+            if (isCheckout) {
+                return TurnEvaluation(
+                    isFinishedEarly = dartsUsed < 3,
+                    isCheckout = true,
+                    isBust = false,
+                    previewRemaining = 0,
+                    dartsUsed = dartsUsed,
+                    canHaveCheckoutDarts = canHaveCheckoutDarts
+                )
+            }
+
+            if (currentHasDoubledIn && isCheckableFinish(remaining)) {
+                canHaveCheckoutDarts = true
+            }
+        }
+
+        return TurnEvaluation(
+            isFinishedEarly = false,
+            isCheckout = false,
+            isBust = false,
+            previewRemaining = remaining,
+            dartsUsed = darts.size,
+            canHaveCheckoutDarts = canHaveCheckoutDarts
+        )
+    }
+
+    /**
+     * Commits a completed turn of 1 to 3 darts for the active player and updates match state.
+     *
+     * @param darts List of 1 to 3 dart inputs.
+     * @param checkoutDartsInTurn Number of darts in this turn thrown at a double/checkout target (0..3).
+     */
+    fun commitTurn(darts: List<DartThrowInput>, checkoutDartsInTurn: Int = 0) {
+        val currentState = _state.value
+        check(currentState.phase == MatchPhase.IN_PROGRESS) {
+            "Cannot commit turn when match phase is ${currentState.phase}"
+        }
+        require(darts.isNotEmpty()) { "Darts list must not be empty." }
+        require(darts.size <= 3) { "Darts list size must not exceed 3 (was ${darts.size})." }
+        require(checkoutDartsInTurn in 0..darts.size) {
+            "checkoutDartsInTurn ($checkoutDartsInTurn) must be between 0 and ${darts.size}."
+        }
+
+        val activeStats = currentState.activePlayerStats
+        val inactiveStats = currentState.inactivePlayerStats
+        val activeId = currentState.activePlayerId
+        val format = currentState.matchDistance.format
+        val startScore = activeStats.remainingScore
+
+        var remaining = startScore
+        var currentHasDoubledIn = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT) {
+            activeStats.hasDoubledIn
+        } else {
+            true
+        }
+
+        var scoredInTurn = 0
+        var dartsUsed = 0
+        var isBust = false
+        var isCheckout = false
+
+        for (i in darts.indices) {
+            val dart = darts[i]
+            dartsUsed = i + 1
+
+            val points = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT && !currentHasDoubledIn) {
+                if (dart.isValidDoubleIn()) {
+                    currentHasDoubledIn = true
+                    dart.score
+                } else {
+                    0
+                }
+            } else {
+                dart.score
+            }
+
+            scoredInTurn += points
+            remaining -= points
+
+            if (remaining < 0 || remaining == 1 || (remaining == 0 && !dart.isValidDoubleOut())) {
+                isBust = true
+                scoredInTurn = 0
+                remaining = startScore
+                break
+            }
+
+            if (remaining == 0 && dart.isValidDoubleOut()) {
+                isCheckout = true
+                break
+            }
+        }
+
+        val dartsInLegBefore = activeStats.history.size * 3
+
+        val newTotalDartsThrown = activeStats.totalDartsThrown + if (isBust) 3 else dartsUsed
+        val newTotalPointsScored = activeStats.totalPointsScored + if (isBust) 0 else scoredInTurn
+        val newRemainingScore = if (isBust) startScore else remaining
+
+        val (newFirst9Points, newFirst9Darts) = if (dartsInLegBefore < 9) {
+            val addedDarts = if (isBust) 3 else dartsUsed
+            val addedPoints = if (isBust) 0 else scoredInTurn
+            Pair(activeStats.first9Points + addedPoints, activeStats.first9Darts + addedDarts)
+        } else {
+            Pair(activeStats.first9Points, activeStats.first9Darts)
+        }
+
+        val count180Add = if (!isBust && scoredInTurn == 180) 1 else 0
+        val count140Add = if (!isBust && scoredInTurn in 140..179) 1 else 0
+        val count100Add = if (!isBust && scoredInTurn in 100..139) 1 else 0
+
+        val newHighFinish = if (isCheckout) maxOf(activeStats.highFinish, startScore) else activeStats.highFinish
+        val newCheckoutAttempts = activeStats.checkoutAttempts + if (isCheckout) maxOf(1, checkoutDartsInTurn) else checkoutDartsInTurn
+        val newCheckoutsHit = activeStats.checkoutsHit + if (isCheckout) 1 else 0
+        val newHasDoubledIn = if (isBust) activeStats.hasDoubledIn else currentHasDoubledIn
+
+        val historyEntry = TurnHistoryEntry(
+            remainingAfter = newRemainingScore,
+            scored = if (isBust) 0 else scoredInTurn,
+            isBust = isBust,
+            isCheckout = isCheckout
+        )
+        val updatedHistory = activeStats.history + historyEntry
+
+        val updatedActiveStats = activeStats.copy(
+            remainingScore = newRemainingScore,
+            totalPointsScored = newTotalPointsScored,
+            totalDartsThrown = newTotalDartsThrown,
+            first9Points = newFirst9Points,
+            first9Darts = newFirst9Darts,
+            count100Plus = activeStats.count100Plus + count100Add,
+            count140Plus = activeStats.count140Plus + count140Add,
+            count180 = activeStats.count180 + count180Add,
+            highFinish = newHighFinish,
+            checkoutAttempts = newCheckoutAttempts,
+            checkoutsHit = newCheckoutsHit,
+            hasDoubledIn = newHasDoubledIn,
+            history = updatedHistory
+        )
+
+        if (!isCheckout) {
+            val nextActiveId = inactiveStats.playerId
+            _state.value = if (activeId == currentState.player1Stats.playerId) {
+                currentState.copy(
+                    player1Stats = updatedActiveStats,
+                    player2Stats = inactiveStats,
+                    activePlayerId = nextActiveId
+                )
+            } else {
+                currentState.copy(
+                    player1Stats = inactiveStats,
+                    player2Stats = updatedActiveStats,
+                    activePlayerId = nextActiveId
+                )
+            }
+            return
+        }
+
+        // Handle Checkout & Leg/Set/Match Progression
+        val legWinnerStats = updatedActiveStats.copy(legsWon = updatedActiveStats.legsWon + 1)
+        val p1Id = currentState.player1Stats.playerId
+        val p2Id = currentState.player2Stats.playerId
+        val p1Stats = if (activeId == p1Id) legWinnerStats else inactiveStats
+        val p2Stats = if (activeId == p2Id) legWinnerStats else inactiveStats
+
+        val p1Legs = p1Stats.legsWon
+        val p2Legs = p2Stats.legsWon
+        val p1Sets = p1Stats.setsWon
+        val p2Sets = p2Stats.setsWon
+        val distance = currentState.matchDistance
+
+        val winnerLegs = if (activeId == p1Id) p1Legs else p2Legs
+        val loserLegs = if (activeId == p1Id) p2Legs else p1Legs
+
+        if (distance.format == MatchFormatType.LEGS) {
+            val targetLegs = (distance.bestOf / 2) + 1
+            val isMatchWon = if (distance.twoClearLegsRule) {
+                (winnerLegs >= targetLegs && winnerLegs - loserLegs >= 2) || winnerLegs == targetLegs + 3
+            } else {
+                winnerLegs == targetLegs
+            }
+
+            if (isMatchWon) {
+                _state.value = currentState.copy(
+                    phase = MatchPhase.MATCH_FINISHED,
+                    winnerId = activeId,
+                    player1Stats = p1Stats,
+                    player2Stats = p2Stats
+                )
+            } else {
+                val nextLegStarterId = if (currentState.legStarterId == p1Id) p2Id else p1Id
+                val resetP1 = p1Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList())
+                val resetP2 = p2Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList())
+                _state.value = currentState.copy(
+                    player1Stats = resetP1,
+                    player2Stats = resetP2,
+                    legStarterId = nextLegStarterId,
+                    activePlayerId = nextLegStarterId
+                )
+            }
+        } else {
+            // Set-based formats
+            val targetSets = (distance.bestOf / 2) + 1
+            val targetLegsInSet = (distance.legsPerSet / 2) + 1
+            val isDecidingSet = (p1Sets == targetSets - 1 && p2Sets == targetSets - 1 && distance.twoClearLegsRule)
+
+            val isSetWon = if (isDecidingSet) {
+                (winnerLegs >= targetLegsInSet && winnerLegs - loserLegs >= 2) || winnerLegs == targetLegsInSet + 3
+            } else {
+                winnerLegs == targetLegsInSet
+            }
+
+            if (isSetWon) {
+                val newP1Sets = if (activeId == p1Id) p1Sets + 1 else p1Sets
+                val newP2Sets = if (activeId == p2Id) p2Sets + 1 else p2Sets
+                val winnerSets = if (activeId == p1Id) newP1Sets else newP2Sets
+                val isMatchWon = winnerSets == targetSets
+
+                val resetP1 = p1Stats.copy(
+                    setsWon = newP1Sets,
+                    legsWon = 0,
+                    remainingScore = 501,
+                    hasDoubledIn = false,
+                    history = emptyList()
+                )
+                val resetP2 = p2Stats.copy(
+                    setsWon = newP2Sets,
+                    legsWon = 0,
+                    remainingScore = 501,
+                    hasDoubledIn = false,
+                    history = emptyList()
+                )
+
+                if (isMatchWon) {
+                    _state.value = currentState.copy(
+                        phase = MatchPhase.MATCH_FINISHED,
+                        winnerId = activeId,
+                        player1Stats = resetP1,
+                        player2Stats = resetP2
+                    )
+                } else {
+                    val nextSetStarterId = if (currentState.setStarterId == p1Id) p2Id else p1Id
+                    _state.value = currentState.copy(
+                        player1Stats = resetP1,
+                        player2Stats = resetP2,
+                        setStarterId = nextSetStarterId,
+                        legStarterId = nextSetStarterId,
+                        activePlayerId = nextSetStarterId
+                    )
+                }
+            } else {
+                // Set still running, next leg in set
+                val nextLegStarterId = if (currentState.legStarterId == p1Id) p2Id else p1Id
+                val resetP1 = p1Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList())
+                val resetP2 = p2Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList())
+                _state.value = currentState.copy(
+                    player1Stats = resetP1,
+                    player2Stats = resetP2,
+                    legStarterId = nextLegStarterId,
+                    activePlayerId = nextLegStarterId
+                )
+            }
+        }
+    }
+
+    private companion object {
+        private val UNCHECKABLE_FINISHES = setOf(169, 168, 166, 165, 163, 162, 159)
+
+        private fun isCheckableFinish(score: Int): Boolean {
+            return score in 2..170 && score !in UNCHECKABLE_FINISHES
+        }
+
+        private fun createInitialPlaceholderState(): MatchState {
+            return MatchState(
+                phase = MatchPhase.BULL_OFF,
+                bullOffState = BullOffState(
+                    firstThrowerId = 1L,
+                    secondThrowerId = 2L,
+                    currentThrowerId = 1L
+                ),
+                player1Stats = PlayerMatchStats(playerId = 1L),
+                player2Stats = PlayerMatchStats(playerId = 2L),
+                activePlayerId = 1L,
+                legStarterId = 1L,
+                setStarterId = 1L,
+                matchDistance = MatchDistance(
+                    bestOf = 11,
+                    format = MatchFormatType.LEGS,
+                    legsPerSet = 5
+                ),
+                winnerId = null
+            )
+        }
+    }
+}
