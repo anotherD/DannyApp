@@ -72,9 +72,113 @@ class LiveMatchActivity : BaseActivity() {
             toolbar?.translationY = -toolbar!!.height.toFloat()
         }
 
+        setupInputListeners()
         setupDummyData()
         loadMatchData(matchId, careerId)
     }
+
+    private val currentTurnDarts = arrayOfNulls<DartInputResult>(3)
+    private var activeDartInputIndex: Int? = null
+
+    private fun setupInputListeners() {
+        findViewById<View>(R.id.cardDart1).setOnClickListener { openDartInput(0) }
+        findViewById<View>(R.id.cardDart2).setOnClickListener { openDartInput(1) }
+        findViewById<View>(R.id.cardDart3).setOnClickListener { openDartInput(2) }
+
+        findViewById<View>(R.id.btnCloseDartInput).setOnClickListener { closeDartInput() }
+        findViewById<View>(R.id.layoutDartInputOverlay).setOnClickListener { closeDartInput() }
+        findViewById<View>(R.id.inputDartboardView).setOnClickListener { /* no-op */ }
+
+        findViewById<InputDartboardView>(R.id.inputDartboardView).onDartSelected = { result ->
+            val activeIndex = activeDartInputIndex ?: 0
+            currentTurnDarts[activeIndex] = result
+
+            var nextOpenIndex: Int? = null
+            for (i in 1..3) {
+                val idx = (activeIndex + i) % 3
+                if (currentTurnDarts[idx] == null) {
+                    nextOpenIndex = idx
+                    break
+                }
+            }
+
+            if (nextOpenIndex != null) {
+                activeDartInputIndex = nextOpenIndex
+            } else {
+                closeDartInput()
+            }
+            updateDartCardsUi()
+        }
+
+        findViewById<View>(R.id.btnTurnDone).setOnClickListener {
+            onTurnCompleted(currentTurnDarts.filterNotNull())
+        }
+    }
+
+    private fun openDartInput(index: Int) {
+        activeDartInputIndex = index
+        findViewById<View>(R.id.layoutDartInputOverlay).visibility = View.VISIBLE
+        updateDartCardsUi()
+    }
+
+    private fun closeDartInput() {
+        activeDartInputIndex = null
+        findViewById<View>(R.id.layoutDartInputOverlay).visibility = View.GONE
+        updateDartCardsUi()
+    }
+
+    private fun onTurnCompleted(darts: List<DartInputResult>) {
+        if (darts.isEmpty()) return
+        // TODO: An MatchEngine und Datenbank übergeben (Stufe 2)
+        currentTurnDarts.fill(null)
+        closeDartInput()
+        updateDartCardsUi()
+    }
+
+    private fun updateDartCardsUi() {
+        val cards = listOf(
+            Triple(findViewById<View>(R.id.cardDart1), findViewById<TextView>(R.id.tvDart1Score), findViewById<TextView>(R.id.tvDart1Sector)),
+            Triple(findViewById<View>(R.id.cardDart2), findViewById<TextView>(R.id.tvDart2Score), findViewById<TextView>(R.id.tvDart2Sector)),
+            Triple(findViewById<View>(R.id.cardDart3), findViewById<TextView>(R.id.tvDart3Score), findViewById<TextView>(R.id.tvDart3Sector))
+        )
+
+        for (i in 0..2) {
+            val (card, tvScore, tvSector) = cards[i]
+            val dart = currentTurnDarts[i]
+            val isActive = (activeDartInputIndex == i)
+
+            if (dart == null) {
+                card.setBackgroundResource(R.drawable.bg_dart_card_anthracite)
+                tvScore.text = getString(R.string.live_match_dart_placeholder)
+                tvSector.text = ""
+            } else {
+                card.setBackgroundResource(R.drawable.bg_dart_card_red)
+                tvScore.text = dart.score.toString()
+                tvSector.text = dart.sector
+            }
+
+            if (isActive) {
+                card.scaleX = 1.08f
+                card.scaleY = 1.08f
+                card.elevation = 8f.dpToPx()
+            } else {
+                card.scaleX = 1.0f
+                card.scaleY = 1.0f
+                card.elevation = 0f
+            }
+        }
+
+        val hits = currentTurnDarts.filterNotNull().map { it.hitPoint }
+        findViewById<DartboardView>(R.id.dartboardView)?.setDarts(hits)
+        findViewById<DartZoomView>(R.id.zoomDart1)?.setDartHit(currentTurnDarts[0]?.hitPoint)
+        findViewById<DartZoomView>(R.id.zoomDart2)?.setDartHit(currentTurnDarts[1]?.hitPoint)
+        findViewById<DartZoomView>(R.id.zoomDart3)?.setDartHit(currentTurnDarts[2]?.hitPoint)
+
+        val allSet = currentTurnDarts.all { it != null }
+        findViewById<View>(R.id.btnTurnDone).visibility = if (allSet) View.VISIBLE else View.GONE
+    }
+
+    private fun Float.dpToPx(): Float = this * resources.displayMetrics.density
 
     private fun setupDummyData() {
         // Dummy Scores
@@ -105,26 +209,8 @@ class LiveMatchActivity : BaseActivity() {
         findViewById<TextView>(R.id.tvCheckoutRight).text = "1/12"
         findViewById<TextView>(R.id.tvCheckoutPercentRight).text = "8%"
 
-        // Dummy 3 Darts Cards
-        findViewById<TextView>(R.id.tvDart1Score).text = "60"
-        findViewById<TextView>(R.id.tvDart1Sector).text = "T20"
-        findViewById<TextView>(R.id.tvDart2Score).text = "60"
-        findViewById<TextView>(R.id.tvDart2Sector).text = "T20"
-        findViewById<TextView>(R.id.tvDart3Score).text = "57"
-        findViewById<TextView>(R.id.tvDart3Sector).text = "T19"
-
-        // Dummy Dartboard Hits (T20, T20, T19)
-        val hits = listOf(
-            DartHitPoint(0.01f, -0.60f),  // T20
-            DartHitPoint(-0.02f, -0.59f), // T20
-            DartHitPoint(-0.18f, 0.57f)   // T19
-        )
-        val dartboardView = findViewById<DartboardView>(R.id.dartboardView)
-        dartboardView?.setDarts(hits)
-
-        findViewById<DartZoomView>(R.id.zoomDart1)?.setDartHit(hits.getOrNull(0))
-        findViewById<DartZoomView>(R.id.zoomDart2)?.setDartHit(hits.getOrNull(1))
-        findViewById<DartZoomView>(R.id.zoomDart3)?.setDartHit(hits.getOrNull(2))
+        // Initialisiere Dart-Kacheln und Dartboard
+        updateDartCardsUi()
 
         // Dummy Throw History
         val dummyHistoryLeft = listOf(

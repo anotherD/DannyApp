@@ -354,4 +354,7 @@
     <string name="live_match_checkout_label">Checkout</string>
     <string name="live_match_checkout_percent_label">Checkout %</string>
     <string name="live_match_dart_miss">MISS</string>
+    <string name="live_match_dart_placeholder">-</string>
+    <string name="live_match_turn_done">Fertig</string>
+    <string name="live_match_input_dart_title">Dart %d eingeben</string>
 </resources>

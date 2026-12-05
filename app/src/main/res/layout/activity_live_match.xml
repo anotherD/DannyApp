@@ -278,155 +278,207 @@
             app:layout_constraintStart_toEndOf="@id/layoutStatsLeft"
             app:layout_constraintTop_toTopOf="parent">
 
-            <!-- Vertically centered container stack -->
+            <!-- 1. Oben: Zoom Cards -->
             <LinearLayout
-                android:id="@+id/layoutCenterStack"
+                android:id="@+id/layoutZoomCards"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                app:layout_constraintBottom_toBottomOf="parent"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <!-- 1. Oben: Zoom Cards -->
-                <LinearLayout
-                    android:id="@+id/layoutZoomCards"
-                    android:layout_width="match_parent"
+                <com.walkon.app.ui.match.DartZoomView
+                    android:id="@+id/zoomDart1"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:baselineAligned="false"
-                    android:orientation="horizontal">
+                    android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
+                    android:layout_weight="1" />
 
-                    <com.walkon.app.ui.match.DartZoomView
-                        android:id="@+id/zoomDart1"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
-                        android:layout_weight="1" />
+                <com.walkon.app.ui.match.DartZoomView
+                    android:id="@+id/zoomDart2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
+                    android:layout_weight="1" />
 
-                    <com.walkon.app.ui.match.DartZoomView
-                        android:id="@+id/zoomDart2"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
-                        android:layout_weight="1" />
+                <com.walkon.app.ui.match.DartZoomView
+                    android:id="@+id/zoomDart3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
 
-                    <com.walkon.app.ui.match.DartZoomView
-                        android:id="@+id/zoomDart3"
-                        android:layout_width="0dp"
+            <!-- 2. Mitte: DartboardView -->
+            <com.walkon.app.ui.match.DartboardView
+                android:id="@+id/dartboardView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/live_match_board_vertical_gap"
+                android:layout_marginBottom="@dimen/live_match_board_vertical_gap"
+                app:layout_constraintBottom_toTopOf="@id/layoutDartCards"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutZoomCards" />
+
+            <!-- 3. Unten: Red Dart Cards -->
+            <LinearLayout
+                android:id="@+id/layoutDartCards"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toTopOf="@id/btnTurnDone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/dartboardView">
+
+                <!-- Card Dart 1 -->
+                <LinearLayout
+                    android:id="@+id/cardDart1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_dart_card_red"
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/live_match_card_padding_v">
+
+                    <TextView
+                        android:id="@+id/tvDart1Score"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1" />
+                        android:gravity="center"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/live_match_dart_score_size"
+                        android:textStyle="bold"
+                        tools:text="60" />
+
+                    <TextView
+                        android:id="@+id/tvDart1Sector"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/live_match_dart_sector_size"
+                        tools:text="T20" />
                 </LinearLayout>
 
-                <!-- 2. Mitte: DartboardView -->
-                <com.walkon.app.ui.match.DartboardView
-                    android:id="@+id/dartboardView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/live_match_board_vertical_gap"
-                    android:layout_marginBottom="@dimen/live_match_board_vertical_gap" />
-
-                <!-- 3. Unten: Red Dart Cards -->
+                <!-- Card Dart 2 -->
                 <LinearLayout
-                    android:id="@+id/layoutDartCards"
-                    android:layout_width="match_parent"
+                    android:id="@+id/cardDart2"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:baselineAligned="false"
-                    android:orientation="horizontal">
+                    android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_dart_card_red"
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/live_match_card_padding_v">
 
-                    <!-- Card Dart 1 -->
-                    <LinearLayout
-                        android:id="@+id/cardDart1"
-                        android:layout_width="0dp"
+                    <TextView
+                        android:id="@+id/tvDart2Score"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_dart_card_red"
-                        android:orientation="vertical"
-                        android:paddingVertical="@dimen/live_match_card_padding_v">
+                        android:gravity="center"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/live_match_dart_score_size"
+                        android:textStyle="bold"
+                        tools:text="60" />
 
-                        <TextView
-                            android:id="@+id/tvDart1Score"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/grau_text_hell"
-                            android:textSize="@dimen/live_match_dart_score_size"
-                            android:textStyle="bold"
-                            tools:text="60" />
-
-                        <TextView
-                            android:id="@+id/tvDart1Sector"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/grau_text_hell"
-                            android:textSize="@dimen/live_match_dart_sector_size"
-                            tools:text="T20" />
-                    </LinearLayout>
-
-                    <!-- Card Dart 2 -->
-                    <LinearLayout
-                        android:id="@+id/cardDart2"
-                        android:layout_width="0dp"
+                    <TextView
+                        android:id="@+id/tvDart2Sector"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_dart_card_red"
-                        android:orientation="vertical"
-                        android:paddingVertical="@dimen/live_match_card_padding_v">
+                        android:gravity="center"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/live_match_dart_sector_size"
+                        tools:text="T20" />
+                </LinearLayout>
 
-                        <TextView
-                            android:id="@+id/tvDart2Score"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/grau_text_hell"
-                            android:textSize="@dimen/live_match_dart_score_size"
-                            android:textStyle="bold"
-                            tools:text="60" />
+                <!-- Card Dart 3 -->
+                <LinearLayout
+                    android:id="@+id/cardDart3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_dart_card_red"
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/live_match_card_padding_v">
 
-                        <TextView
-                            android:id="@+id/tvDart2Sector"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/grau_text_hell"
-                            android:textSize="@dimen/live_match_dart_sector_size"
-                            tools:text="T20" />
-                    </LinearLayout>
-
-                    <!-- Card Dart 3 -->
-                    <LinearLayout
-                        android:id="@+id/cardDart3"
-                        android:layout_width="0dp"
+                    <TextView
+                        android:id="@+id/tvDart3Score"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_dart_card_red"
-                        android:orientation="vertical"
-                        android:paddingVertical="@dimen/live_match_card_padding_v">
+                        android:gravity="center"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/live_match_dart_score_size"
+                        android:textStyle="bold"
+                        tools:text="57" />
 
-                        <TextView
-                            android:id="@+id/tvDart3Score"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/grau_text_hell"
-                            android:textSize="@dimen/live_match_dart_score_size"
-                            android:textStyle="bold"
-                            tools:text="57" />
-
-                        <TextView
-                            android:id="@+id/tvDart3Sector"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/grau_text_hell"
-                            android:textSize="@dimen/live_match_dart_sector_size"
-                            tools:text="T19" />
-                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/tvDart3Sector"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/live_match_dart_sector_size"
+                        tools:text="T19" />
                 </LinearLayout>
             </LinearLayout>
+
+            <!-- 4. Turn Done Button -->
+            <Button
+                android:id="@+id/btnTurnDone"
+                style="@style/Widget.WalkOn.Button.AdvanceGame"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/live_match_done_button_margin_top"
+                android:text="@string/live_match_turn_done"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutDartCards" />
+
+            <!-- 5. Input Dartboard Overlay -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/layoutDartInputOverlay"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@color/overlay_scrim"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="@dimen/live_match_input_overlay_padding"
+                android:visibility="gone"
+                app:layout_constraintBottom_toTopOf="@id/layoutDartCards"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <com.walkon.app.ui.match.InputDartboardView
+                    android:id="@+id/inputDartboardView"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageButton
+                    android:id="@+id/btnCloseDartInput"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/dialog_close"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_close"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <!-- Right Stats Column (Narrow) -->
