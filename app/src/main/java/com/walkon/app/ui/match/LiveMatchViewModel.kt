@@ -5,6 +5,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.walkon.app.R
 import com.walkon.app.appContainer
+import com.walkon.app.data.db.MatchPlayerStatsEntity
+import com.walkon.app.data.db.MatchThrowEntity
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.MatchFormatType
@@ -248,6 +250,21 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         _activeDartInputIndex.value = null
     }
 
+    private fun DartInputResult.toDartThrowInput(): DartThrowInput {
+        val sector = this.sector
+        val score = this.score
+        val isBullseye = (sector == "Bull" || score == 50)
+        val isDouble = sector.startsWith("D")
+        return DartThrowInput(
+            sector = sector,
+            score = score,
+            isDouble = isDouble,
+            isBullseye = isBullseye,
+            hitX = this.hitPoint.x,
+            hitY = this.hitPoint.y
+        )
+    }
+
     fun onDartSelected(result: DartInputResult) {
         val currentState = matchEngine.state.value
         if (currentState.phase == MatchPhase.BULL_OFF) {
@@ -263,20 +280,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             darts[currentIndex] = result
             _currentTurnDarts.value = darts
 
-            val validDarts = darts.filterNotNull().map { res ->
-                val sector = res.sector
-                val score = res.score
-                val isBullseye = (sector == "Bull" || score == 50)
-                val isDouble = sector.startsWith("D")
-                DartThrowInput(
-                    sector = sector,
-                    score = score,
-                    isDouble = isDouble,
-                    isBullseye = isBullseye,
-                    hitX = res.hitPoint.x,
-                    hitY = res.hitPoint.y
-                )
-            }
+            val validDarts = darts.filterNotNull().map { it.toDartThrowInput() }
 
             val evaluation = matchEngine.evaluateCurrentTurn(validDarts)
             if (evaluation.isFinishedEarly) {
@@ -296,20 +300,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         val validResults = _currentTurnDarts.value.filterNotNull()
         if (validResults.isEmpty()) return
 
-        val dartInputs = validResults.map { result ->
-            val sector = result.sector
-            val score = result.score
-            val isBullseye = (sector == "Bull" || score == 50)
-            val isDouble = sector.startsWith("D")
-            DartThrowInput(
-                sector = sector,
-                score = score,
-                isDouble = isDouble,
-                isBullseye = isBullseye,
-                hitX = result.hitPoint.x,
-                hitY = result.hitPoint.y
-            )
-        }
+        val dartInputs = validResults.map { it.toDartThrowInput() }
 
         val evaluation = matchEngine.evaluateCurrentTurn(dartInputs)
         if (evaluation.maxPossibleCheckoutDarts > 0) {
@@ -330,20 +321,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         val validResults = _currentTurnDarts.value.filterNotNull()
         if (validResults.isEmpty()) return
 
-        val dartInputs = validResults.map { result ->
-            val sector = result.sector
-            val score = result.score
-            val isBullseye = (sector == "Bull" || score == 50)
-            val isDouble = sector.startsWith("D")
-            DartThrowInput(
-                sector = sector,
-                score = score,
-                isDouble = isDouble,
-                isBullseye = isBullseye,
-                hitX = result.hitPoint.x,
-                hitY = result.hitPoint.y
-            )
-        }
+        val dartInputs = validResults.map { it.toDartThrowInput() }
 
         val committedRecords = matchEngine.commitTurn(dartInputs, checkoutDartsInTurn = checkoutDarts)
         _currentTurnDarts.value = arrayOfNulls(3)
@@ -352,7 +330,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         viewModelScope.launch {
             try {
                 val entities = committedRecords.map { rec ->
-                    com.walkon.app.data.db.MatchThrowEntity(
+                    MatchThrowEntity(
                         matchId = currentMatchId,
                         playerId = rec.playerId,
                         setNumber = rec.setNumber,
@@ -390,37 +368,39 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         val p2Score = if (isLegFormat) p2Stats.legsWon else p2Stats.setsWon
 
         try {
-            completeMatchUseCase.completeManualMatch(currentMatchId, p1Score, p2Score)
+            tournamentRepository.runInTransaction {
+                completeMatchUseCase.completeManualMatch(currentMatchId, p1Score, p2Score)
 
-            val p1Entity = com.walkon.app.data.db.MatchPlayerStatsEntity(
-                matchId = currentMatchId,
-                playerId = p1Stats.playerId,
-                threeDartAverage = p1Stats.threeDartAverage,
-                first9Average = p1Stats.first9Average,
-                totalPointsScored = p1Stats.totalPointsScored,
-                totalDartsThrown = p1Stats.totalDartsThrown,
-                count100Plus = p1Stats.count100Plus,
-                count140Plus = p1Stats.count140Plus,
-                count180 = p1Stats.count180,
-                highFinish = p1Stats.highFinish,
-                checkoutAttempts = p1Stats.checkoutAttempts,
-                checkoutsHit = p1Stats.checkoutsHit
-            )
-            val p2Entity = com.walkon.app.data.db.MatchPlayerStatsEntity(
-                matchId = currentMatchId,
-                playerId = p2Stats.playerId,
-                threeDartAverage = p2Stats.threeDartAverage,
-                first9Average = p2Stats.first9Average,
-                totalPointsScored = p2Stats.totalPointsScored,
-                totalDartsThrown = p2Stats.totalDartsThrown,
-                count100Plus = p2Stats.count100Plus,
-                count140Plus = p2Stats.count140Plus,
-                count180 = p2Stats.count180,
-                highFinish = p2Stats.highFinish,
-                checkoutAttempts = p2Stats.checkoutAttempts,
-                checkoutsHit = p2Stats.checkoutsHit
-            )
-            tournamentRepository.saveMatchPlayerStats(listOf(p1Entity, p2Entity))
+                val p1Entity = MatchPlayerStatsEntity(
+                    matchId = currentMatchId,
+                    playerId = p1Stats.playerId,
+                    threeDartAverage = p1Stats.threeDartAverage,
+                    first9Average = p1Stats.first9Average,
+                    totalPointsScored = p1Stats.totalPointsScored,
+                    totalDartsThrown = p1Stats.totalDartsThrown,
+                    count100Plus = p1Stats.count100Plus,
+                    count140Plus = p1Stats.count140Plus,
+                    count180 = p1Stats.count180,
+                    highFinish = p1Stats.highFinish,
+                    checkoutAttempts = p1Stats.checkoutAttempts,
+                    checkoutsHit = p1Stats.checkoutsHit
+                )
+                val p2Entity = MatchPlayerStatsEntity(
+                    matchId = currentMatchId,
+                    playerId = p2Stats.playerId,
+                    threeDartAverage = p2Stats.threeDartAverage,
+                    first9Average = p2Stats.first9Average,
+                    totalPointsScored = p2Stats.totalPointsScored,
+                    totalDartsThrown = p2Stats.totalDartsThrown,
+                    count100Plus = p2Stats.count100Plus,
+                    count140Plus = p2Stats.count140Plus,
+                    count180 = p2Stats.count180,
+                    highFinish = p2Stats.highFinish,
+                    checkoutAttempts = p2Stats.checkoutAttempts,
+                    checkoutsHit = p2Stats.checkoutsHit
+                )
+                tournamentRepository.saveMatchPlayerStats(listOf(p1Entity, p2Entity))
+            }
         } catch (e: Exception) {
             getApplication<Application>().appContainer.reportError("LiveMatchViewModel Match-Abschluss", e)
         }

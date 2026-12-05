@@ -1,6 +1,8 @@
 package com.walkon.app.domain.usecase
 
+import com.walkon.app.data.db.Career
 import com.walkon.app.data.db.CareerRepository
+import com.walkon.app.data.db.MatchPlayerStatsEntity
 import com.walkon.app.data.db.PlayerRepository
 import com.walkon.app.data.db.SeasonRepository
 import com.walkon.app.data.db.TournamentMatch
@@ -402,7 +404,7 @@ class CompleteMatchUseCase(
         )
     }
 
-    private suspend fun getCareerForSeason(seasonId: Long): com.walkon.app.data.db.Career {
+    private suspend fun getCareerForSeason(seasonId: Long): Career {
         val season = seasonRepository.getSeasonById(seasonId)
         val careerWithProfile = careerRepository.getCareerById(season.careerId)
         return careerWithProfile.career
@@ -438,7 +440,7 @@ class CompleteMatchUseCase(
         careerLevel: Int,
         player1LegsWon: Int,
         player2LegsWon: Int
-    ): List<com.walkon.app.data.db.MatchPlayerStatsEntity> {
+    ): List<MatchPlayerStatsEntity> {
         val totalLegs = maxOf(1, player1LegsWon + player2LegsWon)
         val baseTargetAvg = 22.0 + careerLevel * 3.0
 
@@ -470,7 +472,7 @@ class CompleteMatchUseCase(
         targetAverage: Double,
         legsWon: Int,
         totalLegs: Int
-    ): com.walkon.app.data.db.MatchPlayerStatsEntity {
+    ): MatchPlayerStatsEntity {
         val estDartsPerLeg = ((501.0 / targetAverage) * 3.0).coerceIn(11.0, 45.0)
         val totalDarts = (estDartsPerLeg * totalLegs).toInt().coerceAtLeast(totalLegs * 9)
         val totalPoints = ((totalDarts.toDouble() / 3.0) * targetAverage).toInt().coerceAtLeast(0)
@@ -500,7 +502,7 @@ class CompleteMatchUseCase(
         val baseAttempts = if (estCheckoutPct > 0.0) (checkoutsHit / estCheckoutPct).toInt() else checkoutsHit
         val checkoutAttempts = maxOf(checkoutsHit, baseAttempts + Random.nextInt(0, maxOf(1, totalLegs)))
 
-        return com.walkon.app.data.db.MatchPlayerStatsEntity(
+        return MatchPlayerStatsEntity(
             matchId = matchId,
             playerId = playerId,
             threeDartAverage = threeDartAverage,
