@@ -22,7 +22,6 @@ import kotlinx.coroutines.launch
         TourCard::class,
         Tournament::class,
         TournamentMatch::class,
-        TournamentPlacement::class,
         TournamentParticipant::class
     ],
     version = 1,
@@ -37,7 +36,6 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun tourCardDao(): TourCardDao
     abstract fun tournamentDao(): TournamentDao
     abstract fun tournamentMatchDao(): TournamentMatchDao
-    abstract fun tournamentPlacementDao(): TournamentPlacementDao
     abstract fun tournamentParticipantDao(): TournamentParticipantDao
 
     companion object {

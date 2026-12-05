@@ -38,7 +38,9 @@ data class Tournament(
     val hostCity: String,
     /** Schlüssel der aktuell aktiven Runde (entspricht dem Namen eines [TournamentRound]-Eintrags); null, wenn das Turnier abgeschlossen ist. */
     @ColumnInfo(name = "current_round")
-    val currentRound: String? = null
+    val currentRound: String? = null,
+    @ColumnInfo(name = "created_at")
+    val createdAt: Long = System.currentTimeMillis()
 ) {
     init {
         require(name.isNotBlank()) { "Tournament name must not be blank" }

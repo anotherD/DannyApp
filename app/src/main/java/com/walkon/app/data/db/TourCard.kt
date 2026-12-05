@@ -30,7 +30,9 @@ data class TourCard(
     @ColumnInfo(name = "player_id")
     val playerId: Long,
     @ColumnInfo(name = "tour_card_year")
-    val tourCardYear: Int
+    val tourCardYear: Int,
+    @ColumnInfo(name = "created_at")
+    val createdAt: Long = System.currentTimeMillis()
 ) {
     init {
         require(tourCardYear in 1..2) { "Tour card year must be 1 or 2, got $tourCardYear" }

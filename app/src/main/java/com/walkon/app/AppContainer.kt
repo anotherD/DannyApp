@@ -84,7 +84,6 @@ class AppContainer(context: Context) {
         TournamentRepository(
             database.tournamentDao(),
             database.tournamentMatchDao(),
-            database.tournamentPlacementDao(),
             database.tournamentParticipantDao(),
             database
         )

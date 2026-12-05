@@ -2,6 +2,7 @@ package com.walkon.app.data.db
 
 import androidx.room.withTransaction
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
 /**
  * Repository zur Verwaltung aller Turnier-Daten (Turniere, Matches, Platzierungen, Teilnehmer).
@@ -9,7 +10,6 @@ import kotlinx.coroutines.flow.Flow
 class TournamentRepository(
     private val tournamentDao: TournamentDao,
     private val tournamentMatchDao: TournamentMatchDao,
-    private val tournamentPlacementDao: TournamentPlacementDao,
     private val tournamentParticipantDao: TournamentParticipantDao,
     private val database: AppDatabase? = null,
 ) {
@@ -134,29 +134,31 @@ class TournamentRepository(
     /**
      * Ruft die Liste aller Platzierungen eines bestimmten Turniers ab.
      */
-    suspend fun getPlacementsListForTournament(tournamentId: Long): List<TournamentPlacement> {
-        return tournamentPlacementDao.getPlacementsListForTournament(tournamentId)
+    suspend fun getPlacementsListForTournament(tournamentId: Long): List<TournamentParticipant> {
+        return tournamentParticipantDao.getParticipantsForTournament(tournamentId)
     }
 
     /**
      * Ruft die Liste aller Platzierungen für die angegebenen Saison-IDs ab.
      */
-    suspend fun getPlacementsForSeasons(seasonIds: List<Long>): List<TournamentPlacement> {
-        return tournamentPlacementDao.getPlacementsForSeasons(seasonIds)
+    suspend fun getPlacementsForSeasons(seasonIds: List<Long>): List<TournamentParticipant> {
+        if (seasonIds.isEmpty()) return emptyList()
+        return tournamentParticipantDao.getParticipantsForSeasons(seasonIds)
     }
 
     /**
      * Liefert einen [Flow] aller Platzierungen für die angegebenen Saison-IDs.
      */
-    fun getPlacementsFlowForSeasons(seasonIds: List<Long>): Flow<List<TournamentPlacement>> {
-        return tournamentPlacementDao.getPlacementsFlowForSeasons(seasonIds)
+    fun getPlacementsFlowForSeasons(seasonIds: List<Long>): Flow<List<TournamentParticipant>> {
+        if (seasonIds.isEmpty()) return flowOf(emptyList())
+        return tournamentParticipantDao.getParticipantsFlowForSeasons(seasonIds)
     }
 
     /**
      * Fügt eine Liste von Platzierungen in die Datenbank ein.
      */
-    suspend fun insertPlacements(placements: List<TournamentPlacement>) {
-        tournamentPlacementDao.insertPlacements(placements)
+    suspend fun insertPlacements(placements: List<TournamentParticipant>) {
+        tournamentParticipantDao.insertParticipants(placements)
     }
 
     /**
@@ -168,7 +170,7 @@ class TournamentRepository(
         reachedRound: String,
         prizeMoney: Double,
     ) {
-        tournamentPlacementDao.upsertPlayerPlacement(tournamentId, playerId, reachedRound, prizeMoney)
+        tournamentParticipantDao.upsertPlayerPlacement(tournamentId, playerId, reachedRound, prizeMoney)
     }
 
     // --- Participants ---

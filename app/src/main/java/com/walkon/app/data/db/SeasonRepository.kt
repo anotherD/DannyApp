@@ -27,7 +27,6 @@ class SeasonRepository(
         TournamentRepository(
             AppDatabase.getDatabase(context.applicationContext).tournamentDao(),
             AppDatabase.getDatabase(context.applicationContext).tournamentMatchDao(),
-            AppDatabase.getDatabase(context.applicationContext).tournamentPlacementDao(),
             AppDatabase.getDatabase(context.applicationContext).tournamentParticipantDao()
         ),
         context
@@ -69,24 +68,14 @@ class SeasonRepository(
                 override suspend fun deleteMatch(match: TournamentMatch) {}
                 override suspend fun deleteMatchesForTournament(tournamentId: Long) {}
             },
-            object : TournamentPlacementDao {
-                override fun getPlacementsForTournament(tournamentId: Long): Flow<List<TournamentPlacement>> = kotlinx.coroutines.flow.flowOf(emptyList())
-                override suspend fun getPlacementForPlayerInTournament(tournamentId: Long, playerId: Long): TournamentPlacement? = null
-                override suspend fun getPlacementsListForTournament(tournamentId: Long): List<TournamentPlacement> = emptyList()
-                override fun getPlacementsForPlayer(playerId: Long): Flow<List<TournamentPlacement>> = kotlinx.coroutines.flow.flowOf(emptyList())
-                override suspend fun getPlacementsForSeasons(seasonIds: List<Long>): List<TournamentPlacement> = emptyList()
-                override fun getPlacementsFlowForSeasons(seasonIds: List<Long>): Flow<List<TournamentPlacement>> = kotlinx.coroutines.flow.flowOf(emptyList())
-                override suspend fun insertPlacement(placement: TournamentPlacement): Long = 0L
-                override suspend fun insertPlacements(placements: List<TournamentPlacement>) {}
-                override suspend fun updatePlacement(placement: TournamentPlacement) {}
-                override suspend fun deletePlacement(placement: TournamentPlacement) {}
-                override suspend fun deletePlacementsForTournament(tournamentId: Long) {}
-                override suspend fun upsertPlayerPlacement(tournamentId: Long, playerId: Long, reachedRound: String, prizeMoney: Double) {}
-            },
             object : TournamentParticipantDao {
-                override suspend fun insertParticipants(participants: List<TournamentParticipant>) {}
                 override suspend fun getParticipantsForTournament(tournamentId: Long): List<TournamentParticipant> = emptyList()
                 override suspend fun getSeededParticipantsForTournament(tournamentId: Long): List<TournamentParticipant> = emptyList()
+                override suspend fun getParticipantForPlayerInTournament(tournamentId: Long, playerId: Long): TournamentParticipant? = null
+                override suspend fun getParticipantsForSeasons(seasonIds: List<Long>): List<TournamentParticipant> = emptyList()
+                override fun getParticipantsFlowForSeasons(seasonIds: List<Long>): Flow<List<TournamentParticipant>> = kotlinx.coroutines.flow.flowOf(emptyList())
+                override suspend fun insertParticipants(participants: List<TournamentParticipant>) {}
+                override suspend fun updateParticipant(participant: TournamentParticipant) {}
             }
         )
     )

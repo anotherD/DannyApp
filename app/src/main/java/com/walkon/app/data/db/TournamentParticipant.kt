@@ -32,9 +32,16 @@ data class TournamentParticipant(
     @ColumnInfo(name = "seed_number")
     val seedNumber: Int? = null,
     @ColumnInfo(name = "qualification_type")
-    val qualificationType: String
+    val qualificationType: String,
+    @ColumnInfo(name = "reached_round")
+    val reachedRound: String? = null,
+    @ColumnInfo(name = "prize_money")
+    val prizeMoney: Double = 0.0,
+    @ColumnInfo(name = "created_at")
+    val createdAt: Long = System.currentTimeMillis()
 ) {
     init {
         require(qualificationType.isNotBlank()) { "Qualification type must not be blank" }
+        require(prizeMoney >= 0.0) { "Prize money cannot be negative, got $prizeMoney" }
     }
 }

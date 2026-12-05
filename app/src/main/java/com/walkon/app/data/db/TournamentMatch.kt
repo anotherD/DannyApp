@@ -44,7 +44,11 @@ data class TournamentMatch(
     @ColumnInfo(name = "is_completed")
     val isCompleted: Boolean = false,
     @ColumnInfo(name = "group_name")
-    val groupName: String? = null
+    val groupName: String? = null,
+    @ColumnInfo(name = "created_at")
+    val createdAt: Long = System.currentTimeMillis(),
+    @ColumnInfo(name = "completed_at")
+    val completedAt: Long? = null
 ) {
     init {
         require(matchIndex >= 0) { "Match index cannot be negative, got $matchIndex" }
