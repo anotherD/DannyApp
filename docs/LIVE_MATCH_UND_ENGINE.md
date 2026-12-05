@@ -6,11 +6,11 @@ Dieses Dokument definiert die Architektur, die Interaktionsabläufe und die Fach
 
 ## 🏗️ 1. Architektur-Grundprinzip (Single Entry Point)
 
-Alle drei Eingabequellen eines Matches – **manuelle Dart-Eingabe**, **Bot-Simulation** und **Scolia-Kamera** – nutzen **ein und denselben Eingang** in der zentralen `MatchEngine` (`domain/`):
+Alle drei Eingabequellen eines Matches – **manuelle Dart-Eingabe**, **Bot-Simulation** und **Scolia-Kamera** – nutzen **ein und denselben Eingang** in der zentralen `MatchEngine` (`domain/match/`):
 
 ```
 [ Manuelle Eingabe (Touch-Board) ] ──┐
-[ Bot-Simulator (CPU-Würfe)      ] ──┼──▶ [ MatchEngine (domain/) ] ──▶ [ LiveMatchViewModel / UI ]
+[ Bot-Simulator (CPU-Würfe)      ] ──┼──▶ [ MatchEngine (domain/match/) ] ──▶ [ LiveMatchViewModel / UI ]
 [ Scolia WebSocket (Live-Sensor) ] ──┘
 ```
 
@@ -31,12 +31,12 @@ Die drei Kacheln unterhalb des Dartboards steuern den Zustand der aktuellen 3-Da
    * Roter Hintergrund (`bg_dart_card_red.xml`).
    * Zeigt die erzielten Punkte (z. B. `60`) und den getroffenen Sektor (z. B. `T20`).
 3. **Zustand „Aktiv in Bearbeitung“ (Fokus):**
-   * Die Kachel, für die gerade das Eingabe-Dartboard geöffnet ist (`activeDartIndex = 0, 1` oder `2`), wird optisch **vergrößert und hervorgehoben** (z. B. leichte Skalierung + weißer/heller Rahmen), damit eindeutig erkennbar ist, welcher Dart erfasst oder korrigiert wird.
+   * Die Kachel, für die gerade das Eingabe-Dartboard geöffnet ist (`activeDartInputIndex = 0, 1` oder `2`), wird optisch **vergrößert und hervorgehoben**, damit eindeutig erkennbar ist, welcher Dart erfasst oder korrigiert wird.
 4. **Interaktion & Korrektur:**
    * **Jede** der 3 Kacheln ist jederzeit klickbar – sowohl im offenen Zustand (Ersterfassung) als auch im bereits roten Zustand (nachträgliche Korrektur eines einzelnen Darts).
    * Beim Antippen einer Kachel öffnet sich das Eingabe-Dartboard gezielt für diesen Dart (`dartIndex`).
 
-### 2.2 Vollbild-Eingabe-Dartboard (Finger-optimierte Trefferzonen)
+### 2.2 Vollbild-Eingabe-Dartboard (`InputDartboardView`)
 Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboard über die volle Bildschirmbreite. Damit Doppelfelder, Triple-Felder und Bullseye zuverlässig mit dem Finger getroffen werden können, verwendet das Eingabe-Board **künstlich verbreiterte Trefferzonen** (normierter Radius `r` vom Mittelpunkt, wobei `r = 1.00` dem äußeren Rand des Double-Rings entspricht):
 
 | Ring / Zone | Normierter Radius `r` | Ring-Breite | Wertung |
@@ -52,26 +52,42 @@ Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboa
 * **Sektor-Berechnung:** Der Winkel um den Mittelpunkt bestimmt wie beim Standard-Dartboard einen der 20 Sektoren (`20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5`, jeweils `18°` breit, mit der `20` mittig oben bei `-90°`).
 * **Trefferpunkt-Mapping auf das Anzeige-Board:** Damit der gesetzte Dart auf dem kleinen Haupt-Dartboard (`DartboardView`) und in der Zoom-Kachel (`DartZoomView`) optisch im richtigen Ring landet, wird der normierte Radius beim Speichern des `DartHitPoint` auf die echten Board-Proportionen gemappt.
 
-### 2.3 Ablauf beim Antippen & Auto-Advance
-1. Tippt der User auf das Eingabe-Dartboard, wird der getroffene Sektor/Score sofort für den aktuell gewählten `activeDartIndex` übernommen (inkl. Aktualisierung der Dart-Kachel, des Haupt-Dartboards und der Zoom-Kachel).
-2. **Automatischer Sprung zum nächsten offenen Dart:** Gibt es in der aktuellen Aufnahme noch mindestens einen weiteren **offenen** Dart (z. B. Dart 1 wurde erfasst ➔ Dart 2 ist noch offen; oder Dart 2 wurde erfasst ➔ Dart 3 ist noch offen), bleibt das Eingabe-Dartboard geöffnet und wechselt direkt auf den nächsten offenen Dart (inkl. Hervorhebung der entsprechenden Kachel).
-3. **Automatisches Schließen:** Sind nach der Eingabe alle 3 Darts erfasst (oder wurde ein bereits erfasster Dart korrigiert, während alle anderen schon erfasst waren), schließt sich das Eingabe-Dartboard automatisch.
+### 2.3 Ablauf beim Antippen & Vorwärts-Sprung
+1. Tippt der User auf das Eingabe-Dartboard, wird der getroffene Sektor/Score sofort für den aktuell gewählten `activeDartInputIndex` übernommen (inkl. Aktualisierung der Dart-Kachel, des Haupt-Dartboards und der Zoom-Kachel).
+2. **Automatischer Vorwärts-Sprung (ohne Rückwärts-Schleife):**
+   * Nach Dart 1 (`index == 0`), wenn Dart 2 (`index == 1`) noch offen ist ➔ weiter zu Dart 2.
+   * Nach Dart 2 (`index == 1`), wenn Dart 3 (`index == 2`) noch offen ist ➔ weiter zu Dart 3.
+   * Nach Dart 3 (`index == 2`) oder wenn der direkte Nachfolger bereits erfasst war ➔ Eingabe-Overlay schließt sich automatisch.
 
 ### 2.4 Abschluss der Aufnahme („Fertig“-Button)
-* Sobald **alle 3 Dart-Kacheln erfasst (rot)** sind, erscheint unterhalb der 3 Dart-Kacheln der primäre Spielfortschritts-Button **„Fertig“** (`@style/Widget.WalkOn.Button.AdvanceGame`).
-* Solange weniger als 3 Darts erfasst sind, bleibt der „Fertig“-Button ausgeblendet.
-* Beim Klick auf **„Fertig“** wird die 3-Dart-Aufnahme abgeschlossen (in Stufe 1 vorerst über eine dedizierte Controller-/ViewModel-Methode mit `TODO`-Hook für die spätere `MatchEngine` und DB-Persistenz; die 3 Kacheln werden danach wieder auf den offenen Zustand zurückgesetzt).
+* Sobald **alle 3 Dart-Kacheln erfasst (rot)** sind oder durch Checkout/Bust ein **vorzeitiges Leg-Ende** eintritt, erscheint unterhalb der 3 Dart-Kacheln der primäre Spielfortschritts-Button **„Fertig“** (`@style/Widget.WalkOn.Button.AdvanceGame`).
 
 ---
 
-## 🔜 3. Ausblick: Nächste Ausbaustufen (Noch zu spezifizieren)
+## ⚙️ 3. Stufe 2: `MatchEngine`, PDC-Ausbullen & 501-Regelwerk
 
-Die folgenden Bausteine werden schrittweise nach Umsetzung und Test von Stufe 1 ergänzt:
+### 3.1 PDC-Ausbullen (`MatchPhase.BULL_OFF`)
+* **Wer wirft zuerst?** Gemäß PDC-Regeln wirft der in der aktuellen **Order of Merit (`OOM`) höher platzierte Spieler** beim Ausbullen zuerst auf das Bull (bei gleichem/keinem Rang `player1Id`).
+* **Wertung:** Es zählen ausschließlich **`Bull` (`50`)** und **`25` (`25`)**. Jeder andere Treffer auf dem Eingabe-Board wird beim Ausbullen als **`MISS` (`0`)** gewertet.
+* **Gleichstand-Regel:** Werfen beide Spieler denselben Wert (`50 vs. 50`, `25 vs. 25` oder `0 vs. 0`), wird das Ausbullen in **umgekehrter Wurf-Reihenfolge** wiederholt, bis ein eindeutiger Sieger feststeht.
+* **Anwurf-Wechsel:** Der Gewinner des Ausbullens startet Leg 1 (und Satz 1). Danach wechselt der Anwurf durchgehend Leg für Leg (bzw. Satz für Satz) ab – **kein erneutes Ausbullen vor dem Entscheidungs-Leg**.
 
-* **Stufe 2 – `MatchEngine` & 501-Regelwerk:**
-  * Restpunkte-Berechnung (`501`), Bust-Regel, Double-In / Double-Out (gemäß `MatchFormatType.SETS_DOUBLE_IN_OUT`), Legs & Sets (gemäß `MatchDistance` und `twoClearLegsRule`), Anwurf-Reihenfolge (Bull-Off / Wechsel) sowie Live-Statistiken (3-Dart-Average, First-9-Average, Checkout-Quote).
-  * Datenbank-Persistenz bei Match-Ende (`CompleteMatchUseCase`).
-* **Stufe 3 – Bot-Wurf-Engine:**
-  * Realistische 3-Dart-Aufnahmen des CPU-Gegners gesteuert über `Career.level` und `SkillLevel` mit Streuungsmodell und Trefferpunkten auf dem Board.
-* **Stufe 4 – Scolia Hardware-Integration:**
-  * Anbindung der `ScoliaEvent`-Streams (`ThrowDetected`, `TakeoutFinished`, `GameEnded`) an dieselbe `MatchEngine` inklusive manueller Korrekturmöglichkeit über die 3 Dart-Kacheln.
+### 3.2 501-Regeln, Double-In / Double-Out & Vorzeitiges Leg-Ende
+* **Double-In (`MatchFormatType.SETS_DOUBLE_IN_OUT`, World Grand Prix):** Zu Beginn jedes Legs werden geworfene Punkte erst gezählt, sobald ein Dart ein **Doppelfeld (`D1..D20`)** oder **Bullseye (`50`)** trifft (dieser Dart zählt bereits mit).
+* **Double-Out (alle Formate):** Ein Leg kann nur mit einem **Doppelfeld (`D1..D20`)** oder **Bullseye (`50`)** beendet werden (`25` zählt *nicht* als Double-Out).
+* **Bust-Regel:** Fällt der Reststand auf `< 0`, `== 1` oder `== 0` ohne gültiges Doppel, wird die gesamte Aufnahme als **BUST** gewertet (`0` Punkte, Reststand wird auf den Stand vor der Aufnahme zurückgesetzt, `3` geworfene Darts werden gezählt).
+* **Vorzeitiges Leg-Ende:** Tritt bereits mit dem **1. oder 2. Dart** ein Checkout oder Bust ein, schließt sich das Eingabe-Board sofort und der **„Fertig“**-Button erscheint ohne weitere Darts.
+* **Legs, Sets & Two-Clear-Legs-Regel:** Gemäß `MatchDistance` (`bestOf`, `legsPerSet`, `twoClearLegsRule` mit max. 3 Verlängerungs-Legs bis Sudden Death).
+
+### 3.3 Checkout-Darts-Abfrage & Live-Statistiken
+* **Exakte 1-Dart-Checkout-Prüfung:** Für jeden geworfenen Dart prüft `MatchEngine.evaluateCurrentTurn`, ob unmittelbar **vor** diesem Dart überhaupt ein Checkout mit **1 Dart** möglich war (`remainingBeforeDart == 50` oder gerade Zahl `2..40`).
+* Nur wenn mindestens ein solcher Dart in der Aufnahme vorkam (`maxPossibleCheckoutDarts > 0`), fragt ein Dialog (`dialog_checkout_darts.xml`) nach der genauen Anzahl der Darts auf Doppel (`1..maxPossibleCheckoutDarts` bei Checkout, sonst `0..maxPossibleCheckoutDarts`). *(Wird in einer späteren Ausbaustufe durch automatische Ziel-Erkennung ersetzt.)*
+* **Erfasste Live-Statistiken:** 3-Dart-Average, First-9-Average (erste 3 Aufnahmen pro Leg), Checkout-Treffer/Versuche & Quote (`%`), `100+` / `140+` / `180` Zähler sowie High Finish.
+* **Datenbank-Abschluss:** Sobald ein Spieler die benötigten Legs/Sets erreicht hat (`MatchPhase.MATCH_FINISHED`), wird das Match-Ergebnis über `CompleteMatchUseCase.completeManualMatch(...)` gespeichert (Turnierbaum & Preisgeld werden automatisch fortgeschrieben).
+
+---
+
+## 🔜 4. Ausblick: Nächste Ausbaustufen (Noch zu spezifizieren)
+
+* **Stufe 3 – Bot-Wurf-Engine:** Realistische 3-Dart-Aufnahmen des CPU-Gegners gesteuert über `Career.level` und `SkillLevel` mit Streuungsmodell und Trefferpunkten (`DartHitPoint`) auf dem Board.
+* **Stufe 4 – Scolia Hardware-Integration:** Anbindung der `ScoliaEvent`-Streams (`ThrowDetected`, `TakeoutFinished`, `GameEnded`) an dieselbe `MatchEngine` inklusive manueller Korrekturmöglichkeit über die 3 Dart-Kacheln.
