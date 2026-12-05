@@ -267,6 +267,7 @@
     <dimen name="settings_card_corner_radius">24dp</dimen>
     <dimen name="settings_card_stroke_width">2dp</dimen>
     <dimen name="settings_item_text_size">32dp</dimen>
+    <dimen name="settings_slider_label_margin_bottom">4dp</dimen> <!-- [curve=sqrt] -->
     <dimen name="settings_divider_margin_v">24dp</dimen>
 
     <dimen name="player_content_max_width">792dp</dimen> <!-- [curve=sqrt] --> <!-- Hiermit den rand skalieren, damit werden allerdings die kacheln breiter/schmaler-->
