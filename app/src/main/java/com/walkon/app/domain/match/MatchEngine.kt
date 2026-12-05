@@ -42,10 +42,10 @@ class MatchEngine(
         matchDistance: MatchDistance
     ) {
         require(player1Id != player2Id) {
-            "Player 1 ($player1Id) and Player 2 ($player2Id) must have different IDs."
+            "Spieler 1 ($player1Id) und Spieler 2 ($player2Id) müssen unterschiedliche IDs haben."
         }
         require(higherRankedPlayerId == player1Id || higherRankedPlayerId == player2Id) {
-            "Higher ranked player ($higherRankedPlayerId) must be either player 1 ($player1Id) or player 2 ($player2Id)."
+            "Der höher platzierte Spieler ($higherRankedPlayerId) muss entweder Spieler 1 ($player1Id) oder Spieler 2 ($player2Id) sein."
         }
 
         val secondThrowerId = if (higherRankedPlayerId == player1Id) player2Id else player1Id
@@ -80,10 +80,10 @@ class MatchEngine(
     fun submitBullOffThrow(rawScore: Int) {
         val currentState = _state.value
         check(currentState.phase == MatchPhase.BULL_OFF) {
-            "Cannot submit bull-off throw when match phase is ${currentState.phase}"
+            "Ausbullen-Wurf kann nicht verarbeitet werden, wenn die Match-Phase ${currentState.phase} ist."
         }
         val currentBullOff = checkNotNull(currentState.bullOffState) {
-            "BullOffState must not be null during BULL_OFF phase"
+            "BullOffState darf in der Phase BULL_OFF nicht null sein."
         }
 
         val normalizedScore = when (rawScore) {
@@ -149,31 +149,35 @@ class MatchEngine(
     fun evaluateCurrentTurn(darts: List<DartThrowInput>): TurnEvaluation {
         val currentState = _state.value
         check(currentState.phase == MatchPhase.IN_PROGRESS) {
-            "Cannot evaluate turn when match phase is ${currentState.phase}"
+            "Aufnahme kann nicht ausgewertet werden, wenn die Match-Phase ${currentState.phase} ist."
         }
-        require(darts.isNotEmpty()) { "Darts list must not be empty." }
-        require(darts.size <= 3) { "Darts list size must not exceed 3 (was ${darts.size})." }
+        require(darts.isNotEmpty()) { "Dart-Liste darf nicht leer sein." }
+        require(darts.size <= 3) { "Dart-Liste darf maximal 3 Darts enthalten (war ${darts.size})." }
 
         val activeStats = currentState.activePlayerStats
         val format = currentState.matchDistance.format
         val startScore = activeStats.remainingScore
 
         var remaining = startScore
-        var currentHasDoubledIn = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT) {
+        var isDoubledIn = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT) {
             activeStats.hasDoubledIn
         } else {
             true
         }
 
-        var canHaveCheckoutDarts = currentHasDoubledIn && isCheckableFinish(startScore)
+        var maxPossibleCheckoutDarts = 0
 
         for (i in darts.indices) {
             val dart = darts[i]
             val dartsUsed = i + 1
 
-            val points = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT && !currentHasDoubledIn) {
+            if (isDoubledIn && isOneDartCheckoutPossible(remaining)) {
+                maxPossibleCheckoutDarts++
+            }
+
+            val points = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT && !isDoubledIn) {
                 if (dart.isValidDoubleIn()) {
-                    currentHasDoubledIn = true
+                    isDoubledIn = true
                     dart.score
                 } else {
                     0
@@ -192,7 +196,7 @@ class MatchEngine(
                     isBust = true,
                     previewRemaining = startScore,
                     dartsUsed = dartsUsed,
-                    canHaveCheckoutDarts = canHaveCheckoutDarts
+                    maxPossibleCheckoutDarts = maxPossibleCheckoutDarts
                 )
             }
 
@@ -204,12 +208,8 @@ class MatchEngine(
                     isBust = false,
                     previewRemaining = 0,
                     dartsUsed = dartsUsed,
-                    canHaveCheckoutDarts = canHaveCheckoutDarts
+                    maxPossibleCheckoutDarts = maxPossibleCheckoutDarts
                 )
-            }
-
-            if (dartsUsed < 3 && currentHasDoubledIn && isCheckableFinish(remaining)) {
-                canHaveCheckoutDarts = true
             }
         }
 
@@ -219,7 +219,7 @@ class MatchEngine(
             isBust = false,
             previewRemaining = remaining,
             dartsUsed = darts.size,
-            canHaveCheckoutDarts = canHaveCheckoutDarts
+            maxPossibleCheckoutDarts = maxPossibleCheckoutDarts
         )
     }
 
@@ -232,12 +232,12 @@ class MatchEngine(
     fun commitTurn(darts: List<DartThrowInput>, checkoutDartsInTurn: Int = 0) {
         val currentState = _state.value
         check(currentState.phase == MatchPhase.IN_PROGRESS) {
-            "Cannot commit turn when match phase is ${currentState.phase}"
+            "Aufnahme kann nicht gespeichert werden, wenn die Match-Phase ${currentState.phase} ist."
         }
-        require(darts.isNotEmpty()) { "Darts list must not be empty." }
-        require(darts.size <= 3) { "Darts list size must not exceed 3 (was ${darts.size})." }
+        require(darts.isNotEmpty()) { "Dart-Liste darf nicht leer sein." }
+        require(darts.size <= 3) { "Dart-Liste darf maximal 3 Darts enthalten (war ${darts.size})." }
         require(checkoutDartsInTurn in 0..darts.size) {
-            "checkoutDartsInTurn ($checkoutDartsInTurn) must be between 0 and ${darts.size}."
+            "checkoutDartsInTurn ($checkoutDartsInTurn) muss zwischen 0 und ${darts.size} liegen."
         }
 
         val activeStats = currentState.activePlayerStats
@@ -247,7 +247,7 @@ class MatchEngine(
         val startScore = activeStats.remainingScore
 
         var remaining = startScore
-        var currentHasDoubledIn = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT) {
+        var isDoubledIn = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT) {
             activeStats.hasDoubledIn
         } else {
             true
@@ -262,9 +262,9 @@ class MatchEngine(
             val dart = darts[i]
             dartsUsed = i + 1
 
-            val points = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT && !currentHasDoubledIn) {
+            val points = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT && !isDoubledIn) {
                 if (dart.isValidDoubleIn()) {
-                    currentHasDoubledIn = true
+                    isDoubledIn = true
                     dart.score
                 } else {
                     0
@@ -310,7 +310,7 @@ class MatchEngine(
         val newHighFinish = if (isCheckout) maxOf(activeStats.highFinish, startScore) else activeStats.highFinish
         val newCheckoutAttempts = activeStats.checkoutAttempts + if (isCheckout) maxOf(1, checkoutDartsInTurn) else checkoutDartsInTurn
         val newCheckoutsHit = activeStats.checkoutsHit + if (isCheckout) 1 else 0
-        val newHasDoubledIn = if (isBust) activeStats.hasDoubledIn else currentHasDoubledIn
+        val newHasDoubledIn = if (isBust) activeStats.hasDoubledIn else isDoubledIn
 
         val historyEntry = TurnHistoryEntry(
             remainingAfter = newRemainingScore,
@@ -462,11 +462,8 @@ class MatchEngine(
     }
 
     private companion object {
-        private val UNCHECKABLE_FINISHES = setOf(169, 168, 166, 165, 163, 162, 159)
-
-        private fun isCheckableFinish(score: Int): Boolean {
-            return score in 2..170 && score !in UNCHECKABLE_FINISHES
-        }
+        private fun isOneDartCheckoutPossible(remainingBeforeDart: Int): Boolean =
+            remainingBeforeDart == 50 || (remainingBeforeDart in 2..40 && remainingBeforeDart % 2 == 0)
 
         private fun createInitialPlaceholderState(): MatchState {
             return MatchState(

@@ -134,7 +134,7 @@ data class BullOffState(
  * @property isBust True if the turn results in a bust.
  * @property previewRemaining Predicted score remaining after evaluating the turn.
  * @property dartsUsed Number of darts evaluated in this turn (1..3).
- * @property canHaveCheckoutDarts True if the player had a checkable finish score at the start or during the turn.
+ * @property maxPossibleCheckoutDarts Maximum number of darts thrown when a 1-dart checkout was possible immediately before the throw.
  */
 data class TurnEvaluation(
     val isFinishedEarly: Boolean,
@@ -142,7 +142,7 @@ data class TurnEvaluation(
     val isBust: Boolean,
     val previewRemaining: Int,
     val dartsUsed: Int,
-    val canHaveCheckoutDarts: Boolean
+    val maxPossibleCheckoutDarts: Int
 )
 
 /**
@@ -188,7 +188,7 @@ data class MatchState(
         return when (playerId) {
             player1Stats.playerId -> player1Stats
             player2Stats.playerId -> player2Stats
-            else -> error("Player ID $playerId does not belong to this match (${player1Stats.playerId} or ${player2Stats.playerId})")
+            else -> error("Spieler-ID $playerId gehört nicht zu diesem Match (Spieler 1: ${player1Stats.playerId}, Spieler 2: ${player2Stats.playerId}).")
         }
     }
 }

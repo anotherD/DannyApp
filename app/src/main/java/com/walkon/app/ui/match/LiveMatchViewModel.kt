@@ -149,10 +149,10 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     private fun generateCpuBullOffScore(): Int {
-        val r = Random.nextDouble()
+        val randomValue = Random.nextDouble()
         return when {
-            r < 0.15 -> 50
-            r < 0.45 -> 25
+            randomValue < 0.15 -> 50
+            randomValue < 0.45 -> 25
             else -> 0
         }
     }
@@ -296,11 +296,11 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         }
 
         val evaluation = matchEngine.evaluateCurrentTurn(dartInputs)
-        if (evaluation.canHaveCheckoutDarts) {
+        if (evaluation.maxPossibleCheckoutDarts > 0) {
             viewModelScope.launch {
                 _uiEvent.emit(
                     LiveMatchUiEvent.ShowCheckoutDartsDialog(
-                        maxDarts = evaluation.dartsUsed,
+                        maxDarts = evaluation.maxPossibleCheckoutDarts,
                         isCheckout = evaluation.isCheckout
                     )
                 )
