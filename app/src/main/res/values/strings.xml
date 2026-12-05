@@ -357,4 +357,21 @@
     <string name="live_match_dart_placeholder">-</string>
     <string name="live_match_turn_done">Fertig</string>
     <string name="live_match_input_dart_hint">Dart %1$d / 3  (%2$s)</string>
+
+    <!-- Live Match Bull-Off & Dialogs -->
+    <string name="live_match_bull_off_title">Ausbullen</string>
+    <string name="live_match_bull_off_throw_prompt">Ausbullen (Runde %1$d): Wirf auf Bull</string>
+    <string name="live_match_bull_off_cpu_first">%1$s wirft zuerst beim Ausbullen: %2$s</string>
+    <string name="live_match_bull_off_tie">Gleichstand (%1$s vs. %2$s) – Reihenfolge wechselt!</string>
+    <string name="live_match_bull_off_winner">%1$s gewinnt das Ausbullen und beginnt!</string>
+    <string name="live_match_bull_score_50">Bullseye (50)</string>
+    <string name="live_match_bull_score_25">Outer Bull (25)</string>
+    <string name="live_match_bull_score_0">Daneben (MISS)</string>
+    <string name="live_match_checkout_darts_title">Darts auf Doppel</string>
+    <string name="live_match_checkout_darts_message">Wie viele Darts wurden in dieser Aufnahme auf ein Doppelfeld geworfen?</string>
+    <string name="live_match_checkout_darts_option">%d Darts</string>
+    <string name="live_match_checkout_darts_option_single">1 Dart</string>
+    <string name="live_match_finished_title">Match beendet</string>
+    <string name="live_match_finished_message">Sieger: %1$s (%2$d : %3$d)\n3-Dart-Average: %4$.2f vs. %5$.2f</string>
+    <string name="live_match_bust">BUST</string>
 </resources>

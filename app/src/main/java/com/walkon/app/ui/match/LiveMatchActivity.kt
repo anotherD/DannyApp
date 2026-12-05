@@ -7,20 +7,24 @@ import android.os.Looper
 import android.view.MotionEvent
 import android.view.View
 import android.widget.TextView
+import androidx.activity.viewModels
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
-import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.MatchFormatType
-import com.walkon.app.domain.enums.MatchDistancePreset
-import com.walkon.app.domain.enums.TournamentEvent
+import com.walkon.app.domain.match.DartThrowInput
+import com.walkon.app.domain.match.MatchPhase
+import com.walkon.app.domain.match.MatchState
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.UIHelper
-import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.ui.tournament.TournamentDetailActivity
+import com.walkon.app.util.DialogHelper
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 class LiveMatchActivity : BaseActivity() {
 
@@ -31,6 +35,8 @@ class LiveMatchActivity : BaseActivity() {
         const val EXTRA_CAREER_NAME = "extra_career_name"
         private const val TOOLBAR_AUTO_HIDE_DELAY_MS = 4000L
     }
+
+    private val viewModel: LiveMatchViewModel by viewModels()
 
     private val handler = Handler(Looper.getMainLooper())
     private var hideToolbarRunnable: Runnable? = null
@@ -73,76 +79,234 @@ class LiveMatchActivity : BaseActivity() {
         }
 
         setupInputListeners()
-        setupDummyData()
-        loadMatchData(matchId, careerId)
+        observeViewModel()
+
+        if (savedInstanceState == null) {
+            viewModel.initializeMatch(matchId, careerId)
+        }
     }
 
-    private val currentTurnDarts = arrayOfNulls<DartInputResult>(3)
-    private var activeDartInputIndex: Int? = null
-
     private fun setupInputListeners() {
-        findViewById<View>(R.id.cardDart1).setOnClickListener { openDartInput(0) }
-        findViewById<View>(R.id.cardDart2).setOnClickListener { openDartInput(1) }
-        findViewById<View>(R.id.cardDart3).setOnClickListener { openDartInput(2) }
+        findViewById<View>(R.id.cardDart1).setOnClickListener { viewModel.openDartInput(0) }
+        findViewById<View>(R.id.cardDart2).setOnClickListener { viewModel.openDartInput(1) }
+        findViewById<View>(R.id.cardDart3).setOnClickListener { viewModel.openDartInput(2) }
 
-        findViewById<View>(R.id.btnCloseDartInput).setOnClickListener { closeDartInput() }
-        findViewById<View>(R.id.layoutDartInputOverlay).setOnClickListener { closeDartInput() }
+        findViewById<View>(R.id.btnCloseDartInput).setOnClickListener { viewModel.closeDartInput() }
+        findViewById<View>(R.id.layoutDartInputOverlay).setOnClickListener { viewModel.closeDartInput() }
         findViewById<View>(R.id.inputDartboardView).setOnClickListener { /* no-op */ }
 
         findViewById<InputDartboardView>(R.id.inputDartboardView).onDartSelected = { result ->
-            val activeIndex = activeDartInputIndex ?: 0
-            currentTurnDarts[activeIndex] = result
-
-            val nextIndex = when {
-                activeIndex == 0 && currentTurnDarts[1] == null -> 1
-                activeIndex == 1 && currentTurnDarts[2] == null -> 2
-                else -> null
-            }
-
-            if (nextIndex != null) {
-                activeDartInputIndex = nextIndex
-            } else {
-                closeDartInput()
-            }
-            updateDartCardsUi()
+            viewModel.onDartSelected(result)
         }
 
         findViewById<View>(R.id.btnTurnDone).setOnClickListener {
-            onTurnCompleted(currentTurnDarts.filterNotNull())
+            viewModel.requestCompleteTurn()
         }
     }
 
-    private fun openDartInput(index: Int) {
-        activeDartInputIndex = index
-        findViewById<View>(R.id.layoutDartInputOverlay).visibility = View.VISIBLE
-        updateDartCardsUi()
+    private fun observeViewModel() {
+        lifecycleScope.launch {
+            viewModel.player1Ui.collect { p1Ui ->
+                if (p1Ui != null) {
+                    val tvP1Name = findViewById<TextView>(R.id.tvPlayer1Name)
+                    UIHelper.bindSmartPlayerName(tvP1Name, p1Ui, isLeft = true)
+                }
+            }
+        }
+
+        lifecycleScope.launch {
+            viewModel.player2Ui.collect { p2Ui ->
+                if (p2Ui != null) {
+                    val tvP2Name = findViewById<TextView>(R.id.tvPlayer2Name)
+                    UIHelper.bindSmartPlayerName(tvP2Name, p2Ui, isLeft = false)
+                }
+            }
+        }
+
+        lifecycleScope.launch {
+            viewModel.matchEngine.state.collect { matchState ->
+                renderMatchState(matchState)
+            }
+        }
+
+        lifecycleScope.launch {
+            viewModel.currentTurnDarts.collect { darts ->
+                updateDartCardsUi(darts, viewModel.activeDartInputIndex.value)
+                updateTurnDoneButton(darts, viewModel.matchEngine.state.value)
+            }
+        }
+
+        lifecycleScope.launch {
+            viewModel.activeDartInputIndex.collect { activeIndex ->
+                updateDartCardsUi(viewModel.currentTurnDarts.value, activeIndex)
+                val overlay = findViewById<View>(R.id.layoutDartInputOverlay)
+                overlay.visibility = if (activeIndex != null) View.VISIBLE else View.GONE
+            }
+        }
+
+        lifecycleScope.launch {
+            viewModel.bullOffStatusText.collect { statusText ->
+                val tvTitle = findViewById<TextView>(R.id.tvInputOverlayTitle)
+                tvTitle.text = statusText
+            }
+        }
+
+        lifecycleScope.launch {
+            viewModel.uiEvent.collect { event ->
+                when (event) {
+                    is LiveMatchUiEvent.ShowCheckoutDartsDialog -> showCheckoutDartsDialog(event)
+                    is LiveMatchUiEvent.ShowMatchFinishedDialog -> showMatchFinishedDialog(event)
+                }
+            }
+        }
     }
 
-    private fun closeDartInput() {
-        activeDartInputIndex = null
-        findViewById<View>(R.id.layoutDartInputOverlay).visibility = View.GONE
-        updateDartCardsUi()
+    private fun renderMatchState(matchState: MatchState) {
+        val p1Stats = matchState.player1Stats
+        val p2Stats = matchState.player2Stats
+        val activeId = matchState.activePlayerId
+        val isActiveP1 = (activeId == p1Stats.playerId)
+
+        // Header Scores
+        findViewById<TextView>(R.id.tvPlayer1Score).text = p1Stats.remainingScore.toString()
+        findViewById<TextView>(R.id.tvPlayer2Score).text = p2Stats.remainingScore.toString()
+
+        // Active Player Highlighting
+        val containerP1 = findViewById<View>(R.id.containerPlayer1)
+        val containerP2 = findViewById<View>(R.id.containerPlayer2)
+        val barLeft = findViewById<View>(R.id.viewActiveBarLeft)
+        val barRight = findViewById<View>(R.id.viewActiveBarRight)
+        val tvP1Name = findViewById<TextView>(R.id.tvPlayer1Name)
+        val tvP2Name = findViewById<TextView>(R.id.tvPlayer2Name)
+        val tvP1Score = findViewById<TextView>(R.id.tvPlayer1Score)
+        val tvP2Score = findViewById<TextView>(R.id.tvPlayer2Score)
+
+        val colorContainerActive = ContextCompat.getColor(this, R.color.anthrazit_container)
+        val colorContainerInactive = ContextCompat.getColor(this, R.color.anthrazit_flaeche)
+        val colorBarActive = ContextCompat.getColor(this, R.color.rot_haupt)
+        val colorBarInactive = ContextCompat.getColor(this, R.color.grau_rahmen_dunkel)
+        val colorTextActive = ContextCompat.getColor(this, R.color.grau_text_hell)
+        val colorTextInactive = ContextCompat.getColor(this, R.color.grau_text_gedaempft)
+
+        if (isActiveP1) {
+            containerP1.setBackgroundColor(colorContainerActive)
+            containerP2.setBackgroundColor(colorContainerInactive)
+            barLeft.setBackgroundColor(colorBarActive)
+            barRight.setBackgroundColor(colorBarInactive)
+            tvP1Name.setTextColor(colorTextActive)
+            tvP1Score.setTextColor(colorTextActive)
+            tvP2Name.setTextColor(colorTextInactive)
+            tvP2Score.setTextColor(colorTextInactive)
+        } else {
+            containerP1.setBackgroundColor(colorContainerInactive)
+            containerP2.setBackgroundColor(colorContainerActive)
+            barLeft.setBackgroundColor(colorBarInactive)
+            barRight.setBackgroundColor(colorBarActive)
+            tvP1Name.setTextColor(colorTextInactive)
+            tvP1Score.setTextColor(colorTextInactive)
+            tvP2Name.setTextColor(colorTextActive)
+            tvP2Score.setTextColor(colorTextActive)
+        }
+
+        // Stats & Stand
+        findViewById<TextView>(R.id.tvLegsLeft).text = p1Stats.legsWon.toString()
+        findViewById<TextView>(R.id.tvLegsRight).text = p2Stats.legsWon.toString()
+
+        val isLegOnly = (matchState.matchDistance.format == MatchFormatType.LEGS)
+        val setsVisibility = if (isLegOnly) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.layoutSetsLeft).visibility = setsVisibility
+        findViewById<View>(R.id.layoutSetsRight).visibility = setsVisibility
+        findViewById<TextView>(R.id.tvSetsLeft).text = p1Stats.setsWon.toString()
+        findViewById<TextView>(R.id.tvSetsRight).text = p2Stats.setsWon.toString()
+
+        findViewById<TextView>(R.id.tvAverageLeft).text = String.format(Locale.US, "%.2f", p1Stats.threeDartAverage)
+        findViewById<TextView>(R.id.tvAverageRight).text = String.format(Locale.US, "%.2f", p2Stats.threeDartAverage)
+
+        findViewById<TextView>(R.id.tvFirst9Left).text = String.format(Locale.US, "%.2f", p1Stats.first9Average)
+        findViewById<TextView>(R.id.tvFirst9Right).text = String.format(Locale.US, "%.2f", p2Stats.first9Average)
+
+        findViewById<TextView>(R.id.tvCheckoutLeft).text = "${p1Stats.checkoutsHit}/${p1Stats.checkoutAttempts}"
+        findViewById<TextView>(R.id.tvCheckoutRight).text = "${p2Stats.checkoutsHit}/${p2Stats.checkoutAttempts}"
+
+        findViewById<TextView>(R.id.tvCheckoutPercentLeft).text = "${p1Stats.checkoutPercentage} %"
+        findViewById<TextView>(R.id.tvCheckoutPercentRight).text = "${p2Stats.checkoutPercentage} %"
+
+        // Wurf-Historie (Current Leg)
+        val bustText = getString(R.string.live_match_bust)
+        val historyLeft = p1Stats.history.mapIndexed { index, entry ->
+            LegHistoryItem(
+                dartCount = (index + 1) * 3,
+                scoreText = if (entry.isBust) bustText else entry.scored.toString()
+            )
+        }
+        val historyRight = p2Stats.history.mapIndexed { index, entry ->
+            LegHistoryItem(
+                dartCount = (index + 1) * 3,
+                scoreText = if (entry.isBust) bustText else entry.scored.toString()
+            )
+        }
+
+        val rvLeft = findViewById<RecyclerView>(R.id.rvHistoryLeft)
+        if (rvLeft.layoutManager == null) rvLeft.layoutManager = LinearLayoutManager(this)
+        rvLeft.adapter = LegHistoryAdapter(historyLeft, isRightSide = false)
+
+        val rvRight = findViewById<RecyclerView>(R.id.rvHistoryRight)
+        if (rvRight.layoutManager == null) rvRight.layoutManager = LinearLayoutManager(this)
+        rvRight.adapter = LegHistoryAdapter(historyRight, isRightSide = true)
+
+        // Bull-Off vs IN_PROGRESS UI elements
+        val btnCloseInput = findViewById<View>(R.id.btnCloseDartInput)
+        val tvInputOverlayTitle = findViewById<TextView>(R.id.tvInputOverlayTitle)
+        if (matchState.phase == MatchPhase.BULL_OFF) {
+            btnCloseInput.visibility = View.GONE
+            tvInputOverlayTitle.visibility = View.VISIBLE
+        } else {
+            btnCloseInput.visibility = View.VISIBLE
+            tvInputOverlayTitle.visibility = View.GONE
+        }
+
+        updateTurnDoneButton(viewModel.currentTurnDarts.value, matchState)
     }
 
-    private fun onTurnCompleted(darts: List<DartInputResult>) {
-        if (darts.isEmpty()) return
-        // TODO: An MatchEngine und Datenbank übergeben (Stufe 2)
-        currentTurnDarts.fill(null)
-        closeDartInput()
-        updateDartCardsUi()
+    private fun updateTurnDoneButton(darts: Array<DartInputResult?>, matchState: MatchState) {
+        val btnTurnDone = findViewById<View>(R.id.btnTurnDone)
+        if (matchState.phase != MatchPhase.IN_PROGRESS) {
+            btnTurnDone.visibility = View.GONE
+            return
+        }
+
+        val validResults = darts.filterNotNull()
+        val allSet = darts.all { it != null }
+
+        val isFinishedEarly = if (validResults.isNotEmpty()) {
+            val dartInputs = validResults.map { result ->
+                val sector = result.sector
+                val score = result.score
+                val isBullseye = (sector == "Bull" || score == 50)
+                val isDouble = sector.startsWith("D")
+                DartThrowInput(sector = sector, score = score, isDouble = isDouble, isBullseye = isBullseye)
+            }
+            viewModel.matchEngine.evaluateCurrentTurn(dartInputs).isFinishedEarly
+        } else {
+            false
+        }
+
+        btnTurnDone.visibility = if (allSet || isFinishedEarly) View.VISIBLE else View.GONE
     }
 
-    private fun updateDartCardsUi() {
+    private fun updateDartCardsUi(darts: Array<DartInputResult?>, activeIndex: Int?) {
         val cards = listOf(
             Triple(findViewById<View>(R.id.cardDart1), findViewById<TextView>(R.id.tvDart1Score), findViewById<TextView>(R.id.tvDart1Sector)),
             Triple(findViewById<View>(R.id.cardDart2), findViewById<TextView>(R.id.tvDart2Score), findViewById<TextView>(R.id.tvDart2Sector)),
             Triple(findViewById<View>(R.id.cardDart3), findViewById<TextView>(R.id.tvDart3Score), findViewById<TextView>(R.id.tvDart3Sector))
         )
 
+        val cardElevationActive = resources.getDimension(R.dimen.action_button_elevation)
+
         for (i in 0..2) {
             val (card, tvScore, tvSector) = cards[i]
-            val dart = currentTurnDarts[i]
-            val isActive = (activeDartInputIndex == i)
+            val dart = darts.getOrNull(i)
+            val isActive = (activeIndex == i)
 
             if (dart == null) {
                 card.setBackgroundResource(R.drawable.bg_dart_card_anthracite)
@@ -157,7 +321,7 @@ class LiveMatchActivity : BaseActivity() {
             if (isActive) {
                 card.scaleX = 1.08f
                 card.scaleY = 1.08f
-                card.elevation = 8f.dpToPx()
+                card.elevation = cardElevationActive
             } else {
                 card.scaleX = 1.0f
                 card.scaleY = 1.0f
@@ -165,129 +329,69 @@ class LiveMatchActivity : BaseActivity() {
             }
         }
 
-        val hits = currentTurnDarts.filterNotNull().map { it.hitPoint }
+        val hits = darts.filterNotNull().map { it.hitPoint }
         findViewById<DartboardView>(R.id.dartboardView)?.setDarts(hits)
-        findViewById<DartZoomView>(R.id.zoomDart1)?.setDartHit(currentTurnDarts[0]?.hitPoint)
-        findViewById<DartZoomView>(R.id.zoomDart2)?.setDartHit(currentTurnDarts[1]?.hitPoint)
-        findViewById<DartZoomView>(R.id.zoomDart3)?.setDartHit(currentTurnDarts[2]?.hitPoint)
+        findViewById<DartZoomView>(R.id.zoomDart1)?.setDartHit(darts.getOrNull(0)?.hitPoint)
+        findViewById<DartZoomView>(R.id.zoomDart2)?.setDartHit(darts.getOrNull(1)?.hitPoint)
+        findViewById<DartZoomView>(R.id.zoomDart3)?.setDartHit(darts.getOrNull(2)?.hitPoint)
 
         val tvInputHint = findViewById<TextView>(R.id.tvInputDartHint)
-        if (activeDartInputIndex != null) {
-            val summary = "${currentTurnDarts[0]?.sector ?: "-"}  |  ${currentTurnDarts[1]?.sector ?: "-"}  |  ${currentTurnDarts[2]?.sector ?: "-"}"
-            tvInputHint.text = getString(R.string.live_match_input_dart_hint, activeDartInputIndex!! + 1, summary)
+        if (activeIndex != null) {
+            val summary = "${darts.getOrNull(0)?.sector ?: "-"}  |  ${darts.getOrNull(1)?.sector ?: "-"}  |  ${darts.getOrNull(2)?.sector ?: "-"}"
+            tvInputHint.text = getString(R.string.live_match_input_dart_hint, activeIndex + 1, summary)
         } else {
             tvInputHint.text = ""
         }
-
-        val allSet = currentTurnDarts.all { it != null }
-        findViewById<View>(R.id.btnTurnDone).visibility = if (allSet) View.VISIBLE else View.GONE
     }
 
-    private fun Float.dpToPx(): Float = this * resources.displayMetrics.density
-
-    private fun setupDummyData() {
-        // Dummy Scores
-        findViewById<TextView>(R.id.tvPlayer1Score).text = "24"
-        findViewById<TextView>(R.id.tvPlayer2Score).text = "66"
-
-        // Dummy Header Names with UIHelper
-        val tvP1Name = findViewById<TextView>(R.id.tvPlayer1Name)
-        val tvP2Name = findViewById<TextView>(R.id.tvPlayer2Name)
-        val dummyP1 = PlayerUiInfo(name = "Luke Littler", countryCode = "ENG", seed = 1)
-        val dummyP2 = PlayerUiInfo(name = "Luke Humphries", countryCode = "ENG", seed = 2)
-        UIHelper.bindSmartPlayerName(tvP1Name, dummyP1, isLeft = true)
-        UIHelper.bindSmartPlayerName(tvP2Name, dummyP2, isLeft = false)
-
-        // Dummy Legs & Sets
-        findViewById<TextView>(R.id.tvLegsLeft).text = "2"
-        findViewById<TextView>(R.id.tvLegsRight).text = "2"
-        findViewById<TextView>(R.id.tvSetsLeft).text = "1"
-        findViewById<TextView>(R.id.tvSetsRight).text = "1"
-
-        // Dummy Stats
-        findViewById<TextView>(R.id.tvAverageLeft).text = "51.70"
-        findViewById<TextView>(R.id.tvAverageRight).text = "51.70"
-        findViewById<TextView>(R.id.tvFirst9Left).text = "65.07"
-        findViewById<TextView>(R.id.tvFirst9Right).text = "65.07"
-        findViewById<TextView>(R.id.tvCheckoutLeft).text = "3/16"
-        findViewById<TextView>(R.id.tvCheckoutPercentLeft).text = "19%"
-        findViewById<TextView>(R.id.tvCheckoutRight).text = "1/12"
-        findViewById<TextView>(R.id.tvCheckoutPercentRight).text = "8%"
-
-        // Initialisiere Dart-Kacheln und Dartboard
-        updateDartCardsUi()
-
-        // Dummy Throw History
-        val dummyHistoryLeft = listOf(
-            LegHistoryItem(3, "140"),
-            LegHistoryItem(6, "100"),
-            LegHistoryItem(9, "180"),
-            LegHistoryItem(12, "57")
-        )
-        val dummyHistoryRight = listOf(
-            LegHistoryItem(3, "100"),
-            LegHistoryItem(6, "140"),
-            LegHistoryItem(9, "60"),
-            LegHistoryItem(12, "100"),
-            LegHistoryItem(15, "35")
-        )
-
-        val rvLeft = findViewById<RecyclerView>(R.id.rvHistoryLeft)
-        rvLeft.layoutManager = LinearLayoutManager(this)
-        rvLeft.adapter = LegHistoryAdapter(dummyHistoryLeft, isRightSide = false)
-
-        val rvRight = findViewById<RecyclerView>(R.id.rvHistoryRight)
-        rvRight.layoutManager = LinearLayoutManager(this)
-        rvRight.adapter = LegHistoryAdapter(dummyHistoryRight, isRightSide = true)
-    }
-
-    private fun loadMatchData(matchId: Long, careerId: Long) {
-        lifecycleScope.launch {
-            try {
-                val match = appContainer.tournamentRepository.getMatchById(matchId)
-                tournamentId = match.tournamentId
-                val tournament = appContainer.tournamentRepository.getTournamentById(tournamentId)
-                val careerWithProfile = appContainer.careerRepository.getCareerById(careerId)
-
-                val event = TournamentEvent.valueOf(tournament.type)
-                val preset = MatchDistancePreset.fromName(careerWithProfile.career.matchDistancePreset)
-                val matchDistance = event.getMatchDistanceByRoundKey(match.round, preset)
-                val isLegOnly = (matchDistance.format == MatchFormatType.LEGS)
-
-                val layoutSetsLeft = findViewById<View>(R.id.layoutSetsLeft)
-                val layoutSetsRight = findViewById<View>(R.id.layoutSetsRight)
-                val visibility = if (isLegOnly) View.GONE else View.VISIBLE
-                layoutSetsLeft.visibility = visibility
-                layoutSetsRight.visibility = visibility
-
-                // Players info
-                val p1Ui = if (match.player1Id == USER_ID) {
-                    UIHelper.createUserPlayerUiInfo(careerWithProfile)
-                } else if (match.player1Id > 0L) {
-                    val p = appContainer.playerRepository.getPlayerById(match.player1Id)
-                    UIHelper.createCpuPlayerUiInfo(match.player1Id, p)
-                } else null
-
-                val p2Ui = if (match.player2Id == USER_ID) {
-                    UIHelper.createUserPlayerUiInfo(careerWithProfile)
-                } else if (match.player2Id > 0L) {
-                    val p = appContainer.playerRepository.getPlayerById(match.player2Id)
-                    UIHelper.createCpuPlayerUiInfo(match.player2Id, p)
-                } else null
-
-                val tvP1Name = findViewById<TextView>(R.id.tvPlayer1Name)
-                val tvP2Name = findViewById<TextView>(R.id.tvPlayer2Name)
-
-                if (p1Ui != null) {
-                    UIHelper.bindSmartPlayerName(tvP1Name, p1Ui, isLeft = true)
-                }
-                if (p2Ui != null) {
-                    UIHelper.bindSmartPlayerName(tvP2Name, p2Ui, isLeft = false)
-                }
-            } catch (e: Exception) {
-                appContainer.reportError("Laden der Live-Match-Daten", e)
+    private fun showCheckoutDartsDialog(event: LiveMatchUiEvent.ShowCheckoutDartsDialog) {
+        val minDarts = if (event.isCheckout) 1 else 0
+        val maxDarts = event.maxDarts
+        val options = (minDarts..maxDarts).toList()
+        val optionLabels = options.map { count ->
+            if (count == 1) {
+                getString(R.string.live_match_checkout_darts_option_single)
+            } else {
+                getString(R.string.live_match_checkout_darts_option, count)
             }
-        }
+        }.toTypedArray()
+
+        val dialog = MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_WalkOn_MaterialAlertDialog)
+            .setTitle(R.string.live_match_checkout_darts_title)
+            .setMessage(R.string.live_match_checkout_darts_message)
+            .setItems(optionLabels) { _, which ->
+                val selectedCheckoutDarts = options[which]
+                viewModel.confirmTurnWithCheckoutDarts(selectedCheckoutDarts)
+            }
+            .setCancelable(false)
+            .create()
+
+        dialog.show()
+        DialogHelper.styleDialogButtons(dialog)
+        DialogHelper.configureDialogWindow(dialog)
+    }
+
+    private fun showMatchFinishedDialog(event: LiveMatchUiEvent.ShowMatchFinishedDialog) {
+        val message = getString(
+            R.string.live_match_finished_message,
+            event.winnerName,
+            event.p1Score,
+            event.p2Score,
+            event.p1Avg,
+            event.p2Avg
+        )
+
+        val dialog = MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_WalkOn_MaterialAlertDialog)
+            .setTitle(R.string.live_match_finished_title)
+            .setMessage(message)
+            .setPositiveButton(R.string.dialog_close) { _, _ -> finish() }
+            .setOnDismissListener { finish() }
+            .setCancelable(false)
+            .create()
+
+        dialog.show()
+        DialogHelper.styleDialogButtons(dialog)
+        DialogHelper.configureDialogWindow(dialog)
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {

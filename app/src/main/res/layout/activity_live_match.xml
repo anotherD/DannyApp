@@ -612,6 +612,20 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/layoutHeader">
 
+        <TextView
+            android:id="@+id/tvInputOverlayTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingVertical="@dimen/live_match_bull_banner_padding_v"
+            android:textColor="@color/white"
+            android:textSize="@dimen/live_match_bull_banner_text_size"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/btnCloseDartInput"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Ausbullen (Runde 1): Wirf auf Bull" />
+
         <com.walkon.app.ui.match.InputDartboardView
             android:id="@+id/inputDartboardView"
             android:layout_width="0dp"
@@ -620,7 +634,7 @@
             app:layout_constraintDimensionRatio="1:1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toBottomOf="@id/tvInputOverlayTitle" />
 
         <TextView
             android:id="@+id/tvInputDartHint"

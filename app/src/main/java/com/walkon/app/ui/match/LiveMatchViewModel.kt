@@ -1,0 +1,312 @@
+package com.walkon.app.ui.match
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.walkon.app.R
+import com.walkon.app.appContainer
+import com.walkon.app.data.db.USER_ID
+import com.walkon.app.domain.enums.MatchDistancePreset
+import com.walkon.app.domain.enums.MatchFormatType
+import com.walkon.app.domain.enums.OrderOfMeritType
+import com.walkon.app.domain.enums.TournamentEvent
+import com.walkon.app.domain.match.DartThrowInput
+import com.walkon.app.domain.match.MatchEngine
+import com.walkon.app.domain.match.MatchPhase
+import com.walkon.app.domain.usecase.QualificationHelper
+import com.walkon.app.ui.UIHelper
+import com.walkon.app.ui.model.PlayerUiInfo
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlin.random.Random
+
+sealed interface LiveMatchUiEvent {
+    data class ShowCheckoutDartsDialog(val maxDarts: Int, val isCheckout: Boolean) : LiveMatchUiEvent
+    data class ShowMatchFinishedDialog(
+        val winnerName: String,
+        val p1Score: Int,
+        val p2Score: Int,
+        val p1Avg: Double,
+        val p2Avg: Double
+    ) : LiveMatchUiEvent
+}
+
+class LiveMatchViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val tournamentRepository = application.appContainer.tournamentRepository
+    private val playerRepository = application.appContainer.playerRepository
+    private val careerRepository = application.appContainer.careerRepository
+    private val getOrderOfMeritUseCase = application.appContainer.getOrderOfMeritUseCase
+    private val completeMatchUseCase = application.appContainer.completeMatchUseCase
+
+    val matchEngine = MatchEngine()
+
+    private val _player1Ui = MutableStateFlow<PlayerUiInfo?>(null)
+    val player1Ui: StateFlow<PlayerUiInfo?> = _player1Ui.asStateFlow()
+
+    private val _player2Ui = MutableStateFlow<PlayerUiInfo?>(null)
+    val player2Ui: StateFlow<PlayerUiInfo?> = _player2Ui.asStateFlow()
+
+    private val _currentTurnDarts = MutableStateFlow<Array<DartInputResult?>>(arrayOfNulls(3))
+    val currentTurnDarts: StateFlow<Array<DartInputResult?>> = _currentTurnDarts.asStateFlow()
+
+    private val _activeDartInputIndex = MutableStateFlow<Int?>(null)
+    val activeDartInputIndex: StateFlow<Int?> = _activeDartInputIndex.asStateFlow()
+
+    private val _bullOffStatusText = MutableStateFlow<String>("")
+    val bullOffStatusText: StateFlow<String> = _bullOffStatusText.asStateFlow()
+
+    private val _uiEvent = MutableSharedFlow<LiveMatchUiEvent>()
+    val uiEvent: SharedFlow<LiveMatchUiEvent> = _uiEvent.asSharedFlow()
+
+    private var currentMatchId: Long = -1L
+    private var currentCareerId: Long = -1L
+
+    fun initializeMatch(matchId: Long, careerId: Long) {
+        require(matchId > 0L) { "Fail-Fast: Ungültige matchId $matchId" }
+        require(careerId > 0L) { "Fail-Fast: Ungültige careerId $careerId" }
+
+        currentMatchId = matchId
+        currentCareerId = careerId
+
+        viewModelScope.launch {
+            try {
+                val match = tournamentRepository.getMatchById(matchId)
+                val tournament = tournamentRepository.getTournamentById(match.tournamentId)
+                val careerWithProfile = careerRepository.getCareerById(careerId)
+
+                val event = TournamentEvent.valueOf(tournament.type)
+                val preset = MatchDistancePreset.fromName(careerWithProfile.career.matchDistancePreset)
+                val allMatches = tournamentRepository.getMatchesListForTournament(match.tournamentId)
+                val totalQualifierRounds = if (event.isQualifier) QualificationHelper.getRoundSequenceKeys(event, allMatches).size else null
+                val matchDistance = event.getMatchDistanceByRoundKey(match.round, preset, totalQualifierRounds)
+
+                val oomList = getOrderOfMeritUseCase(careerId, OrderOfMeritType.OOM)
+                val p1Rank = oomList.find { it.playerId == match.player1Id }?.rank ?: Int.MAX_VALUE
+                val p2Rank = oomList.find { it.playerId == match.player2Id }?.rank ?: Int.MAX_VALUE
+                val higherRankedPlayerId = if (p1Rank <= p2Rank) match.player1Id else match.player2Id
+
+                val p1Ui = if (match.player1Id == USER_ID) {
+                    UIHelper.createUserPlayerUiInfo(careerWithProfile)
+                } else if (match.player1Id > 0L) {
+                    val p = playerRepository.getPlayerById(match.player1Id)
+                    UIHelper.createCpuPlayerUiInfo(match.player1Id, p)
+                } else null
+
+                val p2Ui = if (match.player2Id == USER_ID) {
+                    UIHelper.createUserPlayerUiInfo(careerWithProfile)
+                } else if (match.player2Id > 0L) {
+                    val p = playerRepository.getPlayerById(match.player2Id)
+                    UIHelper.createCpuPlayerUiInfo(match.player2Id, p)
+                } else null
+
+                _player1Ui.value = p1Ui
+                _player2Ui.value = p2Ui
+
+                matchEngine.startMatch(match.player1Id, match.player2Id, higherRankedPlayerId, matchDistance)
+
+                if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
+                    handleBullOffPhase()
+                }
+            } catch (e: Exception) {
+                getApplication<Application>().appContainer.reportError("LiveMatchViewModel Initialisierung", e)
+            }
+        }
+    }
+
+    private fun handleBullOffPhase() {
+        val state = matchEngine.state.value
+        if (state.phase != MatchPhase.BULL_OFF) {
+            _activeDartInputIndex.value = null
+            return
+        }
+
+        val bullOff = state.bullOffState ?: return
+        val currentThrower = bullOff.currentThrowerId
+
+        if (currentThrower != USER_ID) {
+            // CPU Throw
+            val cpuScore = generateCpuBullOffScore()
+            matchEngine.submitBullOffThrow(cpuScore)
+
+            val updatedState = matchEngine.state.value
+            if (updatedState.phase == MatchPhase.BULL_OFF) {
+                handleBullOffPhase()
+            } else {
+                _activeDartInputIndex.value = null
+            }
+        } else {
+            // User Throw
+            _activeDartInputIndex.value = 0
+            updateBullOffStatusText()
+        }
+    }
+
+    private fun generateCpuBullOffScore(): Int {
+        val r = Random.nextDouble()
+        return when {
+            r < 0.15 -> 50
+            r < 0.45 -> 25
+            else -> 0
+        }
+    }
+
+    private fun updateBullOffStatusText() {
+        val state = matchEngine.state.value
+        val bullOff = state.bullOffState ?: return
+        val context = getApplication<Application>()
+        val round = bullOff.roundNumber
+        val firstThrower = bullOff.firstThrowerId
+        val firstScore = bullOff.firstThrowScore
+
+        if (firstThrower != USER_ID && firstScore != null) {
+            val cpuName = if (firstThrower == state.player1Stats.playerId) {
+                _player1Ui.value?.name ?: ""
+            } else {
+                _player2Ui.value?.name ?: ""
+            }
+            val scoreText = when (firstScore) {
+                50 -> context.getString(R.string.live_match_bull_score_50)
+                25 -> context.getString(R.string.live_match_bull_score_25)
+                else -> context.getString(R.string.live_match_bull_score_0)
+            }
+            val cpuFirstMsg = context.getString(R.string.live_match_bull_off_cpu_first, cpuName, scoreText)
+            val promptMsg = context.getString(R.string.live_match_bull_off_throw_prompt, round)
+            _bullOffStatusText.value = "$cpuFirstMsg\n$promptMsg"
+        } else {
+            val promptMsg = context.getString(R.string.live_match_bull_off_throw_prompt, round)
+            _bullOffStatusText.value = promptMsg
+        }
+    }
+
+    fun openDartInput(index: Int) {
+        _activeDartInputIndex.value = index
+    }
+
+    fun closeDartInput() {
+        if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
+            // Ausbullen darf nicht manuell geschlossen werden
+            return
+        }
+        _activeDartInputIndex.value = null
+    }
+
+    fun onDartSelected(result: DartInputResult) {
+        val currentState = matchEngine.state.value
+        if (currentState.phase == MatchPhase.BULL_OFF) {
+            matchEngine.submitBullOffThrow(result.score)
+            if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
+                handleBullOffPhase()
+            } else {
+                _activeDartInputIndex.value = null
+            }
+        } else if (currentState.phase == MatchPhase.IN_PROGRESS) {
+            val currentIndex = _activeDartInputIndex.value ?: 0
+            val darts = _currentTurnDarts.value.copyOf()
+            darts[currentIndex] = result
+            _currentTurnDarts.value = darts
+
+            val validDarts = darts.filterNotNull().map { res ->
+                val sector = res.sector
+                val score = res.score
+                val isBullseye = (sector == "Bull" || score == 50)
+                val isDouble = sector.startsWith("D")
+                DartThrowInput(sector = sector, score = score, isDouble = isDouble, isBullseye = isBullseye)
+            }
+
+            val evaluation = matchEngine.evaluateCurrentTurn(validDarts)
+            if (evaluation.isFinishedEarly) {
+                _activeDartInputIndex.value = null
+            } else {
+                val nextIndex = when {
+                    currentIndex == 0 && darts[1] == null -> 1
+                    currentIndex == 1 && darts[2] == null -> 2
+                    else -> null
+                }
+                _activeDartInputIndex.value = nextIndex
+            }
+        }
+    }
+
+    fun requestCompleteTurn() {
+        val validResults = _currentTurnDarts.value.filterNotNull()
+        if (validResults.isEmpty()) return
+
+        val dartInputs = validResults.map { result ->
+            val sector = result.sector
+            val score = result.score
+            val isBullseye = (sector == "Bull" || score == 50)
+            val isDouble = sector.startsWith("D")
+            DartThrowInput(sector = sector, score = score, isDouble = isDouble, isBullseye = isBullseye)
+        }
+
+        val evaluation = matchEngine.evaluateCurrentTurn(dartInputs)
+        if (evaluation.canHaveCheckoutDarts) {
+            viewModelScope.launch {
+                _uiEvent.emit(
+                    LiveMatchUiEvent.ShowCheckoutDartsDialog(
+                        maxDarts = evaluation.dartsUsed,
+                        isCheckout = evaluation.isCheckout
+                    )
+                )
+            }
+        } else {
+            confirmTurnWithCheckoutDarts(checkoutDarts = 0)
+        }
+    }
+
+    fun confirmTurnWithCheckoutDarts(checkoutDarts: Int) {
+        val validResults = _currentTurnDarts.value.filterNotNull()
+        if (validResults.isEmpty()) return
+
+        val dartInputs = validResults.map { result ->
+            val sector = result.sector
+            val score = result.score
+            val isBullseye = (sector == "Bull" || score == 50)
+            val isDouble = sector.startsWith("D")
+            DartThrowInput(sector = sector, score = score, isDouble = isDouble, isBullseye = isBullseye)
+        }
+
+        matchEngine.commitTurn(dartInputs, checkoutDartsInTurn = checkoutDarts)
+        _currentTurnDarts.value = arrayOfNulls(3)
+        _activeDartInputIndex.value = null
+
+        if (matchEngine.state.value.phase == MatchPhase.MATCH_FINISHED) {
+            finalizeMatch()
+        }
+    }
+
+    private fun finalizeMatch() {
+        val matchState = matchEngine.state.value
+        val p1Stats = matchState.player1Stats
+        val p2Stats = matchState.player2Stats
+        val isLegFormat = matchState.matchDistance.format == MatchFormatType.LEGS
+        val p1Score = if (isLegFormat) p1Stats.legsWon else p1Stats.setsWon
+        val p2Score = if (isLegFormat) p2Stats.legsWon else p2Stats.setsWon
+
+        viewModelScope.launch {
+            try {
+                completeMatchUseCase.completeManualMatch(currentMatchId, p1Score, p2Score)
+            } catch (e: Exception) {
+                getApplication<Application>().appContainer.reportError("LiveMatchViewModel Match-Abschluss", e)
+            }
+
+            val winnerId = matchState.winnerId
+            val winnerName = if (winnerId == p1Stats.playerId) _player1Ui.value?.name ?: "" else _player2Ui.value?.name ?: ""
+            _uiEvent.emit(
+                LiveMatchUiEvent.ShowMatchFinishedDialog(
+                    winnerName = winnerName,
+                    p1Score = p1Score,
+                    p2Score = p2Score,
+                    p1Avg = p1Stats.threeDartAverage,
+                    p2Avg = p2Stats.threeDartAverage
+                )
+            )
+        }
+    }
+}
