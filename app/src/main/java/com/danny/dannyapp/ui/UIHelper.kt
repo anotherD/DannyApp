@@ -16,8 +16,12 @@ import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.TextUtils
 import android.text.style.ImageSpan
+import android.view.MotionEvent
+import android.view.VelocityTracker
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
 import android.widget.AutoCompleteTextView
 import android.widget.HorizontalScrollView
 import androidx.core.widget.NestedScrollView
@@ -38,6 +42,7 @@ import com.danny.dannyapp.data.db.PLACEHOLDER_OPEN_DRAW_ID
 import com.danny.dannyapp.domain.enums.SkillLevel
 import com.danny.dannyapp.domain.model.Country
 import com.danny.dannyapp.ui.enums.RoundStatus
+import kotlin.math.abs
 import com.danny.dannyapp.ui.model.MatchUiModel
 import com.danny.dannyapp.ui.model.PlayerUiInfo
 import com.google.android.material.card.MaterialCardView
@@ -697,6 +702,196 @@ object UIHelper {
             if (hasFocus) {
                 imm?.hideSoftInputFromWindow(autoCompleteTextView.windowToken, 0)
                 autoCompleteTextView.showDropDown()
+            }
+        }
+    }
+
+    private const val SWIPE_THRESHOLD_RATIO = 0.22f
+    private const val MIN_FLING_VELOCITY = 800f
+    private const val EDGE_DAMPING_FACTOR = 0.25f
+    private const val ANIMATION_DURATION_OUT_MS = 180L
+    private const val ANIMATION_DURATION_IN_MS = 220L
+    private val DECELERATE_INTERPOLATOR = DecelerateInterpolator()
+
+    /**
+     * Attaches horizontal page swipe gesture logic with smooth page sliding transitions to specified views.
+     */
+    fun attachHorizontalPageSwipe(
+        touchViews: List<View>,
+        recyclerViews: List<RecyclerView>,
+        animatedViews: List<View>,
+        canSwipeNext: () -> Boolean,
+        canSwipePrevious: () -> Boolean,
+        onSwipeNext: () -> Unit,
+        onSwipePrevious: () -> Unit
+    ) {
+        if (touchViews.isEmpty() && recyclerViews.isEmpty()) return
+
+        val swipeHandler = HorizontalPageSwipeHandler(
+            animatedViews = animatedViews,
+            canSwipeNext = canSwipeNext,
+            canSwipePrevious = canSwipePrevious,
+            onSwipeNext = onSwipeNext,
+            onSwipePrevious = onSwipePrevious
+        )
+
+        recyclerViews.forEach { rv ->
+            rv.addOnItemTouchListener(object : RecyclerView.SimpleOnItemTouchListener() {
+                override fun onInterceptTouchEvent(rv: RecyclerView, e: MotionEvent): Boolean {
+                    return swipeHandler.handleTouchEvent(rv, e, isRecyclerViewIntercept = true)
+                }
+
+                override fun onTouchEvent(rv: RecyclerView, e: MotionEvent) {
+                    swipeHandler.handleTouchEvent(rv, e, isRecyclerViewIntercept = false)
+                }
+            })
+        }
+
+        touchViews.forEach { view ->
+            view.setOnTouchListener { v, event ->
+                val handled = swipeHandler.handleTouchEvent(v, event, isRecyclerViewIntercept = false)
+                if (!handled && event.action == MotionEvent.ACTION_UP) {
+                    v.performClick()
+                }
+                handled
+            }
+        }
+    }
+
+    private class HorizontalPageSwipeHandler(
+        private val animatedViews: List<View>,
+        private val canSwipeNext: () -> Boolean,
+        private val canSwipePrevious: () -> Boolean,
+        private val onSwipeNext: () -> Unit,
+        private val onSwipePrevious: () -> Unit
+    ) {
+        private var startX = 0f
+        private var startY = 0f
+        private var isSwipingHorizontal = false
+        private var velocityTracker: VelocityTracker? = null
+        private var isAnimating = false
+
+        fun handleTouchEvent(view: View, event: MotionEvent, isRecyclerViewIntercept: Boolean): Boolean {
+            if (isAnimating) return true
+
+            val touchSlop = ViewConfiguration.get(view.context).scaledTouchSlop
+
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    startX = event.rawX
+                    startY = event.rawY
+                    isSwipingHorizontal = false
+                    velocityTracker?.recycle()
+                    velocityTracker = VelocityTracker.obtain()
+                    velocityTracker?.addMovement(event)
+
+                    return !isRecyclerViewIntercept
+                }
+
+                MotionEvent.ACTION_MOVE -> {
+                    velocityTracker?.addMovement(event)
+                    val dx = event.rawX - startX
+                    val dy = event.rawY - startY
+
+                    if (!isSwipingHorizontal) {
+                        if (abs(dx) > touchSlop && abs(dx) > abs(dy)) {
+                            isSwipingHorizontal = true
+                            view.parent?.requestDisallowInterceptTouchEvent(true)
+                        }
+                    }
+
+                    if (isSwipingHorizontal) {
+                        view.parent?.requestDisallowInterceptTouchEvent(true)
+
+                        val canNext = canSwipeNext()
+                        val canPrev = canSwipePrevious()
+
+                        val rawTranslation = when {
+                            dx < 0f -> if (canNext) dx else dx * EDGE_DAMPING_FACTOR
+                            dx > 0f -> if (canPrev) dx else dx * EDGE_DAMPING_FACTOR
+                            else -> 0f
+                        }
+
+                        animatedViews.forEach { it.translationX = rawTranslation }
+                        return true
+                    }
+                }
+
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    velocityTracker?.addMovement(event)
+                    velocityTracker?.computeCurrentVelocity(1000)
+                    val xVelocity = velocityTracker?.xVelocity ?: 0f
+                    velocityTracker?.recycle()
+                    velocityTracker = null
+
+                    if (isSwipingHorizontal) {
+                        isSwipingHorizontal = false
+
+                        val width = animatedViews.firstOrNull { it.width > 0 }?.width?.toFloat()
+                            ?: view.width.toFloat().coerceAtLeast(1f)
+                        val threshold = width * SWIPE_THRESHOLD_RATIO
+                        val currentTranslation = animatedViews.firstOrNull()?.translationX ?: 0f
+
+                        val canNext = canSwipeNext()
+                        val canPrev = canSwipePrevious()
+
+                        val shouldSwipeNext = (currentTranslation < -threshold || (xVelocity < -MIN_FLING_VELOCITY && currentTranslation < 0f)) && canNext
+                        val shouldSwipePrev = (currentTranslation > threshold || (xVelocity > MIN_FLING_VELOCITY && currentTranslation > 0f)) && canPrev
+
+                        if (shouldSwipeNext) {
+                            isAnimating = true
+                            animateViews(animatedViews, -width, ANIMATION_DURATION_OUT_MS) {
+                                onSwipeNext()
+                                animatedViews.forEach { it.translationX = width }
+                                animateViews(animatedViews, 0f, ANIMATION_DURATION_IN_MS) {
+                                    isAnimating = false
+                                }
+                            }
+                        } else if (shouldSwipePrev) {
+                            isAnimating = true
+                            animateViews(animatedViews, width, ANIMATION_DURATION_OUT_MS) {
+                                onSwipePrevious()
+                                animatedViews.forEach { it.translationX = -width }
+                                animateViews(animatedViews, 0f, ANIMATION_DURATION_IN_MS) {
+                                    isAnimating = false
+                                }
+                            }
+                        } else {
+                            isAnimating = true
+                            animateViews(animatedViews, 0f, ANIMATION_DURATION_OUT_MS) {
+                                isAnimating = false
+                            }
+                        }
+                        return true
+                    }
+                }
+            }
+            return false
+        }
+
+        private fun animateViews(
+            views: List<View>,
+            targetTranslationX: Float,
+            durationMs: Long,
+            onEnd: (() -> Unit)? = null
+        ) {
+            if (views.isEmpty()) {
+                onEnd?.invoke()
+                return
+            }
+            var hasEnded = false
+            views.forEachIndexed { index, v ->
+                v.animate()
+                    .translationX(targetTranslationX)
+                    .setDuration(durationMs)
+                    .setInterpolator(DECELERATE_INTERPOLATOR)
+                    .withEndAction {
+                        if (index == 0 && !hasEnded) {
+                            hasEnded = true
+                            onEnd?.invoke()
+                        }
+                    }
+                    .start()
             }
         }
     }

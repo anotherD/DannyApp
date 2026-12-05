@@ -4,10 +4,8 @@ import android.content.Context
 import android.graphics.Typeface
 import android.text.TextUtils
 import android.util.TypedValue
-import android.view.GestureDetector
 import android.view.Gravity
 import android.view.LayoutInflater
-import android.view.MotionEvent
 import android.view.View
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
@@ -32,7 +30,6 @@ import com.danny.dannyapp.ui.model.PlayerUiInfo
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.divider.MaterialDivider
-import kotlin.math.abs
 
 /**
  * UI helper class for [TournamentDetailActivity] to render open draw entrants,
@@ -177,65 +174,6 @@ object TournamentDetailUiHelper {
                     roundMatches.filter { it.match.matchIndex in startIdx..endIdx }
                 }
                 else -> roundMatches
-            }
-        }
-    }
-
-    /**
-     * Attaches horizontal swipe gesture detection to given views and recyclerViews.
-     */
-    fun attachHorizontalSwipe(
-        views: List<View>,
-        recyclerViews: List<RecyclerView>,
-        onSwipeLeft: () -> Unit,
-        onSwipeRight: () -> Unit
-    ) {
-        if (views.isEmpty() && recyclerViews.isEmpty()) return
-        val context = views.firstOrNull()?.context ?: recyclerViews.firstOrNull()?.context ?: return
-        val density = context.resources.displayMetrics.density
-        val swipeThreshold = (60 * density).toInt()
-        val swipeVelocityThreshold = (100 * density).toInt()
-
-        val gestureDetector = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
-            override fun onFling(
-                e1: MotionEvent?,
-                e2: MotionEvent,
-                velocityX: Float,
-                velocityY: Float
-            ): Boolean {
-                if (e1 == null) return false
-                val diffX = e2.x - e1.x
-                val diffY = e2.y - e1.y
-                if (abs(diffX) > abs(diffY)) {
-                    if (abs(diffX) > swipeThreshold && abs(velocityX) > swipeVelocityThreshold) {
-                        if (diffX < 0) {
-                            onSwipeLeft()
-                        } else {
-                            onSwipeRight()
-                        }
-                        return true
-                    }
-                }
-                return false
-            }
-        })
-
-        val rvTouchListener = object : RecyclerView.SimpleOnItemTouchListener() {
-            override fun onInterceptTouchEvent(rv: RecyclerView, event: MotionEvent): Boolean {
-                return gestureDetector.onTouchEvent(event)
-            }
-        }
-        recyclerViews.forEach { rv ->
-            rv.addOnItemTouchListener(rvTouchListener)
-        }
-
-        views.forEach { view ->
-            view.setOnTouchListener { targetView, event ->
-                val handled = gestureDetector.onTouchEvent(event)
-                if (!handled && event.action == MotionEvent.ACTION_UP) {
-                    targetView.performClick()
-                }
-                handled
             }
         }
     }

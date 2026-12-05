@@ -90,11 +90,30 @@ class TournamentDetailActivity : BaseActivity() {
 
     private fun setupSwipeGestures() {
         val openDrawScrollView = (layoutOpenDrawInfo as? ViewGroup)?.children?.filterIsInstance<ScrollView>()?.firstOrNull()
-        TournamentDetailUiHelper.attachHorizontalSwipe(
-            views = listOfNotNull(layoutOpenDrawInfo, layoutEntrantsContainer, openDrawScrollView),
+        UIHelper.attachHorizontalPageSwipe(
+            touchViews = listOfNotNull(layoutOpenDrawInfo, layoutEntrantsContainer, openDrawScrollView),
             recyclerViews = listOf(rvMatches),
-            onSwipeLeft = { onSwipeNextRound() },
-            onSwipeRight = { onSwipePreviousRound() }
+            animatedViews = listOf(rvMatches, containerGroupTable, layoutOpenDrawInfo),
+            canSwipeNext = {
+                if (settingsManager.isBracketViewEnabled) return@attachHorizontalPageSwipe false
+                val state = viewModel.uiState.value
+                when (state) {
+                    is TournamentDetailState.Active -> state.selectedRoundIndex < state.availableRounds.lastIndex
+                    is TournamentDetailState.Review -> state.selectedRoundIndex < state.availableRounds.lastIndex
+                    else -> false
+                }
+            },
+            canSwipePrevious = {
+                if (settingsManager.isBracketViewEnabled) return@attachHorizontalPageSwipe false
+                val state = viewModel.uiState.value
+                when (state) {
+                    is TournamentDetailState.Active -> state.selectedRoundIndex > 0
+                    is TournamentDetailState.Review -> state.selectedRoundIndex > 0
+                    else -> false
+                }
+            },
+            onSwipeNext = { onSwipeNextRound() },
+            onSwipePrevious = { onSwipePreviousRound() }
         )
     }
 

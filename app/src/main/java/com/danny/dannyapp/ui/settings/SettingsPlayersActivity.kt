@@ -1,8 +1,6 @@
 package com.danny.dannyapp.ui.settings
 
 import android.os.Bundle
-import android.view.GestureDetector
-import android.view.MotionEvent
 import android.widget.TextView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -18,10 +16,9 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import kotlin.math.abs
 
 /**
- * Activity for configuring and viewing players in settings, supporting sorting and swipe gestures.
+ * Activity for configuring and viewing players in settings, supporting sorting.
  */
 class SettingsPlayersActivity : BaseActivity() {
 
@@ -60,49 +57,12 @@ class SettingsPlayersActivity : BaseActivity() {
             observePlayers(sortBySkill = checkedId == R.id.chipSortSkill)
         }
 
-        setupSwipeGestures()
         observePlayers(sortBySkill = true)
     }
 
     private fun updateSortChipStyles(selectedChipId: Int) {
         UIHelper.styleSelectionChip(chipSortSkill, selectedChipId == R.id.chipSortSkill)
         UIHelper.styleSelectionChip(chipSortName, selectedChipId == R.id.chipSortName)
-    }
-
-    private fun setupSwipeGestures() {
-        val density = resources.displayMetrics.density
-        val swipeThreshold = (60 * density).toInt()
-        val swipeVelocityThreshold = (100 * density).toInt()
-
-        val gestureDetector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
-            override fun onFling(
-                e1: MotionEvent?,
-                e2: MotionEvent,
-                velocityX: Float,
-                velocityY: Float
-            ): Boolean {
-                if (e1 == null) return false
-                val diffX = e2.x - e1.x
-                val diffY = e2.y - e1.y
-                if (abs(diffX) > abs(diffY)) {
-                    if (abs(diffX) > swipeThreshold && abs(velocityX) > swipeVelocityThreshold) {
-                        if (diffX < 0) {
-                            chipGroupSort.check(R.id.chipSortName)
-                        } else {
-                            chipGroupSort.check(R.id.chipSortSkill)
-                        }
-                        return true
-                    }
-                }
-                return false
-            }
-        })
-
-        rvPlayers.addOnItemTouchListener(object : RecyclerView.SimpleOnItemTouchListener() {
-            override fun onInterceptTouchEvent(rv: RecyclerView, e: MotionEvent): Boolean {
-                return gestureDetector.onTouchEvent(e)
-            }
-        })
     }
 
     private fun observePlayers(sortBySkill: Boolean) {
