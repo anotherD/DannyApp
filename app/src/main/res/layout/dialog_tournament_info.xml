@@ -8,6 +8,7 @@
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabLayoutTournamentInfo"
+        style="@style/Widget.DannyApp.TabLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
@@ -74,7 +75,7 @@
     <ScrollView
         android:id="@+id/scrollInfoTabParticipants"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/info_dialog_table_height"
         android:visibility="gone"
         tools:visibility="visible">
 

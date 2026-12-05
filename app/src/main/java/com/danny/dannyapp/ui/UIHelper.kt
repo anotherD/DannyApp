@@ -538,7 +538,7 @@ object UIHelper {
      *
      * Idempotent: Mehrfache Aufrufe für dieselbe View haben keine Auswirkung.
      */
-    fun attachVerticalEdgeFade(scrollableView: View) {
+    fun attachVerticalEdgeFade(scrollableView: View, @ColorRes fadeColorRes: Int = R.color.anthrazit_hintergrund) {
         // Idempotenz-Check
         if (scrollableView.getTag(TAG_EDGE_FADE_ATTACHED) == true) return
         scrollableView.setTag(TAG_EDGE_FADE_ATTACHED, true)
@@ -554,7 +554,7 @@ object UIHelper {
                 scrollableView.addItemDecoration(object : RecyclerView.ItemDecoration() {
                     override fun onDrawOver(c: Canvas, parent: RecyclerView, state: RecyclerView.State) {
                         super.onDrawOver(c, parent, state)
-                        drawVerticalEdgeFade(c, parent, fadePaint)
+                        drawVerticalEdgeFade(c, parent, fadePaint, fadeColorRes)
                     }
                 })
             }
@@ -570,7 +570,7 @@ object UIHelper {
 
                         // Bounds direkt vor dem Zeichnen explizit aktualisieren
                         setBounds(0, 0, scrollableView.width, scrollableView.height)
-                        drawVerticalEdgeFade(canvas, scrollableView, fadePaint)
+                        drawVerticalEdgeFade(canvas, scrollableView, fadePaint, fadeColorRes)
                     }
 
                     override fun setAlpha(alpha: Int) { /* nicht benötigt */ }
@@ -598,7 +598,7 @@ object UIHelper {
         }
     }
 
-    private fun drawVerticalEdgeFade(canvas: Canvas, scrollableView: View, fadePaint: Paint) {
+    private fun drawVerticalEdgeFade(canvas: Canvas, scrollableView: View, fadePaint: Paint, @ColorRes fadeColorRes: Int) {
         if (scrollableView.width <= 0 || scrollableView.height <= 0) return
 
         val fadePx = scrollableView.resources
@@ -606,7 +606,7 @@ object UIHelper {
         val w = scrollableView.width.toFloat()
         val h = scrollableView.height.toFloat()
 
-        val colorSolid = ContextCompat.getColor(scrollableView.context, R.color.anthrazit_hintergrund)
+        val colorSolid = ContextCompat.getColor(scrollableView.context, fadeColorRes)
         val midColor   = ColorUtils.setAlphaComponent(colorSolid, 150)   // ~35 % Deckkraft
         val colorTransp = ColorUtils.setAlphaComponent(colorSolid, 0)
 
