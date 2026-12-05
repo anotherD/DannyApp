@@ -310,7 +310,6 @@
 
     <dimen name="info_dialog_padding_h">39.37dp</dimen>
     <dimen name="info_dialog_padding_v">21.87dp</dimen>
-    <dimen name="info_dialog_tab_text_size">32.81dp</dimen>
     <dimen name="info_dialog_header_size">32.81dp</dimen>
     <dimen name="info_dialog_body_size">30.62dp</dimen>
     <dimen name="info_dialog_sub_size">28.43dp</dimen>
