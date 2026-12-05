@@ -76,10 +76,6 @@ class MainActivity : BaseActivity() {
 
     /**
      * Choreografie beim App-Start:
-     * 1. Morph vom Splash-Icon zum kleinen Titel in der Bildschirmmitte.
-     * 2. Aufsteigen & gleichmäßiges Aufblasen auf Endgröße.
-     * 3. „Rumms, da bin ich!“ des Bühnenbildes + Wackeln des Titels.
-     * 4. Untertitel & Buttons einblenden.
      */
     private fun setupWalkOnEntranceAnimation(
         buttons: List<View>
