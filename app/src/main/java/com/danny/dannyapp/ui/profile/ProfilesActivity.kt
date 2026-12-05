@@ -14,6 +14,7 @@ import com.danny.dannyapp.data.db.UserProfile
 import com.danny.dannyapp.ui.BaseActivity
 import com.danny.dannyapp.ui.navigation.AppScreen
 import com.danny.dannyapp.util.DialogHelper
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
 class ProfilesActivity : BaseActivity() {
@@ -44,7 +45,24 @@ class ProfilesActivity : BaseActivity() {
                 showEditProfileDialog(profile)
             },
             onItemLongClick = { profile ->
-                showDeleteProfileDialog(profile)
+                val options = arrayOf(
+                    getString(R.string.profile_option_edit),
+                    getString(R.string.profile_option_delete)
+                )
+                val dialog = MaterialAlertDialogBuilder(this)
+                    .setTitle(getString(R.string.profile_options_title))
+                    .setItems(options) { _, choiceIndex ->
+                        when (choiceIndex) {
+                            0 -> showEditProfileDialog(profile)
+                            1 -> showDeleteProfileDialog(profile)
+                        }
+                    }
+                    .create()
+                dialog.setOnShowListener {
+                    DialogHelper.styleDialogButtons(dialog)
+                }
+                dialog.show()
+                DialogHelper.configureDialogWindow(dialog)
             }
         )
         rvItems.adapter = profileAdapter

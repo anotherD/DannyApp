@@ -69,6 +69,9 @@
     <string name="profiles_create_error_duplicate_name">Ein Profil mit dem Namen \'%s\' existiert bereits.</string>
     <string name="profile_create_error_general">Fehler beim Speichern des Profils: %s</string>
     <string name="profile_created_msg">Profil \'%s\' angelegt!</string>
+    <string name="profile_options_title">Profil verwalten</string>
+    <string name="profile_option_edit">Profil bearbeiten</string>
+    <string name="profile_option_delete">Profil löschen</string>
     <string name="profile_edit_title">Profil bearbeiten</string>
     <string name="profile_edit_positive_button">Speichern</string>
     <string name="profile_updated_msg">Profil \'%s\' aktualisiert!</string>
