@@ -80,15 +80,15 @@
     <color name="dartboard_numbers">@color/white</color>
     <color name="dartboard_border">@color/anthrazit_tief</color>
 
-    <color name="dartboard_alt_red">@color/anthrazit_container_hoechst</color>
+    <color name="dartboard_alt_red">@color/grau_rahmen</color>
     <color name="dartboard_alt_green">@color/anthrazit_hintergrund</color>
-    <color name="dartboard_alt_creme">@color/anthrazit_container_hoechst</color>
+    <color name="dartboard_alt_creme">@color/grau_rahmen</color>
     <color name="dartboard_alt_dark_single">@color/anthrazit_hintergrund</color>
     <color name="dartboard_alt_wire">@color/grau_rahmen_dunkel</color>
     <color name="dartboard_alt_hit_glow">@color/rot_haupt</color>
     <color name="dartboard_alt_hit_core">@color/rot_hell</color>
     <color name="dartboard_alt_hit_center">@color/black</color>
-    <color name="dartboard_alt_numbers">@color/anthrazit_container_hoechst</color>
+    <color name="dartboard_alt_numbers">@color/grau_rahmen</color>
     <color name="dartboard_alt_border">@color/anthrazit_hintergrund</color>
 
 </resources>

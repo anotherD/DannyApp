@@ -335,7 +335,7 @@
     <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom -->
 
     <!-- ==================== Live-Match [curve=linear] ==================== -->
-    <dimen name="live_match_hit_glow_radius">6.5dp</dimen> <!-- [curve=linear] -->
+    <dimen name="live_match_hit_glow_radius">7dp</dimen> <!-- [curve=linear] -->
     <dimen name="live_match_hit_core_radius">3.5dp</dimen> <!-- [curve=linear] -->
     <dimen name="live_match_hit_center_radius">1.2dp</dimen> <!-- [curve=linear] -->
     <dimen name="live_match_header_padding_v">8dp</dimen>
