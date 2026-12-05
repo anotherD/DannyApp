@@ -125,19 +125,23 @@ class MainActivity : BaseActivity() {
 
                     tvAppTitle.setLayerType(View.LAYER_TYPE_HARDWARE, null)
 
+                    // 0. Setze in `startAnimation(splashScreenView)` sofort den Hintergrund des Splash-Containers auf transparent
+                    splashScreenView?.view?.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+
                     splashScreenView?.iconView?.animate()
                         ?.alpha(0f)
                         ?.scaleX(ICON_EXIT_SCALE)
                         ?.scaleY(ICON_EXIT_SCALE)
                         ?.setDuration(ICON_EXIT_DURATION)
-                        ?.start()
-
-                    splashScreenView?.view?.animate()
-                        ?.alpha(0f)
-                        ?.setStartDelay(SPLASH_ROOT_DELAY)
-                        ?.setDuration(SPLASH_ROOT_DURATION)
                         ?.withEndAction { splashScreenView.remove() }
                         ?.start()
+
+//                    splashScreenView?.view?.animate()
+//                        ?.alpha(0f)
+//                        ?.setStartDelay(SPLASH_ROOT_DELAY)
+//                        ?.setDuration(SPLASH_ROOT_DURATION)
+//                        ?.withEndAction { splashScreenView.remove() }
+//                        ?.start()
 
                     // Phase 1: Title fade in at center
                     tvAppTitle.animate()
@@ -169,7 +173,7 @@ class MainActivity : BaseActivity() {
                     ObjectAnimator.ofFloat(
                         tvAppTitle,
                         View.ROTATION,
-                        0f, 6f, -8f, 2f, -4.5f, 0.25f, -2.75f, -0.75f, -2f, -1.25f, targetRotation
+                        0f, -7.5f, 0.5f, -5.0f, -1.8f, targetRotation
                     ).apply {
                         startDelay = TITLE_WOBBLE_DELAY
                         duration = TITLE_WOBBLE_DURATION
@@ -251,19 +255,19 @@ class MainActivity : BaseActivity() {
         private const val ICON_EXIT_DURATION = 4500L
 
         private const val SPLASH_ROOT_DELAY = 250L
-        private const val SPLASH_ROOT_DURATION = 350L
+        private const val SPLASH_ROOT_DURATION = 3500L
 
-        private const val TITLE_FADE_IN_DELAY = 360L
+        private const val TITLE_FADE_IN_DELAY = 450L
         private const val TITLE_FADE_IN_DURATION = 2000L
 
-        private const val TITLE_MOVE_UP_DELAY = 600L
+        private const val TITLE_MOVE_UP_DELAY = 6000L
         private const val TITLE_MOVE_UP_DURATION = 4000L
 
         private const val CARD_POP_DELAY = 4800L
         private const val CARD_POP_DURATION = 140L
         private const val OVERSHOOT_TENSION = 1.6f
         private const val TITLE_WOBBLE_DELAY = 4800L
-        private const val TITLE_WOBBLE_DURATION = 1400L
+        private const val TITLE_WOBBLE_DURATION = 2200L
 
         private const val SUBTITLE_DELAY = 6000L
         private const val SUBTITLE_DURATION = 700L
