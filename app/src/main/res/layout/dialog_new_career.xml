@@ -22,14 +22,14 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etCareerName"
-            style="@style/Widget.DannyApp.TextInputEditText"
+            style="@style/Widget.WalkOn.TextInputEditText"
             android:hint="@string/careers_create_name_hint"
             android:inputType="textPersonName|textCapWords" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.DannyApp.TextInputLayout.Dropdown"
+        style="@style/Widget.WalkOn.TextInputLayout.Dropdown"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/dialog_field_spacing"
@@ -37,13 +37,13 @@
 
         <AutoCompleteTextView
             android:id="@+id/autoCompleteProfile"
-            style="@style/Widget.DannyApp.AutoCompleteTextView.Dropdown"
+            style="@style/Widget.WalkOn.AutoCompleteTextView.Dropdown"
             android:hint="@string/careers_create_profile_hint" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.DannyApp.TextInputLayout.Dropdown"
+        style="@style/Widget.WalkOn.TextInputLayout.Dropdown"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/dialog_field_spacing"
@@ -51,7 +51,7 @@
 
         <AutoCompleteTextView
             android:id="@+id/autoCompleteLevel"
-            style="@style/Widget.DannyApp.AutoCompleteTextView.Dropdown" />
+            style="@style/Widget.WalkOn.AutoCompleteTextView.Dropdown" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -63,7 +63,7 @@
         android:layout_marginBottom="@dimen/dialog_field_spacing">
 
         <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.DannyApp.TextInputLayout.Dropdown"
+            style="@style/Widget.WalkOn.TextInputLayout.Dropdown"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
@@ -71,7 +71,7 @@
 
             <AutoCompleteTextView
                 android:id="@+id/autoCompleteMatchDistance"
-                style="@style/Widget.DannyApp.AutoCompleteTextView.Dropdown" />
+                style="@style/Widget.WalkOn.AutoCompleteTextView.Dropdown" />
 
         </com.google.android.material.textfield.TextInputLayout>
 

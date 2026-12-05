@@ -37,7 +37,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/tour_content_spacing_small"
-        style="@style/Widget.DannyApp.Card.Match"
+        style="@style/Widget.WalkOn.Card.Match"
         app:cardElevation="@dimen/match_card_elevation"
         app:strokeWidth="@dimen/match_card_stroke_width"
         app:layout_constraintBottom_toBottomOf="parent"

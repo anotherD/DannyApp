@@ -2,7 +2,7 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    style="@style/Widget.DannyApp.Card.Tournament"
+    style="@style/Widget.WalkOn.Card.Tournament"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/tournament_card_margin_bottom">
@@ -27,7 +27,7 @@
 
         <TextView
             android:id="@+id/tvTournamentStatus"
-            style="@style/Widget.DannyApp.Text.Badge"
+            style="@style/Widget.WalkOn.Text.Badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_skill_badge"
@@ -39,7 +39,7 @@
 
         <TextView
             android:id="@+id/tvTournamentTypeBadge"
-            style="@style/Widget.DannyApp.Text.Badge"
+            style="@style/Widget.WalkOn.Text.Badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/tournament_spacing_small"
@@ -65,7 +65,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSimulateCompleteTournament"
-            style="@style/Widget.DannyApp.Button.QuickSim"
+            style="@style/Widget.WalkOn.Button.QuickSim"
             android:contentDescription="@string/cd_simulate_up_to_here"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/tvTournamentTypeBadge"

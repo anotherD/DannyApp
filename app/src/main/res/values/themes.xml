@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.DannyApp" parent="Base.Theme.DannyApp">
-        <item name="materialAlertDialogTheme">@style/ThemeOverlay.DannyApp.MaterialAlertDialog</item>
-        <item name="alertDialogTheme">@style/ThemeOverlay.DannyApp.MaterialAlertDialog</item>
-        <item name="textInputStyle">@style/Widget.DannyApp.TextInputLayout</item>
+    <style name="Theme.WalkOn" parent="Base.Theme.WalkOn">
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.WalkOn.MaterialAlertDialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.WalkOn.MaterialAlertDialog</item>
+        <item name="textInputStyle">@style/Widget.WalkOn.TextInputLayout</item>
     </style>
 </resources>

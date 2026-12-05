@@ -38,7 +38,7 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipOomMain"
-                style="@style/Widget.DannyApp.Chip.Filter"
+                style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
@@ -46,21 +46,21 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipOomProTour"
-                style="@style/Widget.DannyApp.Chip.Filter"
+                style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/oom_tab_pt" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipOomPlayersChamp"
-                style="@style/Widget.DannyApp.Chip.Filter"
+                style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/oom_tab_pc" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipOomEuropeanTour"
-                style="@style/Widget.DannyApp.Chip.Filter"
+                style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/oom_tab_et" />

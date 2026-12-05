@@ -37,7 +37,7 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFilterPc"
-                style="@style/Widget.DannyApp.Chip.Filter"
+                style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
@@ -45,7 +45,7 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFilterEt"
-                style="@style/Widget.DannyApp.Chip.Filter"
+                style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
@@ -53,7 +53,7 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFilterMajor"
-                style="@style/Widget.DannyApp.Chip.Filter"
+                style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
@@ -79,7 +79,7 @@
 
     <TextView
         android:id="@+id/tvEmptyTournaments"
-        style="@style/Widget.DannyApp.Text.EmptyState"
+        style="@style/Widget.WalkOn.Text.EmptyState"
         android:text="@string/loading"
         android:textSize="@dimen/tournament_card_title_size"
         android:visibility="gone"

@@ -297,21 +297,21 @@
                     android:baselineAligned="false"
                     android:orientation="horizontal">
 
-                    <com.danny.dannyapp.ui.match.DartZoomView
+                    <com.walkon.app.ui.match.DartZoomView
                         android:id="@+id/zoomDart1"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
                         android:layout_weight="1" />
 
-                    <com.danny.dannyapp.ui.match.DartZoomView
+                    <com.walkon.app.ui.match.DartZoomView
                         android:id="@+id/zoomDart2"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
                         android:layout_weight="1" />
 
-                    <com.danny.dannyapp.ui.match.DartZoomView
+                    <com.walkon.app.ui.match.DartZoomView
                         android:id="@+id/zoomDart3"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -319,7 +319,7 @@
                 </LinearLayout>
 
                 <!-- 2. Mitte: DartboardView -->
-                <com.danny.dannyapp.ui.match.DartboardView
+                <com.walkon.app.ui.match.DartboardView
                     android:id="@+id/dartboardView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

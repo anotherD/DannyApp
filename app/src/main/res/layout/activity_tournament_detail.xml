@@ -24,7 +24,7 @@
     <!-- 1. GEMEINSAME KOPFKARTE (Preview, Active, Review) -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardTournamentHeader"
-        style="@style/Widget.DannyApp.Card.Hero"
+        style="@style/Widget.WalkOn.Card.Hero"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:visibility="gone"
@@ -71,12 +71,12 @@
 
                 <Button
                     android:id="@+id/btnHeroAdvanceAction"
-                    style="@style/Widget.DannyApp.Button.AdvanceGame"
+                    style="@style/Widget.WalkOn.Button.AdvanceGame"
                     tools:text="Match starten" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSimulateComplete"
-                    style="@style/Widget.DannyApp.Button.QuickSim"
+                    style="@style/Widget.WalkOn.Button.QuickSim"
                     android:layout_marginStart="@dimen/tournament_spacing_small"
                     android:contentDescription="@string/tournament_simulate_complete"
                     tools:visibility="visible" />
@@ -254,7 +254,7 @@
             app:layout_constraintTop_toBottomOf="@id/scrollBoardPills" />
 
         <!-- Tournament Bracket Custom View -->
-        <com.danny.dannyapp.ui.tournament.TournamentBracketView
+        <com.walkon.app.ui.tournament.TournamentBracketView
             android:id="@+id/bracketView"
             android:layout_width="0dp"
             android:layout_height="0dp"

@@ -11,7 +11,7 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etEditCareerName"
-            style="@style/Widget.DannyApp.TextInputEditText"
+            style="@style/Widget.WalkOn.TextInputEditText"
             android:hint="@string/careers_create_name_hint"
             android:inputType="textPersonName|textCapWords" />
 

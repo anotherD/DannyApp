@@ -53,7 +53,7 @@ Die App folgt dem **Model-View-ViewModel (MVVM)** Muster mit **Kotlin Coroutines
 ### 3.1 Anleitung: Update der Spielerdaten durchführen
 Wenn du `initial_placements.csv` in den Assets bearbeitest:
 
-1. Öffne `app/src/main/java/com/danny/dannyapp/data/db/AppDatabase.kt`.
+1. Öffne `walkon`.
 2. Erhöhe die Konstante `CURRENT_CSV_VERSION` um `1`:
    ```kotlin
    companion object {

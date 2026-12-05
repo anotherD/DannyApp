@@ -66,7 +66,7 @@
     <!-- Open Draw Info Container for UK Open / European Open -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/layoutOpenDrawInfo"
-        style="@style/Widget.DannyApp.Card.Match"
+        style="@style/Widget.WalkOn.Card.Match"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/tour_content_spacing_small"

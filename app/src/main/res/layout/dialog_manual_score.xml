@@ -20,7 +20,7 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etScoreP1"
-            style="@style/Widget.DannyApp.TextInputEditText"
+            style="@style/Widget.WalkOn.TextInputEditText"
             android:inputType="number" />
 
     </com.google.android.material.textfield.TextInputLayout>
@@ -32,7 +32,7 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etScoreP2"
-            style="@style/Widget.DannyApp.TextInputEditText"
+            style="@style/Widget.WalkOn.TextInputEditText"
             android:inputType="number" />
 
     </com.google.android.material.textfield.TextInputLayout>

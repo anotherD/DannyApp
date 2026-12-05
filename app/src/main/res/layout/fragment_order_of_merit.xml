@@ -22,7 +22,7 @@
 
     <TextView
         android:id="@+id/tvEmptyOom"
-        style="@style/Widget.DannyApp.Text.EmptyState"
+        style="@style/Widget.WalkOn.Text.EmptyState"
         android:text="@string/no_oom_data_available"
         android:textSize="@dimen/oom_player_text_size"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -37,7 +37,7 @@
         android:layout_marginHorizontal="@dimen/oom_item_spacing"
         android:layout_marginTop="@dimen/oom_item_spacing"
         android:visibility="invisible"
-        style="@style/Widget.DannyApp.Card.StickyUser"
+        style="@style/Widget.WalkOn.Card.StickyUser"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -54,7 +54,7 @@
         android:layout_marginHorizontal="@dimen/oom_item_spacing"
         android:layout_marginBottom="@dimen/oom_item_spacing"
         android:visibility="invisible"
-        style="@style/Widget.DannyApp.Card.StickyUser"
+        style="@style/Widget.WalkOn.Card.StickyUser"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

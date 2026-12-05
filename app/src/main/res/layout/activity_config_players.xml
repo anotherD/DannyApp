@@ -45,7 +45,7 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSortSkill"
-                style="@style/Widget.DannyApp.Chip.Filter"
+                style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
@@ -53,7 +53,7 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSortName"
-                style="@style/Widget.DannyApp.Chip.Filter"
+                style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/player_name" />
@@ -78,7 +78,7 @@
 
     <TextView
         android:id="@+id/tvEmptyPlayers"
-        style="@style/Widget.DannyApp.Text.EmptyState"
+        style="@style/Widget.WalkOn.Text.EmptyState"
         android:text="@string/config_players_empty_state"
         android:textSize="@dimen/player_item_name_size"
         app:layout_constraintBottom_toBottomOf="parent"

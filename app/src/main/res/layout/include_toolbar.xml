@@ -9,6 +9,6 @@
     app:layout_constraintTop_toTopOf="parent"
     android:minHeight="@dimen/toolbar_min_height"
     android:background="@color/black"
-    app:titleTextAppearance="@style/TextAppearance.DannyApp.ToolbarTitle"
-    app:subtitleTextAppearance="@style/TextAppearance.DannyApp.ToolbarSubtitle"
+    app:titleTextAppearance="@style/TextAppearance.WalkOn.ToolbarTitle"
+    app:subtitleTextAppearance="@style/TextAppearance.WalkOn.ToolbarSubtitle"
     tools:ignore="Overdraw" />

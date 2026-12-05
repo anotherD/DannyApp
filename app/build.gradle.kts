@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "com.danny.dannyapp"
+    namespace = "com.walkon.app"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.danny.dannyapp"
+        applicationId = "com.walkon.app"
         minSdk = 36
         targetSdk = 37
         versionCode = 1

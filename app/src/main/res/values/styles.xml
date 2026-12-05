@@ -1,6 +1,6 @@
 <resources>
     <!-- Zentrales Basis-Theme mit allen Farben (Single Source of Truth) -->
-    <style name="Base.Theme.DannyApp" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Base.Theme.WalkOn" parent="Theme.Material3.Dark.NoActionBar">
         <!-- Fenster-Startfarbe (verhindert weißes Aufblitzen beim Start) -->
         <item name="android:windowBackground">@color/anthrazit_hintergrund</item>
 
@@ -47,7 +47,7 @@
         <item name="android:fadingEdgeLength">@dimen/fading_edge_length</item>
     </style>
 
-    <style name="Widget.DannyApp.Card.StickyUser" parent="Widget.DannyApp.Card.Compact">
+    <style name="Widget.WalkOn.Card.StickyUser" parent="Widget.WalkOn.Card.Compact">
         <item name="cardBackgroundColor">@color/rot_container_dunkel</item>
         <item name="cardCornerRadius">@dimen/oom_card_corner_radius_sticky</item>
         <item name="cardElevation">@dimen/sticky_card_elevation</item>
@@ -59,28 +59,28 @@
     </style>
 
     <!-- Splash-Screen-Theme beim App-Start -->
-<!--    <style name="Theme.DannyApp.Splash" parent="Theme.SplashScreen">-->
+<!--    <style name="Theme.WalkOnApp.Splash" parent="Theme.SplashScreen">-->
 <!--        <item name="windowSplashScreenBackground">#121212</item>-->
 <!--        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash_walkon</item>-->
 <!--        <item name="windowSplashScreenAnimationDuration">750</item>-->
-<!--        <item name="postSplashScreenTheme">@style/Theme.DannyApp</item>-->
+<!--        <item name="postSplashScreenTheme">@style/Theme.WalkOnApp</item>-->
 <!--    </style>-->
-    <style name="Theme.DannyApp.Splash" parent="Theme.SplashScreen">
+    <style name="Theme.WalkOn.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">#121212</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_walkon_icon</item>
         <item name="windowSplashScreenAnimationDuration">11750</item>
-        <item name="postSplashScreenTheme">@style/Theme.DannyApp</item>
+        <item name="postSplashScreenTheme">@style/Theme.WalkOn</item>
     </style>
 
-    <style name="Widget.DannyApp.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+    <style name="Widget.WalkOn.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxStrokeWidth">@dimen/dialog_box_stroke_width</item>
         <item name="boxStrokeWidthFocused">@dimen/dialog_box_stroke_width_focused</item>
-        <item name="hintTextAppearance">@style/TextAppearance.DannyApp.TextInputHint</item>
+        <item name="hintTextAppearance">@style/TextAppearance.WalkOn.TextInputHint</item>
         <item name="android:textColorHint">@color/grau_text_mittel</item>
         <item name="hintTextColor">@color/grau_text_mittel</item>
     </style>
 
-    <style name="Widget.DannyApp.TextInputEditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+    <style name="Widget.WalkOn.TextInputEditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/dialog_input_min_height</item>
@@ -89,15 +89,15 @@
         <item name="android:imeOptions">actionDone</item>
     </style>
 
-    <style name="Widget.DannyApp.TextInputLayout.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+    <style name="Widget.WalkOn.TextInputLayout.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
         <item name="boxStrokeWidth">@dimen/dialog_box_stroke_width</item>
         <item name="boxStrokeWidthFocused">@dimen/dialog_box_stroke_width_focused</item>
-        <item name="hintTextAppearance">@style/TextAppearance.DannyApp.TextInputHint</item>
+        <item name="hintTextAppearance">@style/TextAppearance.WalkOn.TextInputHint</item>
         <item name="android:textColorHint">@color/grau_text_mittel</item>
         <item name="hintTextColor">@color/grau_text_mittel</item>
     </style>
 
-    <style name="Widget.DannyApp.AutoCompleteTextView.Dropdown" parent="Widget.Material3.AutoCompleteTextView.OutlinedBox">
+    <style name="Widget.WalkOn.AutoCompleteTextView.Dropdown" parent="Widget.Material3.AutoCompleteTextView.OutlinedBox">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:inputType">none</item>
@@ -105,7 +105,7 @@
         <item name="android:textSize">@dimen/dialog_input_text_size</item>
     </style>
 
-    <style name="Widget.DannyApp.Text.SettingsSectionHeader" parent="android:Widget.TextView">
+    <style name="Widget.WalkOn.Text.SettingsSectionHeader" parent="android:Widget.TextView">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginBottom">@dimen/settings_section_header_margin</item>
@@ -114,7 +114,7 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="Widget.DannyApp.Text.Badge" parent="android:Widget.TextView">
+    <style name="Widget.WalkOn.Text.Badge" parent="android:Widget.TextView">
         <item name="android:paddingHorizontal">@dimen/badge_padding_h</item>
         <item name="android:paddingVertical">@dimen/badge_padding_v</item>
         <item name="android:textAllCaps">true</item>
@@ -122,100 +122,100 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="TextAppearance.DannyApp.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+    <style name="TextAppearance.WalkOn.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
         <item name="android:textSize">@dimen/toolbar_title_size</item>
     </style>
 
-    <style name="TextAppearance.DannyApp.ToolbarSubtitle" parent="TextAppearance.Material3.BodySmall">
+    <style name="TextAppearance.WalkOn.ToolbarSubtitle" parent="TextAppearance.Material3.BodySmall">
         <item name="android:textSize">@dimen/toolbar_subtitle_size</item>
         <item name="android:textColor">@color/grau_text_gedaempft</item>
     </style>
 
-    <style name="TextAppearance.DannyApp.DialogTitle" parent="MaterialAlertDialog.Material3.Title.Text">
+    <style name="TextAppearance.WalkOn.DialogTitle" parent="MaterialAlertDialog.Material3.Title.Text">
         <item name="android:textSize">@dimen/dialog_title_size</item>
     </style>
 
-    <style name="TextAppearance.DannyApp.DialogBody" parent="MaterialAlertDialog.Material3.Body.Text">
+    <style name="TextAppearance.WalkOn.DialogBody" parent="MaterialAlertDialog.Material3.Body.Text">
         <item name="android:textSize">@dimen/dialog_message_text_size</item>
     </style>
 
-    <style name="TextAppearance.DannyApp.DialogButton" parent="TextAppearance.Material3.LabelLarge">
+    <style name="TextAppearance.WalkOn.DialogButton" parent="TextAppearance.Material3.LabelLarge">
         <item name="android:textSize">@dimen/dialog_button_text_size</item>
     </style>
 
-    <style name="Widget.DannyApp.DialogButton" parent="Widget.Material3.Button.TextButton.Dialog">
-        <item name="android:textAppearance">@style/TextAppearance.DannyApp.DialogButton</item>
+    <style name="Widget.WalkOn.DialogButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textAppearance">@style/TextAppearance.WalkOn.DialogButton</item>
         <item name="android:textSize">@dimen/dialog_button_text_size</item>
         <item name="android:minHeight">@dimen/start_button_min_height</item>
         <item name="android:paddingHorizontal">@dimen/dialog_button_pad_h</item>
         <item name="android:paddingVertical">@dimen/dialog_button_pad_v</item>
     </style>
 
-    <style name="TextAppearance.DannyApp.TextInputHint" parent="TextAppearance.Design.Hint">
+    <style name="TextAppearance.WalkOn.TextInputHint" parent="TextAppearance.Design.Hint">
         <item name="android:textSize">@dimen/dialog_input_hint_size</item>
     </style>
 
-    <style name="Widget.DannyApp.DialogButton.Positive" parent="Widget.DannyApp.DialogButton">
+    <style name="Widget.WalkOn.DialogButton.Positive" parent="Widget.WalkOn.DialogButton">
         <item name="android:textColor">@color/dialog_btn_text_positive</item>
     </style>
 
-    <style name="Widget.DannyApp.DialogButton.Negative" parent="Widget.DannyApp.DialogButton">
+    <style name="Widget.WalkOn.DialogButton.Negative" parent="Widget.WalkOn.DialogButton">
         <item name="android:textColor">@color/dialog_btn_text_negative</item>
     </style>
 
-    <style name="Widget.DannyApp.DialogButton.Destructive" parent="Widget.DannyApp.DialogButton">
+    <style name="Widget.WalkOn.DialogButton.Destructive" parent="Widget.WalkOn.DialogButton">
         <item name="android:textColor">@color/dialog_btn_text_destructive</item>
     </style>
 
-    <style name="ThemeOverlay.DannyApp.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="materialAlertDialogTitleTextStyle">@style/TextAppearance.DannyApp.DialogTitle</item>
-        <item name="materialAlertDialogBodyTextStyle">@style/TextAppearance.DannyApp.DialogBody</item>
-        <item name="buttonBarButtonStyle">@style/Widget.DannyApp.DialogButton</item>
-        <item name="buttonBarPositiveButtonStyle">@style/Widget.DannyApp.DialogButton.Positive</item>
-        <item name="buttonBarNegativeButtonStyle">@style/Widget.DannyApp.DialogButton.Negative</item>
-        <item name="buttonBarNeutralButtonStyle">@style/Widget.DannyApp.DialogButton</item>
+    <style name="ThemeOverlay.WalkOn.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="materialAlertDialogTitleTextStyle">@style/TextAppearance.WalkOn.DialogTitle</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/TextAppearance.WalkOn.DialogBody</item>
+        <item name="buttonBarButtonStyle">@style/Widget.WalkOn.DialogButton</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.WalkOn.DialogButton.Positive</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.WalkOn.DialogButton.Negative</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.WalkOn.DialogButton</item>
     </style>
 
-    <style name="ThemeOverlay.DannyApp.MaterialAlertDialog.Destructive" parent="ThemeOverlay.DannyApp.MaterialAlertDialog">
-        <item name="buttonBarPositiveButtonStyle">@style/Widget.DannyApp.DialogButton.Destructive</item>
+    <style name="ThemeOverlay.WalkOn.MaterialAlertDialog.Destructive" parent="ThemeOverlay.WalkOn.MaterialAlertDialog">
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.WalkOn.DialogButton.Destructive</item>
     </style>
 
-    <style name="Widget.DannyApp.Card" parent="Widget.Material3.CardView.Outlined">
+    <style name="Widget.WalkOn.Card" parent="Widget.Material3.CardView.Outlined">
         <item name="cardCornerRadius">0dp</item>
         <item name="cardBackgroundColor">?attr/colorSurface</item>
         <item name="strokeColor">?attr/colorOutlineVariant</item>
         <item name="strokeWidth">0dp</item>
     </style>
 
-    <style name="Widget.DannyApp.Card.Tournament" parent="Widget.DannyApp.Card">
+    <style name="Widget.WalkOn.Card.Tournament" parent="Widget.WalkOn.Card">
         <item name="cardCornerRadius">@dimen/tournament_card_corner_radius</item>
         <item name="strokeWidth">@dimen/tournament_card_stroke_thin</item>
     </style>
 
-    <style name="Widget.DannyApp.Card.Summary" parent="Widget.DannyApp.Card">
+    <style name="Widget.WalkOn.Card.Summary" parent="Widget.WalkOn.Card">
         <item name="cardCornerRadius">@dimen/summary_card_corner_radius</item>
         <item name="cardBackgroundColor">?attr/colorSurfaceVariant</item>
         <item name="strokeWidth">0dp</item>
     </style>
 
-    <style name="Widget.DannyApp.Card.OverviewHero" parent="Widget.DannyApp.Card">
+    <style name="Widget.WalkOn.Card.OverviewHero" parent="Widget.WalkOn.Card">
         <item name="cardCornerRadius">@dimen/overview_hero_card_corner_radius</item>
         <item name="cardBackgroundColor">?attr/colorSurfaceVariant</item>
         <item name="strokeWidth">0dp</item>
     </style>
 
-    <style name="Widget.DannyApp.Card.OverviewGrid" parent="Widget.DannyApp.Card">
+    <style name="Widget.WalkOn.Card.OverviewGrid" parent="Widget.WalkOn.Card">
         <item name="cardCornerRadius">@dimen/overview_grid_card_corner_radius</item>
         <item name="strokeWidth">@dimen/overview_grid_card_stroke_width</item>
     </style>
 
-    <style name="Widget.DannyApp.Card.Match" parent="Widget.DannyApp.Card">
+    <style name="Widget.WalkOn.Card.Match" parent="Widget.WalkOn.Card">
         <item name="cardCornerRadius">@dimen/match_card_corner_radius</item>
         <item name="strokeWidth">@dimen/match_card_stroke_width</item>
         <item name="cardElevation">@dimen/match_card_elevation</item>
     </style>
 
-    <style name="Widget.DannyApp.Card.Hero" parent="Widget.DannyApp.Card">
+    <style name="Widget.WalkOn.Card.Hero" parent="Widget.WalkOn.Card">
         <item name="android:layout_marginHorizontal">@dimen/screen_margin_h</item>
         <item name="android:layout_marginTop">@dimen/screen_margin_h</item>
         <item name="android:layout_marginBottom">@dimen/hero_margin_bottom</item>
@@ -224,39 +224,39 @@
         <item name="cardElevation">@dimen/tour_hero_elevation</item>
     </style>
 
-    <style name="Widget.DannyApp.Card.GroupTable" parent="Widget.DannyApp.Card">
+    <style name="Widget.WalkOn.Card.GroupTable" parent="Widget.WalkOn.Card">
         <item name="cardCornerRadius">@dimen/match_card_corner_radius</item>
         <item name="strokeWidth">@dimen/group_table_stroke_width</item>
         <item name="cardElevation">@dimen/group_table_elevation</item>
     </style>
 
-    <style name="Widget.DannyApp.Card.Compact" parent="Widget.Material3.CardView.Outlined">
+    <style name="Widget.WalkOn.Card.Compact" parent="Widget.Material3.CardView.Outlined">
         <item name="cardCornerRadius">@dimen/info_dialog_card_corner_radius</item>
         <item name="cardBackgroundColor">?attr/colorSurface</item>
         <item name="strokeColor">?attr/colorOutlineVariant</item>
         <item name="strokeWidth">@dimen/info_dialog_card_stroke_width</item>
     </style>
 
-    <style name="Widget.DannyApp.Card.Oom" parent="Widget.DannyApp.Card.Compact">
+    <style name="Widget.WalkOn.Card.Oom" parent="Widget.WalkOn.Card.Compact">
         <item name="cardCornerRadius">@dimen/oom_card_corner_radius</item>
         <item name="strokeWidth">@dimen/oom_card_stroke_thin</item>
     </style>
 
-    <style name="Widget.DannyApp.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+    <style name="Widget.WalkOn.Chip.Filter" parent="Widget.Material3.Chip.Filter">
         <item name="android:minHeight">@dimen/chip_min_height</item>
         <item name="android:textSize">@dimen/chip_text_size</item>
         <item name="checkedIconVisible">false</item>
         <item name="chipStrokeWidth">@dimen/chip_stroke_width_default</item>
     </style>
 
-    <style name="Widget.DannyApp.Chip.Control" parent="Widget.Material3.Chip.Filter">
+    <style name="Widget.WalkOn.Chip.Control" parent="Widget.Material3.Chip.Filter">
         <item name="android:minHeight">@dimen/chip_min_height</item>
         <item name="android:textSize">@dimen/chip_text_size</item>
         <item name="checkedIconVisible">false</item>
     </style>
 
 
-    <style name="Widget.DannyApp.Button.Start" parent="Widget.Material3.Button">
+    <style name="Widget.WalkOn.Button.Start" parent="Widget.Material3.Button">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minWidth">@dimen/start_button_min_width</item>
@@ -277,7 +277,7 @@
         <item name="android:gravity">center</item>
     </style>
 
-    <style name="Widget.DannyApp.Text.EmptyState" parent="android:Widget.TextView">
+    <style name="Widget.WalkOn.Text.EmptyState" parent="android:Widget.TextView">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginHorizontal">32dp</item>
@@ -285,7 +285,7 @@
         <item name="android:visibility">gone</item>
     </style>
 
-    <style name="Widget.DannyApp.Button.AdvanceGame" parent="Widget.Material3.Button">
+    <style name="Widget.WalkOn.Button.AdvanceGame" parent="Widget.Material3.Button">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/action_button_min_height</item>
@@ -310,7 +310,7 @@
         <item name="iconGravity">textStart</item>
     </style>
 
-    <style name="Widget.DannyApp.Button.Manage" parent="Widget.Material3.Button.OutlinedButton">
+    <style name="Widget.WalkOn.Button.Manage" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginBottom">@dimen/primary_bottom_button_margin_bottom</item>
@@ -336,7 +336,7 @@
         <item name="iconGravity">textStart</item>
     </style>
 
-    <style name="Widget.DannyApp.Button.QuickSim" parent="Widget.Material3.Button.IconButton.Outlined">
+    <style name="Widget.WalkOn.Button.QuickSim" parent="Widget.Material3.Button.IconButton.Outlined">
         <item name="android:layout_width">@dimen/tournament_card_sim_btn_width</item>
         <item name="android:layout_height">@dimen/tournament_card_sim_btn_height</item>
         <item name="android:minWidth">0dp</item>

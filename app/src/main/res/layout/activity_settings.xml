@@ -30,14 +30,14 @@
 
             <!-- Section 1: Gameplay & Simulation -->
             <TextView
-                style="@style/Widget.DannyApp.Text.SettingsSectionHeader"
+                style="@style/Widget.WalkOn.Text.SettingsSectionHeader"
                 android:text="@string/settings_section_gameplay" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/settings_card_margin_bottom"
-                style="@style/Widget.DannyApp.Card"
+                style="@style/Widget.WalkOn.Card"
                 app:cardCornerRadius="@dimen/settings_card_corner_radius"
                 app:strokeWidth="@dimen/settings_card_stroke_width">
 
@@ -71,14 +71,14 @@
 
             <!-- Section 2: Design -->
             <TextView
-                style="@style/Widget.DannyApp.Text.SettingsSectionHeader"
+                style="@style/Widget.WalkOn.Text.SettingsSectionHeader"
                 android:text="@string/settings_section_design" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/settings_card_margin_bottom"
-                style="@style/Widget.DannyApp.Card"
+                style="@style/Widget.WalkOn.Card"
                 app:cardCornerRadius="@dimen/settings_card_corner_radius"
                 app:strokeWidth="@dimen/settings_card_stroke_width">
 
@@ -112,14 +112,14 @@
 
             <!-- Section 3: Entwickler -->
             <TextView
-                style="@style/Widget.DannyApp.Text.SettingsSectionHeader"
+                style="@style/Widget.WalkOn.Text.SettingsSectionHeader"
                 android:text="@string/settings_section_developer" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/settings_card_margin_bottom"
-                style="@style/Widget.DannyApp.Card"
+                style="@style/Widget.WalkOn.Card"
                 app:cardCornerRadius="@dimen/settings_card_corner_radius"
                 app:strokeWidth="@dimen/settings_card_stroke_width">
 

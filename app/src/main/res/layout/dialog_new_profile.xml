@@ -22,7 +22,7 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etProfileName"
-            style="@style/Widget.DannyApp.TextInputEditText"
+            style="@style/Widget.WalkOn.TextInputEditText"
             android:minHeight="@dimen/dialog_input_min_height"
             android:hint="@string/profiles_create_name_hint"
             android:inputType="textPersonName|textCapWords" />
@@ -36,7 +36,7 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etPlayerName"
-            style="@style/Widget.DannyApp.TextInputEditText"
+            style="@style/Widget.WalkOn.TextInputEditText"
             android:minHeight="@dimen/dialog_input_min_height"
             android:hint="@string/profiles_create_player_name_hint"
             android:inputType="textPersonName|textCapWords" />
@@ -44,7 +44,7 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.DannyApp.TextInputLayout.Dropdown"
+        style="@style/Widget.WalkOn.TextInputLayout.Dropdown"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/dialog_field_spacing"
@@ -52,7 +52,7 @@
 
         <AutoCompleteTextView
             android:id="@+id/actvCountry"
-            style="@style/Widget.DannyApp.AutoCompleteTextView.Dropdown"
+            style="@style/Widget.WalkOn.AutoCompleteTextView.Dropdown"
             android:minHeight="@dimen/dialog_input_min_height"
             android:hint="@string/profiles_create_country_hint" />
 
@@ -64,7 +64,7 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etProfileDescription"
-            style="@style/Widget.DannyApp.TextInputEditText"
+            style="@style/Widget.WalkOn.TextInputEditText"
             android:minHeight="@dimen/dialog_input_min_height"
             android:hint="@string/profiles_create_description_hint"
             android:inputType="textLongMessage|textCapSentences"

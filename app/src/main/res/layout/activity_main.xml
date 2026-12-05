@@ -169,12 +169,12 @@
 
                 <Button
                     android:id="@+id/btnOpenScolia"
-                    style="@style/Widget.DannyApp.Button.Start"
+                    style="@style/Widget.WalkOn.Button.Start"
                     android:text="@string/scolia_browser" />
 
                 <Button
                     android:id="@+id/btnCareers"
-                    style="@style/Widget.DannyApp.Button.Start"
+                    style="@style/Widget.WalkOn.Button.Start"
                     android:text="@string/careers" />
 
             </LinearLayout>

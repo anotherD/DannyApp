@@ -35,7 +35,7 @@
 
     <TextView
         android:id="@+id/tvHeaderStatusBadge"
-        style="@style/Widget.DannyApp.Text.Badge"
+        style="@style/Widget.WalkOn.Text.Badge"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_hero_skill_badge"
@@ -49,7 +49,7 @@
 
     <TextView
         android:id="@+id/tvHeaderTypeBadge"
-        style="@style/Widget.DannyApp.Text.Badge"
+        style="@style/Widget.WalkOn.Text.Badge"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/tournament_spacing_small"
