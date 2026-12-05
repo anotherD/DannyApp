@@ -93,17 +93,14 @@ class LiveMatchActivity : BaseActivity() {
             val activeIndex = activeDartInputIndex ?: 0
             currentTurnDarts[activeIndex] = result
 
-            var nextOpenIndex: Int? = null
-            for (i in 1..3) {
-                val idx = (activeIndex + i) % 3
-                if (currentTurnDarts[idx] == null) {
-                    nextOpenIndex = idx
-                    break
-                }
+            val nextIndex = when {
+                activeIndex == 0 && currentTurnDarts[1] == null -> 1
+                activeIndex == 1 && currentTurnDarts[2] == null -> 2
+                else -> null
             }
 
-            if (nextOpenIndex != null) {
-                activeDartInputIndex = nextOpenIndex
+            if (nextIndex != null) {
+                activeDartInputIndex = nextIndex
             } else {
                 closeDartInput()
             }
