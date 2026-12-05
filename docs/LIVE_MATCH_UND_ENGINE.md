@@ -84,6 +84,10 @@ Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboa
 * Nur wenn mindestens ein solcher Dart in der Aufnahme vorkam (`maxPossibleCheckoutDarts > 0`), fragt ein Dialog (`dialog_checkout_darts.xml`) nach der genauen Anzahl der Darts auf Doppel (`1..maxPossibleCheckoutDarts` bei Checkout, sonst `0..maxPossibleCheckoutDarts`). *(Wird in einer späteren Ausbaustufe durch automatische Ziel-Erkennung ersetzt.)*
 * **Erfasste Live-Statistiken:** 3-Dart-Average, First-9-Average (erste 3 Aufnahmen pro Leg), Checkout-Treffer/Versuche & Quote (`%`), `100+` / `140+` / `180` Zähler sowie High Finish.
 * **Datenbank-Abschluss:** Sobald ein Spieler die benötigten Legs/Sets erreicht hat (`MatchPhase.MATCH_FINISHED`), wird das Match-Ergebnis über `CompleteMatchUseCase.completeManualMatch(...)` gespeichert (Turnierbaum & Preisgeld werden automatisch fortgeschrieben).
+* **Persistenz in Room (`match_throws` & `match_player_stats`):**
+   - Jeder geworfene Dart wird unmittelbar nach Abschluss einer Aufnahme (`commitTurn`) mit Sektor, Punktzahl, normierten Board-Koordinaten `(hitX, hitY)`, Reststand vor/nach dem Wurf sowie Bust-/Checkout-/Checkout-Versuchs-Markierung in `match_throws` gespeichert (`LiveMatchViewModel`).
+   - Bei Match-Ende (`finalizeMatch`) werden die aggregierten Spielerstatistiken (3-Dart-Average, First-9-Average, 100+/140+/180er, High Finish, Checkout-Versuche & -Treffer) atomar in `match_player_stats` gespeichert.
+   - Auch simulierte CPU-Matches (`CompleteMatchUseCase`) schreiben passende aggregierte Match-Statistiken in `match_player_stats`.
 
 ---
 
