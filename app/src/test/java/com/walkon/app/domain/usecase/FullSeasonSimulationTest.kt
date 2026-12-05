@@ -20,8 +20,6 @@ import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.TournamentMatchDao
 import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.TournamentParticipantDao
-import com.walkon.app.data.db.TournamentPlacement
-import com.walkon.app.data.db.TournamentPlacementDao
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.domain.config.TournamentConfigLoader
 import com.walkon.app.domain.enums.MatchDistancePreset
@@ -43,7 +41,6 @@ class FullSeasonSimulationTest {
     private lateinit var tourCardDao: InMemoryTourCardDao
     private lateinit var tournamentDao: InMemoryTournamentDao
     private lateinit var tournamentMatchDao: InMemoryTournamentMatchDao
-    private lateinit var tournamentPlacementDao: InMemoryTournamentPlacementDao
     private lateinit var tournamentParticipantDao: InMemoryTournamentParticipantDao
 
     private lateinit var playerRepository: PlayerRepository
@@ -126,14 +123,12 @@ class FullSeasonSimulationTest {
         tourCardDao = InMemoryTourCardDao(playerDao)
         tournamentDao = InMemoryTournamentDao()
         tournamentMatchDao = InMemoryTournamentMatchDao()
-        tournamentPlacementDao = InMemoryTournamentPlacementDao(tournamentDao)
-        tournamentParticipantDao = InMemoryTournamentParticipantDao()
+        tournamentParticipantDao = InMemoryTournamentParticipantDao(tournamentDao)
 
         playerRepository = PlayerRepository(playerDao)
         tournamentRepository = TournamentRepository(
             tournamentDao = tournamentDao,
             tournamentMatchDao = tournamentMatchDao,
-            tournamentPlacementDao = tournamentPlacementDao,
             tournamentParticipantDao = tournamentParticipantDao
         )
         seasonRepository = SeasonRepository(
@@ -553,90 +548,48 @@ class FullSeasonSimulationTest {
         }
     }
 
-    private class InMemoryTournamentPlacementDao(private val tournamentDao: TournamentDao) : TournamentPlacementDao {
-        val placements = mutableListOf<TournamentPlacement>()
-        private var nextId = 1L
-
-        override fun getPlacementsForTournament(tournamentId: Long): Flow<List<TournamentPlacement>> =
-            flowOf(placements.filter { it.tournamentId == tournamentId })
-
-        override suspend fun getPlacementForPlayerInTournament(tournamentId: Long, playerId: Long): TournamentPlacement? =
-            placements.find { it.tournamentId == tournamentId && it.playerId == playerId }
-
-        override suspend fun getPlacementsListForTournament(tournamentId: Long): List<TournamentPlacement> =
-            placements.filter { it.tournamentId == tournamentId }
-
-        override fun getPlacementsForPlayer(playerId: Long): Flow<List<TournamentPlacement>> =
-            flowOf(placements.filter { it.playerId == playerId })
-
-        override suspend fun getPlacementsForSeasons(seasonIds: List<Long>): List<TournamentPlacement> {
-            val tournaments = tournamentDao.getTournamentsListForSeasons(seasonIds)
-            val tIds = tournaments.map { it.id }.toSet()
-            return placements.filter { it.tournamentId in tIds }
-        }
-
-        override fun getPlacementsFlowForSeasons(seasonIds: List<Long>): Flow<List<TournamentPlacement>> =
-            flowOf(runBlocking { getPlacementsForSeasons(seasonIds) })
-
-        override suspend fun insertPlacement(placement: TournamentPlacement): Long {
-            val id = if (placement.id == 0L) nextId++ else placement.id
-            val updated = placement.copy(id = id)
-            placements.removeIf { it.id == id }
-            placements.add(updated)
-            return id
-        }
-
-        override suspend fun insertPlacements(placements: List<TournamentPlacement>) {
-            placements.forEach { insertPlacement(it) }
-        }
-
-        override suspend fun updatePlacement(placement: TournamentPlacement) {
-            placements.removeIf { it.id == placement.id }
-            placements.add(placement)
-        }
-
-        override suspend fun deletePlacement(placement: TournamentPlacement) {
-            placements.removeIf { it.id == placement.id }
-        }
-
-        override suspend fun deletePlacementsForTournament(tournamentId: Long) {
-            placements.removeIf { it.tournamentId == tournamentId }
-        }
-
-        override suspend fun upsertPlayerPlacement(tournamentId: Long, playerId: Long, reachedRound: String, prizeMoney: Double) {
-            val existing = getPlacementForPlayerInTournament(tournamentId, playerId)
-            if (existing != null) {
-                updatePlacement(existing.copy(reachedRound = reachedRound, prizeMoney = prizeMoney))
-            } else {
-                insertPlacement(
-                    TournamentPlacement(
-                        tournamentId = tournamentId,
-                        playerId = playerId,
-                        reachedRound = reachedRound,
-                        prizeMoney = prizeMoney
-                    )
-                )
-            }
-        }
-    }
-
-    private class InMemoryTournamentParticipantDao : TournamentParticipantDao {
+    private class InMemoryTournamentParticipantDao(
+        private val tournamentDao: TournamentDao
+    ) : TournamentParticipantDao {
         val participantsList = mutableListOf<TournamentParticipant>()
         private var nextId = 1L
-
-        override suspend fun insertParticipants(participants: List<TournamentParticipant>) {
-            participants.forEach { p ->
-                val id = if (p.id == 0L) nextId++ else p.id
-                val updated = p.copy(id = id)
-                participantsList.removeIf { it.tournamentId == p.tournamentId && it.playerId == p.playerId }
-                participantsList.add(updated)
-            }
-        }
 
         override suspend fun getParticipantsForTournament(tournamentId: Long): List<TournamentParticipant> =
             participantsList.filter { it.tournamentId == tournamentId }
 
         override suspend fun getSeededParticipantsForTournament(tournamentId: Long): List<TournamentParticipant> =
             participantsList.filter { it.tournamentId == tournamentId && it.seedNumber != null }
+
+        override suspend fun getParticipantForPlayerInTournament(
+            tournamentId: Long,
+            playerId: Long
+        ): TournamentParticipant? =
+            participantsList.find { it.tournamentId == tournamentId && it.playerId == playerId }
+
+        override suspend fun getParticipantsForSeasons(seasonIds: List<Long>): List<TournamentParticipant> {
+            val tournaments = tournamentDao.getTournamentsListForSeasons(seasonIds)
+            val tIds = tournaments.map { it.id }.toSet()
+            return participantsList.filter { it.tournamentId in tIds }
+        }
+
+        override fun getParticipantsFlowForSeasons(seasonIds: List<Long>): Flow<List<TournamentParticipant>> =
+            flowOf(runBlocking { getParticipantsForSeasons(seasonIds) })
+
+        override suspend fun insertParticipants(participants: List<TournamentParticipant>) {
+            participants.forEach { p ->
+                val existing = participantsList.find {
+                    (p.id != 0L && it.id == p.id) || (it.tournamentId == p.tournamentId && it.playerId == p.playerId)
+                }
+                val id = if (p.id != 0L) p.id else existing?.id ?: nextId++
+                val updated = p.copy(id = id)
+                participantsList.removeIf { it.id == id || (it.tournamentId == p.tournamentId && it.playerId == p.playerId) }
+                participantsList.add(updated)
+            }
+        }
+
+        override suspend fun updateParticipant(participant: TournamentParticipant) {
+            participantsList.removeIf { it.id == participant.id }
+            participantsList.add(participant)
+        }
     }
 }

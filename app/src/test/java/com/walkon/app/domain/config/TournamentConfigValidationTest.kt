@@ -6,8 +6,6 @@ import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.TournamentMatchDao
 import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.TournamentParticipantDao
-import com.walkon.app.data.db.TournamentPlacement
-import com.walkon.app.data.db.TournamentPlacementDao
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.usecase.BracketGenerator
@@ -76,27 +74,17 @@ class TournamentConfigValidationTest {
             override suspend fun deleteMatch(match: TournamentMatch) {}
             override suspend fun deleteMatchesForTournament(tournamentId: Long) {}
         }
-        val dummyPlacementDao = object : TournamentPlacementDao {
-            override fun getPlacementsForTournament(tournamentId: Long): Flow<List<TournamentPlacement>> = kotlinx.coroutines.flow.flowOf(emptyList())
-            override suspend fun getPlacementForPlayerInTournament(tournamentId: Long, playerId: Long): TournamentPlacement? = null
-            override suspend fun getPlacementsListForTournament(tournamentId: Long): List<TournamentPlacement> = emptyList()
-            override fun getPlacementsForPlayer(playerId: Long): Flow<List<TournamentPlacement>> = kotlinx.coroutines.flow.flowOf(emptyList())
-            override suspend fun getPlacementsForSeasons(seasonIds: List<Long>): List<TournamentPlacement> = emptyList()
-            override fun getPlacementsFlowForSeasons(seasonIds: List<Long>): Flow<List<TournamentPlacement>> = kotlinx.coroutines.flow.flowOf(emptyList())
-            override suspend fun insertPlacement(placement: TournamentPlacement): Long = 0L
-            override suspend fun insertPlacements(placements: List<TournamentPlacement>) {}
-            override suspend fun updatePlacement(placement: TournamentPlacement) {}
-            override suspend fun deletePlacement(placement: TournamentPlacement) {}
-            override suspend fun deletePlacementsForTournament(tournamentId: Long) {}
-            override suspend fun upsertPlayerPlacement(tournamentId: Long, playerId: Long, reachedRound: String, prizeMoney: Double) {}
-        }
         val dummyParticipantDao = object : TournamentParticipantDao {
-            override suspend fun insertParticipants(participants: List<TournamentParticipant>) {}
             override suspend fun getParticipantsForTournament(tournamentId: Long): List<TournamentParticipant> = emptyList()
             override suspend fun getSeededParticipantsForTournament(tournamentId: Long): List<TournamentParticipant> = emptyList()
+            override suspend fun getParticipantForPlayerInTournament(tournamentId: Long, playerId: Long): TournamentParticipant? = null
+            override suspend fun getParticipantsForSeasons(seasonIds: List<Long>): List<TournamentParticipant> = emptyList()
+            override fun getParticipantsFlowForSeasons(seasonIds: List<Long>): Flow<List<TournamentParticipant>> = kotlinx.coroutines.flow.flowOf(emptyList())
+            override suspend fun insertParticipants(participants: List<TournamentParticipant>) {}
+            override suspend fun updateParticipant(participant: TournamentParticipant) {}
         }
 
-        val tournamentRepository = TournamentRepository(dummyDao, dummyMatchDao, dummyPlacementDao, dummyParticipantDao)
+        val tournamentRepository = TournamentRepository(dummyDao, dummyMatchDao, dummyParticipantDao)
         val calendarUseCase = GenerateSeasonCalendarUseCase(tournamentRepository)
         val tournaments = calendarUseCase.createSeasonCalendar(1L)
         assertTrue("Generierte Turniere dürfen nicht leer sein", tournaments.isNotEmpty())

@@ -39,21 +39,9 @@ interface TournamentParticipantDao {
         reachedRound: String,
         prizeMoney: Double
     ) {
-        val existing = getParticipantForPlayerInTournament(tournamentId, playerId)
-        if (existing != null) {
-            updateParticipant(existing.copy(reachedRound = reachedRound, prizeMoney = prizeMoney))
-        } else {
-            insertParticipants(
-                listOf(
-                    TournamentParticipant(
-                        tournamentId = tournamentId,
-                        playerId = playerId,
-                        qualificationType = "HISTORICAL",
-                        reachedRound = reachedRound,
-                        prizeMoney = prizeMoney
-                    )
-                )
-            )
+        val existing = requireNotNull(getParticipantForPlayerInTournament(tournamentId, playerId)) {
+            "Teilnehmer (playerId=$playerId) in Turnier $tournamentId nicht gefunden"
         }
+        updateParticipant(existing.copy(reachedRound = reachedRound, prizeMoney = prizeMoney))
     }
 }
