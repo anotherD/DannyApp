@@ -3,20 +3,16 @@ package com.danny.dannyapp.ui.tournament
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.view.ViewGroup
 import android.widget.Button
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
-import android.widget.ScrollView
 import android.widget.TextView
 import androidx.activity.viewModels
-import androidx.core.view.children
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import androidx.viewpager2.widget.ViewPager2
 import com.danny.dannyapp.R
 import com.danny.dannyapp.domain.enums.MatchDistancePreset
 import com.danny.dannyapp.domain.enums.TournamentEvent
@@ -64,13 +60,9 @@ class TournamentDetailActivity : BaseActivity() {
     private lateinit var chipGroupBoards: ChipGroup
     private lateinit var scrollGroupChips: HorizontalScrollView
     private lateinit var chipGroupGroups: ChipGroup
-    private lateinit var rvMatches: RecyclerView
-    private lateinit var matchesAdapter: TournamentMatchAdapter
+    private lateinit var viewPagerRounds: ViewPager2
+    private lateinit var roundPagerAdapter: TournamentRoundPagerAdapter
     private lateinit var bracketView: TournamentBracketView
-    private lateinit var layoutOpenDrawInfo: View
-    private lateinit var tvDrawAfterRoundInfo: TextView
-    private lateinit var layoutEntrantsContainer: LinearLayout
-    private lateinit var containerGroupTable: ViewGroup
 
     // Review / Active internal views in cardTournamentHeader
     private lateinit var tvReviewWinnerLabel: TextView
@@ -87,58 +79,7 @@ class TournamentDetailActivity : BaseActivity() {
     private var careerName: String = ""
     private var currentPrizeMoneyItems: List<PrizeMoneyItem> = emptyList()
     private var selectedBoardFilterIndex: Int = -2
-
-    private fun setupSwipeGestures() {
-        val openDrawScrollView = (layoutOpenDrawInfo as? ViewGroup)?.children?.filterIsInstance<ScrollView>()?.firstOrNull()
-        UIHelper.attachHorizontalPageSwipe(
-            touchViews = listOfNotNull(layoutOpenDrawInfo, layoutEntrantsContainer, openDrawScrollView),
-            recyclerViews = listOf(rvMatches),
-            animatedViews = listOf(rvMatches, containerGroupTable, layoutOpenDrawInfo),
-            canSwipeNext = {
-                if (settingsManager.isBracketViewEnabled) return@attachHorizontalPageSwipe false
-                val state = viewModel.uiState.value
-                when (state) {
-                    is TournamentDetailState.Active -> state.selectedRoundIndex < state.availableRounds.lastIndex
-                    is TournamentDetailState.Review -> state.selectedRoundIndex < state.availableRounds.lastIndex
-                    else -> false
-                }
-            },
-            canSwipePrevious = {
-                if (settingsManager.isBracketViewEnabled) return@attachHorizontalPageSwipe false
-                val state = viewModel.uiState.value
-                when (state) {
-                    is TournamentDetailState.Active -> state.selectedRoundIndex > 0
-                    is TournamentDetailState.Review -> state.selectedRoundIndex > 0
-                    else -> false
-                }
-            },
-            onSwipeNext = { onSwipeNextRound() },
-            onSwipePrevious = { onSwipePreviousRound() }
-        )
-    }
-
-    private fun onSwipeNextRound() {
-        val state = viewModel.uiState.value
-        val (currentIndex, maxIndex) = when (state) {
-            is TournamentDetailState.Active -> state.selectedRoundIndex to state.availableRounds.lastIndex
-            is TournamentDetailState.Review -> state.selectedRoundIndex to state.availableRounds.lastIndex
-            else -> return
-        }
-        if (currentIndex < maxIndex) {
-            viewModel.selectRound(currentIndex + 1)
-        }
-    }
-
-    private fun onSwipePreviousRound() {
-        val currentIndex = when (val state = viewModel.uiState.value) {
-            is TournamentDetailState.Active -> state.selectedRoundIndex
-            is TournamentDetailState.Review -> state.selectedRoundIndex
-            else -> return
-        }
-        if (currentIndex > 0) {
-            viewModel.selectRound(currentIndex - 1)
-        }
-    }
+    private var isInitialRoundSelection = true
 
     override fun buildUpNavigationExtras(parentScreen: AppScreen, intent: Intent) {
         if (parentScreen == AppScreen.SEASON_CALENDAR) {
@@ -175,7 +116,6 @@ class TournamentDetailActivity : BaseActivity() {
         initViews()
         setupAdapters()
         setupListeners()
-        setupSwipeGestures()
         observeState(onBackPressedCallback)
 
         if (tournamentId > 0L) {
@@ -194,7 +134,7 @@ class TournamentDetailActivity : BaseActivity() {
         super.onResume()
         viewModel.onSettingsResumed()
         renderState(viewModel.uiState.value)
-        if (::matchesAdapter.isInitialized) matchesAdapter.notifyItemRangeChanged(0, matchesAdapter.itemCount)
+        if (::roundPagerAdapter.isInitialized) roundPagerAdapter.refreshStyles()
         if (::bracketView.isInitialized) bracketView.refreshStyles()
     }
 
@@ -225,12 +165,8 @@ class TournamentDetailActivity : BaseActivity() {
         chipGroupBoards = findViewById(R.id.chipGroupBoards)
         scrollGroupChips = findViewById(R.id.scrollGroupChips)
         chipGroupGroups = findViewById(R.id.chipGroupGroups)
-        rvMatches = findViewById(R.id.rvMatches)
+        viewPagerRounds = findViewById(R.id.viewPagerRounds)
         bracketView = findViewById(R.id.bracketView)
-        layoutOpenDrawInfo = findViewById(R.id.layoutOpenDrawInfo)
-        tvDrawAfterRoundInfo = findViewById(R.id.tvDrawAfterRoundInfo)
-        layoutEntrantsContainer = findViewById(R.id.layoutEntrantsContainer)
-        containerGroupTable = findViewById(R.id.containerGroupTable)
 
         // FABs
         layoutFabContainer = findViewById(R.id.layoutFabContainer)
@@ -239,7 +175,7 @@ class TournamentDetailActivity : BaseActivity() {
     }
 
     private fun setupAdapters() {
-        matchesAdapter = TournamentMatchAdapter { matchModel ->
+        roundPagerAdapter = TournamentRoundPagerAdapter { matchModel ->
             val state = viewModel.uiState.value
             if (state is TournamentDetailState.Active && !matchModel.isCompleted && matchModel.isUserMatch) {
                 if (matchModel.match.id == state.nextPlayableUserMatchId) {
@@ -249,8 +185,21 @@ class TournamentDetailActivity : BaseActivity() {
                 }
             }
         }
-        rvMatches.layoutManager = LinearLayoutManager(this)
-        rvMatches.adapter = matchesAdapter
+        viewPagerRounds.adapter = roundPagerAdapter
+        viewPagerRounds.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                if (settingsManager.isBracketViewEnabled) return
+                val currentSelectedRound = when (val state = viewModel.uiState.value) {
+                    is TournamentDetailState.Active -> state.selectedRoundIndex
+                    is TournamentDetailState.Review -> state.selectedRoundIndex
+                    else -> return
+                }
+                if (currentSelectedRound != position) {
+                    viewModel.selectRound(position)
+                }
+            }
+        })
 
         bracketView.onMatchClick = { matchModel ->
             val state = viewModel.uiState.value
@@ -412,12 +361,12 @@ class TournamentDetailActivity : BaseActivity() {
 
                 renderTournamentContent(
                     event = state.event,
+                    availableRounds = state.availableRounds,
                     availableRoundDisplayNames = state.availableRoundDisplayNames,
                     roundStatuses = state.roundStatuses,
                     selectedRoundIndex = state.selectedRoundIndex,
                     availableGroups = state.availableGroups,
                     selectedGroupIndex = state.selectedGroupIndex,
-                    matches = state.matches,
                     allRoundsMatches = state.allRoundsMatches,
                     grandSlamGroupStandings = state.grandSlamGroupStandings,
                     isOpenDrawInfoVisible = state.isOpenDrawInfoVisible,
@@ -470,12 +419,12 @@ class TournamentDetailActivity : BaseActivity() {
 
                 renderTournamentContent(
                     event = state.event,
+                    availableRounds = state.availableRounds,
                     availableRoundDisplayNames = state.availableRoundDisplayNames,
                     roundStatuses = reviewRoundStatuses,
                     selectedRoundIndex = state.selectedRoundIndex,
                     availableGroups = state.availableGroups,
                     selectedGroupIndex = state.selectedGroupIndex,
-                    matches = state.matches,
                     allRoundsMatches = state.allRoundsMatches,
                     grandSlamGroupStandings = state.grandSlamGroupStandings
                 )
@@ -493,12 +442,12 @@ class TournamentDetailActivity : BaseActivity() {
 
     private fun renderTournamentContent(
         event: TournamentEvent,
+        availableRounds: List<String>,
         availableRoundDisplayNames: List<String>,
         roundStatuses: List<RoundStatus>,
         selectedRoundIndex: Int,
         availableGroups: List<String>,
         selectedGroupIndex: Int,
-        matches: List<MatchUiModel>,
         allRoundsMatches: List<List<MatchUiModel>>,
         grandSlamGroupStandings: Map<String, List<GrandSlamGroupItem>>,
         isOpenDrawInfoVisible: Boolean = false,
@@ -532,32 +481,12 @@ class TournamentDetailActivity : BaseActivity() {
             scrollGroupChips.visibility = View.GONE
         }
 
-        val selectedGroupLetter = availableGroups.getOrNull(selectedGroupIndex)
-        if (selectedGroupLetter != null && !settingsManager.isBracketViewEnabled) {
-            containerGroupTable.visibility = View.VISIBLE
-            containerGroupTable.removeAllViews()
-            val standings = grandSlamGroupStandings[selectedGroupLetter] ?: emptyList()
-            val groupCard = TournamentBracketCardBuilder.createGroupCardView(
-                this,
-                resources.displayMetrics.density,
-                selectedGroupLetter,
-                standings,
-                isLargeLayout = true
-            )
-            containerGroupTable.addView(groupCard)
-        } else {
-            containerGroupTable.visibility = View.GONE
-            containerGroupTable.removeAllViews()
-        }
-
         if (settingsManager.isBracketViewEnabled) {
             scrollRoundPills.visibility = View.GONE
             scrollGroupChips.visibility = View.GONE
-            rvMatches.visibility = View.GONE
-            layoutOpenDrawInfo.visibility = View.GONE
+            viewPagerRounds.visibility = View.GONE
             scrollBoardPills.visibility = View.VISIBLE
             bracketView.visibility = View.VISIBLE
-            containerGroupTable.visibility = View.GONE
             setupQualifierBoardFilterChips(event, allRoundsMatches, scrollBoardPills, chipGroupBoards) { filteredRounds ->
                 bracketView.setRoundHeaders(availableRoundDisplayNames, roundStatuses)
                 bracketView.setRounds(
@@ -575,21 +504,24 @@ class TournamentDetailActivity : BaseActivity() {
             scrollBoardPills.visibility = View.GONE
             scrollRoundPills.visibility = View.VISIBLE
             bracketView.visibility = View.GONE
-            if (isOpenDrawInfoVisible) {
-                rvMatches.visibility = View.GONE
-                layoutOpenDrawInfo.visibility = View.VISIBLE
-                tvDrawAfterRoundInfo.text = getString(R.string.draw_after_round_info, prevRoundDisplayName)
-                if (openEntrantsGroups.isNotEmpty()) {
-                    TournamentDetailUiHelper.renderOpenDrawEntrants(this, layoutEntrantsContainer, openEntrantsGroups)
-                } else {
-                    layoutEntrantsContainer.visibility = View.GONE
-                }
-            } else {
-                rvMatches.visibility = View.VISIBLE
-                layoutOpenDrawInfo.visibility = View.GONE
-                matchesAdapter.qualifierBoardCount = TournamentDetailUiHelper.getQualifierBoardCountFromRounds(event, allRoundsMatches)
-                matchesAdapter.submitList(matches)
+            viewPagerRounds.visibility = View.VISIBLE
+
+            val selectedGroupLetter = availableGroups.getOrNull(selectedGroupIndex)
+                ?: if (grandSlamGroupStandings.isNotEmpty()) ('A'..'P').elementAtOrNull(selectedGroupIndex)?.toString() else null
+
+            roundPagerAdapter.submitData(
+                availableRounds = availableRounds,
+                allRoundsMatches = allRoundsMatches,
+                selectedGroupLetter = selectedGroupLetter,
+                grandSlamGroupStandings = grandSlamGroupStandings,
+                openDrawInfoMap = openDrawInfoMap,
+                qualifierBoardCount = TournamentDetailUiHelper.getQualifierBoardCountFromRounds(event, allRoundsMatches)
+            )
+
+            if (viewPagerRounds.currentItem != selectedRoundIndex) {
+                viewPagerRounds.setCurrentItem(selectedRoundIndex, !isInitialRoundSelection)
             }
+            isInitialRoundSelection = false
         }
     }
 
@@ -756,7 +688,7 @@ class TournamentDetailActivity : BaseActivity() {
         } else {
             val userMatchIndex = matches.indexOfFirst { matchUiModel -> matchUiModel.isUserMatch }
             if (userMatchIndex == -1) return
-            TournamentDetailUiHelper.scrollToMatchCentered(rvMatches, userMatchIndex)
+            roundPagerAdapter.scrollToMatchInRound(roundIndex, userMatchIndex)
         }
     }
 

@@ -271,34 +271,16 @@
                 app:singleSelection="true" />
         </HorizontalScrollView>
 
-        <!-- Group Standings Table Container (for Grand Slam List View) -->
-        <FrameLayout
-            android:id="@+id/containerGroupTable"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/screen_margin_h"
-            android:layout_marginTop="@dimen/tour_content_spacing_medium"
-            android:visibility="gone"
-            app:layout_constraintWidth_max="@dimen/tour_matches_max_width"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/scrollGroupChips"
-            tools:visibility="visible" />
-
-        <!-- Matches RecyclerView -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvMatches"
+        <!-- Round Pages ViewPager2 -->
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewPagerRounds"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_marginTop="@dimen/tour_content_spacing_small"
-            android:clipToPadding="false"
-            android:paddingHorizontal="@dimen/screen_margin_h"
-            android:paddingBottom="@dimen/list_bottom_padding_fab"
-            app:layout_constraintWidth_max="@dimen/tour_matches_max_width"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/containerGroupTable" />
+            app:layout_constraintTop_toBottomOf="@id/scrollGroupChips" />
 
         <!-- Tournament Bracket Custom View -->
         <com.danny.dannyapp.ui.tournament.TournamentBracketView
@@ -314,61 +296,8 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/containerGroupTable"
-            tools:visibility="gone" />
-
-        <!-- Open Draw Info Container for UK Open / European Open -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/layoutOpenDrawInfo"
-            style="@style/Widget.DannyApp.Card.Match"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginTop="@dimen/tour_content_spacing_small"
-            android:clipToPadding="false"
-            android:visibility="gone"
-            app:layout_constraintWidth_max="@dimen/tour_matches_max_width"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/scrollGroupChips"
-            tools:visibility="gone">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:clipToPadding="false"
-                android:orientation="vertical"
-                android:paddingHorizontal="@dimen/match_card_padding_h"
-                android:paddingVertical="@dimen/match_card_padding_v"
-                android:paddingBottom="@dimen/list_bottom_padding_fab">
-
-                <TextView
-                    android:id="@+id/tvDrawAfterRoundInfo"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:paddingBottom="@dimen/list_screen_padding"
-                    android:text="@string/draw_after_round_info"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="@dimen/tour_open_draw_info_size"
-                    android:textStyle="bold" />
-
-                <ScrollView
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:clipToPadding="false"
-                    android:paddingBottom="@dimen/list_bottom_padding_fab"
-                    android:scrollbars="vertical">
-
-                    <LinearLayout
-                        android:id="@+id/layoutEntrantsContainer"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
-                </ScrollView>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            tools:visibility="gone" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
