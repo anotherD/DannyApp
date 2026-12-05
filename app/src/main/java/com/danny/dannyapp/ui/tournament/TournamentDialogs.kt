@@ -20,7 +20,8 @@ import com.danny.dannyapp.ui.model.PrizeMoneyItem
 import com.danny.dannyapp.util.DialogHelper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
-import com.google.android.material.tabs.TabLayout
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.CoroutineScope
@@ -54,7 +55,9 @@ object TournamentDialogs {
         if (prizeMoneyItems.isEmpty()) return
 
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_tournament_info, null)
-        val tabLayout = dialogView.findViewById<TabLayout>(R.id.tabLayoutTournamentInfo)
+        val chipGroup = dialogView.findViewById<ChipGroup>(R.id.chipGroupTournamentInfo)
+        val chipPrizes = dialogView.findViewById<Chip>(R.id.chipInfoTabPrizes)
+        val chipParticipants = dialogView.findViewById<Chip>(R.id.chipInfoTabParticipants)
         val layoutTabPrizes = dialogView.findViewById<LinearLayout>(R.id.layoutInfoTabPrizes)
         val tvHeader = dialogView.findViewById<TextView>(R.id.tvInfoPrizeHeader)
         val tvMatchDistance = dialogView.findViewById<TextView>(R.id.tvInfoMatchDistance)
@@ -120,19 +123,24 @@ object TournamentDialogs {
             tvOpenSlots.visibility = View.GONE
         }
 
-        tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab?) {
-                if (tab?.position == 1) {
-                    layoutTabPrizes.visibility = View.GONE
-                    scrollTabParticipants.visibility = View.VISIBLE
-                } else {
-                    layoutTabPrizes.visibility = View.VISIBLE
-                    scrollTabParticipants.visibility = View.GONE
-                }
+        fun updateChipStyles(checkedId: Int) {
+            UIHelper.styleSelectionChip(chipPrizes, checkedId == R.id.chipInfoTabPrizes)
+            UIHelper.styleSelectionChip(chipParticipants, checkedId == R.id.chipInfoTabParticipants)
+        }
+
+        updateChipStyles(chipGroup.checkedChipId)
+
+        chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+            val checkedId = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
+            updateChipStyles(checkedId)
+            if (checkedId == R.id.chipInfoTabParticipants) {
+                layoutTabPrizes.visibility = View.GONE
+                scrollTabParticipants.visibility = View.VISIBLE
+            } else {
+                layoutTabPrizes.visibility = View.VISIBLE
+                scrollTabParticipants.visibility = View.GONE
             }
-            override fun onTabUnselected(tab: TabLayout.Tab?) {}
-            override fun onTabReselected(tab: TabLayout.Tab?) {}
-        })
+        }
 
         val dialog = MaterialAlertDialogBuilder(context)
             .setTitle(context.getString(R.string.tournament_preview_prizes_title))

@@ -6,23 +6,34 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/tabLayoutTournamentInfo"
-        style="@style/Widget.DannyApp.TabLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chipGroupTournamentInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:paddingTop="@dimen/chip_group_pad_v"
+        app:chipSpacingHorizontal="@dimen/chip_spacing"
+        app:singleSelection="true"
+        app:selectionRequired="true"
+        app:singleLine="true"
+        app:checkedChip="@id/chipInfoTabPrizes">
 
-        <com.google.android.material.tabs.TabItem
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipInfoTabPrizes"
+            style="@style/Widget.DannyApp.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:checked="true"
             android:text="@string/tournament_info_tab_prizes" />
 
-        <com.google.android.material.tabs.TabItem
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipInfoTabParticipants"
+            style="@style/Widget.DannyApp.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/tournament_info_tab_participants" />
 
-    </com.google.android.material.tabs.TabLayout>
+    </com.google.android.material.chip.ChipGroup>
 
     <!-- Tab 0: Prize Money & Match Distance -->
     <LinearLayout

@@ -37,7 +37,7 @@ object CareerDistanceInfoDialog {
         val scrollView = dialogView.findViewById<ScrollView>(R.id.scrollDistanceTable)
         val tableContainer = dialogView.findViewById<LinearLayout>(R.id.layoutDistanceTableContainer)
 
-        UIHelper.attachVerticalEdgeFade(scrollView)
+        UIHelper.attachVerticalEdgeFade(scrollView, R.color.anthrazit_container_hoch)
 
         val categories = listOf(
             TournamentCategoryInfo(R.string.career_distance_category_world_masters, TournamentEvent.WORLD_MASTERS),

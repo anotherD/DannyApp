@@ -32,7 +32,7 @@ object TournamentBracketCardBuilder {
     ): View {
         val view = LayoutInflater.from(context).inflate(R.layout.card_bracket_open_draw, parent, false)
         val scrollView = view.findViewById<ScrollView>(R.id.scrollBracketOpenDraw)
-        UIHelper.attachVerticalEdgeFade(scrollView)
+        UIHelper.attachVerticalEdgeFade(scrollView, R.color.anthrazit_flaeche)
 
         val tvInfo = view.findViewById<TextView>(R.id.tvBracketOpenDrawInfo)
         tvInfo.text = context.getString(R.string.draw_after_round_info, prevRoundName)
