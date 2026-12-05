@@ -366,8 +366,8 @@ class TournamentDetailViewModel(
             )
         } else emptyList()
 
+        val availableGroups = if (event == TournamentEvent.GRAND_SLAM_OF_DARTS) ('A'..'P').map { it.toString() } else emptyList()
         val isGrandSlamGroup = (event == TournamentEvent.GRAND_SLAM_OF_DARTS && currentRoundKey == TournamentRound.GROUP.name)
-        val availableGroups = if (isGrandSlamGroup) ('A'..'P').map { it.toString() } else emptyList()
 
         if (isGrandSlamGroup && selectedGroupIndexFlow.value !in availableGroups.indices) {
             savedStateHandle[KEY_SELECTED_GROUP_INDEX] = 0
@@ -487,8 +487,8 @@ class TournamentDetailViewModel(
         val availableRoundDisplayNames = availableRounds.map { TournamentUiHelper.getDisplayRoundName(it, getApplication()) }
         val dbMatchesForRound = allMatches.filter { it.round == currentRoundKey }
 
+        val availableGroups = if (event == TournamentEvent.GRAND_SLAM_OF_DARTS) ('A'..'P').map { it.toString() } else emptyList()
         val isGrandSlamGroup = (event == TournamentEvent.GRAND_SLAM_OF_DARTS && currentRoundKey == TournamentRound.GROUP.name)
-        val availableGroups = if (isGrandSlamGroup) ('A'..'P').map { it.toString() } else emptyList()
 
         if (isGrandSlamGroup && selectedGroupIndexFlow.value !in availableGroups.indices) {
             savedStateHandle[KEY_SELECTED_GROUP_INDEX] = 0

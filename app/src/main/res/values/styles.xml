@@ -192,7 +192,8 @@
         <item name="strokeWidth">@dimen/tournament_card_stroke_thin</item>
     </style>
 
-    <style name="Widget.DannyApp.Card.Variant" parent="Widget.DannyApp.Card">
+    <style name="Widget.DannyApp.Card.Summary" parent="Widget.DannyApp.Card">
+        <item name="cardCornerRadius">@dimen/summary_card_corner_radius</item>
         <item name="cardBackgroundColor">?attr/colorSurfaceVariant</item>
         <item name="strokeWidth">0dp</item>
     </style>
