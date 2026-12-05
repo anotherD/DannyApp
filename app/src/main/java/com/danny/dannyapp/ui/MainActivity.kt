@@ -3,6 +3,7 @@ package com.danny.dannyapp.ui
 import android.animation.ObjectAnimator
 import android.os.Bundle
 import android.view.View
+import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
 import android.webkit.WebView
@@ -129,7 +130,7 @@ class MainActivity : BaseActivity() {
                 .scaleY(1f)
                 .setStartDelay(TITLE_MOVE_UP_DELAY)
                 .setDuration(TITLE_MOVE_UP_DURATION)
-                .setInterpolator(DecelerateInterpolator())
+                .setInterpolator(AccelerateDecelerateInterpolator())
                 .start()
 
             // Phase 3: Card image pop in + title wobble
