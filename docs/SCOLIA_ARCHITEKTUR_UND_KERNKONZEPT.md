@@ -1,6 +1,6 @@
 # 🎯 Scolia-Architektur & Kernkonzept
 
-Dieses Dokument beschreibt die Architektur und das Kernkonzept der Scolia-Hardware-Anbindung in der **Danny Darts App**.
+Dieses Dokument beschreibt die Architektur und das Kernkonzept der Scolia-Hardware-Anbindung in der **Walk-On App**.
 
 ---
 
@@ -68,7 +68,7 @@ Das Chrome-Entwicklerwerkzeug (DevTools) für die `WebView` ist so konfiguriert,
 So öffnest du die Event-Logdatei direkt in Android Studio:
 1. Klicke ganz rechts unten in Android Studio auf den Reiter **Device File Explorer** (oder oben im Menü: `View` ➡️ `Tool Windows` ➡️ `Device File Explorer`).
 2. Navigiere in der Ordnerstruktur zu:  
-   `data` ➡️ `data` ➡️ `com.danny.dannyapp` ➡️ `files`
+   `data` ➡️ `data` ➡️ `com.walkon.app` ➡️ `files`
 3. Doppelklicke auf **`scolia_events.log`**, um sie direkt im Editor anzuzeigen.
 
 ---

@@ -1,6 +1,6 @@
 # 🏛️ System-Architektur & Datenmodell
 
-Dieses Dokument bietet einen Gesamtüberblick über die Schichtenarchitektur, zentrale Architektur-Entscheidungen, technische Abläufe sowie die Daten-Pipelines der **Danny Darts App**.
+Dieses Dokument bietet einen Gesamtüberblick über die Schichtenarchitektur, zentrale Architektur-Entscheidungen, technische Abläufe sowie die Daten-Pipelines der **Walk-On App**.
 
 ---
 
@@ -53,7 +53,7 @@ Die App folgt dem **Model-View-ViewModel (MVVM)** Muster mit **Kotlin Coroutines
 ### 3.1 Anleitung: Update der Spielerdaten durchführen
 Wenn du `initial_placements.csv` in den Assets bearbeitest:
 
-1. Öffne `walkon`.
+1. Öffne `app/src/main/java/com/walkon/app/data/db/AppDatabase.kt`.
 2. Erhöhe die Konstante `CURRENT_CSV_VERSION` um `1`:
    ```kotlin
    companion object {

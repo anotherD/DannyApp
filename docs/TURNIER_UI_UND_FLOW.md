@@ -1,6 +1,6 @@
 # 📱 Fachkonzept: Turnier-UI, Simulation & Ranglisten-Ansicht
 
-Dieses Dokument beschreibt die Benutzeroberfläche und den Interaktions-Flow für den Saisonkalender, den Turnierverlauf, die Ranglisten sowie die Spieler-Konfiguration in der **Danny Darts App**.
+Dieses Dokument beschreibt die Benutzeroberfläche und den Interaktions-Flow für den Saisonkalender, den Turnierverlauf, die Ranglisten sowie die Spieler-Konfiguration in der **Walk-On App**.
 
 ---
 

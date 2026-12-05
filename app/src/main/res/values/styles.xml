@@ -58,13 +58,6 @@
         <item name="strokeWidth">@dimen/oom_card_stroke_thick</item>
     </style>
 
-    <!-- Splash-Screen-Theme beim App-Start -->
-<!--    <style name="Theme.WalkOnApp.Splash" parent="Theme.SplashScreen">-->
-<!--        <item name="windowSplashScreenBackground">#121212</item>-->
-<!--        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash_walkon</item>-->
-<!--        <item name="windowSplashScreenAnimationDuration">750</item>-->
-<!--        <item name="postSplashScreenTheme">@style/Theme.WalkOnApp</item>-->
-<!--    </style>-->
     <style name="Theme.WalkOn.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">#121212</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_walkon_icon</item>
