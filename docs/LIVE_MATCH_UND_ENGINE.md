@@ -93,5 +93,5 @@ Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboa
 
 ## 🔜 4. Ausblick: Nächste Ausbaustufen (Noch zu spezifizieren)
 
-* **Stufe 3 – Bot-Wurf-Engine:** Realistische 3-Dart-Aufnahmen des CPU-Gegners gesteuert über `Career.level` und `SkillLevel` mit Streuungsmodell und Trefferpunkten (`DartHitPoint`) auf dem Board.
-* **Stufe 4 – Scolia Hardware-Integration:** Anbindung der `ScoliaEvent`-Streams (`ThrowDetected`, `TakeoutFinished`, `GameEnded`) an dieselbe `MatchEngine` inklusive manueller Korrekturmöglichkeit über die 3 Dart-Kacheln.
+* **Stufe 3 – Bot-Wurf-Engine (Umgesetzt):** `BotThrowGenerator` (`domain/match/`) erzeugt für CPU-Gegner 3-Dart-Aufnahmen basierend auf `Career.level` und `SkillLevel` inklusive Board-Koordinaten `(hitX, hitY)` und `checkoutDartsInTurn`. `LiveMatchViewModel` steuert den zeitlichen Ablauf über die in `SettingsManager` konfigurierbaren Verzögerungen (`Erster Dart`, `Folgedarts`, `Herausziehen`) und sperrt währenddessen die manuelle Eingabe.
+* **Stufe 4 – Scolia Hardware-Integration (Offen):** Anbindung der `ScoliaEvent`-Streams (`ThrowDetected`, `TakeoutFinished`, `GameEnded`) an dieselbe `MatchEngine` inklusive manueller Korrekturmöglichkeit über die 3 Dart-Kacheln.
