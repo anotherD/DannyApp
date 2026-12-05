@@ -110,7 +110,159 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Section 3: Entwickler -->
+            <!-- Section 3: Bot-Verzögerung -->
+            <TextView
+                style="@style/Widget.WalkOn.Text.SettingsSectionHeader"
+                android:text="@string/settings_section_bot_delay" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/settings_card_margin_bottom"
+                style="@style/Widget.WalkOn.Card"
+                app:cardCornerRadius="@dimen/settings_card_corner_radius"
+                app:strokeWidth="@dimen/settings_card_stroke_width">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/settings_padding">
+
+                    <!-- Block 1: Erster Dart -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/settings_slider_label_margin_bottom"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvBotDelayFirstDartLabel"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/settings_bot_delay_first_dart"
+                                android:textSize="@dimen/settings_item_text_size" />
+
+                            <TextView
+                                android:id="@+id/tvBotDelayFirstDartValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="?attr/colorPrimary"
+                                android:textSize="@dimen/settings_item_text_size"
+                                android:textStyle="bold"
+                                tools:text="3.0 s" />
+                        </LinearLayout>
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/sliderBotDelayFirstDart"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:valueFrom="0.0"
+                            android:valueTo="10.0"
+                            android:stepSize="0.2"
+                            app:labelBehavior="gone" />
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/settings_divider_margin_v" />
+
+                    <!-- Block 2: Folgedarts -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/settings_slider_label_margin_bottom"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvBotDelayNextDartLabel"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/settings_bot_delay_next_dart"
+                                android:textSize="@dimen/settings_item_text_size" />
+
+                            <TextView
+                                android:id="@+id/tvBotDelayNextDartValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="?attr/colorPrimary"
+                                android:textSize="@dimen/settings_item_text_size"
+                                android:textStyle="bold"
+                                tools:text="1.0 s" />
+                        </LinearLayout>
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/sliderBotDelayNextDart"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:valueFrom="0.0"
+                            android:valueTo="10.0"
+                            android:stepSize="0.2"
+                            app:labelBehavior="gone" />
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/settings_divider_margin_v" />
+
+                    <!-- Block 3: Herausziehen -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/settings_slider_label_margin_bottom"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvBotDelayTakeoutLabel"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/settings_bot_delay_takeout"
+                                android:textSize="@dimen/settings_item_text_size" />
+
+                            <TextView
+                                android:id="@+id/tvBotDelayTakeoutValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="?attr/colorPrimary"
+                                android:textSize="@dimen/settings_item_text_size"
+                                android:textStyle="bold"
+                                tools:text="5.0 s" />
+                        </LinearLayout>
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/sliderBotDelayTakeout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:valueFrom="0.0"
+                            android:valueTo="10.0"
+                            android:stepSize="0.2"
+                            app:labelBehavior="gone" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Section 4: Entwickler -->
             <TextView
                 style="@style/Widget.WalkOn.Text.SettingsSectionHeader"
                 android:text="@string/settings_section_developer" />

@@ -9,6 +9,8 @@ import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.ui.profile.ProfilesActivity
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.android.material.slider.Slider
+import kotlin.math.roundToLong
 
 /**
  * Activity for managing application settings such as debug mode, simulation settings, and player configuration.
@@ -20,6 +22,12 @@ class SettingsActivity : BaseActivity() {
     private lateinit var switchAutoAdvanceRound: MaterialSwitch
     private lateinit var switchModernMatchCard: MaterialSwitch
     private lateinit var switchAlternativeDartboardColors: MaterialSwitch
+    private lateinit var sliderBotDelayFirstDart: Slider
+    private lateinit var sliderBotDelayNextDart: Slider
+    private lateinit var sliderBotDelayTakeout: Slider
+    private lateinit var tvBotDelayFirstDartValue: TextView
+    private lateinit var tvBotDelayNextDartValue: TextView
+    private lateinit var tvBotDelayTakeoutValue: TextView
     private lateinit var cardProfiles: MaterialCardView
     private lateinit var cardPlayers: MaterialCardView
 
@@ -33,6 +41,12 @@ class SettingsActivity : BaseActivity() {
         switchAutoAdvanceRound = findViewById(R.id.switchAutoAdvanceRound)
         switchModernMatchCard = findViewById(R.id.switchModernMatchCard)
         switchAlternativeDartboardColors = findViewById(R.id.switchAlternativeDartboardColors)
+        sliderBotDelayFirstDart = findViewById(R.id.sliderBotDelayFirstDart)
+        sliderBotDelayNextDart = findViewById(R.id.sliderBotDelayNextDart)
+        sliderBotDelayTakeout = findViewById(R.id.sliderBotDelayTakeout)
+        tvBotDelayFirstDartValue = findViewById(R.id.tvBotDelayFirstDartValue)
+        tvBotDelayNextDartValue = findViewById(R.id.tvBotDelayNextDartValue)
+        tvBotDelayTakeoutValue = findViewById(R.id.tvBotDelayTakeoutValue)
         cardProfiles = findViewById(R.id.cardProfiles)
         cardPlayers = findViewById(R.id.cardPlayers)
 
@@ -44,6 +58,18 @@ class SettingsActivity : BaseActivity() {
         switchAutoAdvanceRound.isChecked = autoAdvanceRound
         switchModernMatchCard.isChecked = settingsManager.useModernMatchCardStyle
         switchAlternativeDartboardColors.isChecked = settingsManager.useAlternativeDartboardColors
+
+        val firstDartSec = settingsManager.botDelayFirstDartMs / 1000f
+        sliderBotDelayFirstDart.value = firstDartSec
+        tvBotDelayFirstDartValue.text = getString(R.string.settings_bot_delay_seconds_format, firstDartSec)
+
+        val nextDartSec = settingsManager.botDelayNextDartMs / 1000f
+        sliderBotDelayNextDart.value = nextDartSec
+        tvBotDelayNextDartValue.text = getString(R.string.settings_bot_delay_seconds_format, nextDartSec)
+
+        val takeoutSec = settingsManager.botDelayTakeoutMs / 1000f
+        sliderBotDelayTakeout.value = takeoutSec
+        tvBotDelayTakeoutValue.text = getString(R.string.settings_bot_delay_seconds_format, takeoutSec)
 
         switchDebugMode.setOnCheckedChangeListener { _, isChecked ->
             debugMode = isChecked
@@ -63,6 +89,27 @@ class SettingsActivity : BaseActivity() {
 
         switchAlternativeDartboardColors.setOnCheckedChangeListener { _, isChecked ->
             settingsManager.useAlternativeDartboardColors = isChecked
+        }
+
+        sliderBotDelayFirstDart.addOnChangeListener { _, value, fromUser ->
+            if (fromUser) {
+                tvBotDelayFirstDartValue.text = getString(R.string.settings_bot_delay_seconds_format, value)
+                settingsManager.botDelayFirstDartMs = (value * 1000f).roundToLong()
+            }
+        }
+
+        sliderBotDelayNextDart.addOnChangeListener { _, value, fromUser ->
+            if (fromUser) {
+                tvBotDelayNextDartValue.text = getString(R.string.settings_bot_delay_seconds_format, value)
+                settingsManager.botDelayNextDartMs = (value * 1000f).roundToLong()
+            }
+        }
+
+        sliderBotDelayTakeout.addOnChangeListener { _, value, fromUser ->
+            if (fromUser) {
+                tvBotDelayTakeoutValue.text = getString(R.string.settings_bot_delay_seconds_format, value)
+                settingsManager.botDelayTakeoutMs = (value * 1000f).roundToLong()
+            }
         }
 
         cardProfiles.setOnClickListener {

@@ -200,9 +200,14 @@
     <!-- Einstellungen & Design -->
     <string name="settings_section_gameplay">Gameplay &amp; Simulation</string>
     <string name="settings_section_design">Design</string>
+    <string name="settings_section_bot_delay">Bot-Verzögerung</string>
     <string name="settings_section_developer">Entwickler</string>
     <string name="settings_modern_match_card">Modernes Match-Kachel-Design</string>
     <string name="settings_alternative_dartboard_colors">Minimales Dartboard-Design (2-farbig)</string>
+    <string name="settings_bot_delay_first_dart">Erster Dart</string>
+    <string name="settings_bot_delay_next_dart">Folgedarts</string>
+    <string name="settings_bot_delay_takeout">Herausziehen</string>
+    <string name="settings_bot_delay_seconds_format">%.1f s</string>
     <string name="player_skill_short_format">L%d</string>
     <string name="tournament_order_name_format">#%1$d %2$s</string>
     <string name="career_season_level_format">%1$s • %2$s</string>
