@@ -172,7 +172,7 @@ class MainActivity : BaseActivity() {
                     .translationY(0f)
                     .setStartDelay(BUTTONS_BASE_DELAY + index * BUTTONS_STAGGER_DELAY)
                     .setDuration(BUTTONS_DURATION)
-                    .setInterpolator(DecelerateInterpolator())
+                    .setInterpolator(AccelerateDecelerateInterpolator())
                     .start()
             }
         }
@@ -226,8 +226,8 @@ class MainActivity : BaseActivity() {
         private const val SUBTITLE_DELAY = 6000L
         private const val SUBTITLE_DURATION = 700L
 
-        private const val BUTTONS_BASE_DELAY = 6700L
-        private const val BUTTONS_STAGGER_DELAY = 900L
-        private const val BUTTONS_DURATION = 700L
+        private const val BUTTONS_BASE_DELAY = 7000L
+        private const val BUTTONS_STAGGER_DELAY = 500L
+        private const val BUTTONS_DURATION = 1800L
     }
 }
