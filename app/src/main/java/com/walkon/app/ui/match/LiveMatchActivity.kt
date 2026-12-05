@@ -149,6 +149,20 @@ class LiveMatchActivity : BaseActivity() {
         }
 
         lifecycleScope.launch {
+            viewModel.isBotTurnActive.collect { isBotActive ->
+                findViewById<View>(R.id.cardDart1).isEnabled = !isBotActive
+                findViewById<View>(R.id.cardDart2).isEnabled = !isBotActive
+                findViewById<View>(R.id.cardDart3).isEnabled = !isBotActive
+
+                if (isBotActive) {
+                    findViewById<View>(R.id.btnTurnDone).visibility = View.GONE
+                } else {
+                    updateTurnDoneButton(viewModel.currentTurnDarts.value, viewModel.matchEngine.state.value)
+                }
+            }
+        }
+
+        lifecycleScope.launch {
             viewModel.uiEvent.collect { event ->
                 when (event) {
                     is LiveMatchUiEvent.ShowCheckoutDartsDialog -> showCheckoutDartsDialog(event)
@@ -284,7 +298,7 @@ class LiveMatchActivity : BaseActivity() {
 
     private fun updateTurnDoneButton(darts: Array<DartInputResult?>, matchState: MatchState) {
         val btnTurnDone = findViewById<View>(R.id.btnTurnDone)
-        if (matchState.phase != MatchPhase.IN_PROGRESS) {
+        if (matchState.phase != MatchPhase.IN_PROGRESS || viewModel.isBotTurnActive.value) {
             btnTurnDone.visibility = View.GONE
             return
         }

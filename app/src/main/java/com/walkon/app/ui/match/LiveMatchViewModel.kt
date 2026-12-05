@@ -12,12 +12,16 @@ import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.enums.OrderOfMeritType
 import com.walkon.app.domain.enums.TournamentEvent
+import com.walkon.app.domain.match.BotThrowGenerator
 import com.walkon.app.domain.match.DartThrowInput
 import com.walkon.app.domain.match.MatchEngine
 import com.walkon.app.domain.match.MatchPhase
 import com.walkon.app.domain.usecase.QualificationHelper
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.PlayerUiInfo
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -64,11 +68,18 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     private val _bullOffStatusText = MutableStateFlow<String>("")
     val bullOffStatusText: StateFlow<String> = _bullOffStatusText.asStateFlow()
 
+    private val _isBotTurnActive = MutableStateFlow(false)
+    val isBotTurnActive: StateFlow<Boolean> = _isBotTurnActive.asStateFlow()
+
     private val _uiEvent = MutableSharedFlow<LiveMatchUiEvent>()
     val uiEvent: SharedFlow<LiveMatchUiEvent> = _uiEvent.asSharedFlow()
 
     private var currentMatchId: Long = -1L
     private var currentCareerId: Long = -1L
+
+    private var careerLevel: Int = 1
+    private var opponentSkill: Int = 5
+    private var botTurnJob: Job? = null
 
     fun initializeMatch(matchId: Long, careerId: Long) {
         require(matchId > 0L) { "Fail-Fast: Ungültige matchId $matchId" }
@@ -82,6 +93,14 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 val match = tournamentRepository.getMatchById(matchId)
                 val tournament = tournamentRepository.getTournamentById(match.tournamentId)
                 val careerWithProfile = careerRepository.getCareerById(careerId)
+
+                careerLevel = careerWithProfile.career.level
+                val opponentId = if (match.player1Id == USER_ID) match.player2Id else match.player1Id
+                opponentSkill = if (opponentId > 0L) {
+                    playerRepository.getPlayerById(opponentId).skill
+                } else {
+                    5
+                }
 
                 val event = TournamentEvent.valueOf(tournament.type)
                 val preset = MatchDistancePreset.fromName(careerWithProfile.career.matchDistancePreset)
@@ -117,6 +136,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
                 if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
                     handleBullOffPhase()
+                } else if (matchEngine.state.value.phase == MatchPhase.IN_PROGRESS) {
+                    triggerBotTurnIfNeeded()
                 }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("LiveMatchViewModel Initialisierung", e)
@@ -144,6 +165,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 handleBullOffPhase()
             } else {
                 _activeDartInputIndex.value = null
+                if (updatedState.phase == MatchPhase.IN_PROGRESS) {
+                    triggerBotTurnIfNeeded()
+                }
             }
         } else {
             // User Throw
@@ -239,6 +263,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun openDartInput(index: Int) {
+        if (_isBotTurnActive.value) return
         _activeDartInputIndex.value = index
     }
 
@@ -266,13 +291,18 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun onDartSelected(result: DartInputResult) {
+        if (_isBotTurnActive.value) return
         val currentState = matchEngine.state.value
         if (currentState.phase == MatchPhase.BULL_OFF) {
             submitBullOffThrowWithFeedback(result.score)
-            if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
+            val newState = matchEngine.state.value
+            if (newState.phase == MatchPhase.BULL_OFF) {
                 handleBullOffPhase()
             } else {
                 _activeDartInputIndex.value = null
+                if (newState.phase == MatchPhase.IN_PROGRESS) {
+                    triggerBotTurnIfNeeded()
+                }
             }
         } else if (currentState.phase == MatchPhase.IN_PROGRESS) {
             val currentIndex = _activeDartInputIndex.value ?: 0
@@ -297,6 +327,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun requestCompleteTurn() {
+        if (_isBotTurnActive.value) return
         val validResults = _currentTurnDarts.value.filterNotNull()
         if (validResults.isEmpty()) return
 
@@ -318,11 +349,15 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun confirmTurnWithCheckoutDarts(checkoutDarts: Int) {
+        if (_isBotTurnActive.value) return
         val validResults = _currentTurnDarts.value.filterNotNull()
         if (validResults.isEmpty()) return
 
         val dartInputs = validResults.map { it.toDartThrowInput() }
+        commitTurnAndPersist(dartInputs, checkoutDarts)
+    }
 
+    private fun commitTurnAndPersist(dartInputs: List<DartThrowInput>, checkoutDarts: Int) {
         val committedRecords = matchEngine.commitTurn(dartInputs, checkoutDartsInTurn = checkoutDarts)
         _currentTurnDarts.value = arrayOfNulls(3)
         _activeDartInputIndex.value = null
@@ -355,6 +390,63 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
             if (matchEngine.state.value.phase == MatchPhase.MATCH_FINISHED) {
                 finalizeMatch()
+            } else {
+                triggerBotTurnIfNeeded()
+            }
+        }
+    }
+
+    private fun triggerBotTurnIfNeeded() {
+        val state = matchEngine.state.value
+        if (state.phase != MatchPhase.IN_PROGRESS || state.activePlayerId == USER_ID) {
+            _isBotTurnActive.value = false
+            return
+        }
+
+        _isBotTurnActive.value = true
+        _activeDartInputIndex.value = null
+        _currentTurnDarts.value = arrayOfNulls(3)
+
+        botTurnJob?.cancel()
+        botTurnJob = viewModelScope.launch {
+            try {
+                val activeStats = state.activePlayerStats
+                val plan = BotThrowGenerator.generateTurn(
+                    remainingScore = activeStats.remainingScore,
+                    hasDoubledIn = activeStats.hasDoubledIn,
+                    format = state.matchDistance.format,
+                    careerLevel = careerLevel,
+                    cpuSkill = opponentSkill
+                )
+
+                val currentDarts = arrayOfNulls<DartInputResult>(3)
+                val settingsManager = getApplication<Application>().appContainer.settingsManager
+
+                for ((index, dart) in plan.darts.withIndex()) {
+                    val delayMs = if (index == 0) settingsManager.botDelayFirstDartMs else settingsManager.botDelayNextDartMs
+                    delay(delayMs)
+
+                    val hitPoint = DartHitPoint(
+                        x = dart.hitX ?: 0f,
+                        y = dart.hitY ?: 0f,
+                        isMiss = (dart.score == 0)
+                    )
+                    val result = DartInputResult(
+                        sector = dart.sector,
+                        score = dart.score,
+                        hitPoint = hitPoint
+                    )
+                    currentDarts[index] = result
+                    _currentTurnDarts.value = currentDarts.copyOf()
+                }
+
+                delay(settingsManager.botDelayTakeoutMs)
+                _isBotTurnActive.value = false
+                commitTurnAndPersist(plan.darts, plan.checkoutDartsInTurn)
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                getApplication<Application>().appContainer.reportError("LiveMatchViewModel BotTurn", e)
+                _isBotTurnActive.value = false
             }
         }
     }
@@ -416,5 +508,10 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 p2Avg = p2Stats.threeDartAverage
             )
         )
+    }
+
+    override fun onCleared() {
+        botTurnJob?.cancel()
+        super.onCleared()
     }
 }
