@@ -785,7 +785,7 @@ object UIHelper {
                     velocityTracker = VelocityTracker.obtain()
                     velocityTracker?.addMovement(event)
 
-                    return !isRecyclerViewIntercept
+                    return false
                 }
 
                 MotionEvent.ACTION_MOVE -> {
@@ -840,25 +840,50 @@ object UIHelper {
 
                         if (shouldSwipeNext) {
                             isAnimating = true
-                            animateViews(animatedViews, -width, ANIMATION_DURATION_OUT_MS) {
+                            animateViews(animatedViews, -width, 1f, ANIMATION_DURATION_OUT_MS) {
+                                animatedViews.forEach {
+                                    it.alpha = 0f
+                                    it.translationX = width * 0.35f
+                                }
                                 onSwipeNext()
-                                animatedViews.forEach { it.translationX = width }
-                                animateViews(animatedViews, 0f, ANIMATION_DURATION_IN_MS) {
+                                val firstView = animatedViews.firstOrNull()
+                                if (firstView != null) {
+                                    firstView.post {
+                                        animateViews(animatedViews, 0f, 1f, ANIMATION_DURATION_IN_MS) {
+                                            animatedViews.forEach { it.alpha = 1f }
+                                            isAnimating = false
+                                        }
+                                    }
+                                } else {
+                                    animatedViews.forEach { it.alpha = 1f }
                                     isAnimating = false
                                 }
                             }
                         } else if (shouldSwipePrev) {
                             isAnimating = true
-                            animateViews(animatedViews, width, ANIMATION_DURATION_OUT_MS) {
+                            animateViews(animatedViews, width, 1f, ANIMATION_DURATION_OUT_MS) {
+                                animatedViews.forEach {
+                                    it.alpha = 0f
+                                    it.translationX = -width * 0.35f
+                                }
                                 onSwipePrevious()
-                                animatedViews.forEach { it.translationX = -width }
-                                animateViews(animatedViews, 0f, ANIMATION_DURATION_IN_MS) {
+                                val firstView = animatedViews.firstOrNull()
+                                if (firstView != null) {
+                                    firstView.post {
+                                        animateViews(animatedViews, 0f, 1f, ANIMATION_DURATION_IN_MS) {
+                                            animatedViews.forEach { it.alpha = 1f }
+                                            isAnimating = false
+                                        }
+                                    }
+                                } else {
+                                    animatedViews.forEach { it.alpha = 1f }
                                     isAnimating = false
                                 }
                             }
                         } else {
                             isAnimating = true
-                            animateViews(animatedViews, 0f, ANIMATION_DURATION_OUT_MS) {
+                            animateViews(animatedViews, 0f, 1f, ANIMATION_DURATION_OUT_MS) {
+                                animatedViews.forEach { it.alpha = 1f }
                                 isAnimating = false
                             }
                         }
@@ -872,6 +897,7 @@ object UIHelper {
         private fun animateViews(
             views: List<View>,
             targetTranslationX: Float,
+            targetAlpha: Float = 1f,
             durationMs: Long,
             onEnd: (() -> Unit)? = null
         ) {
@@ -883,9 +909,11 @@ object UIHelper {
             views.forEachIndexed { index, v ->
                 v.animate()
                     .translationX(targetTranslationX)
+                    .alpha(targetAlpha)
                     .setDuration(durationMs)
                     .setInterpolator(DECELERATE_INTERPOLATOR)
                     .withEndAction {
+                        v.alpha = targetAlpha
                         if (index == 0 && !hasEnded) {
                             hasEnded = true
                             onEnd?.invoke()
