@@ -10,9 +10,7 @@ import android.widget.Button
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.core.animation.doOnEnd
-import androidx.core.splashscreen.SplashScreen
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.core.splashscreen.SplashScreenViewProvider
 import androidx.core.view.isVisible
 import com.danny.dannyapp.R
 import com.danny.dannyapp.ui.career.CareersActivity
@@ -29,7 +27,7 @@ class MainActivity : BaseActivity() {
     private var isWebViewInitialized = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        val splashScreen = installSplashScreen()
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
@@ -41,7 +39,6 @@ class MainActivity : BaseActivity() {
         // Start-Choreografie nur beim ersten Öffnen (nicht nach Bildschirm-Drehung) abspielen
         if (savedInstanceState == null) {
             setupWalkOnEntranceAnimation(
-                splashScreen = splashScreen,
                 buttons = listOf(btnOpenScolia, btnCareers)
             )
         }
@@ -84,7 +81,6 @@ class MainActivity : BaseActivity() {
      * 4. Untertitel & Buttons einblenden.
      */
     private fun setupWalkOnEntranceAnimation(
-        splashScreen: SplashScreen,
         buttons: List<View>
     ) {
         val tvAppTitle: View = findViewById(R.id.tvAppTitle)
@@ -117,104 +113,67 @@ class MainActivity : BaseActivity() {
                 btn.translationY = INITIAL_TRANSLATION_Y
             }
 
-            var animationStarted = false
+            tvAppTitle.setLayerType(View.LAYER_TYPE_HARDWARE, null)
 
-            val startAnimation: (SplashScreenViewProvider?) -> Unit = { splashScreenView ->
-                if (!animationStarted) {
-                    animationStarted = true
+            // Phase 1: Title fade in at center
+            tvAppTitle.animate()
+                .alpha(1f)
+                .setStartDelay(TITLE_FADE_IN_DELAY)
+                .setDuration(TITLE_FADE_IN_DURATION)
+                .start()
 
-                    tvAppTitle.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+            // Phase 2: Move up & scale to 1f
+            tvAppTitle.animate()
+                .translationY(0f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setStartDelay(TITLE_MOVE_UP_DELAY)
+                .setDuration(TITLE_MOVE_UP_DURATION)
+                .setInterpolator(DecelerateInterpolator())
+                .start()
 
-                    // 0. Setze in `startAnimation(splashScreenView)` sofort den Hintergrund des Splash-Containers auf transparent
-                    splashScreenView?.view?.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+            // Phase 3: Card image pop in + title wobble
+            ivCardImage.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setStartDelay(CARD_POP_DELAY)
+                .setDuration(CARD_POP_DURATION)
+                .setInterpolator(OvershootInterpolator(OVERSHOOT_TENSION))
+                .start()
 
-                    splashScreenView?.iconView?.animate()
-                        ?.alpha(0f)
-                        ?.scaleX(ICON_EXIT_SCALE)
-                        ?.scaleY(ICON_EXIT_SCALE)
-                        ?.setDuration(ICON_EXIT_DURATION)
-                        ?.withEndAction { splashScreenView.remove() }
-                        ?.start()
-
-//                    splashScreenView?.view?.animate()
-//                        ?.alpha(0f)
-//                        ?.setStartDelay(SPLASH_ROOT_DELAY)
-//                        ?.setDuration(SPLASH_ROOT_DURATION)
-//                        ?.withEndAction { splashScreenView.remove() }
-//                        ?.start()
-
-                    // Phase 1: Title fade in at center
-                    tvAppTitle.animate()
-                        .alpha(1f)
-                        .setStartDelay(TITLE_FADE_IN_DELAY)
-                        .setDuration(TITLE_FADE_IN_DURATION)
-                        .start()
-
-                    // Phase 2: Move up & scale to 1f
-                    tvAppTitle.animate()
-                        .translationY(0f)
-                        .scaleX(1f)
-                        .scaleY(1f)
-                        .setStartDelay(TITLE_MOVE_UP_DELAY)
-                        .setDuration(TITLE_MOVE_UP_DURATION)
-                        .setInterpolator(DecelerateInterpolator())
-                        .start()
-
-                    // Phase 3: Card image pop in + title wobble
-                    ivCardImage.animate()
-                        .alpha(1f)
-                        .scaleX(1f)
-                        .scaleY(1f)
-                        .setStartDelay(CARD_POP_DELAY)
-                        .setDuration(CARD_POP_DURATION)
-                        .setInterpolator(OvershootInterpolator(OVERSHOOT_TENSION))
-                        .start()
-
-                    ObjectAnimator.ofFloat(
-                        tvAppTitle,
-                        View.ROTATION,
-                        0f, -7.5f, 0.5f, -5.0f, -1.8f, targetRotation
-                    ).apply {
-                        startDelay = TITLE_WOBBLE_DELAY
-                        duration = TITLE_WOBBLE_DURATION
-                        interpolator = DecelerateInterpolator()
-                        doOnEnd {
-                            tvAppTitle.setLayerType(View.LAYER_TYPE_NONE, null)
-                        }
-                        start()
-                    }
-
-                    // Phase 4: Subtitle & Buttons
-                    layoutSubtitle.animate()
-                        .alpha(1f)
-                        .translationY(0f)
-                        .setStartDelay(SUBTITLE_DELAY)
-                        .setDuration(SUBTITLE_DURATION)
-                        .setInterpolator(DecelerateInterpolator())
-                        .start()
-
-                    buttons.forEachIndexed { index, btn ->
-                        btn.animate()
-                            .alpha(1f)
-                            .translationY(0f)
-                            .setStartDelay(BUTTONS_BASE_DELAY + index * BUTTONS_STAGGER_DELAY)
-                            .setDuration(BUTTONS_DURATION)
-                            .setInterpolator(DecelerateInterpolator())
-                            .start()
-                    }
+            ObjectAnimator.ofFloat(
+                tvAppTitle,
+                View.ROTATION,
+                0f, -7.5f, 0.5f, -5.0f, -1.8f, targetRotation
+            ).apply {
+                startDelay = TITLE_WOBBLE_DELAY
+                duration = TITLE_WOBBLE_DURATION
+                interpolator = DecelerateInterpolator()
+                doOnEnd {
+                    tvAppTitle.setLayerType(View.LAYER_TYPE_NONE, null)
                 }
+                start()
             }
 
-            splashScreen.setOnExitAnimationListener { splashScreenView ->
-                startAnimation(splashScreenView)
-            }
+            // Phase 4: Subtitle & Buttons
+            layoutSubtitle.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(SUBTITLE_DELAY)
+                .setDuration(SUBTITLE_DURATION)
+                .setInterpolator(DecelerateInterpolator())
+                .start()
 
-            // Warmstart-Fallback
-            tvAppTitle.postDelayed({
-                if (!animationStarted) {
-                    startAnimation(null)
-                }
-            }, WARMSTART_FALLBACK_DELAY)
+            buttons.forEachIndexed { index, btn ->
+                btn.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setStartDelay(BUTTONS_BASE_DELAY + index * BUTTONS_STAGGER_DELAY)
+                    .setDuration(BUTTONS_DURATION)
+                    .setInterpolator(DecelerateInterpolator())
+                    .start()
+            }
         }
     }
 
@@ -251,17 +210,11 @@ class MainActivity : BaseActivity() {
         private const val INITIAL_CARD_SCALE = 1.28f
         private const val INITIAL_TRANSLATION_Y = 20f
 
-        private const val ICON_EXIT_SCALE = 0.7f
-        private const val ICON_EXIT_DURATION = 4500L
+        private const val TITLE_FADE_IN_DELAY = 250L
+        private const val TITLE_FADE_IN_DURATION = 1000L
 
-        private const val SPLASH_ROOT_DELAY = 250L
-        private const val SPLASH_ROOT_DURATION = 3500L
-
-        private const val TITLE_FADE_IN_DELAY = 450L
-        private const val TITLE_FADE_IN_DURATION = 2000L
-
-        private const val TITLE_MOVE_UP_DELAY = 6000L
-        private const val TITLE_MOVE_UP_DURATION = 4000L
+        private const val TITLE_MOVE_UP_DELAY = 1250L
+        private const val TITLE_MOVE_UP_DURATION = 3000L
 
         private const val CARD_POP_DELAY = 4800L
         private const val CARD_POP_DURATION = 140L
@@ -272,10 +225,8 @@ class MainActivity : BaseActivity() {
         private const val SUBTITLE_DELAY = 6000L
         private const val SUBTITLE_DURATION = 700L
 
-        private const val BUTTONS_BASE_DELAY = 6000L
+        private const val BUTTONS_BASE_DELAY = 6700L
         private const val BUTTONS_STAGGER_DELAY = 900L
         private const val BUTTONS_DURATION = 700L
-
-        private const val WARMSTART_FALLBACK_DELAY = 400L
     }
 }
