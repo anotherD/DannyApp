@@ -58,8 +58,6 @@ class TournamentDetailActivity : BaseActivity() {
     private lateinit var chipGroupRounds: ChipGroup
     private lateinit var scrollBoardPills: HorizontalScrollView
     private lateinit var chipGroupBoards: ChipGroup
-    private lateinit var scrollGroupChips: HorizontalScrollView
-    private lateinit var chipGroupGroups: ChipGroup
     private lateinit var viewPagerRounds: ViewPager2
     private lateinit var roundPagerAdapter: TournamentRoundPagerAdapter
     private lateinit var bracketView: TournamentBracketView
@@ -163,8 +161,6 @@ class TournamentDetailActivity : BaseActivity() {
         chipGroupRounds = findViewById(R.id.chipGroupRounds)
         scrollBoardPills = findViewById(R.id.scrollBoardPills)
         chipGroupBoards = findViewById(R.id.chipGroupBoards)
-        scrollGroupChips = findViewById(R.id.scrollGroupChips)
-        chipGroupGroups = findViewById(R.id.chipGroupGroups)
         viewPagerRounds = findViewById(R.id.viewPagerRounds)
         bracketView = findViewById(R.id.bracketView)
 
@@ -175,16 +171,19 @@ class TournamentDetailActivity : BaseActivity() {
     }
 
     private fun setupAdapters() {
-        roundPagerAdapter = TournamentRoundPagerAdapter { matchModel ->
-            val state = viewModel.uiState.value
-            if (state is TournamentDetailState.Active && !matchModel.isCompleted && matchModel.isUserMatch) {
-                if (matchModel.match.id == state.nextPlayableUserMatchId) {
-                    showUserMatchOptionsDialog(matchModel)
-                } else {
-                    showMessage(getString(R.string.user_match_not_ready_yet))
+        roundPagerAdapter = TournamentRoundPagerAdapter(
+            onMatchClick = { matchModel ->
+                val state = viewModel.uiState.value
+                if (state is TournamentDetailState.Active && !matchModel.isCompleted && matchModel.isUserMatch) {
+                    if (matchModel.match.id == state.nextPlayableUserMatchId) {
+                        showUserMatchOptionsDialog(matchModel)
+                    } else {
+                        showMessage(getString(R.string.user_match_not_ready_yet))
+                    }
                 }
-            }
-        }
+            },
+            onGroupSelected = { index -> viewModel.selectGroup(index) }
+        )
         viewPagerRounds.adapter = roundPagerAdapter
         viewPagerRounds.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
@@ -467,23 +466,8 @@ class TournamentDetailActivity : BaseActivity() {
             onRoundSelected = { index -> viewModel.selectRound(index) }
         )
 
-        // Group Chips setup
-        if (availableGroups.isNotEmpty()) {
-            scrollGroupChips.visibility = View.VISIBLE
-            TournamentDetailUiHelper.bindGroupChips(
-                chipGroup = chipGroupGroups,
-                scrollContainer = scrollGroupChips,
-                availableGroups = availableGroups,
-                selectedIndex = selectedGroupIndex,
-                onGroupSelected = { index -> viewModel.selectGroup(index) }
-            )
-        } else {
-            scrollGroupChips.visibility = View.GONE
-        }
-
         if (settingsManager.isBracketViewEnabled) {
             scrollRoundPills.visibility = View.GONE
-            scrollGroupChips.visibility = View.GONE
             viewPagerRounds.visibility = View.GONE
             scrollBoardPills.visibility = View.VISIBLE
             bracketView.visibility = View.VISIBLE
@@ -506,13 +490,11 @@ class TournamentDetailActivity : BaseActivity() {
             bracketView.visibility = View.GONE
             viewPagerRounds.visibility = View.VISIBLE
 
-            val selectedGroupLetter = availableGroups.getOrNull(selectedGroupIndex)
-                ?: if (grandSlamGroupStandings.isNotEmpty()) ('A'..'P').elementAtOrNull(selectedGroupIndex)?.toString() else null
-
             roundPagerAdapter.submitData(
                 availableRounds = availableRounds,
                 allRoundsMatches = allRoundsMatches,
-                selectedGroupLetter = selectedGroupLetter,
+                availableGroups = availableGroups,
+                selectedGroupIndex = selectedGroupIndex,
                 grandSlamGroupStandings = grandSlamGroupStandings,
                 openDrawInfoMap = openDrawInfoMap,
                 qualifierBoardCount = TournamentDetailUiHelper.getQualifierBoardCountFromRounds(event, allRoundsMatches)

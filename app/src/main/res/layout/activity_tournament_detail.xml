@@ -242,35 +242,6 @@
                 app:singleSelection="true" />
         </HorizontalScrollView>
 
-        <!-- Group Selector Chips (for Grand Slam) -->
-        <HorizontalScrollView
-            android:id="@+id/scrollGroupChips"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/tour_content_spacing_tiny"
-            android:clipToPadding="false"
-            android:paddingVertical="@dimen/chip_group_pad_v"
-            android:requiresFadingEdge="horizontal"
-            android:scrollbars="none"
-            android:visibility="gone"
-            app:layout_constrainedWidth="true"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/scrollBoardPills"
-            tools:visibility="visible">
-
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chipGroupGroups"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:clipToPadding="false"
-                android:paddingHorizontal="@dimen/screen_margin_h"
-                app:chipSpacingHorizontal="@dimen/chip_spacing"
-                app:selectionRequired="true"
-                app:singleLine="true"
-                app:singleSelection="true" />
-        </HorizontalScrollView>
-
         <!-- Round Pages ViewPager2 -->
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/viewPagerRounds"
@@ -280,7 +251,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/scrollGroupChips" />
+            app:layout_constraintTop_toBottomOf="@id/scrollBoardPills" />
 
         <!-- Tournament Bracket Custom View -->
         <com.danny.dannyapp.ui.tournament.TournamentBracketView
@@ -296,7 +267,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/scrollGroupChips"
+            app:layout_constraintTop_toBottomOf="@id/scrollBoardPills"
             tools:visibility="gone" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

@@ -224,6 +224,7 @@
     </style>
 
     <style name="Widget.DannyApp.Card.GroupTable" parent="Widget.DannyApp.Card">
+        <item name="cardCornerRadius">@dimen/match_card_corner_radius</item>
         <item name="strokeWidth">@dimen/group_table_stroke_width</item>
         <item name="cardElevation">@dimen/group_table_elevation</item>
     </style>

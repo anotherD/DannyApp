@@ -5,6 +5,35 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- Group Selector Chips (for Grand Slam) -->
+    <HorizontalScrollView
+        android:id="@+id/scrollGroupChips"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/tour_content_spacing_tiny"
+        android:clipToPadding="false"
+        android:paddingVertical="@dimen/chip_group_pad_v"
+        android:requiresFadingEdge="horizontal"
+        android:scrollbars="none"
+        android:visibility="gone"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupGroups"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/screen_margin_h"
+            app:chipSpacingHorizontal="@dimen/chip_spacing"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true" />
+    </HorizontalScrollView>
+
     <!-- Group Standings Table Container (for Grand Slam List View) -->
     <FrameLayout
         android:id="@+id/containerGroupTable"
@@ -15,7 +44,7 @@
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/scrollGroupChips"
         app:layout_constraintWidth_max="@dimen/tour_matches_max_width"
         tools:visibility="visible" />
 

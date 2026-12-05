@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -15,18 +16,21 @@ import com.danny.dannyapp.ui.UIHelper
 import com.danny.dannyapp.ui.model.EntrantGroupInfo
 import com.danny.dannyapp.ui.model.GrandSlamGroupItem
 import com.danny.dannyapp.ui.model.MatchUiModel
+import com.google.android.material.chip.ChipGroup
 
 /**
  * ViewPager2 adapter displaying tournament round pages (matches list, Grand Slam group standings,
  * or open draw entrant information).
  */
 class TournamentRoundPagerAdapter(
-    private val onMatchClick: (MatchUiModel) -> Unit
+    private val onMatchClick: (MatchUiModel) -> Unit,
+    private val onGroupSelected: (Int) -> Unit
 ) : RecyclerView.Adapter<TournamentRoundPagerAdapter.RoundPageViewHolder>() {
 
     private var availableRounds: List<String> = emptyList()
     private var allRoundsMatches: List<List<MatchUiModel>> = emptyList()
-    private var selectedGroupLetter: String? = null
+    private var availableGroups: List<String> = emptyList()
+    private var selectedGroupIndex: Int = 0
     private var grandSlamGroupStandings: Map<String, List<GrandSlamGroupItem>> = emptyMap()
     private var openDrawInfoMap: Map<Int, Pair<String, List<EntrantGroupInfo>>> = emptyMap()
     private var qualifierBoardCount: Int = 1
@@ -38,6 +42,8 @@ class TournamentRoundPagerAdapter(
         itemView: View,
         onMatchClick: (MatchUiModel) -> Unit
     ) : RecyclerView.ViewHolder(itemView) {
+        val scrollGroupChips: HorizontalScrollView = itemView.findViewById(R.id.scrollGroupChips)
+        val chipGroupGroups: ChipGroup = itemView.findViewById(R.id.chipGroupGroups)
         val containerGroupTable: FrameLayout = itemView.findViewById(R.id.containerGroupTable)
         val rvMatches: RecyclerView = itemView.findViewById(R.id.rvMatches)
         val layoutOpenDrawInfo: View = itemView.findViewById(R.id.layoutOpenDrawInfo)
@@ -93,6 +99,7 @@ class TournamentRoundPagerAdapter(
 
         if (openDrawInfo != null) {
             val (prevRoundDisplayName, openEntrantsGroups) = openDrawInfo
+            holder.scrollGroupChips.visibility = View.GONE
             holder.containerGroupTable.visibility = View.GONE
             holder.containerGroupTable.removeAllViews()
             holder.rvMatches.visibility = View.GONE
@@ -110,10 +117,21 @@ class TournamentRoundPagerAdapter(
         holder.rvMatches.visibility = View.VISIBLE
 
         val roundMatches = allRoundsMatches.getOrElse(roundIndex) { emptyList() }
-        val isGrandSlamGroup = availableRounds.getOrNull(roundIndex) == TournamentRound.GROUP.name && selectedGroupLetter != null
+        val isGrandSlamGroup = availableRounds.getOrNull(roundIndex) == TournamentRound.GROUP.name
 
         val displayMatches = if (isGrandSlamGroup) {
-            val groupLetter = selectedGroupLetter!!
+            require(availableGroups.isNotEmpty()) { "availableGroups darf in der Gruppenphase nicht leer sein" }
+            val groupLetter = requireNotNull(availableGroups.getOrNull(selectedGroupIndex)) { "Ungültiger selectedGroupIndex=$selectedGroupIndex" }
+
+            holder.scrollGroupChips.visibility = View.VISIBLE
+            TournamentDetailUiHelper.bindGroupChips(
+                chipGroup = holder.chipGroupGroups,
+                scrollContainer = holder.scrollGroupChips,
+                availableGroups = availableGroups,
+                selectedIndex = selectedGroupIndex,
+                onGroupSelected = onGroupSelected
+            )
+
             holder.containerGroupTable.visibility = View.VISIBLE
             holder.containerGroupTable.removeAllViews()
             val standings = grandSlamGroupStandings[groupLetter] ?: emptyList()
@@ -128,6 +146,7 @@ class TournamentRoundPagerAdapter(
             holder.containerGroupTable.addView(groupCard)
             roundMatches.filter { it.match.groupName == groupLetter }
         } else {
+            holder.scrollGroupChips.visibility = View.GONE
             holder.containerGroupTable.visibility = View.GONE
             holder.containerGroupTable.removeAllViews()
             roundMatches
@@ -145,7 +164,8 @@ class TournamentRoundPagerAdapter(
     fun submitData(
         availableRounds: List<String>,
         allRoundsMatches: List<List<MatchUiModel>>,
-        selectedGroupLetter: String?,
+        availableGroups: List<String>,
+        selectedGroupIndex: Int,
         grandSlamGroupStandings: Map<String, List<GrandSlamGroupItem>>,
         openDrawInfoMap: Map<Int, Pair<String, List<EntrantGroupInfo>>>,
         qualifierBoardCount: Int
@@ -153,7 +173,8 @@ class TournamentRoundPagerAdapter(
         val oldCount = this.availableRounds.size
         this.availableRounds = availableRounds
         this.allRoundsMatches = allRoundsMatches
-        this.selectedGroupLetter = selectedGroupLetter
+        this.availableGroups = availableGroups
+        this.selectedGroupIndex = selectedGroupIndex
         this.grandSlamGroupStandings = grandSlamGroupStandings
         this.openDrawInfoMap = openDrawInfoMap
         this.qualifierBoardCount = qualifierBoardCount
