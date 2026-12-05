@@ -22,9 +22,11 @@ import kotlinx.coroutines.launch
         TourCard::class,
         Tournament::class,
         TournamentMatch::class,
-        TournamentParticipant::class
+        TournamentParticipant::class,
+        MatchPlayerStatsEntity::class,
+        MatchThrowEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -37,6 +39,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun tournamentDao(): TournamentDao
     abstract fun tournamentMatchDao(): TournamentMatchDao
     abstract fun tournamentParticipantDao(): TournamentParticipantDao
+    abstract fun matchStatsDao(): MatchStatsDao
 
     companion object {
         val initialSyncCompleted = CompletableDeferred<Unit>()

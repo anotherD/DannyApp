@@ -12,6 +12,7 @@ class TournamentRepository(
     private val tournamentMatchDao: TournamentMatchDao,
     private val tournamentParticipantDao: TournamentParticipantDao,
     private val database: AppDatabase? = null,
+    private val matchStatsDao: MatchStatsDao = NoOpMatchStatsDao,
 ) {
 
     /**
@@ -195,4 +196,68 @@ class TournamentRepository(
     suspend fun getSeededParticipantsForTournament(tournamentId: Long): List<TournamentParticipant> {
         return tournamentParticipantDao.getSeededParticipantsForTournament(tournamentId)
     }
+
+    // --- Match Stats & Throws ---
+
+    /**
+     * Speichert oder aktualisiert aggregierte Spielerstatistiken für ein Match.
+     */
+    suspend fun saveMatchPlayerStats(stats: List<MatchPlayerStatsEntity>) {
+        if (stats.isEmpty()) return
+        matchStatsDao.insertMatchPlayerStats(stats)
+    }
+
+    /**
+     * Ruft alle gespeicherten Spielerstatistiken für ein bestimmtes Match ab.
+     *
+     * @throws IllegalArgumentException wenn [matchId] <= 0.
+     */
+    suspend fun getStatsForMatch(matchId: Long): List<MatchPlayerStatsEntity> {
+        require(matchId > 0L) { "Ungültige Match-ID: $matchId" }
+        return matchStatsDao.getStatsForMatch(matchId)
+    }
+
+    /**
+     * Liefert einen [Flow] aller Match-Statistiken eines Spielers, absteigend nach Erstellzeitpunkt sortiert.
+     */
+    fun getStatsFlowForPlayer(playerId: Long): Flow<List<MatchPlayerStatsEntity>> {
+        return matchStatsDao.getStatsFlowForPlayer(playerId)
+    }
+
+    /**
+     * Speichert eine Liste einzelner Dartwürfe für ein Match.
+     */
+    suspend fun appendMatchThrows(throws: List<MatchThrowEntity>) {
+        if (throws.isEmpty()) return
+        matchStatsDao.insertMatchThrows(throws)
+    }
+
+    /**
+     * Ruft alle gespeicherten Dartwürfe eines Matches in chronologischer Reihenfolge ab.
+     *
+     * @throws IllegalArgumentException wenn [matchId] <= 0.
+     */
+    suspend fun getThrowsForMatch(matchId: Long): List<MatchThrowEntity> {
+        require(matchId > 0L) { "Ungültige Match-ID: $matchId" }
+        return matchStatsDao.getThrowsForMatch(matchId)
+    }
+
+    /**
+     * Löscht alle gespeicherten Dartwürfe eines bestimmten Matches.
+     *
+     * @throws IllegalArgumentException wenn [matchId] <= 0.
+     */
+    suspend fun clearThrowsForMatch(matchId: Long) {
+        require(matchId > 0L) { "Ungültige Match-ID: $matchId" }
+        matchStatsDao.deleteThrowsForMatch(matchId)
+    }
+}
+
+private object NoOpMatchStatsDao : MatchStatsDao {
+    override suspend fun insertMatchPlayerStats(stats: List<MatchPlayerStatsEntity>) {}
+    override suspend fun getStatsForMatch(matchId: Long): List<MatchPlayerStatsEntity> = emptyList()
+    override fun getStatsFlowForPlayer(playerId: Long): Flow<List<MatchPlayerStatsEntity>> = flowOf(emptyList())
+    override suspend fun insertMatchThrows(throws: List<MatchThrowEntity>) {}
+    override suspend fun getThrowsForMatch(matchId: Long): List<MatchThrowEntity> = emptyList()
+    override suspend fun deleteThrowsForMatch(matchId: Long) {}
 }

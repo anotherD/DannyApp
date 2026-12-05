@@ -27,7 +27,9 @@ class SeasonRepository(
         TournamentRepository(
             AppDatabase.getDatabase(context.applicationContext).tournamentDao(),
             AppDatabase.getDatabase(context.applicationContext).tournamentMatchDao(),
-            AppDatabase.getDatabase(context.applicationContext).tournamentParticipantDao()
+            AppDatabase.getDatabase(context.applicationContext).tournamentParticipantDao(),
+            AppDatabase.getDatabase(context.applicationContext),
+            AppDatabase.getDatabase(context.applicationContext).matchStatsDao()
         ),
         context
     ) {
