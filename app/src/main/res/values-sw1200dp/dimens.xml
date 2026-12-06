@@ -372,4 +372,7 @@
     <dimen name="live_match_close_button_padding">26.67dp</dimen>
     <dimen name="live_match_bull_banner_padding_v">20dp</dimen>
     <dimen name="live_match_bull_banner_text_size">46.67dp</dimen>
+    <dimen name="live_match_bull_icon_size">146.67dp</dimen>
+    <dimen name="live_match_bull_icon_spacing">26.67dp</dimen>
+    <dimen name="live_match_bull_strip_padding_v">20dp</dimen>
 </resources>
