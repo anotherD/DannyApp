@@ -1,6 +1,5 @@
 package com.walkon.app.domain.usecase
 
-import com.walkon.app.data.db.AppDatabase
 import com.walkon.app.data.db.Career
 import com.walkon.app.data.db.CareerDao
 import com.walkon.app.data.db.CareerRepository
@@ -118,8 +117,6 @@ class FullSeasonSimulationTest {
                 }
             }
         }
-
-        AppDatabase.initialSyncCompleted.complete(Unit)
 
         playerDao = InMemoryPlayerDao(playersList)
         careerDao = InMemoryCareerDao()
