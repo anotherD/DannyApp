@@ -260,7 +260,7 @@
                 android:id="@+id/rvHistoryLeft"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_marginTop="@dimen/live_match_history_item_padding_v"
+                android:layout_marginTop="@dimen/live_match_stats_top_margin"
                 android:layout_weight="1"
                 android:clipToPadding="false"
                 android:scrollbars="vertical" />
@@ -578,7 +578,7 @@
                 android:id="@+id/rvHistoryRight"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_marginTop="@dimen/live_match_history_item_padding_v"
+                android:layout_marginTop="@dimen/live_match_stats_top_margin"
                 android:layout_weight="1"
                 android:clipToPadding="false"
                 android:scrollbars="vertical" />

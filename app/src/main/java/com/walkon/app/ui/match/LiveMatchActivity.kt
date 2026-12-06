@@ -62,6 +62,10 @@ class LiveMatchActivity : BaseActivity() {
     private var tournamentId: Long = -1L
     private var careerName: String = ""
     private var overlayZoomAnimator: ValueAnimator? = null
+    private lateinit var historyLeftAdapter: LegHistoryAdapter
+    private lateinit var historyRightAdapter: LegHistoryAdapter
+    private var isSyncingHistoryScroll = false
+    private var previousHistoryRoundCount = 0
 
     override fun buildUpNavigationExtras(parentScreen: AppScreen, intent: Intent) {
         if (parentScreen == AppScreen.TOURNAMENT_DETAIL) {
@@ -92,10 +96,45 @@ class LiveMatchActivity : BaseActivity() {
             toolbar?.translationY = -toolbar!!.height.toFloat()
         }
 
+        setupHistoryRecyclerViews()
         setupInputListeners()
         observeViewModel()
 
         viewModel.initializeMatch(matchId, careerId)
+    }
+
+    private fun setupHistoryRecyclerViews() {
+        val rvHistoryLeft = findViewById<RecyclerView>(R.id.rvHistoryLeft)
+        val rvHistoryRight = findViewById<RecyclerView>(R.id.rvHistoryRight)
+
+        rvHistoryLeft.layoutManager = LinearLayoutManager(this)
+        rvHistoryRight.layoutManager = LinearLayoutManager(this)
+
+        historyLeftAdapter = LegHistoryAdapter(emptyList(), isRightSide = false)
+        historyRightAdapter = LegHistoryAdapter(emptyList(), isRightSide = true)
+
+        rvHistoryLeft.adapter = historyLeftAdapter
+        rvHistoryRight.adapter = historyRightAdapter
+
+        rvHistoryLeft.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                if (dy != 0 && !isSyncingHistoryScroll) {
+                    isSyncingHistoryScroll = true
+                    rvHistoryRight.scrollBy(0, dy)
+                    isSyncingHistoryScroll = false
+                }
+            }
+        })
+
+        rvHistoryRight.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                if (dy != 0 && !isSyncingHistoryScroll) {
+                    isSyncingHistoryScroll = true
+                    rvHistoryLeft.scrollBy(0, dy)
+                    isSyncingHistoryScroll = false
+                }
+            }
+        })
     }
 
     private fun setupInputListeners() {
@@ -421,26 +460,66 @@ class LiveMatchActivity : BaseActivity() {
 
         // Wurf-Historie (Current Leg)
         val bustText = getString(R.string.live_match_bust)
-        val historyLeft = p1Stats.history.mapIndexed { index, entry ->
-            LegHistoryItem(
-                dartCount = (index + 1) * 3,
-                scoreText = if (entry.isBust) bustText else entry.scored.toString()
-            )
-        }
-        val historyRight = p2Stats.history.mapIndexed { index, entry ->
-            LegHistoryItem(
-                dartCount = (index + 1) * 3,
-                scoreText = if (entry.isBust) bustText else entry.scored.toString()
-            )
+        val maxRounds = maxOf(p1Stats.history.size, p2Stats.history.size)
+
+        val historyLeft = mutableListOf<LegHistoryItem>()
+        for (i in 0 until maxRounds) {
+            if (i < p1Stats.history.size) {
+                val entry = p1Stats.history[i]
+                historyLeft.add(
+                    LegHistoryItem(
+                        dartCount = (i + 1) * 3,
+                        scoreText = if (entry.isBust) bustText else entry.scored.toString(),
+                        isPlaceholder = false
+                    )
+                )
+            } else {
+                historyLeft.add(
+                    LegHistoryItem(
+                        dartCount = (i + 1) * 3,
+                        scoreText = "",
+                        isPlaceholder = true
+                    )
+                )
+            }
         }
 
-        val rvLeft = findViewById<RecyclerView>(R.id.rvHistoryLeft)
-        if (rvLeft.layoutManager == null) rvLeft.layoutManager = LinearLayoutManager(this)
-        rvLeft.adapter = LegHistoryAdapter(historyLeft, isRightSide = false)
+        val historyRight = mutableListOf<LegHistoryItem>()
+        for (i in 0 until maxRounds) {
+            if (i < p2Stats.history.size) {
+                val entry = p2Stats.history[i]
+                historyRight.add(
+                    LegHistoryItem(
+                        dartCount = (i + 1) * 3,
+                        scoreText = if (entry.isBust) bustText else entry.scored.toString(),
+                        isPlaceholder = false
+                    )
+                )
+            } else {
+                historyRight.add(
+                    LegHistoryItem(
+                        dartCount = (i + 1) * 3,
+                        scoreText = "",
+                        isPlaceholder = true
+                    )
+                )
+            }
+        }
 
-        val rvRight = findViewById<RecyclerView>(R.id.rvHistoryRight)
-        if (rvRight.layoutManager == null) rvRight.layoutManager = LinearLayoutManager(this)
-        rvRight.adapter = LegHistoryAdapter(historyRight, isRightSide = true)
+        val shouldScrollToBottom = maxRounds > 0 && maxRounds != previousHistoryRoundCount
+        previousHistoryRoundCount = maxRounds
+
+        historyLeftAdapter.submitItems(historyLeft)
+        historyRightAdapter.submitItems(historyRight)
+
+        if (shouldScrollToBottom) {
+            val rvHistoryLeft = findViewById<RecyclerView>(R.id.rvHistoryLeft)
+            val rvHistoryRight = findViewById<RecyclerView>(R.id.rvHistoryRight)
+            rvHistoryLeft.post {
+                rvHistoryLeft.scrollToPosition(maxRounds - 1)
+                rvHistoryRight.scrollToPosition(maxRounds - 1)
+            }
+        }
 
         updateTurnDoneButton(viewModel.currentTurnDarts.value, matchState)
     }

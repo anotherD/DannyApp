@@ -9,11 +9,12 @@ import com.walkon.app.R
 
 data class LegHistoryItem(
     val dartCount: Int,
-    val scoreText: String
+    val scoreText: String,
+    val isPlaceholder: Boolean = false
 )
 
 class LegHistoryAdapter(
-    private val items: List<LegHistoryItem>,
+    private var items: List<LegHistoryItem> = emptyList(),
     private val isRightSide: Boolean = false
 ) : RecyclerView.Adapter<LegHistoryAdapter.ViewHolder>() {
 
@@ -31,17 +32,27 @@ class LegHistoryAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
-        holder.tvScore.text = item.scoreText
-        if (isRightSide) {
-            holder.tvRoundLeft.visibility = View.GONE
-            holder.tvRoundRight.visibility = View.VISIBLE
-            holder.tvRoundRight.text = item.dartCount.toString()
+        if (item.isPlaceholder) {
+            holder.itemView.visibility = View.INVISIBLE
         } else {
-            holder.tvRoundRight.visibility = View.GONE
-            holder.tvRoundLeft.visibility = View.VISIBLE
-            holder.tvRoundLeft.text = item.dartCount.toString()
+            holder.itemView.visibility = View.VISIBLE
+            holder.tvScore.text = item.scoreText
+            if (isRightSide) {
+                holder.tvRoundLeft.visibility = View.GONE
+                holder.tvRoundRight.visibility = View.VISIBLE
+                holder.tvRoundRight.text = item.dartCount.toString()
+            } else {
+                holder.tvRoundRight.visibility = View.GONE
+                holder.tvRoundLeft.visibility = View.VISIBLE
+                holder.tvRoundLeft.text = item.dartCount.toString()
+            }
         }
     }
 
     override fun getItemCount(): Int = items.size
+
+    fun submitItems(newItems: List<LegHistoryItem>) {
+        items = newItems
+        notifyDataSetChanged()
+    }
 }
