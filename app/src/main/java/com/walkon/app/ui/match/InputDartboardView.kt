@@ -49,6 +49,14 @@ class InputDartboardView @JvmOverloads constructor(
     private val renderer = DartboardRenderer(context)
     var onDartSelected: ((DartInputResult) -> Unit)? = null
 
+    var isBullOffMode: Boolean = false
+        set(value) {
+            if (field != value) {
+                field = value
+                invalidate()
+            }
+        }
+
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         renderer.refreshColors()
@@ -73,21 +81,28 @@ class InputDartboardView @JvmOverloads constructor(
         val maxBoardRadius = (min(viewW, viewH) / 2f).coerceAtLeast(10f)
         val rDouble = (maxBoardRadius - 6f.dpToPx()) / DartboardRenderer.INPUT_R_NUMBER_RING
 
-        renderer.drawBoardWithRadii(
-            canvas = canvas,
-            cx = cx,
-            cy = cy,
-            rDouble = rDouble,
-            rNumRing = rDouble * DartboardRenderer.INPUT_R_NUMBER_RING,
-            rOuterSingle = rDouble * DartboardRenderer.INPUT_R_OUTER_SINGLE,
-            rTripleOuter = rDouble * DartboardRenderer.INPUT_R_TRIPLE_OUTER,
-            rTripleInner = rDouble * DartboardRenderer.INPUT_R_INNER_SINGLE,
-            rInnerSingle = rDouble * DartboardRenderer.INPUT_R_INNER_SINGLE,
-            rOuterBull = rDouble * DartboardRenderer.INPUT_R_OUTER_BULL,
-            rBullseye = rDouble * DartboardRenderer.INPUT_R_BULLSEYE,
-            isZoomView = false,
-            dartHits = emptyList()
-        )
+        if (isBullOffMode) {
+            val rOuterMiss = rDouble * DartboardRenderer.INPUT_R_INNER_SINGLE
+            val rOuterBull = rDouble * DartboardRenderer.INPUT_R_OUTER_BULL
+            val rBullseye = rDouble * DartboardRenderer.INPUT_R_BULLSEYE
+            renderer.drawBullOffBoard(canvas, cx, cy, rOuterMiss, rOuterBull, rBullseye)
+        } else {
+            renderer.drawBoardWithRadii(
+                canvas = canvas,
+                cx = cx,
+                cy = cy,
+                rDouble = rDouble,
+                rNumRing = rDouble * DartboardRenderer.INPUT_R_NUMBER_RING,
+                rOuterSingle = rDouble * DartboardRenderer.INPUT_R_OUTER_SINGLE,
+                rTripleOuter = rDouble * DartboardRenderer.INPUT_R_TRIPLE_OUTER,
+                rTripleInner = rDouble * DartboardRenderer.INPUT_R_INNER_SINGLE,
+                rInnerSingle = rDouble * DartboardRenderer.INPUT_R_INNER_SINGLE,
+                rOuterBull = rDouble * DartboardRenderer.INPUT_R_OUTER_BULL,
+                rBullseye = rDouble * DartboardRenderer.INPUT_R_BULLSEYE,
+                isZoomView = false,
+                dartHits = emptyList()
+            )
+        }
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
@@ -115,49 +130,68 @@ class InputDartboardView @JvmOverloads constructor(
                 val visualR: Float
                 val isMiss: Boolean
 
-                if (radius <= DartboardRenderer.INPUT_R_BULLSEYE) {
-                    sector = "Bull"
-                    score = 50
-                    visualR = 0.0f
-                    isMiss = false
-                } else if (radius <= DartboardRenderer.INPUT_R_OUTER_BULL) {
-                    sector = "25"
-                    score = 25
-                    visualR = 0.065f
-                    isMiss = false
-                } else if (radius > DartboardRenderer.INPUT_R_DOUBLE_OUTER) {
-                    sector = "MISS"
-                    score = 0
-                    visualR = 1.08f
-                    isMiss = true
-                } else {
-                    val cartesianDeg = Math.toDegrees(angle.toDouble())
-                    var angleFromTop = cartesianDeg + 90.0
-                    if (angleFromTop < 0.0) angleFromTop += 360.0
-                    val adjustedAngle = (angleFromTop + 9.0) % 360.0
-                    val sectorIndex = (adjustedAngle / 18.0).toInt().coerceIn(0, 19)
-                    val baseNumber = DartboardRenderer.SECTORS[sectorIndex]
-
-                    if (radius <= DartboardRenderer.INPUT_R_INNER_SINGLE) {
-                        sector = baseNumber.toString()
-                        score = baseNumber
-                        visualR = 0.40f
+                if (isBullOffMode) {
+                    if (radius <= DartboardRenderer.INPUT_R_BULLSEYE) {
+                        sector = "Bull"
+                        score = 50
+                        visualR = 0.0f
                         isMiss = false
-                    } else if (radius <= DartboardRenderer.INPUT_R_TRIPLE_OUTER) {
-                        sector = "T$baseNumber"
-                        score = baseNumber * 3
-                        visualR = 0.605f
-                        isMiss = false
-                    } else if (radius <= DartboardRenderer.INPUT_R_OUTER_SINGLE) {
-                        sector = baseNumber.toString()
-                        score = baseNumber
-                        visualR = 0.79f
+                    } else if (radius <= DartboardRenderer.INPUT_R_OUTER_BULL) {
+                        sector = "25"
+                        score = 25
+                        visualR = 0.18f
                         isMiss = false
                     } else {
-                        sector = "D$baseNumber"
-                        score = baseNumber * 2
-                        visualR = 0.975f
+                        sector = "MISS"
+                        score = 0
+                        visualR = 0.38f
+                        isMiss = true
+                    }
+                } else {
+                    if (radius <= DartboardRenderer.INPUT_R_BULLSEYE) {
+                        sector = "Bull"
+                        score = 50
+                        visualR = 0.0f
                         isMiss = false
+                    } else if (radius <= DartboardRenderer.INPUT_R_OUTER_BULL) {
+                        sector = "25"
+                        score = 25
+                        visualR = 0.065f
+                        isMiss = false
+                    } else if (radius > DartboardRenderer.INPUT_R_DOUBLE_OUTER) {
+                        sector = "MISS"
+                        score = 0
+                        visualR = 1.08f
+                        isMiss = true
+                    } else {
+                        val cartesianDeg = Math.toDegrees(angle.toDouble())
+                        var angleFromTop = cartesianDeg + 90.0
+                        if (angleFromTop < 0.0) angleFromTop += 360.0
+                        val adjustedAngle = (angleFromTop + 9.0) % 360.0
+                        val sectorIndex = (adjustedAngle / 18.0).toInt().coerceIn(0, 19)
+                        val baseNumber = DartboardRenderer.SECTORS[sectorIndex]
+
+                        if (radius <= DartboardRenderer.INPUT_R_INNER_SINGLE) {
+                            sector = baseNumber.toString()
+                            score = baseNumber
+                            visualR = 0.40f
+                            isMiss = false
+                        } else if (radius <= DartboardRenderer.INPUT_R_TRIPLE_OUTER) {
+                            sector = "T$baseNumber"
+                            score = baseNumber * 3
+                            visualR = 0.605f
+                            isMiss = false
+                        } else if (radius <= DartboardRenderer.INPUT_R_OUTER_SINGLE) {
+                            sector = baseNumber.toString()
+                            score = baseNumber
+                            visualR = 0.79f
+                            isMiss = false
+                        } else {
+                            sector = "D$baseNumber"
+                            score = baseNumber * 2
+                            visualR = 0.975f
+                            isMiss = false
+                        }
                     }
                 }
 

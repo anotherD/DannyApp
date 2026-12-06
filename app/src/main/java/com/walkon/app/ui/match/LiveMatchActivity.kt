@@ -279,9 +279,11 @@ class LiveMatchActivity : BaseActivity() {
         rvRight.adapter = LegHistoryAdapter(historyRight, isRightSide = true)
 
         // Bull-Off vs IN_PROGRESS UI elements
+        val isBullOff = (matchState.phase == MatchPhase.BULL_OFF)
+        findViewById<InputDartboardView>(R.id.inputDartboardView)?.isBullOffMode = isBullOff
         val btnCloseInput = findViewById<View>(R.id.btnCloseDartInput)
         val tvInputOverlayTitle = findViewById<TextView>(R.id.tvInputOverlayTitle)
-        if (matchState.phase == MatchPhase.BULL_OFF) {
+        if (isBullOff) {
             btnCloseInput.visibility = View.GONE
             tvInputOverlayTitle.visibility = View.VISIBLE
         } else {

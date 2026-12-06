@@ -101,6 +101,29 @@ class DartboardRenderer(private val context: Context) {
 
     private val rectArc = RectF()
 
+    fun drawBullOffBoard(
+        canvas: Canvas,
+        cx: Float,
+        cy: Float,
+        rOuterMiss: Float,
+        rOuterBull: Float,
+        rBullseye: Float
+    ) {
+        // 1. Äußerer Miss-Ring mit Radius rOuterMiss in der Farbe des Zahlenrings (paintNumberRingBg)
+        canvas.drawCircle(cx, cy, rOuterMiss, paintNumberRingBg)
+
+        // 2. Outer Bull mit Radius rOuterBull in paintGreen
+        canvas.drawCircle(cx, cy, rOuterBull, paintGreen)
+
+        // 3. Bullseye mit Radius rBullseye in paintRed
+        canvas.drawCircle(cx, cy, rBullseye, paintRed)
+
+        // 4. Zeichnet die 3 konzentrischen Spider-Drahtlinien (rBullseye, rOuterBull, rOuterMiss) mit paintWire
+        canvas.drawCircle(cx, cy, rBullseye, paintWire)
+        canvas.drawCircle(cx, cy, rOuterBull, paintWire)
+        canvas.drawCircle(cx, cy, rOuterMiss, paintWire)
+    }
+
     fun drawBoardContent(
         canvas: Canvas,
         cx: Float,

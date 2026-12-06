@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/live_match_bull_icon_size"
+    android:height="@dimen/live_match_bull_icon_size"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="@color/bull_off_gray_light"
+        android:pathData="M24,3a21,21 0 1,1 0,42a21,21 0 1,1 0,-42" />
+    <path
+        android:fillColor="@color/bull_off_hit_red"
+        android:pathData="M24,14a10,10 0 1,1 0,20a10,10 0 1,1 0,-20" />
+    <path
+        android:strokeColor="@color/bull_off_wire"
+        android:strokeWidth="1.2"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,3a21,21 0 1,1 0,42a21,21 0 1,1 0,-42" />
+    <path
+        android:strokeColor="@color/bull_off_wire"
+        android:strokeWidth="1.2"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,14a10,10 0 1,1 0,20a10,10 0 1,1 0,-20" />
+</vector>

@@ -91,4 +91,11 @@
     <color name="dartboard_alt_numbers">@color/grau_rahmen</color>
     <color name="dartboard_alt_border">@color/anthrazit_hintergrund</color>
 
+    <!-- Bull-Off Hit Colors -->
+    <color name="bull_off_hit_red">#FFD32F2F</color>
+    <color name="bull_off_hit_green">#FF2E7D32</color>
+    <color name="bull_off_gray_dark">#FF2A2A2A</color>
+    <color name="bull_off_gray_light">#FF4A4A4A</color>
+    <color name="bull_off_wire">#FF888888</color>
+
 </resources>
