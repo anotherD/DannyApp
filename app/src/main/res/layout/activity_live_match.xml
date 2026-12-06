@@ -13,91 +13,142 @@
         android:id="@+id/layoutHeader"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/live_match_header_margin_h"
+        android:layout_marginTop="@dimen/live_match_header_margin_top"
         android:baselineAligned="false"
         android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Player 1 Header Container (Active) -->
-        <LinearLayout
+        <!-- Player 1 Header Container -->
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/containerPlayer1"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@color/anthrazit_container"
-            android:orientation="vertical"
-            android:paddingBottom="@dimen/live_match_header_padding_v">
-
-            <!-- Active red bar at top edge -->
-            <View
-                android:id="@+id/viewActiveBarLeft"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/live_match_active_bar_height"
-                android:background="@color/rot_haupt" />
+            android:layout_marginEnd="@dimen/live_match_header_card_gap"
+            android:background="@drawable/bg_live_match_player_active"
+            android:paddingTop="@dimen/live_match_header_padding_top"
+            android:paddingBottom="@dimen/live_match_header_padding_bottom">
 
             <TextView
                 android:id="@+id/tvPlayer1Name"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/live_match_header_padding_v"
                 android:gravity="center"
                 android:paddingHorizontal="@dimen/live_match_header_name_padding_h"
                 android:singleLine="true"
                 android:textColor="@color/grau_text_hell"
                 android:textSize="@dimen/live_match_header_name_size"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
                 tools:text="Luke Littler" />
 
             <TextView
                 android:id="@+id/tvPlayer1Score"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
+                android:includeFontPadding="false"
                 android:textColor="@color/grau_text_hell"
                 android:textSize="@dimen/live_match_header_score_size"
                 android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvPlayer1Name"
                 tools:text="359" />
-        </LinearLayout>
 
-        <!-- Player 2 Header Container (Inactive) -->
-        <LinearLayout
+            <ImageView
+                android:id="@+id/ivTurnArrowLeft"
+                android:layout_width="@dimen/live_match_header_turn_arrow_size"
+                android:layout_height="@dimen/live_match_header_turn_arrow_size"
+                android:layout_marginStart="@dimen/live_match_header_turn_arrow_spacing"
+                android:contentDescription="@null"
+                android:rotation="180"
+                android:src="@drawable/ic_play_arrow"
+                app:layout_constraintBottom_toBottomOf="@id/tvPlayer1Score"
+                app:layout_constraintStart_toEndOf="@id/tvPlayer1Score"
+                app:layout_constraintTop_toTopOf="@id/tvPlayer1Score"
+                app:tint="@color/rot_hell" />
+
+            <ImageView
+                android:id="@+id/ivStarterDartLeft"
+                android:layout_width="@dimen/live_match_header_starter_icon_size"
+                android:layout_height="@dimen/live_match_header_starter_icon_size"
+                android:layout_marginStart="@dimen/live_match_header_starter_icon_margin"
+                android:layout_marginBottom="@dimen/live_match_header_starter_icon_margin"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_dart_throw"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Player 2 Header Container -->
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/containerPlayer2"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@color/anthrazit_flaeche"
-            android:orientation="vertical"
-            android:paddingBottom="@dimen/live_match_header_padding_v">
-
-            <!-- Subtle gray top line -->
-            <View
-                android:id="@+id/viewActiveBarRight"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/live_match_active_bar_height"
-                android:background="@color/grau_rahmen_dunkel" />
+            android:background="@drawable/bg_live_match_player_inactive"
+            android:paddingTop="@dimen/live_match_header_padding_top"
+            android:paddingBottom="@dimen/live_match_header_padding_bottom">
 
             <TextView
                 android:id="@+id/tvPlayer2Name"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/live_match_header_padding_v"
                 android:gravity="center"
                 android:paddingHorizontal="@dimen/live_match_header_name_padding_h"
                 android:singleLine="true"
                 android:textColor="@color/grau_text_gedaempft"
                 android:textSize="@dimen/live_match_header_name_size"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
                 tools:text="Luke Humphries" />
 
             <TextView
                 android:id="@+id/tvPlayer2Score"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
+                android:includeFontPadding="false"
                 android:textColor="@color/grau_text_gedaempft"
                 android:textSize="@dimen/live_match_header_score_size"
                 android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvPlayer2Name"
                 tools:text="166" />
-        </LinearLayout>
+
+            <ImageView
+                android:id="@+id/ivTurnArrowRight"
+                android:layout_width="@dimen/live_match_header_turn_arrow_size"
+                android:layout_height="@dimen/live_match_header_turn_arrow_size"
+                android:layout_marginEnd="@dimen/live_match_header_turn_arrow_spacing"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_play_arrow"
+                app:layout_constraintBottom_toBottomOf="@id/tvPlayer2Score"
+                app:layout_constraintEnd_toStartOf="@id/tvPlayer2Score"
+                app:layout_constraintTop_toTopOf="@id/tvPlayer2Score"
+                app:tint="@color/rot_hell" />
+
+            <ImageView
+                android:id="@+id/ivStarterDartRight"
+                android:layout_width="@dimen/live_match_header_starter_icon_size"
+                android:layout_height="@dimen/live_match_header_starter_icon_size"
+                android:layout_marginEnd="@dimen/live_match_header_starter_icon_margin"
+                android:layout_marginBottom="@dimen/live_match_header_starter_icon_margin"
+                android:contentDescription="@null"
+                android:scaleX="-1"
+                android:src="@drawable/ic_dart_throw"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>
 
     <!-- Middle Section: 3 Columns (Left Stats | Center Column | Right Stats) -->

@@ -62,6 +62,8 @@ class LiveMatchActivity : BaseActivity() {
     private var tournamentId: Long = -1L
     private var careerName: String = ""
     private var overlayZoomAnimator: ValueAnimator? = null
+    private var turnArrowAnimator: ValueAnimator? = null
+    private var previousActivePlayerId: Long = -1L
     private lateinit var historyLeftAdapter: LegHistoryAdapter
     private lateinit var historyRightAdapter: LegHistoryAdapter
     private var isSyncingHistoryScroll = false
@@ -398,41 +400,96 @@ class LiveMatchActivity : BaseActivity() {
         // Header Scores
         updateHeaderScores()
 
-        // Active Player Highlighting
+        // Active Player Highlighting & Kachel Styling
         val containerP1 = findViewById<View>(R.id.containerPlayer1)
         val containerP2 = findViewById<View>(R.id.containerPlayer2)
-        val barLeft = findViewById<View>(R.id.viewActiveBarLeft)
-        val barRight = findViewById<View>(R.id.viewActiveBarRight)
         val tvP1Name = findViewById<TextView>(R.id.tvPlayer1Name)
         val tvP2Name = findViewById<TextView>(R.id.tvPlayer2Name)
         val tvP1Score = findViewById<TextView>(R.id.tvPlayer1Score)
         val tvP2Score = findViewById<TextView>(R.id.tvPlayer2Score)
+        val ivTurnArrowLeft = findViewById<ImageView>(R.id.ivTurnArrowLeft)
+        val ivTurnArrowRight = findViewById<ImageView>(R.id.ivTurnArrowRight)
+        val ivStarterDartLeft = findViewById<ImageView>(R.id.ivStarterDartLeft)
+        val ivStarterDartRight = findViewById<ImageView>(R.id.ivStarterDartRight)
 
-        val colorContainerActive = ContextCompat.getColor(this, R.color.anthrazit_container)
-        val colorContainerInactive = ContextCompat.getColor(this, R.color.anthrazit_flaeche)
-        val colorBarActive = ContextCompat.getColor(this, R.color.rot_haupt)
-        val colorBarInactive = ContextCompat.getColor(this, R.color.grau_rahmen_dunkel)
         val colorTextActive = ContextCompat.getColor(this, R.color.grau_text_hell)
         val colorTextInactive = ContextCompat.getColor(this, R.color.grau_text_gedaempft)
 
         if (isActiveP1) {
-            containerP1.setBackgroundColor(colorContainerActive)
-            containerP2.setBackgroundColor(colorContainerInactive)
-            barLeft.setBackgroundColor(colorBarActive)
-            barRight.setBackgroundColor(colorBarInactive)
+            containerP1.setBackgroundResource(R.drawable.bg_live_match_player_active)
+            containerP2.setBackgroundResource(R.drawable.bg_live_match_player_inactive)
             tvP1Name.setTextColor(colorTextActive)
             tvP1Score.setTextColor(colorTextActive)
             tvP2Name.setTextColor(colorTextInactive)
             tvP2Score.setTextColor(colorTextInactive)
         } else {
-            containerP1.setBackgroundColor(colorContainerInactive)
-            containerP2.setBackgroundColor(colorContainerActive)
-            barLeft.setBackgroundColor(colorBarInactive)
-            barRight.setBackgroundColor(colorBarActive)
+            containerP1.setBackgroundResource(R.drawable.bg_live_match_player_inactive)
+            containerP2.setBackgroundResource(R.drawable.bg_live_match_player_active)
             tvP1Name.setTextColor(colorTextInactive)
             tvP1Score.setTextColor(colorTextInactive)
             tvP2Name.setTextColor(colorTextActive)
             tvP2Score.setTextColor(colorTextActive)
+        }
+
+        val isInProgress = (matchState.phase == MatchPhase.IN_PROGRESS)
+        ivStarterDartLeft.visibility = if (isInProgress && matchState.legStarterId == p1Stats.playerId) View.VISIBLE else View.GONE
+        ivStarterDartRight.visibility = if (isInProgress && matchState.legStarterId == p2Stats.playerId) View.VISIBLE else View.GONE
+
+        val playerChanged = (previousActivePlayerId != activeId)
+        val offsetPx = 3f * resources.displayMetrics.density
+
+        if (playerChanged) {
+            previousActivePlayerId = activeId
+        }
+
+        if (playerChanged || turnArrowAnimator?.isRunning != true) {
+            turnArrowAnimator?.cancel()
+
+            if (isActiveP1) {
+                ivTurnArrowRight.visibility = View.GONE
+                ivTurnArrowRight.translationX = 0f
+
+                ivTurnArrowLeft.visibility = View.VISIBLE
+                if (playerChanged) {
+                    ivTurnArrowLeft.alpha = 0f
+                    ivTurnArrowLeft.animate().alpha(1f).setDuration(220).start()
+                } else {
+                    ivTurnArrowLeft.alpha = 1f
+                }
+
+                turnArrowAnimator = ValueAnimator.ofFloat(-offsetPx, 0f).apply {
+                    duration = 750
+                    repeatMode = ValueAnimator.REVERSE
+                    repeatCount = ValueAnimator.INFINITE
+                    interpolator = AccelerateDecelerateInterpolator()
+                    addUpdateListener { anim ->
+                        ivTurnArrowLeft.translationX = anim.animatedValue as Float
+                    }
+                    start()
+                }
+            } else {
+                ivTurnArrowLeft.visibility = View.GONE
+                ivTurnArrowLeft.translationX = 0f
+
+                ivTurnArrowRight.visibility = View.VISIBLE
+                if (playerChanged) {
+                    ivTurnArrowRight.alpha = 0f
+                    ivTurnArrowRight.animate().alpha(1f).setDuration(220).start()
+                } else {
+                    ivTurnArrowRight.alpha = 1f
+                }
+
+                turnArrowAnimator = ValueAnimator.ofFloat(offsetPx, 0f).apply {
+                    duration = 750
+                    repeatMode = ValueAnimator.REVERSE
+                    repeatCount = ValueAnimator.INFINITE
+                    interpolator = AccelerateDecelerateInterpolator()
+                    addUpdateListener { anim ->
+                        ivTurnArrowRight.translationX = anim.animatedValue as Float
+                    }
+                    start()
+                }
+            }
         }
 
         // Stats & Stand
@@ -824,6 +881,7 @@ class LiveMatchActivity : BaseActivity() {
 
     override fun onDestroy() {
         overlayZoomAnimator?.cancel()
+        turnArrowAnimator?.cancel()
         hideToolbarRunnable?.let { handler.removeCallbacks(it) }
         super.onDestroy()
     }
