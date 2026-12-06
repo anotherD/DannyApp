@@ -210,6 +210,7 @@ abstract class BaseActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        isMovingDisplay = false
         ExternalDisplayHelper.registerExternalActivity(this)
         updateSystemBarsForDisplay()
     }
