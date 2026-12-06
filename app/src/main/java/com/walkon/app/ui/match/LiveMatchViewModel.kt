@@ -13,6 +13,7 @@ import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.enums.OrderOfMeritType
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.match.BotThrowGenerator
+import com.walkon.app.domain.match.CommittedDartRecord
 import com.walkon.app.domain.match.DartThrowInput
 import com.walkon.app.domain.match.MatchEngine
 import com.walkon.app.domain.match.MatchPhase
@@ -71,7 +72,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     private val _isBotTurnActive = MutableStateFlow(false)
     val isBotTurnActive: StateFlow<Boolean> = _isBotTurnActive.asStateFlow()
 
-    private val _uiEvent = MutableSharedFlow<LiveMatchUiEvent>()
+    private val _uiEvent = MutableSharedFlow<LiveMatchUiEvent>(extraBufferCapacity = 1)
     val uiEvent: SharedFlow<LiveMatchUiEvent> = _uiEvent.asSharedFlow()
 
     private var currentMatchId: Long = -1L
@@ -85,12 +86,16 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         require(matchId > 0L) { "Fail-Fast: Ungültige matchId $matchId" }
         require(careerId > 0L) { "Fail-Fast: Ungültige careerId $careerId" }
 
+        if (currentMatchId == matchId) return
+
         currentMatchId = matchId
         currentCareerId = careerId
 
         viewModelScope.launch {
             try {
                 val match = tournamentRepository.getMatchById(matchId)
+                check(!match.isCompleted) { "Match $matchId ist bereits abgeschlossen" }
+
                 val tournament = tournamentRepository.getTournamentById(match.tournamentId)
                 val careerWithProfile = careerRepository.getCareerById(careerId)
 
@@ -130,16 +135,51 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 _player1Ui.value = p1Ui
                 _player2Ui.value = p2Ui
 
-                tournamentRepository.clearThrowsForMatch(matchId)
+                val existingThrows = tournamentRepository.getThrowsForMatch(matchId)
 
-                matchEngine.startMatch(match.player1Id, match.player2Id, higherRankedPlayerId, matchDistance)
+                if (existingThrows.isEmpty()) {
+                    matchEngine.startMatch(match.player1Id, match.player2Id, higherRankedPlayerId, matchDistance)
 
-                if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
-                    handleBullOffPhase()
-                } else if (matchEngine.state.value.phase == MatchPhase.IN_PROGRESS) {
-                    triggerBotTurnIfNeeded()
+                    if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
+                        handleBullOffPhase()
+                    } else if (matchEngine.state.value.phase == MatchPhase.IN_PROGRESS) {
+                        triggerBotTurnIfNeeded()
+                    }
+                } else {
+                    val savedDartRecords = existingThrows.map { entity ->
+                        CommittedDartRecord(
+                            playerId = entity.playerId,
+                            setNumber = entity.setNumber,
+                            legNumber = entity.legNumber,
+                            turnIndex = entity.turnIndex,
+                            dartIndex = entity.dartIndex,
+                            sector = entity.sector,
+                            score = entity.score,
+                            hitX = entity.hitX,
+                            hitY = entity.hitY,
+                            remainingBefore = entity.remainingBefore,
+                            remainingAfter = entity.remainingAfter,
+                            isBust = entity.isBust,
+                            isCheckout = entity.isCheckout,
+                            isCheckoutAttempt = entity.isCheckoutAttempt
+                        )
+                    }
+                    matchEngine.restoreFromThrows(
+                        player1Id = match.player1Id,
+                        player2Id = match.player2Id,
+                        matchDistance = matchDistance,
+                        savedThrows = savedDartRecords
+                    )
+
+                    val restoredState = matchEngine.state.value
+                    if (restoredState.phase == MatchPhase.MATCH_FINISHED) {
+                        finalizeMatch()
+                    } else if (restoredState.phase == MatchPhase.IN_PROGRESS) {
+                        triggerBotTurnIfNeeded()
+                    }
                 }
             } catch (exception: Exception) {
+                currentMatchId = -1L
                 getApplication<Application>().appContainer.reportError("LiveMatchViewModel Initialisierung", exception)
             }
         }

@@ -20,7 +20,6 @@ import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
 import com.walkon.app.domain.enums.MatchFormatType
-import com.walkon.app.domain.match.DartThrowInput
 import com.walkon.app.domain.match.MatchPhase
 import com.walkon.app.domain.match.MatchState
 import com.walkon.app.ui.BaseActivity
@@ -86,9 +85,7 @@ class LiveMatchActivity : BaseActivity() {
         setupInputListeners()
         observeViewModel()
 
-        if (savedInstanceState == null) {
-            viewModel.initializeMatch(matchId, careerId)
-        }
+        viewModel.initializeMatch(matchId, careerId)
     }
 
     private fun setupInputListeners() {

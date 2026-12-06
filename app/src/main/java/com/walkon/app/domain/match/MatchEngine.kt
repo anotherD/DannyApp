@@ -73,6 +73,74 @@ class MatchEngine(
     }
 
     /**
+     * Restores an in-progress or completed match state deterministically from a list of saved dart records.
+     *
+     * Bypasses Bull-Off phase since leg/set 1 starter is determined by the first saved throw's player ID.
+     * Replays each saved turn chronologically via [commitTurn].
+     *
+     * @param player1Id ID of player 1.
+     * @param player2Id ID of player 2.
+     * @param matchDistance Configuration of sets, legs, format, and tie-break rules.
+     * @param savedThrows Chronological list of previously committed dart records for this match.
+     */
+    fun restoreFromThrows(
+        player1Id: Long,
+        player2Id: Long,
+        matchDistance: MatchDistance,
+        savedThrows: List<CommittedDartRecord>
+    ) {
+        require(savedThrows.isNotEmpty()) {
+            "savedThrows darf nicht leer sein für die Wiederherstellung."
+        }
+        require(player1Id != player2Id) {
+            "Spieler 1 ($player1Id) und Spieler 2 ($player2Id) müssen unterschiedliche IDs haben."
+        }
+
+        val firstThrowerId = savedThrows.first().playerId
+        require(firstThrowerId == player1Id || firstThrowerId == player2Id) {
+            "Der erste Werfer ($firstThrowerId) muss entweder Spieler 1 ($player1Id) oder Spieler 2 ($player2Id) sein."
+        }
+
+        _state.value = MatchState(
+            phase = MatchPhase.IN_PROGRESS,
+            bullOffState = null,
+            player1Stats = PlayerMatchStats(playerId = player1Id, remainingScore = 501),
+            player2Stats = PlayerMatchStats(playerId = player2Id, remainingScore = 501),
+            activePlayerId = firstThrowerId,
+            legStarterId = firstThrowerId,
+            setStarterId = firstThrowerId,
+            matchDistance = matchDistance,
+            winnerId = null,
+            currentSetNumber = 1,
+            currentLegNumber = 1
+        )
+
+        val groupedTurns = savedThrows.groupBy { record ->
+            TurnKey(
+                setNumber = record.setNumber,
+                legNumber = record.legNumber,
+                playerId = record.playerId,
+                turnIndex = record.turnIndex
+            )
+        }
+
+        for ((_, turnThrows) in groupedTurns) {
+            val darts = turnThrows.map { record ->
+                DartThrowInput(
+                    sector = record.sector,
+                    score = record.score,
+                    isDouble = record.sector.startsWith("D"),
+                    isBullseye = (record.sector == "Bull" || record.score == 50),
+                    hitX = record.hitX,
+                    hitY = record.hitY
+                )
+            }
+            val checkoutDartsInTurn = turnThrows.count { it.isCheckoutAttempt }
+            commitTurn(darts, checkoutDartsInTurn = checkoutDartsInTurn)
+        }
+    }
+
+    /**
      * Submits a single throw during the PDC Bull-Off phase.
      *
      * Scores are normalized: Bullseye (50) -> 50, Outer Bull (25) -> 25, everything else -> 0 (MISS).
@@ -536,6 +604,13 @@ class MatchEngine(
     }
 
     private companion object {
+        private data class TurnKey(
+            val setNumber: Int,
+            val legNumber: Int,
+            val playerId: Long,
+            val turnIndex: Int
+        )
+
         private fun isOneDartCheckoutPossible(remainingBeforeDart: Int): Boolean =
             remainingBeforeDart == 50 || (remainingBeforeDart in 2..40 && remainingBeforeDart % 2 == 0)
 
