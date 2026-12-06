@@ -114,7 +114,7 @@ object TournamentUiHelper {
         val text = when (model.status) {
             TournamentStatus.COMPLETED -> {
                 if (!isMultiWinnerQualifier && model.winnerName != null) {
-                    context.getString(R.string.tournament_status_winner_format, model.winnerName)
+                    context.getString(R.string.tournament_status_winner_format, UIHelper.abbreviateName(model.winnerName))
                 } else {
                     context.getString(R.string.tournament_status_completed)
                 }
