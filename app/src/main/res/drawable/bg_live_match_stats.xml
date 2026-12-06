@@ -1,9 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <gradient
-        android:angle="270"
-        android:startColor="@color/anthrazit_hintergrund"
-        android:centerColor="@color/anthrazit_container_niedrig"
-        android:endColor="@color/anthrazit_hintergrund" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Einfarbiger Mittelbereich hinter allen Stats-Texten -->
+    <item
+        android:bottom="@dimen/live_match_stats_padding_v"
+        android:top="@dimen/live_match_stats_padding_v">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/anthrazit_container_niedrig" />
+        </shape>
+    </item>
+
+    <!-- Oberer Farbverlauf -->
+    <item
+        android:gravity="top"
+        android:height="@dimen/live_match_stats_padding_v">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="@color/anthrazit_hintergrund"
+                android:endColor="@color/anthrazit_container_niedrig" />
+        </shape>
+    </item>
+
+    <!-- Unterer Farbverlauf -->
+    <item
+        android:gravity="bottom"
+        android:height="@dimen/live_match_stats_padding_v">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="@color/anthrazit_container_niedrig"
+                android:endColor="@color/anthrazit_hintergrund" />
+        </shape>
+    </item>
+</layer-list>
