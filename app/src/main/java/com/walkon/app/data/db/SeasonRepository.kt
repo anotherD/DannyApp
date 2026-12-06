@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
 /**
- * Repository zur Verwaltung von Saisons und Tour-Cards.
+ * Repository zur Verwaltung von Saisons und Tourcards.
  */
 class SeasonRepository(
     private val seasonDao: SeasonDao,
@@ -138,20 +138,20 @@ class SeasonRepository(
     }
 
     /**
-     * Liefert einen [Flow] aller Tour-Cards inkl. Spielerdaten für eine Saison.
+     * Liefert einen [Flow] aller Tourcards inkl. Spielerdaten für eine Saison.
      */
     fun getTourCardsForSeason(seasonId: Long): Flow<List<TourCardWithPlayer>> =
         tourCardDao.getTourCardsForSeason(seasonId)
 
     /**
-     * Ruft die Liste aller Tour-Cards inkl. Spielerdaten für eine Saison einmalig ab.
+     * Ruft die Liste aller Tourcards inkl. Spielerdaten für eine Saison einmalig ab.
      */
     suspend fun getTourCardsListForSeason(seasonId: Long): List<TourCardWithPlayer> = withContext(Dispatchers.IO) {
         tourCardDao.getTourCardsListForSeason(seasonId)
     }
 
     /**
-     * Liefert alle eindeutigen Spieler-IDs, die in der angegebenen Saison eine Tour-Card besitzen.
+     * Liefert alle eindeutigen Spieler-IDs, die in der angegebenen Saison eine Tourcard besitzen.
      */
     suspend fun getTourCardPlayerIdsForSeason(seasonId: Long): List<Long> {
         return tourCardDao.getTourCardsListForSeason(seasonId).map { it.tourCard.playerId }.distinct()
@@ -175,7 +175,7 @@ class SeasonRepository(
     }
 
     /**
-     * Erstellt eine neue Saison für eine Karriere und generiert den Saisonkalender sowie die Tour-Cards.
+     * Erstellt eine neue Saison für eine Karriere und generiert den Saisonkalender sowie die Tourcards.
      */
     suspend fun createSeason(careerId: Long, shortTestSeason: Boolean = false): Long = withContext(Dispatchers.IO) {
         val currentSeason = seasonDao.getCurrentSeasonForCareer(careerId)
@@ -207,7 +207,7 @@ class SeasonRepository(
 
     /**
      * Schließt die aktuelle Saison ab, legt die nächste Saison an,
-     * erzeugt die 128 Tour Cards über die OOM- und Q-School-Logik und generiert den Saisonkalender.
+     * erzeugt die 128 Tourcards über die OOM- und Q-School-Logik und generiert den Saisonkalender.
      */
     suspend fun advanceToNextSeason(
         careerId: Long,
@@ -250,7 +250,7 @@ class SeasonRepository(
     ): List<TourCard> {
         val tourCards = if (seasonNumber == 1 || previousSeasonId == null) {
             val cards = mutableListOf<TourCard>()
-            // 1. Human User receives 1 Tour Card (playerId = USER_ID, tourCardYear = 2)
+            // 1. Human User receives 1 Tourcard (playerId = USER_ID, tourCardYear = 2)
             cards.add(
                 TourCard(
                     seasonId = seasonId,
@@ -258,7 +258,7 @@ class SeasonRepository(
                     tourCardYear = 2
                 )
             )
-            // 2. Determine CPU Tour Cards (127 spots)
+            // 2. Determine CPU Tourcards (127 spots)
             val cpuTourCards = determineInitialCpuTourCards(seasonId, targetCount = CPU_TOUR_CARDS_TARGET)
             cards.addAll(cpuTourCards)
             cards
@@ -267,7 +267,7 @@ class SeasonRepository(
         }
 
         check(tourCards.size == TOTAL_TOUR_CARDS_PER_SEASON) {
-            "Soll-Anzahl von $TOTAL_TOUR_CARDS_PER_SEASON Tour Cards nicht erreicht: ${tourCards.size}"
+            "Soll-Anzahl von $TOTAL_TOUR_CARDS_PER_SEASON Tourcards nicht erreicht: ${tourCards.size}"
         }
 
         return tourCards
@@ -290,7 +290,7 @@ class SeasonRepository(
         val result = mutableListOf<TourCard>()
 
         if (candidateTourCardPlayers.size >= targetCount) {
-            // Take top targetCount candidates (truncate weaker tour card players)
+            // Take top targetCount candidates (truncate weaker Tourcard players)
             candidateTourCardPlayers.take(targetCount).forEach { player ->
                 result.add(
                     TourCard(
@@ -301,7 +301,7 @@ class SeasonRepository(
                 )
             }
         } else {
-            // Take all candidates and fill remaining spots from non-tour card players
+            // Take all candidates and fill remaining spots from non-Tourcard players
             candidateTourCardPlayers.forEach { player ->
                 result.add(
                     TourCard(
@@ -326,7 +326,7 @@ class SeasonRepository(
                     TourCard(
                         seasonId = seasonId,
                         playerId = player.id,
-                        tourCardYear = 2 // Assigned tour card year 2 for backfilled players
+                        tourCardYear = 2 // Assigned Tourcard year 2 for backfilled players
                     )
                 )
             }
@@ -341,7 +341,7 @@ class SeasonRepository(
         oomEntries: List<OrderOfMeritEntry>
     ): List<TourCard> {
         val previousTourCards = tourCardDao.getRawTourCardsForSeason(previousSeasonId)
-        require(previousTourCards.isNotEmpty()) { "Keine Tour-Cards der Vorsaison (ID $previousSeasonId) gefunden" }
+        require(previousTourCards.isNotEmpty()) { "Keine Tourcards der Vorsaison (ID $previousSeasonId) gefunden" }
 
         val top64PlayerIds = oomEntries.take(64).map { it.playerId }.toSet()
 
@@ -349,7 +349,7 @@ class SeasonRepository(
         for (previousCard in previousTourCards) {
             val isTop64 = previousCard.playerId in top64PlayerIds
             if (isTop64) {
-                // Behält Tour Card; Jahr 1 steigt auf Jahr 2 auf, Jahr 2 bleibt Jahr 2
+                // Behält Tourcard; Jahr 1 steigt auf Jahr 2 auf, Jahr 2 bleibt Jahr 2
                 retainedCards.add(
                     TourCard(
                         seasonId = seasonId,
@@ -367,7 +367,7 @@ class SeasonRepository(
                     )
                 )
             }
-            // Sonst: Nicht in Top 64 & war Jahr 2 -> verliert Tour Card
+            // Sonst: Nicht in Top 64 & war Jahr 2 -> verliert Tourcard
         }
 
         val retainedPlayerIds = retainedCards.map { it.playerId }.toSet()
@@ -415,7 +415,7 @@ class SeasonRepository(
         }
 
         check(resultCards.size == TOTAL_TOUR_CARDS_PER_SEASON) {
-            "Soll-Anzahl von $TOTAL_TOUR_CARDS_PER_SEASON Tour Cards nicht erreicht: ${resultCards.size}"
+            "Soll-Anzahl von $TOTAL_TOUR_CARDS_PER_SEASON Tourcards nicht erreicht: ${resultCards.size}"
         }
 
         return resultCards

@@ -96,4 +96,4 @@ Jeder Simulations-Button hängt an genau einer Einstellung in `SettingsManager`:
 ## ⚙️ 5. Einstellungen & Spieler-Verwaltung
 
 * **Einstellungen:** Zentrale Schalter für Gameplay (*Automatische Simulation*, *Automatisch zur nächsten Runde*), Design (*Modernes Match-Kachel-Design*) und Entwickler (*Debug-Modus*).
-* **Spieler-Übersicht:** Liste aller hinterlegten Profis mit Landesflagge, Tour-Card-Symbolen und farbkodierter Spielstärke (`L1–L10`). Umschaltbare Sortierung nach Spielstärke oder Name (per Button oder horizontaler Wischgeste).
+* **Spieler-Übersicht:** Liste aller hinterlegten Profis mit Landesflagge, Tourcard-Symbolen und farbkodierter Spielstärke (`L1–L10`). Umschaltbare Sortierung nach Spielstärke oder Name (per Button oder horizontaler Wischgeste).

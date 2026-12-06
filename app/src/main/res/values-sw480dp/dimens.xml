@@ -243,7 +243,7 @@
     <dimen name="summary_header_size">23.09dp</dimen>
     <dimen name="summary_section_header_size">18.48dp</dimen>
     <dimen name="summary_player_size">20.78dp</dimen>
-    <dimen name="summary_label_size">13.86dp</dimen>
+    <dimen name="summary_label_size">16.17dp</dimen>
     <dimen name="summary_body_size">16.17dp</dimen>
     <dimen name="summary_sub_size">15.01dp</dimen>
     <dimen name="summary_card_spacing">27.71dp</dimen>

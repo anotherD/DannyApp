@@ -43,7 +43,7 @@ Die Tabellenstrukturen für den Turnierbetrieb wurden wie folgt implementiert:
 Eine Saison umfasst folgende Turnierkategorien (konfiguriert in `season_calendar_2027.json`):
 * PC: Players Championship
 * ET: European Tour
-* ET Tour Card Qualifier (`QUALIFIER_ET`)
+* ET Tourcard Qualifier (`QUALIFIER_ET`)
 * MAJOR: Major-Turniere, 9 pro Saison ( `WORLD_MASTERS`, `UK Open`, `European Open`, `World Matchplay`, `World Grand Prix`, `European Championship`, `Grand Slam of Darts`, `Players Championship Finals`, `World Championship`)
 * Major Qualifiers: 3 pro Saison ( `QUALIFIER_WORLD_MASTERS` vor dem World Masters, `QUALIFIER_GRAND_SLAM` vor dem Grand Slam of Darts, `QUALIFIER_WM` vor der World Championship)
 * **Zentrale Kalender- & Turnier-Konfiguration (`app/src/main/assets/season_calendar_2027.json`):** Die exakte chronologische Reihenfolge aller Saisonturniere (Array-Position), deren Austragungsstädte (`hostCity`) und Gastgeberländer (`hostCountry`), alle Runden-Preisgelder und Match-Distanzen (`events`) sowie die Dokumentationsfelder `date` und `date_source` zur Nachvollziehbarkeit sind zentral in `season_calendar_2027.json` gepflegt (Single Source of Truth).
@@ -56,12 +56,12 @@ Natürlich kann kein Spieler mehrfach an einem Turnier teilnehmen.
 
 ### 2.0 Zentrale Regeln für nicht-simulierte Qualifier (Regional & International)
 
-Da regionale Touren, Super Leagues, Sekundärtouren und Amateur-Qualifier nicht als eigene Turniere simuliert werden, bildet das System alle diese Qualifikationswege zentral über Nicht-Tourcard-Spieler der aktuellen Saison (`tour_card_year == 0`, die noch nicht für das jeweilige Turnier qualifiziert sind) ab.
+Da regionale Touren, Super Leagues, Sekundärtouren und Amateur-Qualifier nicht als eigene Turniere simuliert werden, bildet das System alle diese Qualifikationswege zentral über Nicht-Tourcard-Holder der aktuellen Saison (`tour_card_year == 0`, die noch nicht für das jeweilige Turnier qualifiziert sind) ab.
 
 #### A. Regionale & Nationale Qualifier (Sortierung nach `OOM DESC`, bei Gleichstand `skill DESC`)
 Für geografisch gebundene Qualifier filtert das System zunächst nach den offiziellen ISO-3-Ländercodes der jeweiligen PDC-Region und sortiert nach der **PDC Order of Merit (`OOM` DESC)**. Reichen die Spieler in der Datenbank für eine Region nicht aus, erfolgt automatisch ein **Fallback auf den internationalen Pool** (`tour_card_year == 0`, sortiert nach `OOM` DESC):
 
-* **Host Nation Qualifier (`host_country`):** Nicht-Tourcard-Spieler mit Nationalität `host_country` des Turniers (mit internationalem Fallback).
+* **Host Nation Qualifier (`host_country`):** Nicht-Tourcard-Holder mit Nationalität `host_country` des Turniers (mit internationalem Fallback).
 * **Nordic & Baltic Tour (`PDCNB`):** `SWE`, `FIN`, `DNK`, `NOR`, `ISL`, `EST`, `LVA`, `LTU`, `FRO`, `GRL`.
 * **East / South-East Europe & Sub-Regional Qualifier:**
   * *East / South-East Europe:* `POL`, `HUN`, `CZE`, `SVK`, `HRV`, `SVN`, `ROU`, `BGR`, `UKR`, `SRB`, `BIH`, `MKD`, `MNE`, `ALB`.
@@ -77,11 +77,11 @@ Für geografisch gebundene Qualifier filtert das System zunächst nach den offiz
 * **Afrika (`African Darts Group` – Northern & Southern Africa):** `ZAF`, `KEN`, `UGA`, `NGA`, `GHA`, `EGY`, `MAR`, `TUN`, `NAM`, `BWA`, `ZWE`, `ZMB`.
 
 #### B. Nicht-regionale Sekundärtouren & Spezial-Qualifier (Aktueller Fallback: `.shuffled()`)
-Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-School-Status definiert sind, nutzt die App aktuell **zufällige Nicht-Tourcard-Spieler (`tour_card_year == 0`, `.shuffled()`)**:
+Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-School-Status definiert sind, nutzt die App aktuell **zufällige Nicht-Tourcard-Holder (`tour_card_year == 0`, `.shuffled()`)**:
 
-* **Women's Series & Women's World Matchplay:** Aktuell zufällige Nicht-Tourcard-Spieler (`.shuffled()`). *TODO:* Sobald `gender` in der `players`-Tabelle gepflegt ist, auf weibliche Nicht-Tourcard-Spieler eingrenzen.
-* **Development Tour & World Youth Championship:** Aktuell zufällige Nicht-Tourcard-Spieler (`.shuffled()`). *TODO:* Sobald `birthYear` in der `players`-Tabelle gepflegt ist, auf Nicht-Tourcard-Spieler bis 23 Jahre eingrenzen.
-* **Challenge Tour, UK/IRE Associate Member Qualifier & Amateur-Qualifier (Rileys, PDC START / Next Gen):** Aktuell zufällige Nicht-Tourcard-Spieler (`.shuffled()`).
+* **Women's Series & Women's World Matchplay:** Aktuell zufällige Nicht-Tourcard-Holder (`.shuffled()`). *TODO:* Sobald `gender` in der `players`-Tabelle gepflegt ist, auf weibliche Nicht-Tourcard-Holder eingrenzen.
+* **Development Tour & World Youth Championship:** Aktuell zufällige Nicht-Tourcard-Holder (`.shuffled()`). *TODO:* Sobald `birthYear` in der `players`-Tabelle gepflegt ist, auf Nicht-Tourcard-Holder bis 23 Jahre eingrenzen.
+* **Challenge Tour, UK/IRE Associate Member Qualifier & Amateur-Qualifier (Rileys, PDC START / Next Gen):** Aktuell zufällige Nicht-Tourcard-Holder (`.shuffled()`).
 
 #### C. Verifizierte Quellen (Abschnitt 2.0)
 * [PDC News – 2026/27 Paddy Power World Darts Championship International Qualifying structure confirmed](https://www.pdc.tv/news/2026/february/24/2026-27-paddy-power-world-championship-international-qualifying-structure-confirmed/)
@@ -101,8 +101,8 @@ Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-
   * **Teilnehmer:** 128 Spieler.
   * **Modus:** K.o.-System, Legs.
 * **Teilnehmer & Qualifikation:**
-  1. Alle 128 Tour-Card-Inhaber der aktuellen Saison (inklusive User mit ID `-1L`).
-  2. **Auffüll-Logik bei unter 128 Tour-Card-Inhabern:** Sagen Tour-Card-Inhaber ab oder sind weniger als 128 Tour Cards vergeben, wird das Feld auf 128 Spieler aufgefüllt (siehe **App-Vereinfachung vs. reale PDC-Regeln**).
+  1. Alle 128 Tourcard-Holder der aktuellen Saison (inklusive User mit ID `-1L`).
+  2. **Auffüll-Logik bei unter 128 Tourcard-Holdern:** Sagen Tourcard-Holder ab oder sind weniger als 128 Tourcards vergeben, wird das Feld auf 128 Spieler aufgefüllt (siehe **App-Vereinfachung vs. reale PDC-Regeln**).
 * **Setzliste & Auslosung:**
   * Die Top 32 der *Pro Tour Order of Merit* (`PT OOM`) sind nach dem offiziellen Standard-Setzbaum (`buildStandardSeedOrder(32)`) über alle 16 Boards (64 Erstrunden-Matches) verteilt (Seed `seedOrder32[i]` auf Match `2 * i`, dazwischen ungesetzte Partien auf Match `2 * i + 1`), sodass `(1)` und `(2)` frühestens im Finale aufeinandertreffen.
   * Die restlichen 96 Spieler werden frei zugelost.
@@ -124,8 +124,8 @@ Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-
   * **Ranglisten-Zuordnung:** Das Preisgeld fließt gleichzeitig in **drei Ranglisten** ein: **PDC Order of Merit (`OOM`)**, **Pro Tour Order of Merit (`PT OOM`)** sowie **Players Championship Order of Merit (`PC OOM`)** (nicht in `ET OOM`).
   * **Runde-1-Verlierer (`L128`):** Wer in der 1. Runde (`L128`) ausscheidet, erhält **£0** (siehe auch turnierübergreifende Freilos-Regel in Abschnitt 3.2).
 * **App-Vereinfachung vs. reale PDC-Regeln:**
-  * *Reale PDC:* Sagen Tour-Card-Inhaber für ein PC-Event ab, rücken Spieler aus der *Challenge Tour Order of Merit* (und bei Bedarf *Development Tour Order of Merit*) nach, um das 128er-Feld aufzufüllen.
-  * *App-Vereinfachung:* Da diese Secondary Tours nicht simuliert werden, wird das Feld bei unter 128 Tour-Card-Inhabern mit **zufälligen Nicht-Tourcard-Spielern** (`tour_card_year == 0`, `.shuffled()`, ohne Sortierung nach `skill` oder OOM) aufgefüllt; reichen auch diese nicht aus, greifen Erstrunden-Freilose (`Byes`).
+  * *Reale PDC:* Sagen Tourcard-Holder für ein PC-Event ab, rücken Spieler aus der *Challenge Tour Order of Merit* (und bei Bedarf *Development Tour Order of Merit*) nach, um das 128er-Feld aufzufüllen.
+  * *App-Vereinfachung:* Da diese Secondary Tours nicht simuliert werden, wird das Feld bei unter 128 Tourcard-Holdern mit **zufälligen Nicht-Tourcard-Holdern** (`tour_card_year == 0`, `.shuffled()`, ohne Sortierung nach `skill` oder OOM) aufgefüllt; reichen auch diese nicht aus, greifen Erstrunden-Freilose (`Byes`).
 * **Verifizierte Quellen:**
   * [PDC Tournaments – Players Championship](https://www.pdc.tv/tournaments/pdc-protour/players-championship)
   * [PDC News – Biggest prize money increase in PDC history confirmed](https://www.pdc.tv/news/2025/03/31/biggest-prize-money-increase-pdc-history-confirmed)
@@ -142,8 +142,8 @@ Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-
 * **Teilnehmer & Qualifikation:**
   1. Top 16 der **PDC Order of Merit (`OOM`)** (steigen in Runde 2 / `L32` ein).
   2. Top 16 der **Pro Tour Order of Merit (`PT OOM`)**, die nicht bereits über Punkt 1 qualifiziert sind (steigen in Runde 1 / `L48` als gesetzte Spieler ein).
-  3. **10 Gewinner des ET Tour Card Holder Qualifiers (`QUALIFIER_ET`)** (siehe Abschnitt 2.3).
-  4. **4 Gewinner des Host Nation Qualifiers:** Nicht-Tourcard-Spieler (`tour_card_year == 0`) aus `host_country` gemäß zentraler Qualifier-Regel (Abschnitt 2.0).
+  3. **10 Gewinner des ET Tourcard-Holder Qualifiers (`QUALIFIER_ET`)** (siehe Abschnitt 2.3).
+  4. **4 Gewinner des Host Nation Qualifiers:** Nicht-Tourcard-Holder (`tour_card_year == 0`) aus `host_country` gemäß zentraler Qualifier-Regel (Abschnitt 2.0).
   5. **2 regionale Nicht-Tourcard-Qualifier:** **1 Nordic & Baltic Qualifier** + **1 East Europe Qualifier** gemäß zentraler Qualifier-Regel (Abschnitt 2.0).
 * **Setzliste & Auslosung:**
   * **Runde 1 (`L48`):** Die 32 Qualifikanten treten gegeneinander an (16 Pro-Tour-Seeds gegen 16 zugeloste Qualifier = 16 Matches).
@@ -180,35 +180,35 @@ Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-
 
 ---
 
-### 2.3 Tour Card Holder Qualifier (`QUALIFIER_WORLD_MASTERS`, `QUALIFIER_ET`, `QUALIFIER_GRAND_SLAM`, `QUALIFIER_WM`)
+### 2.3 Tourcard-Holder Qualifier (`QUALIFIER_WORLD_MASTERS`, `QUALIFIER_ET`, `QUALIFIER_GRAND_SLAM`, `QUALIFIER_WM`)
 * **Rahmendaten:**
   * **Gastgeberland & Austragungsort:** Aktuelle und verbindliche Informationen siehe [season_calendar_2027.json](../app/src/main/assets/season_calendar_2027.json).
-  * **Teilnehmer:** Alle `N` nicht für das jeweilige Hauptturnier vorqualifizierten Tour-Card-Inhaber (inkl. `USER_ID = -1L`).
+  * **Teilnehmer:** Alle `N` nicht für das jeweilige Hauptturnier vorqualifizierten Tourcard-Holder (inkl. `USER_ID = -1L`).
   * **Modus:** K.o.-System auf `K` parallelen Boards (`K >= 1`, £0 Preisgeld), bis exakt `K` Qualifikanten feststehen. Die Board-Anzahl `K` berechnet sich einheitlich aus der Soll-Teilnehmerzahl des zugehörigen Hauptturniers abzüglich der bereits vorqualifizierten Teilnehmer (`K = (targetParticipantCount - preQualifiedCount).coerceAtLeast(1)`):
     * `QUALIFIER_WORLD_MASTERS`: regulär `K = 8` Boards → 8 Sieger
     * `QUALIFIER_ET`: regulär `K = 10` Boards → 10 Sieger
     * `QUALIFIER_GRAND_SLAM`: regulär `K = 8` Boards → 8 Sieger (erhöht sich dynamisch, falls über die vorherigen Qualifikationswege weniger als 40 Spieler feststehen)
     * `QUALIFIER_WM`: regulär `K = 2` Boards → 2 Sieger (erhöht sich dynamisch bei offenen internationalen Plätzen)
 * **Teilnehmer & Qualifikation:**
-  * Alle Tour-Card-Inhaber der aktuellen Saison (`tour_cards`), die nicht bereits über die Vorqualifikationslisten des jeweiligen Hauptturniers (z. B. Top 16 OOM + Top 16 PT OOM bei ET; Top 40 OOM + Top 40 PT OOM bei WM) qualifiziert sind.
+  * Alle Tourcard-Holder der aktuellen Saison (`tour_cards`), die nicht bereits über die Vorqualifikationslisten des jeweiligen Hauptturniers (z. B. Top 16 OOM + Top 16 PT OOM bei ET; Top 40 OOM + Top 40 PT OOM bei WM) qualifiziert sind.
 * **Setzliste & Auslosung:**
   * **Generische Board-Größe `B` (beliebige Zweierpotenz `B = 2^m >= 2`):** `B` ist die kleinste Zweierpotenz `>= max(2, ceil(N / K))` (z. B. `B = 8`, `16`, `32`, `64`, …), sodass alle `N` Teilnehmer direkt in der 1. Runde (`QUAL_R1`, bzw. bei `B = 2` direkt im `QUAL_FINAL`) starten.
   * **Gleichmäßige Freilos-Verteilung (`Byes`) ohne Vorrunde:** Überzählige Plätze (`totalByes = B * K - N`, mit `0 <= totalByes < B * K / 2`) werden gleichmäßig auf alle `K` Boards aufgeteilt (`baseByes = totalByes / K` pro Board + `1` zusätzliches Freilos für die ersten `totalByes % K` Boards). Da jedes Board maximal `B / 2` Freilose erhält, gibt es auf keinem Board mehr Freilose als Erstrunden-Matches – ein Freilos trifft daher **niemals** auf ein anderes Freilos.
-  * **Offizielle Board-Setzliste & Freilos-Priorität:** Die Top `2 * K` teilnehmenden Tour-Card-Inhaber (gemäß PDC Order of Merit, begrenzt auf `N`) sind als Seeds `(1)` bis `(2 * K)` über die `K` Boards verteilt (Board `b`: Seed `b + 1` im ersten Match und Seed `2 * K - b` im letzten Erstrunden-Match des Boards, sofern `N > 2 * K - 1 - b`). Auf jedem Board gehen die Freilose **zuerst an die gesetzten Spieler des Boards** (1. Freilos an Seed `b + 1`, 2. Freilos an Seed `2 * K - b`); weitere Freilose des Boards werden zufällig auf die übrigen Erstrunden-Matches desselben Boards verteilt (maximal 1 Freilos pro Match).
+  * **Offizielle Board-Setzliste & Freilos-Priorität:** Die Top `2 * K` teilnehmenden Tourcard-Holder (gemäß PDC Order of Merit, begrenzt auf `N`) sind als Seeds `(1)` bis `(2 * K)` über die `K` Boards verteilt (Board `b`: Seed `b + 1` im ersten Match und Seed `2 * K - b` im letzten Erstrunden-Match des Boards, sofern `N > 2 * K - 1 - b`). Auf jedem Board gehen die Freilose **zuerst an die gesetzten Spieler des Boards** (1. Freilos an Seed `b + 1`, 2. Freilos an Seed `2 * K - b`); weitere Freilose des Boards werden zufällig auf die übrigen Erstrunden-Matches desselben Boards verteilt (maximal 1 Freilos pro Match).
   * **Freie Auslosung der ungesetzten Spieler:** Alle übrigen nicht gesetzten Teilnehmer (`oomSortedIds.drop(2 * K)`) werden frei gemischt (`.shuffled()`) und auf die freien Erstrunden-Plätze der `K` Boards verteilt.
 * **Turnierverlauf & Paarungslogik:**
   * **Generische Rundenfolge (`m = log2(B)` Runden pro Board):** Jedes Board läuft als fester binärer K.o.-Baum (`matchIndex / 2` in jedem Schritt) über exakt `m` Runden (`QUAL_R1` → `QUAL_R2` → … → `QUAL_R{m-1}` → `QUAL_FINAL`; bei `B = 2` nur `QUAL_FINAL`), ohne Vorrunde (`QUAL_PRELIM`) und ohne festes Runden-Limit.
   * **Rückwärts-Distanzvererbung:** Die in `season_calendar_2027.json` konfigurierten Runden-Distanzen eines Qualifiers werden vom Finale (`QUAL_FINAL`) aus rückwärts zugeordnet. Benötigt ein Qualifier mehr Runden als konfiguriert (z. B. 5 Runden bei `B = 32`), erben alle früheren Runden automatisch die Distanz der ersten definierten Runde.
-* **Vorab-Einfrieren des Hauptfelds:** Unmittelbar beim Start eines Qualifiers (`PreQualifyMainTournamentUseCase`) werden alle vorqualifizierten Teilnehmer des zugehörigen Hauptturniers (inkl. gesetzter Tour-Card-Inhaber, regionaler/internationaler Nicht-Tourcard-Qualifier sowie beim Grand Slam der Major- und ET-/PC-Saisonsieger) zum aktuellen Stand ermittelt und in `tournament_participants` des Hauptturniers eingefroren. Zwischen Qualifier und Hauptturnier stattfindende Events können dieses Teilnehmerfeld nicht mehr verschieben; beim Start des Hauptturniers werden nur noch die Sieger des zugehörigen Qualifiers ergänzt.
+* **Vorab-Einfrieren des Hauptfelds:** Unmittelbar beim Start eines Qualifiers (`PreQualifyMainTournamentUseCase`) werden alle vorqualifizierten Teilnehmer des zugehörigen Hauptturniers (inkl. gesetzter Tourcard-Holder, regionaler/internationaler Nicht-Tourcard-Qualifier sowie beim Grand Slam der Major- und ET-/PC-Saisonsieger) zum aktuellen Stand ermittelt und in `tournament_participants` des Hauptturniers eingefroren. Zwischen Qualifier und Hauptturnier stattfindende Events können dieses Teilnehmerfeld nicht mehr verschieben; beim Start des Hauptturniers werden nur noch die Sieger des zugehörigen Qualifiers ergänzt.
 * **Preisgeld & Ranglisten-Ausnahmen (Gesamt: £0):**
   * **£0 Preisgeld:** Qualifier-Turniere schütten kein Preisgeld aus und fließen nicht in die Ranglisten (`OOM`, `PT OOM`, `PC OOM`, `ET OOM`) ein.
 * **App-Vereinfachung vs. reale PDC-Regeln:**
-  * In der App nehmen alle nicht-vorqualifizierten Tour-Card-Inhaber geschlossen teil; freiwillige Nichtmeldungen einzelner Profis werden aktuell nicht simuliert.
+  * In der App nehmen alle nicht-vorqualifizierten Tourcard-Holder geschlossen teil; freiwillige Nichtmeldungen einzelner Profis werden aktuell nicht simuliert.
 * **Verifizierte Quellen:**
-  * [PDC News – 2026 ET3-4 Seeds & Tour Card Holder qualifier entries confirmed](https://www.pdc.tv/news/2026/february/12/2026-et3-4-seeds---tour-card-holder-qualifier-entries-confirmed/)
-  * [PDC News – Grand Slam of Darts Tour Card Holder Qualifier entries confirmed](https://www.pdc.tv/news/2026/november/05/grand-slam-of-darts-tour-card-holder-qualifier-entries-confirmed/)
+  * [PDC News – 2026 ET3-4 Seeds & Tourcard-Holder qualifier entries confirmed](https://www.pdc.tv/news/2026/february/12/2026-et3-4-seeds---tour-card-holder-qualifier-entries-confirmed/)
+  * [PDC News – Grand Slam of Darts Tourcard-Holder Qualifier entries confirmed](https://www.pdc.tv/news/2026/november/05/grand-slam-of-darts-tour-card-holder-qualifier-entries-confirmed/)
   * [PDC News – 2026/27 Paddy Power World Championship International Qualifying structure confirmed](https://www.pdc.tv/news/2026/february/24/2026-27-paddy-power-world-championship-international-qualifying-structure-confirmed/)
-  * [PDC DartConnect Brackets – Tour Card Holder Qualifier Seeding & Byes](https://tv.dartconnect.com/event/pdceutcq26et12/brackets/206005)
+  * [PDC DartConnect Brackets – Tourcard-Holder Qualifier Seeding & Byes](https://tv.dartconnect.com/event/pdceutcq26et12/brackets/206005)
   * [Qualifikationsturniere für die European Darts Tour 2027 (Wikipedia)](https://de.wikipedia.org/wiki/Qualifikationsturniere_f%C3%BCr_die_European_Darts_Tour_2027)
 
 ---
@@ -224,7 +224,7 @@ Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-
   * **Modus:** K.o.-System, **Sets (Best-of 3 Legs pro Set)**, ohne Two-Clear-Legs-Regel.
 * **Teilnehmer & Qualifikation:**
   1. **Top 24 der PDC Order of Merit (`OOM`)** sind direkt vorqualifiziert (Plätze 1–16 gesetzt nach `BRACKET_SEED_ORDER_16`, Plätze 17–24 ungesetzt).
-  2. **8 Sieger des World Masters Tour Card Holder Qualifiers (`QUALIFIER_WORLD_MASTERS`, `K = 8` Boards, Best-of 5 Sets à 3 Legs, £0 Preisgeld).**
+  2. **8 Sieger des World Masters Tourcard-Holder Qualifiers (`QUALIFIER_WORLD_MASTERS`, `K = 8` Boards, Best-of 5 Sets à 3 Legs, £0 Preisgeld).**
 * **Setzliste & Auslosung:**
   * Die **Top 16 der `OOM`** sind auf den Positionen 1–16 im offiziellen 16er-Standard-Setzbaum (`BRACKET_SEED_ORDER_16`) gesetzt.
   * Die ungesetzten 16 Teilnehmer (OOM Plätze 17–24 + 8 Qualifier-Sieger) werden den 16 gesetzten Spielern in Runde 1 (`L32`) frei zugelost.
@@ -243,8 +243,8 @@ Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-
 | **Runde 1 (`L32`)** | £5.000 |
 
 * **App-Vereinfachung vs. reale PDC-Regeln:**
-  * *Reale PDC:* Gesamttopf £500.000 inkl. £60.000 für Vorrunden-Verlierer (über 160 Spieler aus Tour Card, Secondary Tours & JDC).
-  * *App-Vereinfachung:* Hauptfeld-Gesamttopf £440.000 (exakte Summe der 32 Hauptfeld-Plätze); die 8 Qualifier-Plätze werden über den `QUALIFIER_WORLD_MASTERS` der nicht vorqualifizierten Tour-Card-Inhaber ausgespielt.
+  * *Reale PDC:* Gesamttopf £500.000 inkl. £60.000 für Vorrunden-Verlierer (über 160 Spieler aus Tourcard, Secondary Tours & JDC).
+  * *App-Vereinfachung:* Hauptfeld-Gesamttopf £440.000 (exakte Summe der 32 Hauptfeld-Plätze); die 8 Qualifier-Plätze werden über den `QUALIFIER_WORLD_MASTERS` der nicht vorqualifizierten Tourcard-Holder ausgespielt.
 * **Verifizierte Quellen:**
   * [PDC News – Winmau World Masters format, prize fund & qualification confirmed](https://pdc.tv)
   * [PDC News – European Open & historic French event headline 2027 PDC calendar](https://www.pdc.tv/news/2026/september/25/european-open-historic-french-event-headline-2027-pdc-calendar/)
@@ -258,7 +258,7 @@ Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-
   * **Teilnehmer:** 160 Spieler.
   * **Modus:** K.o.-System, Legs.
 * **Teilnehmer & Qualifikation:**
-  1. Alle 128 Tour-Card-Inhaber der aktuellen Saison.
+  1. Alle 128 Tourcard-Holder der aktuellen Saison.
   2. 32 Nicht-Tourcard-Qualifikanten (`tour_card_year == 0`) gemäß zentraler Qualifier-Regel (Abschnitt 2.0).
 * **Setzliste & Auslosung:**
   * Ohne Setzliste („FA Cup of Darts“). Runden 1–4 erfolgen als gestaffelter Einstieg nach der **PDC Order of Merit (`OOM`)**:
@@ -288,8 +288,8 @@ Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-
   * **Runde-1-Verlierer (`R1_160`):** Alle Verlierer der 1. Runde (Qualifikanten sowie OOM-Plätze 97–128) erhalten **£0**.
   * **Einstieg in spätere Runden (Top 96):** Spieler, die erst in `R2_128`, `R3_96` oder `L64` einsteigen und dort sofort verlieren, erhalten regulär das Preisgeld dieser Runde (£1.250, £2.000 bzw. £3.000) voll für die `OOM` angerechnet (keine Nullrunde).
 * **App-Vereinfachung vs. reale PDC-Regeln:**
-  * *Reale PDC:* Die 32 Nicht-Tourcard-Plätze setzen sich zusammen aus den **Top 8 der Challenge Tour OOM**, den **Top 8 der Development Tour OOM** (jeweils des Vorjahres, sofern keine Tour Card gewonnen wurde) sowie **16 Amateur-Qualifikanten** (8x Rileys Amateur Qualifiers + 8x PDC in the Community Qualifiers).
-  * *App-Vereinfachung:* Da Secondary Tours und Amateur-Qualifier nicht simuliert werden, wählt die App 32 Nicht-Tourcard-Spieler (`tour_card_year == 0`) gemäß **Abschnitt 2.0 B** (`.shuffled()`) aus.
+  * *Reale PDC:* Die 32 Nicht-Tourcard-Plätze setzen sich zusammen aus den **Top 8 der Challenge Tour OOM**, den **Top 8 der Development Tour OOM** (jeweils des Vorjahres, sofern keine Tourcard gewonnen wurde) sowie **16 Amateur-Qualifikanten** (8x Rileys Amateur Qualifiers + 8x PDC in the Community Qualifiers).
+  * *App-Vereinfachung:* Da Secondary Tours und Amateur-Qualifier nicht simuliert werden, wählt die App 32 Nicht-Tourcard-Holder (`tour_card_year == 0`) gemäß **Abschnitt 2.0 B** (`.shuffled()`) aus.
 * **Verifizierte Quellen:**
   * [PDC Tournaments – Ladbrokes UK Open](https://www.pdc.tv/tournaments/ladbrokes-uk-open)
   * [PDC News – 2026 Ladbrokes UK Open preview](https://www.pdc.tv/news/2026/march/05/2026-ladbrokes-uk-open-preview/)
@@ -304,7 +304,7 @@ Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-
   * **Teilnehmer:** 160 Spieler.
   * **Modus:** K.o.-System, Legs.
 * **Teilnehmer & Qualifikation:**
-  1. Alle 128 Tour-Card-Inhaber der aktuellen Saison.
+  1. Alle 128 Tourcard-Holder der aktuellen Saison.
   2. 32 Nicht-Tourcard-Qualifikanten (`tour_card_year == 0`) gemäß zentraler Qualifier-Regel (Abschnitt 2.0, sortiert nach `OOM` DESC, bei Gleichstand nach `skill` DESC).
 * **Setzliste & Auslosung:**
   * Analog zu den UK Open ohne Setzliste mit gestaffeltem Einstieg nach der **PDC Order of Merit (`OOM`)** in Runden 1–4:
@@ -321,7 +321,7 @@ Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-
   * **Runde-1-Verlierer (`R1_160`):** Alle Verlierer der 1. Runde erhalten **£0**. Spieler mit Einstieg ab `R2_128`, `R3_96` oder `L64` erhalten das Preisgeld ihrer Einstiegsrunde bei sofortigem Ausscheiden regulär für die `OOM` angerechnet.
 * **App-Vereinfachung vs. reale PDC-Regeln:**
   * *Reale PDC:* Die 32 Nicht-Tourcard-Plätze setzen sich zusammen aus den **Top 4 der Challenge Tour OOM**, den **Top 4 der Development Tour OOM**, **8 Qualifikanten aus PDC Europe Next Gen & PDCE Start** sowie **16 internationalen Qualifikanten**.
-  * *App-Vereinfachung:* Da Secondary Tours und regionale Amateur-Qualifier nicht simuliert werden, wählt die App 16 regionale Nicht-Tourcard-Spieler gemäß **Abschnitt 2.0 A** (`OOM DESC`) sowie 16 Nicht-Tourcard-Spieler für Challenge/Development Tour und Next Gen/START gemäß **Abschnitt 2.0 B** (`.shuffled()`) aus.
+  * *App-Vereinfachung:* Da Secondary Tours und regionale Amateur-Qualifier nicht simuliert werden, wählt die App 16 regionale Nicht-Tourcard-Holder gemäß **Abschnitt 2.0 A** (`OOM DESC`) sowie 16 Nicht-Tourcard-Holder für Challenge/Development Tour und Next Gen/START gemäß **Abschnitt 2.0 B** (`.shuffled()`) aus.
 * **Verifizierte Quellen:**
   * [PDC News – 160-player field confirmed for inaugural European Open at Salzburgarena](https://www.pdc.tv/news/2026/october/14/160-player-field-confirmed-for-inaugural-european-open-at-salzburgarena/)
   * [PDC Europe – PDC Europe präsentiert neues Major-Turnier: European Open feiert 2027 Premiere in Salzburg mit 160 Spielern](https://www.pdc-europe.tv/news/pdc-europe-prasentiert-neues-major-turnier-european-open-feiert-2027-premiere-in-salzburg-mit-160-spielern)
@@ -467,7 +467,7 @@ Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-
   3. **Auffüllen auf 40 Spieler (Reserve List 1 & 2):**
      * Zuerst alle *European Tour*-Sieger der laufenden Saison (sortiert nach Anzahl ET-Siege, bei Gleichstand nach **PDC Order of Merit**).
      * Danach alle *Players Championship*-Sieger der laufenden Saison (sortiert nach Anzahl PC-Siege, bei Gleichstand nach **PDC Order of Merit**), bis 40 Spieler erreicht sind.
-  4. **Tour Card Holder Qualifier (`QUALIFIER_GRAND_SLAM`, mindestens 8 Plätze):** Die restlichen Plätze bis 48 werden über den TCH-Qualifier ausgespielt (siehe Abschnitt 2.3; werden über Punkt 1–3 weniger als 40 Spieler erreicht, erhöht sich die Anzahl der Plätze im TCH-Qualifier entsprechend).
+  4. **Tourcard-Holder Qualifier (`QUALIFIER_GRAND_SLAM`, mindestens 8 Plätze):** Die restlichen Plätze bis 48 werden über den TCH-Qualifier ausgespielt (siehe Abschnitt 2.3; werden über Punkt 1–3 weniger als 40 Spieler erreicht, erhöht sich die Anzahl der Plätze im TCH-Qualifier entsprechend).
   5. **Sonder-Fallback:** Sollten selbst alle ET- und PC-Sieger nicht ausreichen, rücken die höchstplatzierten noch nicht qualifizierten Spieler der **PDC Order of Merit** nach.
 * **Setzliste & Auslosung:**
   * Nach Abschluss des Qualifiers werden **alle 48 qualifizierten Spieler** nach der aktuellen **PDC Order of Merit** sortiert und in drei Lostöpfe zu je 16 Spielern aufgeteilt:
@@ -560,10 +560,10 @@ Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-
   * **Teilnehmer (Hauptfeld):** 128 Spieler.
   * **Modus:** K.o.-System, Sets (jedes Set: Best-of 5 Legs) mit **„Two-Clear-Legs Rule“** im Entscheidungssatz (Details siehe Abschnitt 3.3).
 * **Teilnehmer & Qualifikation:**
-  1. Top 40 der **PDC Order of Merit (`OOM`)** (80 vorqualifizierte Tour-Card-Spieler zusammen mit Punkt 2).
+  1. Top 40 der **PDC Order of Merit (`OOM`)** (80 vorqualifizierte Tourcard-Holder zusammen mit Punkt 2).
   2. Top 40 der **Pro Tour Order of Merit (`PT OOM`)**, die nicht bereits durch Punkt 1 qualifiziert sind.
   3. **48 Qualifier-Plätze:**
-     * **2 Sieger des World Championship Tour Card Holder Qualifiers (`QUALIFIER_WM`, `K = 2` Boards; Details siehe Abschnitt 2.3)**.
+     * **2 Sieger des World Championship Tourcard-Holder Qualifiers (`QUALIFIER_WM`, `K = 2` Boards; Details siehe Abschnitt 2.3)**.
      * **46 internationale Nicht-Tourcard-Qualifier** (`tour_card_year == 0`) gemäß zentraler Qualifier-Regel (Abschnitt 2.0, sortiert nach `OOM` DESC, bei Gleichstand nach `skill` DESC).
 * **Setzliste & Auslosung:**
   * Alle 128 Spieler starten gemeinsam in **Runde 1 (`L128`)**:
@@ -591,7 +591,7 @@ Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-
   * Verliert ein gesetzter Spieler in Runde 1 (`L128`), erhält er die £15.000 dennoch voll für die `OOM` angerechnet.
 * **App-Vereinfachung vs. reale PDC-Regeln:**
   * *Reale PDC:* Die 46 internationalen Nicht-Tourcard-Plätze setzen sich aus festen Kontingenten zusammen, darunter **Women's Series / Women's World Matchplay** (mindestens 4 Plätze), **Development Tour & World Youth Championship**, **Challenge Tour**, regionale Touren (**Asian Tour**, **Nordic & Baltic**, **CDC Nordamerika**, **ANZ/Australien**, **Afrika**) sowie regionale Super Leagues (z. B. **DACH Super League**).
-  * *App-Vereinfachung:* Die 46 internationalen Nicht-Tourcard-Plätze werden gemäß **Abschnitt 2.0** besetzt: Die regionalen Kontingente (u. a. *DACH Super League*, *Nordic & Baltic*, *East/South-East Europe*, *Asian Tour*, *CDC*, *ANZ/DPA/DPNZ*, *Afrika*) werden nach Ländercodes und `OOM DESC` (**Abschnitt 2.0 A**) vergeben; die nicht-regionalen Kontingente (*Women's Series / Women's World Matchplay*, *Development Tour / World Youth*, *Challenge Tour*, *Associate Member Qualifier*) werden über zufällige Nicht-Tourcard-Spieler (**Abschnitt 2.0 B**, `.shuffled()`) abgebildet.
+  * *App-Vereinfachung:* Die 46 internationalen Nicht-Tourcard-Plätze werden gemäß **Abschnitt 2.0** besetzt: Die regionalen Kontingente (u. a. *DACH Super League*, *Nordic & Baltic*, *East/South-East Europe*, *Asian Tour*, *CDC*, *ANZ/DPA/DPNZ*, *Afrika*) werden nach Ländercodes und `OOM DESC` (**Abschnitt 2.0 A**) vergeben; die nicht-regionalen Kontingente (*Women's Series / Women's World Matchplay*, *Development Tour / World Youth*, *Challenge Tour*, *Associate Member Qualifier*) werden über zufällige Nicht-Tourcard-Holder (**Abschnitt 2.0 B**, `.shuffled()`) abgebildet.
 * **Verifizierte Quellen:**
   * [PDC News – 2025/26 Paddy Power World Darts Championship field confirmed](https://www.pdc.tv/news/2025/11/23/202526-paddy-power-world-darts-championship-field-confirmed)
   * [PDC News – 2026/27 Paddy Power World Championship International Qualifying structure confirmed](https://www.pdc.tv/news/2026/february/24/2026-27-paddy-power-world-championship-international-qualifying-structure-confirmed/)

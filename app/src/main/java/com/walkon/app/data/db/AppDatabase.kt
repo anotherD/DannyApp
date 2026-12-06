@@ -93,7 +93,7 @@ abstract class AppDatabase : RoomDatabase() {
             if (lastSyncedVersion < CURRENT_CSV_VERSION || playerCount == 0) {
                 val playersFromCsv = loadPlayersFromAssets(context, "darts_rankings.csv")
                 require(playersFromCsv.size >= MIN_REQUIRED_CSV_PLAYERS) {
-                    "CSV enthält nur ${playersFromCsv.size} Spieler – mindestens $MIN_REQUIRED_CSV_PLAYERS Spieler werden für Tour Cards und WM-Qualifier benötigt."
+                    "CSV enthält nur ${playersFromCsv.size} Spieler – mindestens $MIN_REQUIRED_CSV_PLAYERS Spieler werden für Tourcards und WM-Qualifier benötigt."
                 }
                 if (playersFromCsv.isNotEmpty()) {
                     getDatabase(context).playerDao().syncPlayersFromCsv(playersFromCsv)

@@ -1,14 +1,14 @@
 # 🎯 Walk-On App (Profi-Darts-Karriere-Simulation)
 
 ## 📌 Über das Projekt
-Die **Walk-On App** ist eine umfassende Android-App zur Simulation einer eigenständigen, professionellen Dart-Karriere. Das Projekt verbindet realistische Bot-Gegner, ein ausgeklügeltes Saison- und Tour-Card-System mit einem Saison-Kalender mit Turnieren, Caller- und Sound-Engines sowie Statistiken mit einer nahtlosen **Scolia-Kamera-Integration** als Hardware-Sensor zur automatischen Treffererkennung.
+Die **Walk-On App** ist eine umfassende Android-App zur Simulation einer eigenständigen, professionellen Dart-Karriere. Das Projekt verbindet realistische Bot-Gegner, ein ausgeklügeltes Saison- und Tourcard-System mit einem Saison-Kalender mit Turnieren, Caller- und Sound-Engines sowie Statistiken mit einer nahtlosen **Scolia-Kamera-Integration** als Hardware-Sensor zur automatischen Treffererkennung.
 
 ---
 
 ## 🏗️ Kernmodule & Architektur
 
 - 🏛️ **Gesamtarchitektur & Room-Datenbank:** MVVM-Pattern, Coroutines/Flow, Room DB (siehe [ARCHITEKTUR.md](docs/ARCHITEKTUR.md)).
-- 🎯 **Saison- & Tour-Card-Logik:** 128er-Regel, User-Platzierung, Auffüll- & Kürzungslogik, Order of Merit (siehe [SAISON_LOGIK.md](docs/SAISON_LOGIK.md)).
+- 🎯 **Saison- & Tourcard-Logik:** 128er-Regel, User-Platzierung, Auffüll- & Kürzungslogik, Order of Merit (siehe [SAISON_LOGIK.md](docs/SAISON_LOGIK.md)).
 - 🔌 **Scolia-Integration:** Nutzung des Scolia-Kamerasystems als reiner Hardware-Sensor über WebView & WebSocket Proxy (siehe [Scolia Architektur & Kernkonzept](docs/SCOLIA_ARCHITEKTUR_UND_KERNKONZEPT.md)).
 
 ---
@@ -21,7 +21,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - 🎯 **[Scolia Architektur & Kernkonzept](docs/SCOLIA_ARCHITEKTUR_UND_KERNKONZEPT.md)**: Hardware-Sensor-Prinzip, WebSocket Proxy, WebView-Debugging & Logging.
 - 🔬 **[Scolia Integration & Research](docs/SCOLIA_INTEGRATION_RESEARCH.md)**: Technische API-Analyse und WebSocket-Protokolle.
 - 📊 **[Scolia Match 501 Guest Analysis](docs/scolia_match_501_guest_analysis.md)**: Detaillierte Auswertung von Test-Matches und Event-Mustern.
-- 🎯 **[Saisons & Tour Cards](docs/SAISON_LOGIK.md)**: Turnierlogik und Saisonsystem.
+- 🎯 **[Saisons & Tourcards](docs/SAISON_LOGIK.md)**: Turnierlogik und Saisonsystem.
 - 📅 **[Saisonkalender, Turniere & Preisgeld](docs/SAISON_KALENDER_UND_TURNIERE.md)**: Detailliertes Fachkonzept der Pro Tour und Major-Turniere, K.o.- & Gruppen-Systeme, Setzlisten-Logik, Use-Case-Architektur und PDC-Preisgeldsonderregeln.
 - 📱 **[Turnier-UI, Simulation & Ranglisten-Ansicht](docs/TURNIER_UI_UND_FLOW.md)**: Benutzeroberfläche, Interaktions-Flow, Test-Modi und Order of Merit Ansicht.
 - 🔍 **[PDC-Regel- & Kalender-Update-Checkliste](docs/PDC_REGEL_UPDATE_CHECKLISTE.md)**: Offene 2027er-Reformen und Prompt-Vorlage für zukünftige PDC-Regelprüfungen.
@@ -34,7 +34,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 ### ✅ Bereits umgesetzt
 - [x] **Scolia Hardware-Sensor:** WebView mit WebSocket-Proxy, Tracking-Blocker, JSON-Parser & Event-Logger (`scolia_events.log`).
 - [x] **Stammdaten & Profile:** User-Profile anlegen/bearbeiten/löschen, CSV-Spielerimport (`darts_rankings.csv`), Spieler-Übersicht.
-- [x] **Karriere & Saison-Basis:** Karrieren anlegen, 128er-Tour-Card-Vergabe für Saison 1 (`USER_ID = -1L`), Room DB.
+- [x] **Karriere & Saison-Basis:** Karrieren anlegen, 128er-Tourcard-Vergabe für Saison 1 (`USER_ID = -1L`), Room DB.
 - [x] **Turnier-Engine & Kalender (2027):** Zentrale JSON-Konfiguration (`season_calendar_2027.json`) für alle Saisonturniere (PC, ET, Majors & TCH-Qualifier), Auslosung, Runden-Progression, Preisgeld-Ausnahmen & 4 dynamische Orders of Merit.
 - [x] **Turnier- & Ranglisten-UI:** Saisonkalender, Ranglisten-Ansicht mit 4 dynamischen Ranglisten, Turnieransicht (Vorschau, Aktiv, Rückblick) inkl. Test-Modi.
 
@@ -47,7 +47,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
     - [ ] Caller / SoundPool-Engine im Live-Match.
     - [ ] Scolia-Steuerung (Match starten, beenden, neustarten, Reconnect & Fehlerbehandlung).
 - [ ] **Saison-Abschluss & Folgesaisons (Basis):**
-    - [x] Berechnung der Tour Cards für Saison N+1 anhand der 2-Jahres-Order-of-Merit (Top 64 behalten Card, 2. Jahr verfällt).
+    - [x] Berechnung der Tourcards für Saison N+1 anhand der 2-Jahres-Order-of-Merit (Top 64 behalten Card, 2. Jahr verfällt).
     - [x] Rudimentäre Q-School-Simulation (User gewinnt garantiert bei Card-Verlust; freie CPU-Plätze nach Spielstärke mit Zufallsauswahl bei Gleichstand) sowie Saison-Zusammenfassung und Level-Anpassung beim Saisonwechsel.
 - [ ] **Karriere-Verwaltung & Übersicht ausbauen:**
     - [x] Auf der Karrieren-Liste (`CareersActivity`) zusätzlich anzeigen, bei welchem Turnier und welcher Runde die Karriere aktuell steht.
@@ -88,10 +88,10 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
     - [ ] Optionale(Settings) Live-Simulation der CPU-Matches: Match wird markiert, Ergebnis poppt auf, konfigurierbare Wartezeit (z. B. 1–3 Sekunden oder deaktivierbar), weiter zum nächsten Match.
 - [ ] **Turnier-Absagen & Antritts-Logik:**
     - [ ] Option für den User, einzelne Turniere abzusagen (inkl. Nachrücker-Regelung).
-    - [ ] Dynamische CPU-Absagen (Top-Stars lassen öfter Players Championships aus; Spieler spielen häufiger, wenn ihre Major-Qualifikation oder Tour Card wackelt).
+    - [ ] Dynamische CPU-Absagen (Top-Stars lassen öfter Players Championships aus; Spieler spielen häufiger, wenn ihre Major-Qualifikation oder Tourcard wackelt).
 - [ ] **Erweiterte Q-School & Saison-Warnungen:**
-    - [ ] Spielbare Q-School am Saisonende für User (bei Tour-Card-Verlust) statt automatischem Gewinn der Tour Card.
-    - [ ] Saison-Warnung im 2. Tour-Card-Jahr: Anzeige, wie viel Preisgeld zum sicheren Erhalt der Tour Card (Top 64) fehlt.
+    - [ ] Spielbare Q-School am Saisonende für User (bei Tourcard-Verlust) statt automatischem Gewinn der Tourcard.
+    - [ ] Saison-Warnung im 2. Tourcard-Jahr: Anzeige, wie viel Preisgeld zum sicheren Erhalt der Tourcard (Top 64) fehlt.
 - [ ] **Saison-Historie & Erfolge:** Übersicht abgeschlossener Saisons mit Titeln, besten Major-Resultaten und Karriere-Meilensteinen des Users.
 - [ ] **Optionale Non-Ranking-Events:** Integration von *Premier League*, *World Masters* und *World Series of Darts (inkl. Finals)*.
 - [ ] **Detaillierte Match- & Spieler-Statistiken:** 3-Dart-Average, Checkout-Quote, 180er-Zähler für User und detaillierte CPU-Simulation.
@@ -103,7 +103,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - [ ] **Spieler-Verwaltung in der App & Import-Logik:**
     - [ ] Spieler in der App bearbeitbar machen & eigene Custom-Spieler anlegen (`is_custom` / `manual_skill_override` schützen vor CSV-Überschreibung).
     - [ ] Spieler-Profil erweitern (Geburtsdatum, Spielerbild/Avatar).
-    - [ ] Soft-Delete (`is_active = false`) beim CSV-Import für ausgeschiedene Spieler (Tour Card in Stammdaten entziehen, laufende Karrieren sauber auslaufen lassen).
+    - [ ] Soft-Delete (`is_active = false`) beim CSV-Import für ausgeschiedene Spieler (Tourcard in Stammdaten entziehen, laufende Karrieren sauber auslaufen lassen).
     - [ ] Erweiterte regionale Qualifier-Pools für die WM und weitere Turniere (Women's Series, Asian Tour, African Qualifier, Challenge/Development Tour).
 
 ---

@@ -149,11 +149,11 @@ class GetSeasonSummaryUseCase(
             highestPrizeRoundKey = null
         }
 
-        // 4. Tour Card Outcome
+        // 4. Tourcard Outcome
         val seasonTourCards = seasonRepository.getTourCardsListForSeason(currentSeason.id)
         val userTourCardWithPlayer = seasonTourCards.find { it.tourCard.playerId == USER_ID }
         val userTourCard = requireNotNull(userTourCardWithPlayer?.tourCard) {
-            "Tour Card für User in Saison ${currentSeason.seasonNumber} nicht gefunden"
+            "Tourcard für User in Saison ${currentSeason.seasonNumber} nicht gefunden"
         }
 
         val userInTop64 = userOom.rank in 1..64
@@ -163,7 +163,7 @@ class GetSeasonSummaryUseCase(
             else -> UserTourCardOutcome.LOST_AND_REGAINED_Q_SCHOOL
         }
 
-        // Verlust der Tour-Card
+        // Verlust der Tourcard
         val top64PlayerIds = oomList.take(64).map { it.playerId }.toSet()
         val oomRankMap = oomList.associate { it.playerId to it.rank }
 

@@ -194,7 +194,7 @@
                             tools:text="£500,000 (World Championship, Sieger)" />
                     </LinearLayout>
 
-                    <!-- Tour-Card-Status -->
+                    <!-- Tourcard-Status -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -219,7 +219,7 @@
                             android:textColor="?attr/colorOnSurface"
                             android:textSize="@dimen/summary_body_size"
                             android:textStyle="bold"
-                            tools:text="Tour Card über Top 64 OOM gehalten" />
+                            tools:text="Tourcard über Top 64 OOM gehalten" />
                     </LinearLayout>
 
                 </LinearLayout>

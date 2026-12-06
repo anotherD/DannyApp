@@ -210,9 +210,9 @@ for index, (name, data) in enumerate(players_data.items(), start=1):
     )
 
 
-# 4. Tour Card und Two-Year Status von /postwch ermitteln ---
+# 4. Tourcard und Two-Year Status von /postwch ermitteln ---
 tc_url = "https://www.dartsrankings.com/postwch"
-print(f"\nErmittle Tour Card Status aus {tc_url}")
+print(f"\nErmittle Tourcard Status aus {tc_url}")
 
 found_count = 0
 found_count_first = 0
@@ -229,7 +229,7 @@ try:
                     row_classes = row.get("class") or []
 
                     if player_name and player_name in players_data:
-                        # Jeder Spieler OHNE 'notourcard' besitzt aktuell eine Tour Card
+                        # Jeder Spieler OHNE 'notourcard' besitzt aktuell eine Tourcard
                         if "notourcard" not in row_classes:
                             found_count += 1
 
@@ -242,9 +242,9 @@ try:
                         else:
                             players_data[player_name]["tour_card_year"] = 0
 except requests.exceptions.RequestException as e:
-    print(f"  Fehler beim Laden der Tour-Card-Daten: {e}")
+    print(f"  Fehler beim Laden der Tourcard-Daten: {e}")
 
-print(f"  Tour-Card-Inhaber: {found_count} (davon 1. Jahr: {found_count_first})")
+print(f"  Tourcard-Holder: {found_count} (davon 1. Jahr: {found_count_first})")
 
 
 # 5. Nationen von /worldcup ermitteln
@@ -536,7 +536,7 @@ with requests.Session() as session:
             msg = (
                 f"Rang #{rank_index} {name} (p={dr_id}): Breakdown-Summe (£{player_sum_k * 1000:,.0f}) "
                 f"weicht um £{diff_k * 1000:+,.0f} von Haupttabelle (£{expected_total_k * 1000:,.0f}) ab "
-                f"(prüfe Tour-Card-Reset / 'not counting'-Jahre auf der Detailseite; App nutzt im Zweifel den Fallback)."
+                f"(prüfe Tourcard-Reset / 'not counting'-Jahre auf der Detailseite; App nutzt im Zweifel den Fallback)."
             )
             warnings_list.append(msg)
             print(f"\n  WARNUNG: {msg}")

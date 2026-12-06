@@ -1,23 +1,23 @@
-# 🎯 Fachkonzept & Logik: Saisons & Tour Cards
+# 🎯 Fachkonzept & Logik: Saisons & Tourcards
 
-Dieses Dokument beschreibt die Fachlogik zur Erstellung und Verwaltung von Saisons, Tour Cards sowie der Entkopplung von Turnierteilnahmen im Karrieremodus. Technische Details zur Turnierbaum-Speicherung und Zustandsmaschine sind in [ARCHITEKTUR.md](ARCHITEKTUR.md#4-persistente-turnierbaum-speicherung--fortschrittssteuerung) dokumentiert.
+Dieses Dokument beschreibt die Fachlogik zur Erstellung und Verwaltung von Saisons, Tourcards sowie der Entkopplung von Turnierteilnahmen im Karrieremodus. Technische Details zur Turnierbaum-Speicherung und Zustandsmaschine sind in [ARCHITEKTUR.md](ARCHITEKTUR.md#4-persistente-turnierbaum-speicherung--fortschrittssteuerung) dokumentiert.
 
 ---
 
-## 📌 1. Das Tour Card Reglement (128er-Regel)
+## 📌 1. Das Tourcard Reglement (128er-Regel)
 
-In jeder Saison gibt es **exakt 128 Tour Card Holder**:
-* **1 Tour Card für den menschlichen User:** `USER_ID (-1L)` startet im 1. Tour-Card-Jahr (`tourCardYear = 2`, fest vorgegeben).
-* **127 Tour Cards für CPU-Spieler:** Jeweils im 1. oder 2. Tour-Card-Jahr (`tourCardYear = 1` oder `2`).
+In jeder Saison gibt es **exakt 128 Tourcard-Holder**:
+* **1 Tourcard für den menschlichen User:** `USER_ID (-1L)` startet im 1. Tourcard-Jahr (`tourCardYear = 2`, fest vorgegeben).
+* **127 Tourcards für CPU-Spieler:** Jeweils im 1. oder 2. Tourcard-Jahr (`tourCardYear = 1` oder `2`).
 
 ---
 
 ## ⚙️ 2. Vergabe- & Auffüll-Logik (Saison 1)
 
 Beim Erstellen einer neuen Karriere wird automatisch **Saison 1** initialisiert. Die 127 CPU-Tourcards werden wie folgt ermittelt:
-1. Alle CPU-Spieler aus den Stammdaten mit aktiver Tour Card (`tour_card_year > 0`) werden geladen und absteigend nach Spielstärke (`skill`) und historischem Preisgeld (`prizeMoney`).
-2. **Mehr als 127 Kandidaten (`> 127`):** Nur die besten 127 Kandidaten erhalten eine Tour Card; schwächere fallen heraus.
-3. **Weniger als 127 Kandidaten (`< 127`):** Alle Kandidaten übernehmen ihre Tour Card; die Differenz wird aus den besten Nicht-Tourcard-Spielern (`tour_card_year == 0`) nach Spielstärke aufgefüllt (mit `tourCardYear = 2`).
+1. Alle CPU-Spieler aus den Stammdaten mit aktiver Tourcard (`tour_card_year > 0`) werden geladen und absteigend nach Spielstärke (`skill`) und historischem Preisgeld (`prizeMoney`).
+2. **Mehr als 127 Kandidaten (`> 127`):** Nur die besten 127 Kandidaten erhalten eine Tourcard; schwächere fallen heraus.
+3. **Weniger als 127 Kandidaten (`< 127`):** Alle Kandidaten übernehmen ihre Tourcard; die Differenz wird aus den besten Nicht-Tourcard-Holdern (`tour_card_year == 0`) nach Spielstärke aufgefüllt (mit `tourCardYear = 2`).
 
 ---
 
@@ -37,14 +37,14 @@ Beim Anlegen einer neuen Karriere entscheidet der User über eine Option (**„O
 ## 🔄 3. Vergabe in Folgesaisons (Saison N+1)
 
 Nach Abschluss aller Turniere einer Saison wird der Saisonwechsel nicht automatisch ausgelöst, sondern explizit vom User über die **Saison-Zusammenfassung** gestartet (`AdvanceSeasonUseCase`). Dabei wird die bisherige Saison abgeschlossen, optional das Karriere-Level angepasst, `Career.season` auf `seasonNumber + 1` erhöht und der neue Saisonkalender ohne erneute OOM-Vorbefüllung angelegt:
-* **Top-64- & Tour-Card-Jahr-Regel:** Alle 128 Tour-Card-Inhaber der Vorsaison (inklusive `USER_ID = -1L`) werden gegen die Top 64 der aktuellen 2-Jahres-Order-of-Merit (`OOM`) geprüft:
-  * Spieler in den **Top 64** behalten ihre Tour Card (Jahr 1 steigt auf `tourCardYear = 2` auf; Jahr 2 bleibt bei `tourCardYear = 2`).
-  * Spieler außerhalb der Top 64 im **1. Jahr** (`tourCardYear == 1`) behalten ihre Tour Card und steigen ins 2. Jahr auf (`tourCardYear = 2`).
-  * Spieler außerhalb der Top 64 im **2. Jahr** (`tourCardYear == 2`) verlieren ihre Tour Card (gilt auch für `USER_ID`).
-* **Q-School-Simulation (Auffüllung auf 128 Cards mit `tourCardYear = 1`):** Alle Spieler ohne Tour Card (inklusive soeben ausgeschiedener Spieler) nehmen an der Q-School teil. Hat `USER_ID` seine Tour Card verloren, gewinnt er die Q-School vorläufig garantiert (`tourCardYear = 1`); die verbleibenden freien Plätze werden absteigend nach `skill` (bei gleicher Spielstärke zufällig gemischt) aus den CPU-Kandidaten besetzt.
+* **Top-64- & Tourcard-Jahr-Regel:** Alle 128 Tourcard-Holder der Vorsaison (inklusive `USER_ID = -1L`) werden gegen die Top 64 der aktuellen 2-Jahres-Order-of-Merit (`OOM`) geprüft:
+  * Spieler in den **Top 64** behalten ihre Tourcard (Jahr 1 steigt auf `tourCardYear = 2` auf; Jahr 2 bleibt bei `tourCardYear = 2`).
+  * Spieler außerhalb der Top 64 im **1. Jahr** (`tourCardYear == 1`) behalten ihre Tourcard und steigen ins 2. Jahr auf (`tourCardYear = 2`).
+  * Spieler außerhalb der Top 64 im **2. Jahr** (`tourCardYear == 2`) verlieren ihre Tourcard (gilt auch für `USER_ID`).
+* **Q-School-Simulation (Auffüllung auf 128 Cards mit `tourCardYear = 1`):** Alle Spieler ohne Tourcard (inklusive soeben ausgeschiedener Spieler) nehmen an der Q-School teil. Hat `USER_ID` seine Tourcard verloren, gewinnt er die Q-School vorläufig garantiert (`tourCardYear = 1`); die verbleibenden freien Plätze werden absteigend nach `skill` (bei gleicher Spielstärke zufällig gemischt) aus den CPU-Kandidaten besetzt.
 
 ## 🏆 4. Turnierteilnahmen & Entkopplung der Match-Zuweisung
 
-* **Entkopplung der Teilnehmer von Tour Cards:** In Turnier-Matches werden direkt die Spieler-IDs aus den Stammdaten (bzw. `USER_ID = -1L`) gespeichert. Turnierteilnehmer müssen nicht zwingend eine Tour Card besitzen (z. B. regionale oder internationale Nicht-Tourcard-Qualifier bei Majors oder der European Tour).
+* **Entkopplung der Teilnehmer von Tourcards:** In Turnier-Matches werden direkt die Spieler-IDs aus den Stammdaten (bzw. `USER_ID = -1L`) gespeichert. Turnierteilnehmer müssen nicht zwingend eine Tourcard besitzen (z. B. regionale oder internationale Nicht-Tourcard-Qualifier bei Majors oder der European Tour).
 * **Teilnehmerpools & Qualifikation:** Die exakten Teilnehmerzahlen und Qualifikationswege aller Turniertypen (128er-PC, 48er-ET, 160er-UK/European Open usw.) sind in [SAISON_KALENDER_UND_TURNIERE.md](SAISON_KALENDER_UND_TURNIERE.md) definiert.
 * **Preisgelder:** Werden pro Turnier und Spieler erfasst und bilden die Grundlage für die 4 dynamischen Ranglisten (`OOM`, `PT OOM`, `PC OOM`, `ET OOM`). Details siehe [SAISON_KALENDER_UND_TURNIERE.md](SAISON_KALENDER_UND_TURNIERE.md)

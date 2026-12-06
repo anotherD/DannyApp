@@ -22,7 +22,7 @@ class GrandSlamQualificationResolver(
 ) {
 
     /**
-     * Resolves major event winners/finalists (up to 24) and additional non-tour card qualifiers (12)
+     * Resolves major event winners/finalists (up to 24) and additional non-Tourcard qualifiers (12)
      * for Grand Slam of Darts according to section 2.4.6.
      * Returns Pair(majorIds, additionalIds).
      */

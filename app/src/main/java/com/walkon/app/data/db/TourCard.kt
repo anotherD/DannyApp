@@ -35,6 +35,6 @@ data class TourCard(
     val createdAt: Long = System.currentTimeMillis()
 ) {
     init {
-        require(tourCardYear in 1..2) { "Tour card year must be 1 or 2, got $tourCardYear" }
+        require(tourCardYear in 1..2) { "Tourcard year must be 1 or 2, got $tourCardYear" }
     }
 }

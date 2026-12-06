@@ -15,7 +15,7 @@ object BracketGenerator {
      * @param event Der Turniertyp
      * @param oomSortedIds Alle qualifizierten Spieler sortiert nach aktueller Order of Merit (Index 0 = Platz 1)
      * @param proTourSortedIds Qualifizierte Spieler sortiert nach Pro Tour OOM (relevant für ET, WM, Matchplay)
-     * @param qualifierIds Ungesetzte Qualifikanten (Qualifier-Sieger / Nicht-Tourcard-Spieler)
+     * @param qualifierIds Ungesetzte Qualifikanten (Qualifier-Sieger / Nicht-Tourcard-Holder)
      * @param dynamicBoardCount Dynamische Anzahl von Boards für Qualifier
      * @param random Injizierbare Random-Instanz für deterministische Auslosung in Tests
      */
@@ -383,7 +383,7 @@ object BracketGenerator {
      *
      * @param boardCount Anzahl der Boards (K)
      * @param boardSizePerBoard Anzahl Startplätze pro Board in QUAL_R1 (2, 4, 8, 16 oder 32)
-     * @param rankedPlayerIds Qualifizierte Tour-Card-Spieler sortiert nach OOM (ohne Placeholder-Padding)
+     * @param rankedPlayerIds Qualifizierte Tourcard-Holder sortiert nach OOM (ohne Placeholder-Padding)
      * @param random Injizierbare Random-Instanz für deterministische Auslosung in Tests
      */
     fun buildQualifierRound1Pairings(
@@ -510,7 +510,7 @@ object BracketGenerator {
      * Erzeugt die Initial-Match-Paarungen für Qualifier-Turniere mit dynamischer Board-Größe (2, 4, 8, 16, 32).
      *
      * @param event Der Turniertyp
-     * @param oomSortedIds Qualifizierte Tour-Card-Spieler sortiert nach OOM
+     * @param oomSortedIds Qualifizierte Tourcard-Holder sortiert nach OOM
      * @param dynamicBoardCount Dynamische Anzahl von Boards für Qualifier
      * @param random Injizierbare Random-Instanz für deterministische Auslosung in Tests
      */

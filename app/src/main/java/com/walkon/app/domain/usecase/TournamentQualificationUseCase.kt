@@ -304,7 +304,7 @@ class TournamentQualificationUseCase(
     }
 
     /**
-     * Ermittelt Teilnehmer und Board-Aufteilung für Tour Card Holder Qualifier Turniere.
+     * Ermittelt Teilnehmer und Board-Aufteilung für Tourcard Holder Qualifier Turniere.
      */
     private suspend fun resolveQualifierQualification(
         qualifierTournament: Tournament,
@@ -433,7 +433,7 @@ class TournamentQualificationUseCase(
         allPlayers: List<Player>
     ): TournamentQualificationResult {
         require(tourCardPlayerIds.size == 128) {
-            "UK/European Open erfordert exakt 128 Tour Card Inhaber, erhalten: ${tourCardPlayerIds.size}"
+            "UK/European Open erfordert exakt 128 Tourcard-Holder, erhalten: ${tourCardPlayerIds.size}"
         }
         val sortedTcOom = QualificationHelper.sortPlayerIdsByOom(tourCardPlayerIds, oomEntries)
 

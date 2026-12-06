@@ -8,7 +8,7 @@ import com.walkon.app.domain.model.OrderOfMeritEntry
 
 /**
  * Zustandsloser Helper für Sortierung nach Order of Merit, Auffüllen von Teilnehmerfeldern,
- * Ermittlung von vorqualifizierten Tour-Card-Inhabern und Runden-Sequenzen.
+ * Ermittlung von vorqualifizierten Tourcard-Inhabern und Runden-Sequenzen.
  */
 object QualificationHelper {
 
@@ -93,7 +93,7 @@ object QualificationHelper {
     }
 
     /**
-     * Resolves prequalified Tour Card holders (top OOM and top Pro Tour OOM) for events or qualifiers.
+     * Resolves prequalified Tourcard holders (top OOM and top Pro Tour OOM) for events or qualifiers.
      * Returns a pair of (topOomIds, topPtOomIds).
      */
     fun resolvePrequalifiedTourCardIds(
