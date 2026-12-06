@@ -340,10 +340,22 @@
     <dimen name="live_match_hit_glow_radius">28dp</dimen> <!-- [curve=linear] -->
     <dimen name="live_match_hit_core_radius">14dp</dimen> <!-- [curve=linear] -->
     <dimen name="live_match_hit_center_radius">4.8dp</dimen> <!-- [curve=linear] -->
+    <dimen name="live_match_header_margin_h">32dp</dimen>
+    <dimen name="live_match_header_margin_top">24dp</dimen>
+    <dimen name="live_match_header_card_gap">32dp</dimen>
+    <dimen name="live_match_header_card_radius">48dp</dimen>
+    <dimen name="live_match_header_stroke_active">8dp</dimen>
+    <dimen name="live_match_header_stroke_inactive">4dp</dimen>
+    <dimen name="live_match_header_padding_top">32dp</dimen>
+    <dimen name="live_match_header_padding_bottom">24dp</dimen>
     <dimen name="live_match_header_padding_v">32dp</dimen>
     <dimen name="live_match_header_name_size">80dp</dimen>
     <dimen name="live_match_header_name_padding_h">24dp</dimen>
-    <dimen name="live_match_header_score_size">288dp</dimen>
+    <dimen name="live_match_header_score_size">272dp</dimen>
+    <dimen name="live_match_header_starter_icon_size">72dp</dimen>
+    <dimen name="live_match_header_starter_icon_margin">32dp</dimen>
+    <dimen name="live_match_header_turn_arrow_size">80dp</dimen>
+    <dimen name="live_match_header_turn_arrow_spacing">16dp</dimen>
     <dimen name="live_match_active_bar_height">16dp</dimen>
 
     <dimen name="live_match_legs_sets_label_size">36dp</dimen>
