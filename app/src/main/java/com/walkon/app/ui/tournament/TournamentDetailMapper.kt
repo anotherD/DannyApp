@@ -18,12 +18,23 @@ import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.model.GroupStandingEntry
 import com.walkon.app.domain.model.MatchDistance
 import com.walkon.app.domain.usecase.BracketGenerator
+import com.walkon.app.domain.usecase.ParticipantPreviewResult
 import com.walkon.app.ui.UIHelper
+import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.GrandSlamGroupItem
 import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.model.PrizeMoneyItem
 import java.util.Locale
+
+/**
+ * UI-Datenmodell für die Teilnehmer-Vorschau eines Turniers.
+ */
+data class ParticipantPreviewUiData(
+    val participantGroups: List<EntrantGroupInfo>,
+    val isParticipantsFrozen: Boolean,
+    val openQualifierSlotsText: String?
+)
 
 /**
  * Mapper helper providing stateless mapping, formatting and placeholder resolution methods
@@ -243,5 +254,132 @@ object TournamentDetailMapper {
             }
             groupLetter to items
         }.toMap()
+    }
+
+    /**
+     * Liefert den angezeigten Titel für den Qualifikationstyp.
+     */
+    fun getQualificationGroupTitle(context: Context, qualificationType: String): String {
+        val resId = when (qualificationType) {
+            "OOM" -> R.string.qualification_group_oom
+            "PT_OOM" -> R.string.qualification_group_pt_oom
+            "PC_OOM" -> R.string.qualification_group_pc_oom
+            "ET_OOM" -> R.string.qualification_group_et_oom
+            "HOST_NATION" -> R.string.qualification_group_host_nation
+            "QUALIFIER" -> R.string.qualification_group_qualifier
+            "TOUR_CARD" -> R.string.qualification_group_tour_card
+            "OOM_TOP_32" -> R.string.qualification_group_oom_top_32
+            "OOM_33_64" -> R.string.qualification_group_oom_33_64
+            "OOM_65_96" -> R.string.qualification_group_oom_65_96
+            "OOM_97_128" -> R.string.qualification_group_oom_97_128
+            "MAJOR" -> R.string.qualification_group_major
+            "ADDITIONAL" -> R.string.qualification_group_additional
+            "PRO_TOUR_WINNER" -> R.string.qualification_group_pro_tour_winner
+            "POT_2" -> R.string.qualification_group_pot_2
+            "POT_3" -> R.string.qualification_group_pot_3
+            else -> R.string.qualification_group_qualifier
+        }
+        return context.getString(resId)
+    }
+
+    /**
+     * Baut die Teilnehmer-Preview-Daten für ein Turnier auf.
+     */
+    fun buildParticipantPreviewUiData(
+        context: Context,
+        event: TournamentEvent,
+        previewResult: ParticipantPreviewResult,
+        allPlayersMap: Map<Long, Player>,
+        careerWithProfile: CareerWithProfile
+    ): ParticipantPreviewUiData {
+        val groupedParticipants = previewResult.participants.groupBy { it.qualificationType }
+        val participantGroups = groupedParticipants.map { (qualType, participants) ->
+            val title = getQualificationGroupTitle(context, qualType)
+            val playerUiInfos = participants.map { participant ->
+                UIHelper.resolvePlayerUiInfo(
+                    playerId = participant.playerId,
+                    player = allPlayersMap[participant.playerId],
+                    careerWithProfile = careerWithProfile,
+                    seed = participant.seedNumber
+                )
+            }.sortedWith(compareBy<PlayerUiInfo> { it.seed ?: Int.MAX_VALUE }.thenBy { it.name })
+
+            EntrantGroupInfo(title = title, players = playerUiInfos)
+        }
+
+        val targetCount = event.targetParticipantCount
+        val missingSlots = targetCount - previewResult.participants.size
+        val openQualifierSlotsText = if (missingSlots > 0 && event.qualifierEventForMain != null) {
+            val qualifierName = when (event.qualifierEventForMain) {
+                TournamentEvent.QUALIFIER_ET -> context.getString(R.string.qualifier_name_et)
+                TournamentEvent.QUALIFIER_GRAND_SLAM -> context.getString(R.string.qualifier_name_grand_slam)
+                TournamentEvent.QUALIFIER_WM -> context.getString(R.string.qualifier_name_wm)
+                TournamentEvent.QUALIFIER_WORLD_MASTERS -> context.getString(R.string.qualifier_name_world_masters)
+                else -> null
+            }
+            if (qualifierName != null) {
+                if (missingSlots == 1) {
+                    context.getString(R.string.tournament_info_open_qualifier_slot_single, qualifierName)
+                } else {
+                    context.getString(R.string.tournament_info_open_qualifier_slots, missingSlots, qualifierName)
+                }
+            } else null
+        } else null
+
+        return ParticipantPreviewUiData(
+            participantGroups = participantGroups,
+            isParticipantsFrozen = previewResult.isFrozen,
+            openQualifierSlotsText = openQualifierSlotsText
+        )
+    }
+
+    /**
+     * Wandelt die Datenbank-Matches einer Runde in UI-Modelle um.
+     */
+    fun buildRoundMatchUiModels(
+        context: Context,
+        matches: List<TournamentMatch>,
+        roundKey: String,
+        event: TournamentEvent,
+        careerWithProfile: CareerWithProfile,
+        allPlayersMap: Map<Long, Player>,
+        seededPlayerMap: Map<Long, Int>
+    ): List<MatchUiModel> {
+        return matches.map { match ->
+            createMatchUiModel(
+                context = context,
+                match = match,
+                careerWithProfile = careerWithProfile,
+                allPlayersMap = allPlayersMap,
+                roundKey = roundKey,
+                event = event,
+                seededPlayerMap = seededPlayerMap
+            )
+        }
+    }
+
+    /**
+     * Erzeugt die komplette Runden-Matrix für den Turnierbaum (Bracket).
+     */
+    fun buildAllRoundsMatches(
+        context: Context,
+        availableRounds: List<String>,
+        allMatches: List<TournamentMatch>,
+        event: TournamentEvent,
+        careerWithProfile: CareerWithProfile,
+        allPlayersMap: Map<Long, Player>,
+        seededPlayerMap: Map<Long, Int>
+    ): List<List<MatchUiModel>> {
+        return availableRounds.map { roundKey ->
+            buildRoundMatchUiModels(
+                context = context,
+                matches = allMatches.filter { it.round == roundKey },
+                roundKey = roundKey,
+                event = event,
+                careerWithProfile = careerWithProfile,
+                allPlayersMap = allPlayersMap,
+                seededPlayerMap = seededPlayerMap
+            )
+        }
     }
 }

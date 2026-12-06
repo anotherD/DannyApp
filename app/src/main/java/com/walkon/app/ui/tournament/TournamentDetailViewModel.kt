@@ -268,7 +268,18 @@ class TournamentDetailViewModel(
         )
         val isNextPlanned = summaries.find { it.tournament.id == tournament.id }?.isNextPlanned ?: false
         val allPlayersMap = playerRepository.getAllPlayersList().associateBy { it.id }
-        val participantData = buildParticipantPreviewUiData(tournament, event, allPlayersMap, careerWithProfile)
+        val previewResult = tournamentQualificationUseCase.getPreviewParticipants(
+            tournament = tournament,
+            seasonId = tournament.seasonId,
+            careerId = currentCareerId
+        )
+        val participantData = TournamentDetailMapper.buildParticipantPreviewUiData(
+            context = getApplication(),
+            event = event,
+            previewResult = previewResult,
+            allPlayersMap = allPlayersMap,
+            careerWithProfile = careerWithProfile
+        )
         val preset = MatchDistancePreset.fromName(careerWithProfile.career.matchDistancePreset)
 
         _uiState.value = TournamentDetailState.Preview(
@@ -381,7 +392,8 @@ class TournamentDetailViewModel(
         val allPlayersMap = (preloadedPlayers ?: playerRepository.getAllPlayersList()).associateBy { it.id }
         val seededPlayerMap = getSeededPlayerMap(event, tournament.seasonId, tournament.id)
 
-        val matchUiModels = buildRoundMatchUiModels(
+        val matchUiModels = TournamentDetailMapper.buildRoundMatchUiModels(
+            context = getApplication(),
             matches = filteredMatches,
             roundKey = currentRoundKey,
             event = event,
@@ -395,7 +407,8 @@ class TournamentDetailViewModel(
             availableRoundDisplayNames.getOrNull(selectedRoundIndexFlow.value - 1) ?: ""
         } else ""
 
-        val allRoundsMatches = buildAllRoundsMatches(
+        val allRoundsMatches = TournamentDetailMapper.buildAllRoundsMatches(
+            context = getApplication(),
             availableRounds = availableRounds,
             allMatches = allMatches,
             event = event,
@@ -408,7 +421,18 @@ class TournamentDetailViewModel(
             calculateGrandSlamGroupStandings(allMatches, careerWithProfile, allPlayersMap, tournament.seasonId, tournament.id)
         } else emptyMap()
 
-        val participantData = buildParticipantPreviewUiData(tournament, event, allPlayersMap, careerWithProfile)
+        val previewResult = tournamentQualificationUseCase.getPreviewParticipants(
+            tournament = tournament,
+            seasonId = tournament.seasonId,
+            careerId = currentCareerId
+        )
+        val participantData = TournamentDetailMapper.buildParticipantPreviewUiData(
+            context = getApplication(),
+            event = event,
+            previewResult = previewResult,
+            allPlayersMap = allPlayersMap,
+            careerWithProfile = careerWithProfile
+        )
         val preset = MatchDistancePreset.fromName(careerWithProfile.career.matchDistancePreset)
 
         _uiState.value = TournamentDetailState.Active(
@@ -514,7 +538,8 @@ class TournamentDetailViewModel(
 
         val seededPlayerMap = getSeededPlayerMap(event, tournament.seasonId, tournament.id)
 
-        val matchUiModels = buildRoundMatchUiModels(
+        val matchUiModels = TournamentDetailMapper.buildRoundMatchUiModels(
+            context = getApplication(),
             matches = filteredMatches,
             roundKey = currentRoundKey,
             event = event,
@@ -523,7 +548,8 @@ class TournamentDetailViewModel(
             seededPlayerMap = seededPlayerMap
         )
 
-        val allRoundsMatches = buildAllRoundsMatches(
+        val allRoundsMatches = TournamentDetailMapper.buildAllRoundsMatches(
+            context = getApplication(),
             availableRounds = availableRounds,
             allMatches = allMatches,
             event = event,
@@ -536,7 +562,18 @@ class TournamentDetailViewModel(
             calculateGrandSlamGroupStandings(allMatches, careerWithProfile, allPlayersMap, tournament.seasonId, tournament.id)
         } else emptyMap()
 
-        val participantData = buildParticipantPreviewUiData(tournament, event, allPlayersMap, careerWithProfile)
+        val previewResult = tournamentQualificationUseCase.getPreviewParticipants(
+            tournament = tournament,
+            seasonId = tournament.seasonId,
+            careerId = currentCareerId
+        )
+        val participantData = TournamentDetailMapper.buildParticipantPreviewUiData(
+            context = getApplication(),
+            event = event,
+            previewResult = previewResult,
+            allPlayersMap = allPlayersMap,
+            careerWithProfile = careerWithProfile
+        )
         val preset = MatchDistancePreset.fromName(careerWithProfile.career.matchDistancePreset)
 
         _uiState.value = TournamentDetailState.Review(
@@ -565,144 +602,6 @@ class TournamentDetailViewModel(
             isParticipantsFrozen = participantData.isParticipantsFrozen,
             openQualifierSlotsText = participantData.openQualifierSlotsText
         )
-    }
-
-    /**
-     * Erstellt die Teilnehmer-Preview-Daten für ein Turnier.
-     */
-    private data class ParticipantPreviewUiData(
-        val participantGroups: List<EntrantGroupInfo>,
-        val isParticipantsFrozen: Boolean,
-        val openQualifierSlotsText: String?
-    )
-
-    /**
-     * Baut die Teilnehmer-Preview-Daten für ein Turnier auf.
-     */
-    private suspend fun buildParticipantPreviewUiData(
-        tournament: Tournament,
-        event: TournamentEvent,
-        allPlayersMap: Map<Long, Player>,
-        careerWithProfile: CareerWithProfile
-    ): ParticipantPreviewUiData {
-        val previewResult = tournamentQualificationUseCase.getPreviewParticipants(
-            tournament = tournament,
-            seasonId = tournament.seasonId,
-            careerId = currentCareerId
-        )
-
-        val groupedParticipants = previewResult.participants.groupBy { it.qualificationType }
-        val participantGroups = groupedParticipants.map { (qualType, participants) ->
-            val title = getQualificationGroupTitle(qualType)
-            val playerUiInfos = participants.map { participant ->
-                UIHelper.resolvePlayerUiInfo(
-                    playerId = participant.playerId,
-                    player = allPlayersMap[participant.playerId],
-                    careerWithProfile = careerWithProfile,
-                    seed = participant.seedNumber
-                )
-            }.sortedWith(compareBy<PlayerUiInfo> { it.seed ?: Int.MAX_VALUE }.thenBy { it.name })
-
-            EntrantGroupInfo(title = title, players = playerUiInfos)
-        }
-
-        val targetCount = event.targetParticipantCount
-        val missingSlots = targetCount - previewResult.participants.size
-        val openQualifierSlotsText = if (missingSlots > 0 && event.qualifierEventForMain != null) {
-            val qualifierName = when (event.qualifierEventForMain) {
-                TournamentEvent.QUALIFIER_ET -> getApplication<Application>().getString(R.string.qualifier_name_et)
-                TournamentEvent.QUALIFIER_GRAND_SLAM -> getApplication<Application>().getString(R.string.qualifier_name_grand_slam)
-                TournamentEvent.QUALIFIER_WM -> getApplication<Application>().getString(R.string.qualifier_name_wm)
-                TournamentEvent.QUALIFIER_WORLD_MASTERS -> getApplication<Application>().getString(R.string.qualifier_name_world_masters)
-                else -> null
-            }
-            if (qualifierName != null) {
-                if (missingSlots == 1) {
-                    getApplication<Application>().getString(R.string.tournament_info_open_qualifier_slot_single, qualifierName)
-                } else {
-                    getApplication<Application>().getString(R.string.tournament_info_open_qualifier_slots, missingSlots, qualifierName)
-                }
-            } else null
-        } else null
-
-        return ParticipantPreviewUiData(
-            participantGroups = participantGroups,
-            isParticipantsFrozen = previewResult.isFrozen,
-            openQualifierSlotsText = openQualifierSlotsText
-        )
-    }
-
-    /**
-     * Liefert den angezeigten Titel für den Qualifikationstyp.
-     */
-    private fun getQualificationGroupTitle(qualificationType: String): String {
-        val resId = when (qualificationType) {
-            "OOM" -> R.string.qualification_group_oom
-            "PT_OOM" -> R.string.qualification_group_pt_oom
-            "PC_OOM" -> R.string.qualification_group_pc_oom
-            "ET_OOM" -> R.string.qualification_group_et_oom
-            "HOST_NATION" -> R.string.qualification_group_host_nation
-            "QUALIFIER" -> R.string.qualification_group_qualifier
-            "TOUR_CARD" -> R.string.qualification_group_tour_card
-            "OOM_TOP_32" -> R.string.qualification_group_oom_top_32
-            "OOM_33_64" -> R.string.qualification_group_oom_33_64
-            "OOM_65_96" -> R.string.qualification_group_oom_65_96
-            "OOM_97_128" -> R.string.qualification_group_oom_97_128
-            "MAJOR" -> R.string.qualification_group_major
-            "ADDITIONAL" -> R.string.qualification_group_additional
-            "PRO_TOUR_WINNER" -> R.string.qualification_group_pro_tour_winner
-            "POT_2" -> R.string.qualification_group_pot_2
-            "POT_3" -> R.string.qualification_group_pot_3
-            else -> R.string.qualification_group_qualifier
-        }
-        return getApplication<Application>().getString(resId)
-    }
-
-    /**
-     * Wandelt die Datenbank-Matches einer Runde in UI-Modelle um.
-     */
-    private fun buildRoundMatchUiModels(
-        matches: List<TournamentMatch>,
-        roundKey: String,
-        event: TournamentEvent,
-        careerWithProfile: CareerWithProfile,
-        allPlayersMap: Map<Long, Player>,
-        seededPlayerMap: Map<Long, Int>
-    ): List<MatchUiModel> {
-        return matches.map { match ->
-            TournamentDetailMapper.createMatchUiModel(
-                context = getApplication(),
-                match = match,
-                careerWithProfile = careerWithProfile,
-                allPlayersMap = allPlayersMap,
-                roundKey = roundKey,
-                event = event,
-                seededPlayerMap = seededPlayerMap
-            )
-        }
-    }
-
-    /**
-     * Erzeugt die komplette Runden-Matrix für den Turnierbaum (Bracket).
-     */
-    private fun buildAllRoundsMatches(
-        availableRounds: List<String>,
-        allMatches: List<TournamentMatch>,
-        event: TournamentEvent,
-        careerWithProfile: CareerWithProfile,
-        allPlayersMap: Map<Long, Player>,
-        seededPlayerMap: Map<Long, Int>
-    ): List<List<MatchUiModel>> {
-        return availableRounds.map { roundKey ->
-            buildRoundMatchUiModels(
-                matches = allMatches.filter { it.round == roundKey },
-                roundKey = roundKey,
-                event = event,
-                careerWithProfile = careerWithProfile,
-                allPlayersMap = allPlayersMap,
-                seededPlayerMap = seededPlayerMap
-            )
-        }
     }
 
     /**
