@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.walkon.app.R
 import com.walkon.app.domain.model.OrderOfMeritEntry
 import com.walkon.app.ui.UIHelper
+import com.walkon.app.ui.model.PlayerUiInfo
 import com.google.android.material.card.MaterialCardView
 
 class OrderOfMeritAdapter : ListAdapter<OrderOfMeritEntry, OrderOfMeritAdapter.OomViewHolder>(OomDiffCallback) {
@@ -32,7 +33,14 @@ class OrderOfMeritAdapter : ListAdapter<OrderOfMeritEntry, OrderOfMeritAdapter.O
         val context = holder.itemView.context
         holder.tvRank.text = context.getString(R.string.rank_format, entry.rank)
 
-        UIHelper.formatFlagAndText(holder.tvPlayerName, entry.countryCode, entry.name)
+        UIHelper.bindSmartPlayerName(
+            holder.tvPlayerName,
+            PlayerUiInfo(
+                id = entry.playerId,
+                name = entry.name,
+                countryCode = entry.countryCode
+            )
+        )
 
         holder.tvPrizeMoney.text = context.getString(R.string.prize_money_format, entry.prizeMoney)
 

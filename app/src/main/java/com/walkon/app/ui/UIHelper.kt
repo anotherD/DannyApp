@@ -221,6 +221,8 @@ object UIHelper {
         return "${firstName.first()}.$lastName"
     }
 
+    private val smartNameCache = android.util.LruCache<String, String>(256)
+
     // generiert eine Spielerzeile aus Name, Flagge und Setzlistenposition
     fun bindSmartPlayerName(
         textView: TextView,
@@ -255,6 +257,13 @@ object UIHelper {
             val effectiveWidth = (width - safetyBufferPx).coerceAtLeast(0f)
             val paint = textView.paint
 
+            val cacheKey = "${name}|${countryCode}|${seed}|${isLeft}|${effectiveWidth.toInt()}|${paint.textSize.toInt()}"
+            val cachedName = smartNameCache.get(cacheKey)
+            if (cachedName != null) {
+                setFormattedText(cachedName)
+                return
+            }
+
             val seedText = if (seed != null) {
                 if (isLeft) " ($seed)" else "($seed) "
             } else ""
@@ -288,23 +297,24 @@ object UIHelper {
                 return paint.measureText(textWithSeed) + flagExtraWidth
             }
 
-            // 1. Full name fits?
-            if (totalWidth(name) <= effectiveWidth) {
-                setFormattedText(name)
-                return
+            val finalPlayerText = when {
+                // 1. Full name fits?
+                totalWidth(name) <= effectiveWidth -> name
+                else -> {
+                    // 2. Abbreviated name fits?
+                    val abbrName = abbreviateName(name)
+                    if (totalWidth(abbrName) <= effectiveWidth) {
+                        abbrName
+                    } else {
+                        // 3. Ellipsize abbreviated name part only so seed is never cut off
+                        val availableForName = (effectiveWidth - seedWidth - flagExtraWidth).coerceAtLeast(0f)
+                        TextUtils.ellipsize(abbrName, paint, availableForName, TextUtils.TruncateAt.END).toString()
+                    }
+                }
             }
 
-            // 2. Abbreviated name fits?
-            val abbrName = abbreviateName(name)
-            if (totalWidth(abbrName) <= effectiveWidth) {
-                setFormattedText(abbrName)
-                return
-            }
-
-            // 3. Ellipsize abbreviated name part only so seed is never cut off
-            val availableForName = (effectiveWidth - seedWidth - flagExtraWidth).coerceAtLeast(0f)
-            val ellipsizedName = TextUtils.ellipsize(abbrName, paint, availableForName, TextUtils.TruncateAt.END).toString()
-            setFormattedText(ellipsizedName)
+            smartNameCache.put(cacheKey, finalPlayerText)
+            setFormattedText(finalPlayerText)
         }
 
         val oldListener = textView.tag as? View.OnLayoutChangeListener

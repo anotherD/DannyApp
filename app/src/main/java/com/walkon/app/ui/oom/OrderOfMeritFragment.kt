@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.walkon.app.R
 import com.walkon.app.domain.enums.OrderOfMeritType
 import com.walkon.app.ui.UIHelper
+import com.walkon.app.ui.model.PlayerUiInfo
 import com.google.android.material.card.MaterialCardView
 import kotlinx.coroutines.launch
 
@@ -112,7 +113,14 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
                 val moneyText = getString(R.string.prize_money_format, userEntry.prizeMoney)
 
                 tvStickyRankTop.text = rankText
-                UIHelper.formatFlagAndText(tvStickyPlayerNameTop, userEntry.countryCode, userEntry.name)
+                UIHelper.bindSmartPlayerName(
+                    tvStickyPlayerNameTop,
+                    PlayerUiInfo(
+                        id = userEntry.playerId,
+                        name = userEntry.name,
+                        countryCode = userEntry.countryCode
+                    )
+                )
                 tvStickyPrizeMoneyTop.text = moneyText
 
                 cardStickyUserTop.visibility = View.VISIBLE
@@ -127,7 +135,14 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
                 val moneyText = getString(R.string.prize_money_format, userEntry.prizeMoney)
 
                 tvStickyRankBottom.text = rankText
-                UIHelper.formatFlagAndText(tvStickyPlayerNameBottom, userEntry.countryCode, userEntry.name)
+                UIHelper.bindSmartPlayerName(
+                    tvStickyPlayerNameBottom,
+                    PlayerUiInfo(
+                        id = userEntry.playerId,
+                        name = userEntry.name,
+                        countryCode = userEntry.countryCode
+                    )
+                )
                 tvStickyPrizeMoneyBottom.text = moneyText
 
                 cardStickyUserBottom.visibility = View.VISIBLE

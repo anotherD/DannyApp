@@ -8,7 +8,6 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.walkon.app.domain.model.Country
-import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -48,9 +47,6 @@ abstract class AppDatabase : RoomDatabase() {
         private const val KEY_CSV_DATA_VERSION = "csv_data_version"
         private const val CURRENT_CSV_VERSION = 1
         private const val MIN_REQUIRED_CSV_PLAYERS = 200
-
-        @Deprecated("Use ensureInitialSync instead", level = DeprecationLevel.WARNING)
-        val initialSyncCompleted = CompletableDeferred<Unit>().apply { complete(Unit) }
 
         private val syncMutex = Mutex()
         @Volatile

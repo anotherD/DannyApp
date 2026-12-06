@@ -13,6 +13,7 @@ import com.walkon.app.R
 import com.walkon.app.data.db.Player
 import com.walkon.app.domain.enums.SkillLevel
 import com.walkon.app.ui.UIHelper
+import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.toColorResId
 
 /**
@@ -36,7 +37,15 @@ class SettingsPlayerAdapter : ListAdapter<Player, SettingsPlayerAdapter.PlayerVi
         val player = getItem(position)
         val context = holder.itemView.context
 
-        UIHelper.formatFlagAndText(holder.tvPlayerName, player.countryCode, player.name)
+        UIHelper.bindSmartPlayerName(
+            holder.tvPlayerName,
+            PlayerUiInfo(
+                id = player.id,
+                name = player.name,
+                countryCode = player.countryCode,
+                skill = player.skill
+            )
+        )
 
         holder.tvPlayerSkill.text = context.getString(R.string.player_skill_short_format, player.skill)
         holder.tvPlayerSkill.background?.mutate()?.setTint(ContextCompat.getColor(context, R.color.anthrazit_container))
