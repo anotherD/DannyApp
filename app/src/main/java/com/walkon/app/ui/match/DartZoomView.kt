@@ -47,7 +47,7 @@ class DartZoomView @JvmOverloads constructor(
         val viewH = height.toFloat()
         if (viewW <= 0f || viewH <= 0f) return
 
-        val cornerRadius = 8f.dpToPx()
+        val cornerRadius = resources.getDimension(R.dimen.live_match_dart_card_corner_radius)
         rectTile.set(0f, 0f, viewW, viewH)
 
         // Kachel-Hintergrund & Rahmen

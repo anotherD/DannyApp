@@ -35,7 +35,7 @@ class DartboardRenderer(private val context: Context) {
 
     val paintContainerStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 1f.dpToPx()
+        strokeWidth = context.resources.getDimension(R.dimen.live_match_dart_card_stroke_width)
         color = ContextCompat.getColor(context, R.color.grau_rahmen_dunkel)
     }
 
