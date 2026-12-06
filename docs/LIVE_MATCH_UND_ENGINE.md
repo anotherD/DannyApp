@@ -49,6 +49,7 @@ Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboa
 | **Double-Ring** | `0.88` bis `1.00` | `0.12` | `2 × Sektor` |
 | **Miss** | `> 1.00` (Zahlenring) | — | `0` (`"MISS"`) |
 
+* **Bull-Off-Modus (`isBullOffMode == true`):** Während des Ausbullens zeigt `InputDartboardView` ausschließlich Bullseye, Outer Bull (25) und den äußeren Miss-Ring in derselben absoluten Größe; jeder Treffer außerhalb des Outer Bull zählt als `MISS` (`0`).
 * **Sektor-Berechnung:** Der Winkel um den Mittelpunkt bestimmt wie beim Standard-Dartboard einen der 20 Sektoren (`20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5`, jeweils `18°` breit, mit der `20` mittig oben bei `-90°`).
 * **Trefferpunkt-Mapping auf das Anzeige-Board:** Damit der gesetzte Dart auf dem kleinen Haupt-Dartboard (`DartboardView`) und in der Zoom-Kachel (`DartZoomView`) optisch im richtigen Ring landet, wird der normierte Radius beim Speichern des `DartHitPoint` auf die echten Board-Proportionen gemappt.
 
@@ -69,6 +70,8 @@ Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboa
 ### 3.1 PDC-Ausbullen (`MatchPhase.BULL_OFF`)
 * **Wer wirft zuerst?** Gemäß PDC-Regeln wirft der in der aktuellen **Order of Merit (`OOM`) höher platzierte Spieler** beim Ausbullen zuerst auf das Bull (bei gleichem/keinem Rang `player1Id`).
 * **Wertung:** Es zählen ausschließlich **`Bull` (`50`)** und **`25` (`25`)**. Jeder andere Treffer auf dem Eingabe-Board wird beim Ausbullen als **`MISS` (`0`)** gewertet.
+* **Visuelle Runden-Leiste & Bot-Timing:** Jede Ausbull-Runde zeigt oben unter den Spieler-Kacheln mittig die Treffer-Grafiken beider Spieler (Fragezeichen für ausstehenden Wurf, farbig hervorgehobenes Bull/25 bzw. ausgegrautes Miss; ältere Runden wandern bei Gleichstand animiert nach außen). Wirft die CPU, greifen die konfigurierten Verzögerungen (`botDelayFirstDartMs` vor dem Wurf und `botDelayTakeoutMs` vor dem Spieler-/Rundenwechsel); nach einem User-Wurf erfolgt kein künstlicher Takeout-Delay.
+* **Persistenz des Ausbull-Siegers:** Sobald das Ausbullen entschieden ist, wird `starterPlayerId` direkt am `TournamentMatch` in Room gespeichert (`MatchEngine.startMatchWithStarter`), sodass ein verlassenes Match ohne erneutes Ausbullen fortgesetzt wird.
 * **Gleichstand-Regel:** Werfen beide Spieler denselben Wert (`50 vs. 50`, `25 vs. 25` oder `0 vs. 0`), wird das Ausbullen in **umgekehrter Wurf-Reihenfolge** wiederholt, bis ein eindeutiger Sieger feststeht.
 * **Anwurf-Wechsel:** Der Gewinner des Ausbullens startet Leg 1 (und Satz 1). Danach wechselt der Anwurf durchgehend Leg für Leg (bzw. Satz für Satz) ab – **kein erneutes Ausbullen vor dem Entscheidungs-Leg**.
 
@@ -85,7 +88,7 @@ Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboa
 * **Erfasste Live-Statistiken:** 3-Dart-Average, First-9-Average (erste 3 Aufnahmen pro Leg), Checkout-Treffer/Versuche & Quote (`%`), `100+` / `140+` / `180` Zähler sowie High Finish.
 * **Datenbank-Abschluss:** Sobald ein Spieler die benötigten Legs/Sets erreicht hat (`MatchPhase.MATCH_FINISHED`), wird das Match-Ergebnis über `CompleteMatchUseCase.completeManualMatch(...)` gespeichert (Turnierbaum & Preisgeld werden automatisch fortgeschrieben).
 * **Persistenz in Room (`match_throws` & `match_player_stats`):**
-   - Jeder geworfene Dart wird unmittelbar nach Abschluss einer Aufnahme (`commitTurn`) mit Sektor, Punktzahl, normierten Board-Koordinaten `(hitX, hitY)`, Reststand vor/nach dem Wurf sowie Bust-/Checkout-/Checkout-Versuchs-Markierung in `match_throws` gespeichert (`LiveMatchViewModel`).
+   - Jeder geworfene Dart wird unmittelbar nach Abschluss einer Aufnahme (`commitTurn`) mit Sektor, Punktzahl, normierten Board-Koordinaten `(hitX, hitY)`, Reststand vor/nach dem Wurf, Anwurf-Kennzeichnung (`isLegStarter`) sowie Bust-/Checkout-/Checkout-Versuchs-Markierung in `match_throws` gespeichert (`LiveMatchViewModel`).
    - Bei Match-Ende (`finalizeMatch`) werden die aggregierten Spielerstatistiken (3-Dart-Average, First-9-Average, 100+/140+/180er, High Finish, Checkout-Versuche & -Treffer) atomar in `match_player_stats` gespeichert.
    - Auch simulierte CPU-Matches (`CompleteMatchUseCase`) schreiben passende aggregierte Match-Statistiken in `match_player_stats`.
 
