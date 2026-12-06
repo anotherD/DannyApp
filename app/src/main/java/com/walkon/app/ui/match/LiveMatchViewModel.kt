@@ -148,20 +148,25 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 val existingThrows = tournamentRepository.getThrowsForMatch(matchId)
 
                 if (existingThrows.isEmpty()) {
-                    matchEngine.startMatch(match.player1Id, match.player2Id, higherRankedPlayerId, matchDistance)
-
-                    if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
-                        _isBullOffOverlayVisible.value = true
-                        _bullOffRounds.value = listOf(
-                            BullOffRoundUi(
-                                roundNumber = 1,
-                                player1Outcome = BullOffThrowOutcome.PENDING,
-                                player2Outcome = BullOffThrowOutcome.PENDING
-                            )
-                        )
-                        handleBullOffPhase()
-                    } else if (matchEngine.state.value.phase == MatchPhase.IN_PROGRESS) {
+                    if (match.starterPlayerId != null) {
+                        matchEngine.startMatchWithStarter(match.player1Id, match.player2Id, match.starterPlayerId, matchDistance)
                         triggerBotTurnIfNeeded()
+                    } else {
+                        matchEngine.startMatch(match.player1Id, match.player2Id, higherRankedPlayerId, matchDistance)
+
+                        if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
+                            _isBullOffOverlayVisible.value = true
+                            _bullOffRounds.value = listOf(
+                                BullOffRoundUi(
+                                    roundNumber = 1,
+                                    player1Outcome = BullOffThrowOutcome.PENDING,
+                                    player2Outcome = BullOffThrowOutcome.PENDING
+                                )
+                            )
+                            handleBullOffPhase()
+                        } else if (matchEngine.state.value.phase == MatchPhase.IN_PROGRESS) {
+                            triggerBotTurnIfNeeded()
+                        }
                     }
                 } else {
                     val savedDartRecords = existingThrows.map { entity ->
@@ -179,7 +184,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                             remainingAfter = entity.remainingAfter,
                             isBust = entity.isBust,
                             isCheckout = entity.isCheckout,
-                            isCheckoutAttempt = entity.isCheckoutAttempt
+                            isCheckoutAttempt = entity.isCheckoutAttempt,
+                            isLegStarter = entity.isLegStarter
                         )
                     }
                     matchEngine.restoreFromThrows(
@@ -249,25 +255,28 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             val cpuScore = generateCpuBullOffScore()
             val outcome = rawScoreToOutcome(cpuScore)
             updateBullOffOutcome(currentThrower, outcome)
-            matchEngine.submitBullOffThrow(cpuScore)
 
             delay(settingsManager.botDelayTakeoutMs)
 
+            matchEngine.submitBullOffThrow(cpuScore)
+
             val newState = matchEngine.state.value
-            if (isFirstThrowOfRound && newState.phase == MatchPhase.BULL_OFF) {
-                _isBotTurnActive.value = false
-                executeCpuBullOffTurn()
-            } else if (newState.phase == MatchPhase.BULL_OFF) {
-                val bullOffState = checkNotNull(newState.bullOffState) { "BullOffState fehlt bei Gleichstand" }
-                appendNextBullOffRound(bullOffState.roundNumber)
-                _isBotTurnActive.value = false
-                val nextThrower = bullOffState.currentThrowerId
+            if (newState.phase == MatchPhase.BULL_OFF) {
+                if (!isFirstThrowOfRound) {
+                    val bullOffState = checkNotNull(newState.bullOffState) { "BullOffState fehlt bei Gleichstand" }
+                    appendNextBullOffRound(bullOffState.roundNumber)
+                }
+                val nextThrower = checkNotNull(newState.bullOffState).currentThrowerId
                 if (nextThrower != USER_ID) {
                     executeCpuBullOffTurn()
                 } else {
                     handleBullOffPhase()
                 }
             } else if (newState.phase == MatchPhase.IN_PROGRESS) {
+                val starterId = matchEngine.state.value.legStarterId
+                val match = tournamentRepository.getMatchById(currentMatchId)
+                tournamentRepository.updateMatch(match.copy(starterPlayerId = starterId))
+
                 _isBullOffOverlayVisible.value = false
                 _isBotTurnActive.value = false
                 _activeDartInputIndex.value = null
@@ -363,6 +372,16 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                     _isBotTurnActive.value = false
                     handleBullOffPhase()
                 } else if (newState.phase == MatchPhase.IN_PROGRESS) {
+                    viewModelScope.launch {
+                        try {
+                            val starterId = matchEngine.state.value.legStarterId
+                            val match = tournamentRepository.getMatchById(currentMatchId)
+                            tournamentRepository.updateMatch(match.copy(starterPlayerId = starterId))
+                        } catch (exception: Exception) {
+                            getApplication<Application>().appContainer.reportError("LiveMatchViewModel save starter", exception)
+                        }
+                    }
+
                     _isBullOffOverlayVisible.value = false
                     _isBotTurnActive.value = false
                     _activeDartInputIndex.value = null
@@ -445,7 +464,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                         remainingAfter = rec.remainingAfter,
                         isBust = rec.isBust,
                         isCheckout = rec.isCheckout,
-                        isCheckoutAttempt = rec.isCheckoutAttempt
+                        isCheckoutAttempt = rec.isCheckoutAttempt,
+                        isLegStarter = rec.isLegStarter
                     )
                 }
                 tournamentRepository.appendMatchThrows(entities)

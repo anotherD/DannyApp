@@ -73,6 +73,42 @@ class MatchEngine(
     }
 
     /**
+     * Initializes and starts a match directly with a known starter player, bypassing Bull-Off.
+     *
+     * @param player1Id ID of player 1.
+     * @param player2Id ID of player 2.
+     * @param starterPlayerId ID of the player who starts the match/leg.
+     * @param matchDistance Configuration of sets, legs, format, and tie-break rules.
+     */
+    fun startMatchWithStarter(
+        player1Id: Long,
+        player2Id: Long,
+        starterPlayerId: Long,
+        matchDistance: MatchDistance
+    ) {
+        require(player1Id != player2Id) {
+            "Spieler 1 ($player1Id) und Spieler 2 ($player2Id) müssen unterschiedliche IDs haben."
+        }
+        require(starterPlayerId == player1Id || starterPlayerId == player2Id) {
+            "Der Starter ($starterPlayerId) muss entweder Spieler 1 ($player1Id) oder Spieler 2 ($player2Id) sein."
+        }
+
+        _state.value = MatchState(
+            phase = MatchPhase.IN_PROGRESS,
+            bullOffState = null,
+            player1Stats = PlayerMatchStats(playerId = player1Id, remainingScore = 501),
+            player2Stats = PlayerMatchStats(playerId = player2Id, remainingScore = 501),
+            activePlayerId = starterPlayerId,
+            legStarterId = starterPlayerId,
+            setStarterId = starterPlayerId,
+            matchDistance = matchDistance,
+            winnerId = null,
+            currentSetNumber = 1,
+            currentLegNumber = 1
+        )
+    }
+
+    /**
      * Restores an in-progress or completed match state deterministically from a list of saved dart records.
      *
      * Bypasses Bull-Off phase since leg/set 1 starter is determined by the first saved throw's player ID.
@@ -101,19 +137,7 @@ class MatchEngine(
             "Der erste Werfer ($firstThrowerId) muss entweder Spieler 1 ($player1Id) oder Spieler 2 ($player2Id) sein."
         }
 
-        _state.value = MatchState(
-            phase = MatchPhase.IN_PROGRESS,
-            bullOffState = null,
-            player1Stats = PlayerMatchStats(playerId = player1Id, remainingScore = 501),
-            player2Stats = PlayerMatchStats(playerId = player2Id, remainingScore = 501),
-            activePlayerId = firstThrowerId,
-            legStarterId = firstThrowerId,
-            setStarterId = firstThrowerId,
-            matchDistance = matchDistance,
-            winnerId = null,
-            currentSetNumber = 1,
-            currentLegNumber = 1
-        )
+        startMatchWithStarter(player1Id, player2Id, firstThrowerId, matchDistance)
 
         val groupedTurns = savedThrows.groupBy { record ->
             TurnKey(
@@ -424,7 +448,8 @@ class MatchEngine(
                 remainingAfter = intermediate.remainingAfter,
                 isBust = intermediate.isDartBust,
                 isCheckout = intermediate.isDartCheckout,
-                isCheckoutAttempt = isCheckoutAttempt
+                isCheckoutAttempt = isCheckoutAttempt,
+                isLegStarter = (activeId == currentState.legStarterId)
             )
         }
 

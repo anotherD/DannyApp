@@ -54,6 +54,8 @@ data class MatchThrowEntity(
     val isCheckout: Boolean,
     @ColumnInfo(name = "is_checkout_attempt")
     val isCheckoutAttempt: Boolean,
+    @ColumnInfo(name = "is_leg_starter")
+    val isLegStarter: Boolean,
     @ColumnInfo(name = "created_at")
     val createdAt: Long = System.currentTimeMillis()
 ) {

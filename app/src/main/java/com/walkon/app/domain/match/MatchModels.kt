@@ -216,6 +216,7 @@ data class CommittedDartRecord(
     val remainingAfter: Int,
     val isBust: Boolean,
     val isCheckout: Boolean,
-    val isCheckoutAttempt: Boolean
+    val isCheckoutAttempt: Boolean,
+    val isLegStarter: Boolean
 )
 

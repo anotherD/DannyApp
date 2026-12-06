@@ -45,6 +45,8 @@ data class TournamentMatch(
     val isCompleted: Boolean = false,
     @ColumnInfo(name = "group_name")
     val groupName: String? = null,
+    @ColumnInfo(name = "starter_player_id")
+    val starterPlayerId: Long? = null,
     @ColumnInfo(name = "created_at")
     val createdAt: Long = System.currentTimeMillis(),
     @ColumnInfo(name = "completed_at")
