@@ -8,45 +8,52 @@
         </shape>
     </item>
 
-    <!-- 2. Vier weiche Randverläufe (Top/Bottom/Left/Right) -->
-    <!-- Oben (angle=270, von oben nach unten abnehmend) -->
-    <item android:height="@dimen/live_match_dart_card_inset_shadow_size" android:gravity="top">
+    <!-- 2. Oberer Randverlauf -->
+    <item>
         <shape android:shape="rectangle">
             <gradient
                 android:angle="270"
+                android:centerColor="@android:color/transparent"
+                android:centerY="0.16"
                 android:endColor="@android:color/transparent"
                 android:startColor="@color/rot_dunkel" />
             <corners android:radius="@dimen/live_match_dart_card_corner_radius" />
         </shape>
     </item>
 
-    <!-- Unten (angle=90, von unten nach oben abnehmend) -->
-    <item android:height="@dimen/live_match_dart_card_inset_shadow_size" android:gravity="bottom">
+    <!-- 3. Unterer Randverlauf -->
+    <item>
         <shape android:shape="rectangle">
             <gradient
                 android:angle="90"
+                android:centerColor="@android:color/transparent"
+                android:centerY="0.16"
                 android:endColor="@android:color/transparent"
                 android:startColor="@color/rot_dunkel" />
             <corners android:radius="@dimen/live_match_dart_card_corner_radius" />
         </shape>
     </item>
 
-    <!-- Links (angle=0, von links nach rechts abnehmend) -->
-    <item android:width="@dimen/live_match_dart_card_inset_shadow_size" android:gravity="left">
+    <!-- 4. Linker Randverlauf -->
+    <item>
         <shape android:shape="rectangle">
             <gradient
                 android:angle="0"
+                android:centerColor="@android:color/transparent"
+                android:centerX="0.14"
                 android:endColor="@android:color/transparent"
                 android:startColor="@color/rot_dunkel" />
             <corners android:radius="@dimen/live_match_dart_card_corner_radius" />
         </shape>
     </item>
 
-    <!-- Rechts (angle=180, von rechts nach links abnehmend) -->
-    <item android:width="@dimen/live_match_dart_card_inset_shadow_size" android:gravity="right">
+    <!-- 5. Rechter Randverlauf -->
+    <item>
         <shape android:shape="rectangle">
             <gradient
                 android:angle="180"
+                android:centerColor="@android:color/transparent"
+                android:centerX="0.14"
                 android:endColor="@android:color/transparent"
                 android:startColor="@color/rot_dunkel" />
             <corners android:radius="@dimen/live_match_dart_card_corner_radius" />
