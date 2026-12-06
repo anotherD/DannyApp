@@ -43,14 +43,17 @@ class SeasonSummaryActivity : BaseActivity() {
     private lateinit var tvSummaryEtOom: TextView
     private lateinit var tvSummaryMatches: TextView
     private lateinit var tvSummaryBestResult: TextView
+    private lateinit var tvSummaryHighestPrize: TextView
     private lateinit var tvSummaryTourCard: TextView
 
     private lateinit var layoutSummaryWorldChampionContainer: View
     private lateinit var tvSummaryWorldChampion: TextView
     private lateinit var layoutSummaryOomLeaderContainer: View
     private lateinit var tvSummaryOomLeader: TextView
+    private lateinit var tvSummaryOomLeaderSub: TextView
     private lateinit var layoutSummaryTopClimberContainer: View
     private lateinit var tvSummaryTopClimber: TextView
+    private lateinit var tvSummaryTopClimberSub: TextView
     private lateinit var layoutMajorWinnersList: LinearLayout
     private lateinit var tvSummaryRelegatedNone: TextView
     private lateinit var layoutRelegatedPlayersList: LinearLayout
@@ -95,14 +98,17 @@ class SeasonSummaryActivity : BaseActivity() {
 
         tvSummaryMatches = findViewById(R.id.tvSummaryMatches)
         tvSummaryBestResult = findViewById(R.id.tvSummaryBestResult)
+        tvSummaryHighestPrize = findViewById(R.id.tvSummaryHighestPrize)
         tvSummaryTourCard = findViewById(R.id.tvSummaryTourCard)
 
         layoutSummaryWorldChampionContainer = findViewById(R.id.layoutSummaryWorldChampionContainer)
         tvSummaryWorldChampion = findViewById(R.id.tvSummaryWorldChampion)
         layoutSummaryOomLeaderContainer = findViewById(R.id.layoutSummaryOomLeaderContainer)
         tvSummaryOomLeader = findViewById(R.id.tvSummaryOomLeader)
+        tvSummaryOomLeaderSub = findViewById(R.id.tvSummaryOomLeaderSub)
         layoutSummaryTopClimberContainer = findViewById(R.id.layoutSummaryTopClimberContainer)
         tvSummaryTopClimber = findViewById(R.id.tvSummaryTopClimber)
+        tvSummaryTopClimberSub = findViewById(R.id.tvSummaryTopClimberSub)
         layoutMajorWinnersList = findViewById(R.id.layoutMajorWinnersList)
         tvSummaryRelegatedNone = findViewById(R.id.tvSummaryRelegatedNone)
         layoutRelegatedPlayersList = findViewById(R.id.layoutRelegatedPlayersList)
@@ -200,11 +206,34 @@ class SeasonSummaryActivity : BaseActivity() {
                                 summary.tournamentsPlayed
                             )
 
-                            if (summary.bestTournamentName != null && summary.bestReachedRoundKey != null) {
+                            if (summary.bestRoundTournamentNames.isNotEmpty() && summary.bestReachedRoundKey != null) {
+                                val tournamentNames = summary.bestRoundTournamentNames.joinToString(", ")
                                 val roundName = TournamentUiHelper.getDisplayRoundName(summary.bestReachedRoundKey, this@SeasonSummaryActivity)
-                                tvSummaryBestResult.text = getString(R.string.season_summary_best_result_format, summary.bestTournamentName, roundName)
+                                tvSummaryBestResult.text = getString(R.string.season_summary_best_result_format, tournamentNames, roundName)
                             } else {
                                 tvSummaryBestResult.text = getString(R.string.season_summary_best_result_none)
+                            }
+
+                            if (summary.highestPrizeMoney > 0.0) {
+                                val prizeFormatted = getString(R.string.prize_money_format, summary.highestPrizeMoney)
+                                val tournamentNames = summary.highestPrizeTournamentNames.joinToString(", ")
+                                if (summary.highestPrizeRoundKey != null) {
+                                    val roundName = TournamentUiHelper.getDisplayRoundName(summary.highestPrizeRoundKey, this@SeasonSummaryActivity)
+                                    tvSummaryHighestPrize.text = getString(
+                                        R.string.season_summary_highest_prize_format,
+                                        prizeFormatted,
+                                        tournamentNames,
+                                        roundName
+                                    )
+                                } else {
+                                    tvSummaryHighestPrize.text = getString(
+                                        R.string.season_summary_highest_prize_multi_format,
+                                        prizeFormatted,
+                                        tournamentNames
+                                    )
+                                }
+                            } else {
+                                tvSummaryHighestPrize.text = getString(R.string.season_summary_best_result_none)
                             }
 
                             tvSummaryTourCard.text = when (summary.tourCardOutcome) {
@@ -215,25 +244,56 @@ class SeasonSummaryActivity : BaseActivity() {
 
                             if (summary.worldChampion != null) {
                                 layoutSummaryWorldChampionContainer.visibility = View.VISIBLE
-                                UIHelper.formatFlagAndText(tvSummaryWorldChampion, summary.worldChampion.winnerCountryCode, summary.worldChampion.winnerName)
+                                UIHelper.bindSmartPlayerName(
+                                    tvSummaryWorldChampion,
+                                    PlayerUiInfo(
+                                        id = summary.worldChampion.winnerId,
+                                        name = summary.worldChampion.winnerName,
+                                        countryCode = summary.worldChampion.winnerCountryCode
+                                    )
+                                )
                             } else {
                                 layoutSummaryWorldChampionContainer.visibility = View.GONE
                             }
 
                             if (summary.oomLeader != null) {
                                 layoutSummaryOomLeaderContainer.visibility = View.VISIBLE
+                                UIHelper.bindSmartPlayerName(
+                                    tvSummaryOomLeader,
+                                    PlayerUiInfo(
+                                        id = summary.oomLeader.winnerId,
+                                        name = summary.oomLeader.winnerName,
+                                        countryCode = summary.oomLeader.winnerCountryCode
+                                    )
+                                )
                                 val leaderPrize = getString(R.string.prize_money_format, summary.oomLeader.prizeMoney)
-                                val leaderText = getString(R.string.season_summary_oom_leader_format, summary.oomLeader.winnerName, leaderPrize)
-                                UIHelper.formatFlagAndText(tvSummaryOomLeader, summary.oomLeader.winnerCountryCode, leaderText)
+                                val leadFormatted = getString(R.string.prize_money_format, summary.oomLeadOverSecond)
+                                tvSummaryOomLeaderSub.text = getString(
+                                    R.string.season_summary_oom_leader_sub_format,
+                                    leaderPrize,
+                                    leadFormatted
+                                )
                             } else {
                                 layoutSummaryOomLeaderContainer.visibility = View.GONE
                             }
 
                             if (summary.topClimber != null) {
                                 layoutSummaryTopClimberContainer.visibility = View.VISIBLE
+                                UIHelper.bindSmartPlayerName(
+                                    tvSummaryTopClimber,
+                                    PlayerUiInfo(
+                                        id = summary.topClimber.playerId,
+                                        name = summary.topClimber.playerName,
+                                        countryCode = summary.topClimber.countryCode
+                                    )
+                                )
                                 val climberPrize = getString(R.string.prize_money_format, summary.topClimber.prizeMoneyDelta)
-                                val climberText = getString(R.string.season_summary_top_climber_format, summary.topClimber.playerName, summary.topClimber.rankDelta, climberPrize)
-                                UIHelper.formatFlagAndText(tvSummaryTopClimber, summary.topClimber.countryCode, climberText)
+                                tvSummaryTopClimberSub.text = getString(
+                                    R.string.season_summary_top_climber_sub_format,
+                                    summary.topClimber.newRank,
+                                    summary.topClimber.rankDelta,
+                                    climberPrize
+                                )
                             } else {
                                 layoutSummaryTopClimberContainer.visibility = View.GONE
                             }

@@ -68,6 +68,7 @@ class GetSeasonSummaryUseCase(
                 prizeMoney = entry.prizeMoney
             )
         }
+        val oomLeadOverSecond = if (oomList.size >= 2) (oomList[0].prizeMoney - oomList[1].prizeMoney).coerceAtLeast(0.0) else 0.0
 
         // 2. User-Match-Statistiken aus der aktuellen Saison
         val seasonMatches = tournamentRepository.getMatchesListForSeason(currentSeason.id)
@@ -106,14 +107,47 @@ class GetSeasonSummaryUseCase(
             TournamentRound.GROUP_3RD.name to 1
         )
 
-        val bestPlacement = userMainPlacements.maxWithOrNull(
-            compareBy<TournamentParticipant> { participant ->
-                participant.reachedRound?.let { roundRankMap[it] } ?: 0
-            }.thenBy { it.prizeMoney }
-        )
+        val maxRoundRank = userMainPlacements.maxOfOrNull { placement ->
+            placement.reachedRound?.let { roundRankMap[it] } ?: 0
+        } ?: 0
 
-        val bestTournamentName = bestPlacement?.let { tournamentMap[it.tournamentId]?.name }
-        val bestReachedRoundKey = bestPlacement?.reachedRound
+        val bestRoundTournamentNames: List<String>
+        val bestReachedRoundKey: String?
+        if (maxRoundRank > 0) {
+            val topRoundPlacements = userMainPlacements
+                .filter { placement -> placement.reachedRound?.let { roundRankMap[it] } == maxRoundRank }
+                .sortedBy { placement -> tournamentMap[placement.tournamentId]?.order ?: 0 }
+
+            bestRoundTournamentNames = topRoundPlacements
+                .mapNotNull { placement -> tournamentMap[placement.tournamentId]?.name }
+                .distinct()
+            bestReachedRoundKey = topRoundPlacements.firstOrNull()?.reachedRound
+        } else {
+            bestRoundTournamentNames = emptyList()
+            bestReachedRoundKey = null
+        }
+
+        val maxPrizeMoney = userMainPlacements.maxOfOrNull { it.prizeMoney } ?: 0.0
+        val highestPrizeMoney: Double
+        val highestPrizeTournamentNames: List<String>
+        val highestPrizeRoundKey: String?
+
+        if (maxPrizeMoney > 0.0) {
+            highestPrizeMoney = maxPrizeMoney
+            val topPrizePlacements = userMainPlacements
+                .filter { it.prizeMoney == maxPrizeMoney }
+                .sortedBy { placement -> tournamentMap[placement.tournamentId]?.order ?: 0 }
+
+            highestPrizeTournamentNames = topPrizePlacements
+                .mapNotNull { placement -> tournamentMap[placement.tournamentId]?.name }
+                .distinct()
+            val roundKeys = topPrizePlacements.map { it.reachedRound }.distinct()
+            highestPrizeRoundKey = if (roundKeys.size == 1) roundKeys.first() else null
+        } else {
+            highestPrizeMoney = 0.0
+            highestPrizeTournamentNames = emptyList()
+            highestPrizeRoundKey = null
+        }
 
         // 4. Tour Card Outcome
         val seasonTourCards = seasonRepository.getTourCardsListForSeason(currentSeason.id)
@@ -129,7 +163,7 @@ class GetSeasonSummaryUseCase(
             else -> UserTourCardOutcome.LOST_AND_REGAINED_Q_SCHOOL
         }
 
-        // Tour-Card-Absteiger
+        // Verlust der Tour-Card
         val top64PlayerIds = oomList.take(64).map { it.playerId }.toSet()
         val oomRankMap = oomList.associate { it.playerId to it.rank }
 
@@ -187,6 +221,7 @@ class GetSeasonSummaryUseCase(
 
         // 6. Top Climber Calculation
         val topClimber = calculateTopClimber(
+            careerId = careerId,
             currentSeasonId = currentSeason.id,
             seasons = seasons,
             postSeasonOom = oomList,
@@ -215,8 +250,12 @@ class GetSeasonSummaryUseCase(
             tournamentsPlayed = tournamentsPlayed,
             matchesWon = matchesWon,
             matchesLost = matchesLost,
-            bestTournamentName = bestTournamentName,
+            bestRoundTournamentNames = bestRoundTournamentNames,
             bestReachedRoundKey = bestReachedRoundKey,
+            highestPrizeMoney = highestPrizeMoney,
+            highestPrizeTournamentNames = highestPrizeTournamentNames,
+            highestPrizeRoundKey = highestPrizeRoundKey,
+            oomLeadOverSecond = oomLeadOverSecond,
             tourCardOutcome = tourCardOutcome,
             relegatedPlayers = relegatedPlayers,
             worldChampion = worldChampion,
@@ -227,6 +266,7 @@ class GetSeasonSummaryUseCase(
     }
 
     private suspend fun calculateTopClimber(
+        careerId: Long,
         currentSeasonId: Long,
         seasons: List<Season>,
         postSeasonOom: List<OrderOfMeritEntry>,
@@ -309,7 +349,7 @@ class GetSeasonSummaryUseCase(
         val preSeasonRankMap: Map<Long, Int> = if (preSeasonTournaments.isEmpty()) {
             postSeasonOom.associate { it.playerId to postSeasonOom.size }
         } else {
-            val shuffledPlayerIds = preSeasonEntries.map { it.playerId }.shuffled()
+            val shuffledPlayerIds = preSeasonEntries.map { it.playerId }.shuffled(kotlin.random.Random(careerId * 31L))
             val randomTieBreakerMap = shuffledPlayerIds.mapIndexed { index, playerId -> playerId to index }.toMap()
 
             val sortedPreSeason = preSeasonEntries.sortedWith { entryA, entryB ->
@@ -364,6 +404,7 @@ class GetSeasonSummaryUseCase(
                     playerId = pId,
                     playerName = pName,
                     countryCode = pCountry,
+                    newRank = rankAfter,
                     rankDelta = rankDelta,
                     prizeMoneyDelta = seasonPrizeMoney
                 )

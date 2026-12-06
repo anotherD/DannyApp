@@ -166,6 +166,34 @@
                             tools:text="World Championship (Sieger)" />
                     </LinearLayout>
 
+                    <!-- Höchstes Preisgeld -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/summary_row_spacing"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/season_summary_highest_prize_label"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textSize="@dimen/summary_label_size" />
+
+                        <TextView
+                            android:id="@+id/tvSummaryHighestPrize"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/summary_item_spacing_tiny"
+                            android:gravity="center"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="@dimen/summary_body_size"
+                            android:textStyle="bold"
+                            tools:text="£500,000 (World Championship, Sieger)" />
+                    </LinearLayout>
+
                     <!-- Tour-Card-Status -->
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -239,10 +267,11 @@
 
                         <TextView
                             android:id="@+id/tvSummaryWorldChampion"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/summary_item_spacing_tiny"
                             android:gravity="center"
+                            android:maxLines="1"
                             android:textColor="?attr/colorOnSurface"
                             android:textSize="@dimen/summary_body_size"
                             android:textStyle="bold"
@@ -268,14 +297,26 @@
 
                         <TextView
                             android:id="@+id/tvSummaryOomLeader"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/summary_item_spacing_tiny"
                             android:gravity="center"
+                            android:maxLines="1"
                             android:textColor="?attr/colorOnSurface"
                             android:textSize="@dimen/summary_body_size"
                             android:textStyle="bold"
-                            tools:text="🇳🇱 Michael van Gerwen (£450,000)" />
+                            tools:text="🇳🇱 Michael van Gerwen" />
+
+                        <TextView
+                            android:id="@+id/tvSummaryOomLeaderSub"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/summary_item_spacing_tiny"
+                            android:gravity="center"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textSize="@dimen/summary_sub_size"
+                            android:textStyle="italic"
+                            tools:text="£450,000 (+£50,000 Vorsprung)" />
                     </LinearLayout>
 
                     <!-- Aufsteiger der Saison -->
@@ -297,14 +338,26 @@
 
                         <TextView
                             android:id="@+id/tvSummaryTopClimber"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/summary_item_spacing_tiny"
                             android:gravity="center"
+                            android:maxLines="1"
                             android:textColor="?attr/colorOnSurface"
                             android:textSize="@dimen/summary_body_size"
                             android:textStyle="bold"
-                            tools:text="🏴󠁧󠁢󠁥󠁮󠁧󠁿 Luke Humphries (+15 Plätze, +£50,000)" />
+                            tools:text="🏴󠁧󠁢󠁥󠁮󠁧󠁿 Luke Humphries" />
+
+                        <TextView
+                            android:id="@+id/tvSummaryTopClimberSub"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/summary_item_spacing_tiny"
+                            android:gravity="center"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textSize="@dimen/summary_sub_size"
+                            android:textStyle="italic"
+                            tools:text="Platz 15 (+15 Plätze), +£50,000" />
                     </LinearLayout>
 
                     <com.google.android.material.divider.MaterialDivider
