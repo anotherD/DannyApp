@@ -1,5 +1,6 @@
 package com.walkon.app.ui.match
 
+import android.animation.ValueAnimator
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
@@ -14,6 +15,7 @@ import android.widget.TextView
 import androidx.activity.viewModels
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.DecelerateInterpolator
+import androidx.core.animation.doOnEnd
 import androidx.core.content.ContextCompat
 import androidx.core.view.doOnPreDraw
 import androidx.lifecycle.Lifecycle
@@ -59,6 +61,7 @@ class LiveMatchActivity : BaseActivity() {
     private var careerId: Long = -1L
     private var tournamentId: Long = -1L
     private var careerName: String = ""
+    private var overlayZoomAnimator: ValueAnimator? = null
 
     override fun buildUpNavigationExtras(parentScreen: AppScreen, intent: Intent) {
         if (parentScreen == AppScreen.TOURNAMENT_DETAIL) {
@@ -250,83 +253,76 @@ class LiveMatchActivity : BaseActivity() {
     }
 
     private fun showInputOverlayAnimated() {
+        overlayZoomAnimator?.cancel()
         val overlay = findViewById<View>(R.id.layoutDartInputOverlay)
         val inputDartboardView = findViewById<InputDartboardView>(R.id.inputDartboardView)
         val dartboardView = findViewById<View>(R.id.dartboardView)
 
-        overlay.animate().cancel()
-        inputDartboardView.animate().cancel()
-
-        val runAnim = {
+        val startAnim = {
             val params = calculateOverlayAnimationParams(dartboardView, inputDartboardView)
+            overlay.visibility = View.VISIBLE
+            overlay.alpha = 0f
             inputDartboardView.scaleX = params.scale
             inputDartboardView.scaleY = params.scale
             inputDartboardView.translationX = params.translationX
             inputDartboardView.translationY = params.translationY
 
-            val interpolator = DecelerateInterpolator()
-            overlay.animate()
-                .alpha(1f)
-                .setDuration(260)
-                .setInterpolator(interpolator)
-                .start()
-
-            inputDartboardView.animate()
-                .scaleX(1f)
-                .scaleY(1f)
-                .translationX(0f)
-                .translationY(0f)
-                .setDuration(260)
-                .setInterpolator(interpolator)
-                .start()
+            overlayZoomAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
+                duration = 260
+                interpolator = DecelerateInterpolator()
+                addUpdateListener { anim ->
+                    val fraction = anim.animatedValue as Float
+                    overlay.alpha = fraction
+                    val currentScale = params.scale + (1f - params.scale) * fraction
+                    inputDartboardView.scaleX = currentScale
+                    inputDartboardView.scaleY = currentScale
+                    inputDartboardView.translationX = params.translationX * (1f - fraction)
+                    inputDartboardView.translationY = params.translationY * (1f - fraction)
+                }
+                start()
+            }
         }
 
         if (inputDartboardView.width > 0 && dartboardView.width > 0) {
-            overlay.visibility = View.VISIBLE
-            overlay.alpha = 0f
-            runAnim()
+            startAnim()
         } else {
             overlay.visibility = View.INVISIBLE
             inputDartboardView.doOnPreDraw {
-                overlay.visibility = View.VISIBLE
-                overlay.alpha = 0f
-                runAnim()
+                startAnim()
             }
         }
     }
 
     private fun hideInputOverlayAnimated() {
+        overlayZoomAnimator?.cancel()
         val overlay = findViewById<View>(R.id.layoutDartInputOverlay)
         val inputDartboardView = findViewById<InputDartboardView>(R.id.inputDartboardView)
         val dartboardView = findViewById<View>(R.id.dartboardView)
 
-        overlay.animate().cancel()
-        inputDartboardView.animate().cancel()
-
         val params = calculateOverlayAnimationParams(dartboardView, inputDartboardView)
-        val interpolator = AccelerateDecelerateInterpolator()
+        val startAlpha = overlay.alpha
 
-        overlay.animate()
-            .alpha(0f)
-            .setDuration(220)
-            .setInterpolator(interpolator)
-            .withEndAction {
+        overlayZoomAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 220
+            interpolator = AccelerateDecelerateInterpolator()
+            addUpdateListener { anim ->
+                val fraction = anim.animatedValue as Float
+                overlay.alpha = startAlpha * (1f - fraction)
+                val currentScale = 1f + (params.scale - 1f) * fraction
+                inputDartboardView.scaleX = currentScale
+                inputDartboardView.scaleY = currentScale
+                inputDartboardView.translationX = params.translationX * fraction
+                inputDartboardView.translationY = params.translationY * fraction
+            }
+            doOnEnd {
                 overlay.visibility = View.GONE
                 inputDartboardView.scaleX = 1f
                 inputDartboardView.scaleY = 1f
                 inputDartboardView.translationX = 0f
                 inputDartboardView.translationY = 0f
             }
-            .start()
-
-        inputDartboardView.animate()
-            .scaleX(params.scale)
-            .scaleY(params.scale)
-            .translationX(params.translationX)
-            .translationY(params.translationY)
-            .setDuration(220)
-            .setInterpolator(interpolator)
-            .start()
+            start()
+        }
     }
 
     private fun updateHeaderScores() {
@@ -745,6 +741,7 @@ class LiveMatchActivity : BaseActivity() {
     }
 
     override fun onDestroy() {
+        overlayZoomAnimator?.cancel()
         hideToolbarRunnable?.let { handler.removeCallbacks(it) }
         super.onDestroy()
     }

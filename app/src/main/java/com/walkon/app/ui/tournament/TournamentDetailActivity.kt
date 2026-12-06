@@ -327,7 +327,7 @@ class TournamentDetailActivity : BaseActivity() {
 
                 if (state.nextPlayableUserMatchId != null) {
                     btnHeroAdvanceAction.visibility = View.VISIBLE
-                    btnHeroAdvanceAction.setText(R.string.btn_start_user_match)
+                    btnHeroAdvanceAction.setText(if (state.isNextUserMatchStarted) R.string.btn_resume_user_match else R.string.btn_start_user_match)
                     btnHeroAdvanceAction.setOnClickListener {
                         val userMatch = viewModel.getNextPlayableUserMatch()
                         if (userMatch != null) {

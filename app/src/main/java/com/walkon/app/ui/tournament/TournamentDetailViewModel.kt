@@ -85,7 +85,8 @@ sealed interface TournamentDetailState {
         val participantGroups: List<EntrantGroupInfo> = emptyList(),
         val isParticipantsFrozen: Boolean = false,
         val openQualifierSlotsText: String? = null,
-        val nextPlayableUserMatchId: Long? = null
+        val nextPlayableUserMatchId: Long? = null,
+        val isNextUserMatchStarted: Boolean = false
     ) : TournamentDetailState
 
     data class Review(
@@ -315,6 +316,14 @@ class TournamentDetailViewModel(
 
         val progressState = advanceTournamentRoundUseCase.evaluateTournamentState(currentTournamentId)
 
+        val nextUserMatch = progressState?.nextPlayableUserMatchId?.let { nextId ->
+            allMatches.find { it.id == nextId }
+        }
+        val isNextUserMatchStarted = nextUserMatch != null && (
+            nextUserMatch.starterPlayerId != null ||
+            tournamentRepository.getThrowsForMatch(nextUserMatch.id).isNotEmpty()
+        )
+
         if (!hasUserSelectedRound && progressState?.activeRoundKey != null) {
             val activeIndex = availableRounds.indexOf(progressState.activeRoundKey)
             if (activeIndex != -1) savedStateHandle[KEY_SELECTED_ROUND_INDEX] = activeIndex
@@ -466,7 +475,8 @@ class TournamentDetailViewModel(
             participantGroups = participantData.participantGroups,
             isParticipantsFrozen = participantData.isParticipantsFrozen,
             openQualifierSlotsText = participantData.openQualifierSlotsText,
-            nextPlayableUserMatchId = progressState?.nextPlayableUserMatchId
+            nextPlayableUserMatchId = progressState?.nextPlayableUserMatchId,
+            isNextUserMatchStarted = isNextUserMatchStarted
         )
     }
 
