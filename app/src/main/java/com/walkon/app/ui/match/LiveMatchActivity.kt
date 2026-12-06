@@ -138,9 +138,8 @@ class LiveMatchActivity : BaseActivity() {
                     }
                 }
                 launch {
-                    viewModel.bullOffStatusText.collect { statusText ->
-                        val tvTitle = findViewById<TextView>(R.id.tvInputOverlayTitle)
-                        tvTitle.text = statusText
+                    viewModel.bullOffRounds.collect { rounds ->
+                        renderBullOffRounds(rounds)
                     }
                 }
                 launch {
@@ -282,13 +281,13 @@ class LiveMatchActivity : BaseActivity() {
         val isBullOff = (matchState.phase == MatchPhase.BULL_OFF)
         findViewById<InputDartboardView>(R.id.inputDartboardView)?.isBullOffMode = isBullOff
         val btnCloseInput = findViewById<View>(R.id.btnCloseDartInput)
-        val tvInputOverlayTitle = findViewById<TextView>(R.id.tvInputOverlayTitle)
+        val layoutBullOffStrip = findViewById<View>(R.id.layoutBullOffStrip)
         if (isBullOff) {
             btnCloseInput.visibility = View.GONE
-            tvInputOverlayTitle.visibility = View.VISIBLE
+            layoutBullOffStrip?.visibility = View.VISIBLE
         } else {
             btnCloseInput.visibility = View.VISIBLE
-            tvInputOverlayTitle.visibility = View.GONE
+            layoutBullOffStrip?.visibility = View.GONE
         }
 
         updateTurnDoneButton(viewModel.currentTurnDarts.value, matchState)
@@ -445,6 +444,66 @@ class LiveMatchActivity : BaseActivity() {
         dialog.show()
         DialogHelper.styleDialogButtons(dialog)
         DialogHelper.configureDialogWindow(dialog)
+    }
+
+    private fun renderBullOffRounds(rounds: List<BullOffRoundUi>) {
+        val stripContainer = findViewById<android.view.ViewGroup>(R.id.layoutBullOffStrip) ?: return
+        val containerP1 = findViewById<android.widget.LinearLayout>(R.id.containerBullOffPlayer1) ?: return
+        val containerP2 = findViewById<android.widget.LinearLayout>(R.id.containerBullOffPlayer2) ?: return
+
+        if (rounds.isEmpty()) {
+            containerP1.removeAllViews()
+            containerP2.removeAllViews()
+            return
+        }
+
+        val isNewRoundAdded = rounds.size > containerP1.childCount
+
+        if (isNewRoundAdded && containerP1.childCount > 0) {
+            androidx.transition.TransitionManager.beginDelayedTransition(stripContainer)
+        }
+
+        // Adjust child count for Player 1 (newest round added at end -> rightmost, next to center)
+        while (containerP1.childCount < rounds.size) {
+            val itemView = layoutInflater.inflate(R.layout.item_bull_off_throw, containerP1, false)
+            containerP1.addView(itemView)
+        }
+        while (containerP1.childCount > rounds.size) {
+            containerP1.removeViewAt(containerP1.childCount - 1)
+        }
+
+        // Update Player 1 icons (Round 1 at left .. Round N at right)
+        for (i in rounds.indices) {
+            val view = containerP1.getChildAt(i)
+            val ivIcon = view.findViewById<android.widget.ImageView>(R.id.ivBullOffIcon)
+            ivIcon.setImageResource(getBullOffDrawableRes(rounds[i].player1Outcome))
+        }
+
+        // Adjust child count for Player 2 (newest round inserted at index 0 -> leftmost, next to center)
+        while (containerP2.childCount < rounds.size) {
+            val itemView = layoutInflater.inflate(R.layout.item_bull_off_throw, containerP2, false)
+            containerP2.addView(itemView, 0)
+        }
+        while (containerP2.childCount > rounds.size) {
+            containerP2.removeViewAt(containerP2.childCount - 1)
+        }
+
+        // Update Player 2 icons (Round N at index 0 [left] .. Round 1 at index N-1 [right])
+        val p2Rounds = rounds.reversed()
+        for (i in p2Rounds.indices) {
+            val view = containerP2.getChildAt(i)
+            val ivIcon = view.findViewById<android.widget.ImageView>(R.id.ivBullOffIcon)
+            ivIcon.setImageResource(getBullOffDrawableRes(p2Rounds[i].player2Outcome))
+        }
+    }
+
+    private fun getBullOffDrawableRes(outcome: BullOffThrowOutcome): Int {
+        return when (outcome) {
+            BullOffThrowOutcome.PENDING -> R.drawable.ic_bull_off_pending
+            BullOffThrowOutcome.BULL -> R.drawable.ic_bull_off_hit_bull
+            BullOffThrowOutcome.OUTER_BULL -> R.drawable.ic_bull_off_hit_25
+            BullOffThrowOutcome.MISS -> R.drawable.ic_bull_off_miss
+        }
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {

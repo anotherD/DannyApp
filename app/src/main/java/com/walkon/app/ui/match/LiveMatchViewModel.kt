@@ -3,7 +3,6 @@ package com.walkon.app.ui.match
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.walkon.app.R
 import com.walkon.app.appContainer
 import com.walkon.app.data.db.MatchPlayerStatsEntity
 import com.walkon.app.data.db.MatchThrowEntity
@@ -31,6 +30,14 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlin.random.Random
+
+enum class BullOffThrowOutcome { PENDING, BULL, OUTER_BULL, MISS }
+
+data class BullOffRoundUi(
+    val roundNumber: Int,
+    val player1Outcome: BullOffThrowOutcome,
+    val player2Outcome: BullOffThrowOutcome
+)
 
 sealed interface LiveMatchUiEvent {
     data class ShowCheckoutDartsDialog(val maxDarts: Int, val isCheckout: Boolean) : LiveMatchUiEvent
@@ -66,8 +73,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     private val _activeDartInputIndex = MutableStateFlow<Int?>(null)
     val activeDartInputIndex: StateFlow<Int?> = _activeDartInputIndex.asStateFlow()
 
-    private val _bullOffStatusText = MutableStateFlow<String>("")
-    val bullOffStatusText: StateFlow<String> = _bullOffStatusText.asStateFlow()
+    private val _bullOffRounds = MutableStateFlow<List<BullOffRoundUi>>(emptyList())
+    val bullOffRounds: StateFlow<List<BullOffRoundUi>> = _bullOffRounds.asStateFlow()
 
     private val _isBotTurnActive = MutableStateFlow(false)
     val isBotTurnActive: StateFlow<Boolean> = _isBotTurnActive.asStateFlow()
@@ -141,6 +148,13 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                     matchEngine.startMatch(match.player1Id, match.player2Id, higherRankedPlayerId, matchDistance)
 
                     if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
+                        _bullOffRounds.value = listOf(
+                            BullOffRoundUi(
+                                roundNumber = 1,
+                                player1Outcome = BullOffThrowOutcome.PENDING,
+                                player2Outcome = BullOffThrowOutcome.PENDING
+                            )
+                        )
                         handleBullOffPhase()
                     } else if (matchEngine.state.value.phase == MatchPhase.IN_PROGRESS) {
                         triggerBotTurnIfNeeded()
@@ -189,30 +203,57 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         val state = matchEngine.state.value
         if (state.phase != MatchPhase.BULL_OFF) {
             _activeDartInputIndex.value = null
+            _isBotTurnActive.value = false
             return
         }
 
         val bullOff = state.bullOffState ?: return
         val currentThrower = bullOff.currentThrowerId
+        val isFirstThrowOfRound = (bullOff.firstThrowScore == null)
 
         if (currentThrower != USER_ID) {
             // CPU Throw
-            val cpuScore = generateCpuBullOffScore()
-            submitBullOffThrowWithFeedback(cpuScore)
+            _isBotTurnActive.value = true
+            _activeDartInputIndex.value = null
 
-            val updatedState = matchEngine.state.value
-            if (updatedState.phase == MatchPhase.BULL_OFF) {
-                handleBullOffPhase()
-            } else {
-                _activeDartInputIndex.value = null
-                if (updatedState.phase == MatchPhase.IN_PROGRESS) {
-                    triggerBotTurnIfNeeded()
+            botTurnJob?.cancel()
+            botTurnJob = viewModelScope.launch {
+                try {
+                    val settingsManager = getApplication<Application>().appContainer.settingsManager
+                    delay(settingsManager.botDelayFirstDartMs)
+
+                    val cpuScore = generateCpuBullOffScore()
+                    val outcome = rawScoreToOutcome(cpuScore)
+                    updateBullOffOutcome(currentThrower, outcome)
+                    matchEngine.submitBullOffThrow(cpuScore)
+
+                    if (isFirstThrowOfRound) {
+                        handleBullOffPhase()
+                    } else {
+                        // 2. Wurf der Runde -> Takeout Delay abwarten
+                        delay(settingsManager.botDelayTakeoutMs)
+                        val newState = matchEngine.state.value
+                        if (newState.phase == MatchPhase.BULL_OFF) {
+                            val nextRound = newState.bullOffState?.roundNumber ?: (_bullOffRounds.value.size + 1)
+                            appendNextBullOffRound(nextRound)
+                            _isBotTurnActive.value = false
+                            handleBullOffPhase()
+                        } else if (newState.phase == MatchPhase.IN_PROGRESS) {
+                            _isBotTurnActive.value = false
+                            _activeDartInputIndex.value = null
+                            triggerBotTurnIfNeeded()
+                        }
+                    }
+                } catch (exception: Exception) {
+                    if (exception is CancellationException) throw exception
+                    getApplication<Application>().appContainer.reportError("LiveMatchViewModel CPU BullOff", exception)
+                    _isBotTurnActive.value = false
                 }
             }
         } else {
             // User Throw
+            _isBotTurnActive.value = false
             _activeDartInputIndex.value = 0
-            updateBullOffStatusText()
         }
     }
 
@@ -225,81 +266,41 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    private fun formatBullScore(score: Int): String {
-        val context = getApplication<Application>()
+    private fun rawScoreToOutcome(score: Int): BullOffThrowOutcome {
         return when (score) {
-            50 -> context.getString(R.string.live_match_bull_score_50)
-            25 -> context.getString(R.string.live_match_bull_score_25)
-            else -> context.getString(R.string.live_match_bull_score_0)
+            50 -> BullOffThrowOutcome.BULL
+            25 -> BullOffThrowOutcome.OUTER_BULL
+            else -> BullOffThrowOutcome.MISS
         }
     }
 
-    private fun submitBullOffThrowWithFeedback(rawScore: Int) {
-        val currentState = matchEngine.state.value
-        val bullOff = currentState.bullOffState ?: return
-        val isSecondThrow = bullOff.firstThrowScore != null
-        val score1 = bullOff.firstThrowScore
-
-        val normalizedScore = when (rawScore) {
-            50 -> 50
-            25 -> 25
-            else -> 0
-        }
-
-        matchEngine.submitBullOffThrow(rawScore)
-
-        val newState = matchEngine.state.value
-        val context = getApplication<Application>()
-
-        if (isSecondThrow) {
-            if (score1 == normalizedScore) {
-                val tieText = context.getString(
-                    R.string.live_match_bull_off_tie,
-                    formatBullScore(score1),
-                    formatBullScore(normalizedScore)
-                )
-                viewModelScope.launch {
-                    _uiEvent.emit(LiveMatchUiEvent.ShowMessage(tieText))
-                }
-            }
-        }
-
-        if (currentState.phase == MatchPhase.BULL_OFF && newState.phase == MatchPhase.IN_PROGRESS) {
-            val winnerId = newState.activePlayerId
-            val winnerName = if (winnerId == newState.player1Stats.playerId) {
-                _player1Ui.value?.name ?: ""
-            } else {
-                _player2Ui.value?.name ?: ""
-            }
-            val winnerText = context.getString(R.string.live_match_bull_off_winner, winnerName)
-            viewModelScope.launch {
-                _uiEvent.emit(LiveMatchUiEvent.ShowMessage(winnerText))
-            }
-        }
-    }
-
-    private fun updateBullOffStatusText() {
+    private fun updateBullOffOutcome(throwerId: Long, outcome: BullOffThrowOutcome) {
         val state = matchEngine.state.value
-        val bullOff = state.bullOffState ?: return
-        val context = getApplication<Application>()
-        val round = bullOff.roundNumber
-        val firstThrower = bullOff.firstThrowerId
-        val firstScore = bullOff.firstThrowScore
+        val p1Id = state.player1Stats.playerId
+        val currentRounds = _bullOffRounds.value.toMutableList()
+        if (currentRounds.isEmpty()) return
 
-        if (firstThrower != USER_ID && firstScore != null) {
-            val cpuName = if (firstThrower == state.player1Stats.playerId) {
-                _player1Ui.value?.name ?: ""
-            } else {
-                _player2Ui.value?.name ?: ""
-            }
-            val scoreText = formatBullScore(firstScore)
-            val cpuFirstMsg = context.getString(R.string.live_match_bull_off_cpu_first, cpuName, scoreText)
-            val promptMsg = context.getString(R.string.live_match_bull_off_throw_prompt, round)
-            _bullOffStatusText.value = "$cpuFirstMsg\n$promptMsg"
+        val lastIndex = currentRounds.size - 1
+        val lastRound = currentRounds[lastIndex]
+        val updatedRound = if (throwerId == p1Id) {
+            lastRound.copy(player1Outcome = outcome)
         } else {
-            val promptMsg = context.getString(R.string.live_match_bull_off_throw_prompt, round)
-            _bullOffStatusText.value = promptMsg
+            lastRound.copy(player2Outcome = outcome)
         }
+        currentRounds[lastIndex] = updatedRound
+        _bullOffRounds.value = currentRounds
+    }
+
+    private fun appendNextBullOffRound(roundNumber: Int) {
+        val currentRounds = _bullOffRounds.value.toMutableList()
+        currentRounds.add(
+            BullOffRoundUi(
+                roundNumber = roundNumber,
+                player1Outcome = BullOffThrowOutcome.PENDING,
+                player2Outcome = BullOffThrowOutcome.PENDING
+            )
+        )
+        _bullOffRounds.value = currentRounds
     }
 
     fun openDartInput(index: Int) {
@@ -315,20 +316,46 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         _activeDartInputIndex.value = null
     }
 
-
-
     fun onDartSelected(result: DartInputResult) {
         if (_isBotTurnActive.value) return
         val currentState = matchEngine.state.value
         if (currentState.phase == MatchPhase.BULL_OFF) {
-            submitBullOffThrowWithFeedback(result.score)
-            val newState = matchEngine.state.value
-            if (newState.phase == MatchPhase.BULL_OFF) {
+            val bullOff = currentState.bullOffState ?: return
+            val currentThrower = bullOff.currentThrowerId
+            if (currentThrower != USER_ID) return
+
+            val isFirstThrowOfRound = (bullOff.firstThrowScore == null)
+            val outcome = rawScoreToOutcome(result.score)
+            updateBullOffOutcome(currentThrower, outcome)
+            matchEngine.submitBullOffThrow(result.score)
+
+            if (isFirstThrowOfRound) {
                 handleBullOffPhase()
             } else {
+                // 2. Wurf der Runde durch User -> Takeout Delay abwarten
+                _isBotTurnActive.value = true
                 _activeDartInputIndex.value = null
-                if (newState.phase == MatchPhase.IN_PROGRESS) {
-                    triggerBotTurnIfNeeded()
+                botTurnJob?.cancel()
+                botTurnJob = viewModelScope.launch {
+                    try {
+                        val settingsManager = getApplication<Application>().appContainer.settingsManager
+                        delay(settingsManager.botDelayTakeoutMs)
+                        val newState = matchEngine.state.value
+                        if (newState.phase == MatchPhase.BULL_OFF) {
+                            val nextRound = newState.bullOffState?.roundNumber ?: (_bullOffRounds.value.size + 1)
+                            appendNextBullOffRound(nextRound)
+                            _isBotTurnActive.value = false
+                            handleBullOffPhase()
+                        } else if (newState.phase == MatchPhase.IN_PROGRESS) {
+                            _isBotTurnActive.value = false
+                            _activeDartInputIndex.value = null
+                            triggerBotTurnIfNeeded()
+                        }
+                    } catch (exception: Exception) {
+                        if (exception is CancellationException) throw exception
+                        getApplication<Application>().appContainer.reportError("LiveMatchViewModel User BullOff Takeout", exception)
+                        _isBotTurnActive.value = false
+                    }
                 }
             }
         } else if (currentState.phase == MatchPhase.IN_PROGRESS) {

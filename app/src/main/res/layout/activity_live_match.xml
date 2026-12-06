@@ -612,19 +612,41 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/layoutHeader">
 
-        <TextView
-            android:id="@+id/tvInputOverlayTitle"
+        <!-- Horizontale Leiste für Ausbull-Grafiken -->
+        <LinearLayout
+            android:id="@+id/layoutBullOffStrip"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:paddingVertical="@dimen/live_match_bull_banner_padding_v"
-            android:textColor="@color/white"
-            android:textSize="@dimen/live_match_bull_banner_text_size"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/btnCloseDartInput"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="Ausbullen (Runde 1): Wirf auf Bull" />
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- Linke Hälfte (Spieler 1): rechtsbündig zur Mitte -->
+            <LinearLayout
+                android:id="@+id/containerBullOffPlayer1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:clipChildren="true"
+                android:clipToPadding="true"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/live_match_bull_strip_padding_v" />
+
+            <!-- Rechte Hälfte (Spieler 2): linksbündig zur Mitte -->
+            <LinearLayout
+                android:id="@+id/containerBullOffPlayer2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:clipChildren="true"
+                android:clipToPadding="true"
+                android:gravity="start|center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/live_match_bull_strip_padding_v" />
+        </LinearLayout>
 
         <com.walkon.app.ui.match.InputDartboardView
             android:id="@+id/inputDartboardView"
@@ -634,7 +656,7 @@
             app:layout_constraintDimensionRatio="1:1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvInputOverlayTitle" />
+            app:layout_constraintTop_toBottomOf="@id/layoutBullOffStrip" />
 
         <TextView
             android:id="@+id/tvInputDartHint"
