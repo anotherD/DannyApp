@@ -340,6 +340,14 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         _activeDartInputIndex.value = index
     }
 
+    fun openDartInputFromBoard() {
+        if (_isBotTurnActive.value) return
+        val state = matchEngine.state.value
+        if (state.phase != MatchPhase.IN_PROGRESS || state.activePlayerId != USER_ID) return
+        if (_currentTurnDarts.value.any { it != null }) return
+        openDartInput(0)
+    }
+
     fun getDisplayRemainingScores(): Pair<Int, Int> {
         val matchState = matchEngine.state.value
         var p1Score = matchState.player1Stats.remainingScore

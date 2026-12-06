@@ -102,6 +102,9 @@ class LiveMatchActivity : BaseActivity() {
         findViewById<View>(R.id.cardDart1).setOnClickListener { viewModel.openDartInput(0) }
         findViewById<View>(R.id.cardDart2).setOnClickListener { viewModel.openDartInput(1) }
         findViewById<View>(R.id.cardDart3).setOnClickListener { viewModel.openDartInput(2) }
+        findViewById<View>(R.id.dartboardView).setOnClickListener {
+            viewModel.openDartInputFromBoard()
+        }
 
         findViewById<View>(R.id.btnCloseDartInput).setOnClickListener { viewModel.closeDartInput() }
         findViewById<View>(R.id.layoutDartInputOverlay).setOnClickListener { viewModel.closeDartInput() }
