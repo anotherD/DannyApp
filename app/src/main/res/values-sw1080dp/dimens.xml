@@ -348,7 +348,6 @@
     <dimen name="live_match_header_stroke_inactive">3dp</dimen>
     <dimen name="live_match_header_padding_top">24dp</dimen>
     <dimen name="live_match_header_padding_bottom">18dp</dimen>
-    <dimen name="live_match_header_padding_v">24dp</dimen>
     <dimen name="live_match_header_name_size">60dp</dimen>
     <dimen name="live_match_header_name_padding_h">18dp</dimen>
     <dimen name="live_match_header_score_size">204dp</dimen>
@@ -356,7 +355,6 @@
     <dimen name="live_match_header_starter_icon_margin">24dp</dimen>
     <dimen name="live_match_header_turn_arrow_size">60dp</dimen>
     <dimen name="live_match_header_turn_arrow_spacing">12dp</dimen>
-    <dimen name="live_match_active_bar_height">12dp</dimen>
 
     <dimen name="live_match_legs_sets_label_size">27dp</dimen>
     <dimen name="live_match_legs_sets_value_size">72dp</dimen>
