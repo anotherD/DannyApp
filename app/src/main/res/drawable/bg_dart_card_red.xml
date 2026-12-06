@@ -16,6 +16,7 @@
                 android:angle="270"
                 android:endColor="@android:color/transparent"
                 android:startColor="@color/rot_dunkel" />
+            <corners android:radius="@dimen/live_match_dart_card_corner_radius" />
         </shape>
     </item>
 
@@ -26,6 +27,7 @@
                 android:angle="90"
                 android:endColor="@android:color/transparent"
                 android:startColor="@color/rot_dunkel" />
+            <corners android:radius="@dimen/live_match_dart_card_corner_radius" />
         </shape>
     </item>
 
@@ -36,6 +38,7 @@
                 android:angle="0"
                 android:endColor="@android:color/transparent"
                 android:startColor="@color/rot_dunkel" />
+            <corners android:radius="@dimen/live_match_dart_card_corner_radius" />
         </shape>
     </item>
 
@@ -46,15 +49,6 @@
                 android:angle="180"
                 android:endColor="@android:color/transparent"
                 android:startColor="@color/rot_dunkel" />
-        </shape>
-    </item>
-
-    <!-- 3. Abschließender Rahmen-Layer -->
-    <item>
-        <shape android:shape="rectangle">
-            <stroke
-                android:width="@dimen/live_match_dart_card_stroke_width"
-                android:color="@color/rot_hell" />
             <corners android:radius="@dimen/live_match_dart_card_corner_radius" />
         </shape>
     </item>

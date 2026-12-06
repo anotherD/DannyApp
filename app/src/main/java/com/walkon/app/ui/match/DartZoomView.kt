@@ -48,7 +48,8 @@ class DartZoomView @JvmOverloads constructor(
         if (viewW <= 0f || viewH <= 0f) return
 
         val cornerRadius = resources.getDimension(R.dimen.live_match_dart_card_corner_radius)
-        rectTile.set(0f, 0f, viewW, viewH)
+        val strokeInset = renderer.paintContainerStroke.strokeWidth / 2f
+        rectTile.set(strokeInset, strokeInset, viewW - strokeInset, viewH - strokeInset)
 
         // Kachel-Hintergrund & Rahmen
         canvas.drawRoundRect(rectTile, cornerRadius, cornerRadius, renderer.paintContainerBg)
