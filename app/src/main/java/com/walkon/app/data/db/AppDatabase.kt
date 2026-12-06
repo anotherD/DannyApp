@@ -47,7 +47,7 @@ abstract class AppDatabase : RoomDatabase() {
         private const val PREFS_NAME = "app_db_prefs"
         private const val KEY_CSV_DATA_VERSION = "csv_data_version"
         private const val CURRENT_CSV_VERSION = 1
-        private const val MIN_REQUIRED_CSV_PLAYERS = 173
+        private const val MIN_REQUIRED_CSV_PLAYERS = 200
 
         @Deprecated("Use ensureInitialSync instead", level = DeprecationLevel.WARNING)
         val initialSyncCompleted = CompletableDeferred<Unit>().apply { complete(Unit) }
