@@ -288,44 +288,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <!-- 1. Oben: Zoom Cards -->
-                <LinearLayout
-                    android:id="@+id/layoutZoomCards"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:baselineAligned="false"
-                    android:orientation="horizontal">
-
-                    <com.walkon.app.ui.match.DartZoomView
-                        android:id="@+id/zoomDart1"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
-                        android:layout_weight="1" />
-
-                    <com.walkon.app.ui.match.DartZoomView
-                        android:id="@+id/zoomDart2"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
-                        android:layout_weight="1" />
-
-                    <com.walkon.app.ui.match.DartZoomView
-                        android:id="@+id/zoomDart3"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1" />
-                </LinearLayout>
-
-                <!-- 2. Mitte: DartboardView -->
-                <com.walkon.app.ui.match.DartboardView
-                    android:id="@+id/dartboardView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/live_match_board_vertical_gap"
-                    android:layout_marginBottom="@dimen/live_match_board_vertical_gap" />
-
-                <!-- 3. Unten: Red Dart Cards -->
+                <!-- 1. Oben: Red Dart Cards -->
                 <LinearLayout
                     android:id="@+id/layoutDartCards"
                     android:layout_width="match_parent"
@@ -424,6 +387,43 @@
                             android:textSize="@dimen/live_match_dart_sector_size"
                             tools:text="T19" />
                     </LinearLayout>
+                </LinearLayout>
+
+                <!-- 2. Mitte: DartboardView -->
+                <com.walkon.app.ui.match.DartboardView
+                    android:id="@+id/dartboardView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/live_match_board_vertical_gap"
+                    android:layout_marginBottom="@dimen/live_match_board_vertical_gap" />
+
+                <!-- 3. Unten: Zoom Cards -->
+                <LinearLayout
+                    android:id="@+id/layoutZoomCards"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <com.walkon.app.ui.match.DartZoomView
+                        android:id="@+id/zoomDart1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
+                        android:layout_weight="1" />
+
+                    <com.walkon.app.ui.match.DartZoomView
+                        android:id="@+id/zoomDart2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
+                        android:layout_weight="1" />
+
+                    <com.walkon.app.ui.match.DartZoomView
+                        android:id="@+id/zoomDart3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
                 </LinearLayout>
 
             </LinearLayout>

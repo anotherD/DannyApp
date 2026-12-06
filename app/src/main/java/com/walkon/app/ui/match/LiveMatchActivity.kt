@@ -15,6 +15,7 @@ import androidx.activity.viewModels
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.DecelerateInterpolator
 import androidx.core.content.ContextCompat
+import androidx.core.view.doOnPreDraw
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -256,9 +257,6 @@ class LiveMatchActivity : BaseActivity() {
         overlay.animate().cancel()
         inputDartboardView.animate().cancel()
 
-        overlay.visibility = View.VISIBLE
-        overlay.alpha = 0f
-
         val runAnim = {
             val params = calculateOverlayAnimationParams(dartboardView, inputDartboardView)
             inputDartboardView.scaleX = params.scale
@@ -284,9 +282,14 @@ class LiveMatchActivity : BaseActivity() {
         }
 
         if (inputDartboardView.width > 0 && dartboardView.width > 0) {
+            overlay.visibility = View.VISIBLE
+            overlay.alpha = 0f
             runAnim()
         } else {
-            inputDartboardView.post {
+            overlay.visibility = View.INVISIBLE
+            inputDartboardView.doOnPreDraw {
+                overlay.visibility = View.VISIBLE
+                overlay.alpha = 0f
                 runAnim()
             }
         }
