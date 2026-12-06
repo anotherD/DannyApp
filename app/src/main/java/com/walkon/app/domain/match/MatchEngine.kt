@@ -168,7 +168,8 @@ class MatchEngine(
                 bullOffState = currentBullOff.copy(
                     firstThrowScore = normalizedScore,
                     currentThrowerId = currentBullOff.secondThrowerId
-                )
+                ),
+                activePlayerId = currentBullOff.secondThrowerId
             )
         } else {
             // Second throw of the round
@@ -204,7 +205,8 @@ class MatchEngine(
                         currentThrowerId = newFirstThrower,
                         firstThrowScore = null,
                         roundNumber = currentBullOff.roundNumber + 1
-                    )
+                    ),
+                    activePlayerId = newFirstThrower
                 )
             }
         }

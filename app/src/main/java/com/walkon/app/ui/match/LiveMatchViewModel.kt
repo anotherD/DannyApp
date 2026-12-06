@@ -213,51 +213,70 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
         val bullOff = checkNotNull(state.bullOffState) { "BullOffState fehlt" }
         val currentThrower = bullOff.currentThrowerId
-        val isFirstThrowOfRound = (bullOff.firstThrowScore == null)
 
         if (currentThrower != USER_ID) {
             // CPU Throw
-            _isBotTurnActive.value = true
-            _activeDartInputIndex.value = null
-
             botTurnJob?.cancel()
             botTurnJob = viewModelScope.launch {
-                try {
-                    val settingsManager = getApplication<Application>().appContainer.settingsManager
-                    delay(settingsManager.botDelayFirstDartMs)
-
-                    val cpuScore = generateCpuBullOffScore()
-                    val outcome = rawScoreToOutcome(cpuScore)
-                    updateBullOffOutcome(currentThrower, outcome)
-                    matchEngine.submitBullOffThrow(cpuScore)
-
-                    delay(settingsManager.botDelayTakeoutMs)
-
-                    val newState = matchEngine.state.value
-                    if (isFirstThrowOfRound && newState.phase == MatchPhase.BULL_OFF) {
-                        _isBotTurnActive.value = false
-                        handleBullOffPhase()
-                    } else if (newState.phase == MatchPhase.BULL_OFF) {
-                        val bullOffState = checkNotNull(newState.bullOffState) { "BullOffState fehlt bei Gleichstand" }
-                        appendNextBullOffRound(bullOffState.roundNumber)
-                        _isBotTurnActive.value = false
-                        handleBullOffPhase()
-                    } else if (newState.phase == MatchPhase.IN_PROGRESS) {
-                        _isBullOffOverlayVisible.value = false
-                        _isBotTurnActive.value = false
-                        _activeDartInputIndex.value = null
-                        triggerBotTurnIfNeeded()
-                    }
-                } catch (exception: Exception) {
-                    if (exception is CancellationException) throw exception
-                    getApplication<Application>().appContainer.reportError("LiveMatchViewModel CPU BullOff", exception)
-                    _isBotTurnActive.value = false
-                }
+                executeCpuBullOffTurn()
             }
         } else {
             // User Throw
             _isBotTurnActive.value = false
             _activeDartInputIndex.value = 0
+        }
+    }
+
+    private suspend fun executeCpuBullOffTurn() {
+        try {
+            val state = matchEngine.state.value
+            if (state.phase != MatchPhase.BULL_OFF) {
+                _activeDartInputIndex.value = null
+                _isBotTurnActive.value = false
+                return
+            }
+
+            val bullOff = checkNotNull(state.bullOffState) { "BullOffState fehlt" }
+            val currentThrower = bullOff.currentThrowerId
+            val isFirstThrowOfRound = (bullOff.firstThrowScore == null)
+
+            _isBotTurnActive.value = true
+            _activeDartInputIndex.value = null
+
+            val settingsManager = getApplication<Application>().appContainer.settingsManager
+            delay(settingsManager.botDelayFirstDartMs)
+
+            val cpuScore = generateCpuBullOffScore()
+            val outcome = rawScoreToOutcome(cpuScore)
+            updateBullOffOutcome(currentThrower, outcome)
+            matchEngine.submitBullOffThrow(cpuScore)
+
+            delay(settingsManager.botDelayTakeoutMs)
+
+            val newState = matchEngine.state.value
+            if (isFirstThrowOfRound && newState.phase == MatchPhase.BULL_OFF) {
+                _isBotTurnActive.value = false
+                executeCpuBullOffTurn()
+            } else if (newState.phase == MatchPhase.BULL_OFF) {
+                val bullOffState = checkNotNull(newState.bullOffState) { "BullOffState fehlt bei Gleichstand" }
+                appendNextBullOffRound(bullOffState.roundNumber)
+                _isBotTurnActive.value = false
+                val nextThrower = bullOffState.currentThrowerId
+                if (nextThrower != USER_ID) {
+                    executeCpuBullOffTurn()
+                } else {
+                    handleBullOffPhase()
+                }
+            } else if (newState.phase == MatchPhase.IN_PROGRESS) {
+                _isBullOffOverlayVisible.value = false
+                _isBotTurnActive.value = false
+                _activeDartInputIndex.value = null
+                triggerBotTurnIfNeeded()
+            }
+        } catch (exception: Exception) {
+            if (exception is CancellationException) throw exception
+            getApplication<Application>().appContainer.reportError("LiveMatchViewModel CPU BullOff", exception)
+            _isBotTurnActive.value = false
         }
     }
 
@@ -336,31 +355,18 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             if (isFirstThrowOfRound) {
                 handleBullOffPhase()
             } else {
-                // 2. Wurf der Runde durch User -> Takeout Delay abwarten
-                _isBotTurnActive.value = true
-                _activeDartInputIndex.value = null
-                botTurnJob?.cancel()
-                botTurnJob = viewModelScope.launch {
-                    try {
-                        val settingsManager = getApplication<Application>().appContainer.settingsManager
-                        delay(settingsManager.botDelayTakeoutMs)
-                        val newState = matchEngine.state.value
-                        if (newState.phase == MatchPhase.BULL_OFF) {
-                            val bullOffState = checkNotNull(newState.bullOffState) { "BullOffState fehlt bei Gleichstand" }
-                            appendNextBullOffRound(bullOffState.roundNumber)
-                            _isBotTurnActive.value = false
-                            handleBullOffPhase()
-                        } else if (newState.phase == MatchPhase.IN_PROGRESS) {
-                            _isBullOffOverlayVisible.value = false
-                            _isBotTurnActive.value = false
-                            _activeDartInputIndex.value = null
-                            triggerBotTurnIfNeeded()
-                        }
-                    } catch (exception: Exception) {
-                        if (exception is CancellationException) throw exception
-                        getApplication<Application>().appContainer.reportError("LiveMatchViewModel User BullOff Takeout", exception)
-                        _isBotTurnActive.value = false
-                    }
+                // 2. Wurf der Runde durch User -> Kein Takeout Delay abwarten
+                val newState = matchEngine.state.value
+                if (newState.phase == MatchPhase.BULL_OFF) {
+                    val bullOffState = checkNotNull(newState.bullOffState) { "BullOffState fehlt bei Gleichstand" }
+                    appendNextBullOffRound(bullOffState.roundNumber)
+                    _isBotTurnActive.value = false
+                    handleBullOffPhase()
+                } else if (newState.phase == MatchPhase.IN_PROGRESS) {
+                    _isBullOffOverlayVisible.value = false
+                    _isBotTurnActive.value = false
+                    _activeDartInputIndex.value = null
+                    triggerBotTurnIfNeeded()
                 }
             }
         } else if (currentState.phase == MatchPhase.IN_PROGRESS) {
