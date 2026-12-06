@@ -1,5 +1,6 @@
 package com.walkon.app.data.db
 
+import androidx.room.withTransaction
 import com.walkon.app.domain.usecase.InitializeCareerOomUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -8,7 +9,8 @@ import kotlinx.coroutines.withContext
 class CareerRepository(
     private val careerDao: CareerDao,
     private val seasonRepository: SeasonRepository,
-    private val initializeCareerOomUseCase: InitializeCareerOomUseCase? = null
+    private val initializeCareerOomUseCase: InitializeCareerOomUseCase? = null,
+    private val database: AppDatabase? = null
 ) {
 
     val careersFlow: Flow<List<CareerWithProfile>> = careerDao.getAllCareers()
@@ -34,16 +36,25 @@ class CareerRepository(
     }
 
     suspend fun saveCareer(career: Career, prefillOrderOfMerit: Boolean = true, shortTestSeason: Boolean = false): Long = withContext(Dispatchers.IO) {
-        val isNewCareer = career.id == 0L
-        val careerId = careerDao.insertCareer(career)
-        if (isNewCareer) {
-            if (prefillOrderOfMerit) {
-                checkNotNull(initializeCareerOomUseCase) { "InitializeCareerOomUseCase wurde nicht initialisiert" }
-                initializeCareerOomUseCase(careerId)
+        val performSave = suspend {
+            val isNewCareer = career.id == 0L
+            val careerId = careerDao.insertCareer(career)
+            if (isNewCareer) {
+                if (prefillOrderOfMerit) {
+                    checkNotNull(initializeCareerOomUseCase) { "InitializeCareerOomUseCase wurde nicht initialisiert" }
+                    initializeCareerOomUseCase(careerId)
+                }
+                seasonRepository.createSeason(careerId, shortTestSeason)
             }
-            seasonRepository.createSeason(careerId, shortTestSeason)
+            careerId
         }
-        careerId
+
+        val db = database
+        if (db != null) {
+            db.withTransaction { performSave() }
+        } else {
+            performSave()
+        }
     }
 
     /**

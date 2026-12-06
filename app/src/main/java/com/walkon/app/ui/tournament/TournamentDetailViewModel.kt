@@ -165,6 +165,7 @@ class TournamentDetailViewModel(
     private val selectedRoundIndexFlow = savedStateHandle.getStateFlow(KEY_SELECTED_ROUND_INDEX, 0)
     private val selectedGroupIndexFlow = savedStateHandle.getStateFlow(KEY_SELECTED_GROUP_INDEX, 0)
     private var loadJob: Job? = null
+    private var activeActionJob: Job? = null
 
     init {
         if (currentTournamentId > 0L) {
@@ -735,7 +736,8 @@ class TournamentDetailViewModel(
      * Startet das aktuelle Turnier und wendet automatischen Fortschritt an.
      */
     fun startTournament() {
-        viewModelScope.launch {
+        if (activeActionJob?.isActive == true) return
+        activeActionJob = viewModelScope.launch {
             _uiState.value = TournamentDetailState.Loading
             try {
                 tournamentProgressionUseCase.startTournament(currentTournamentId)
@@ -764,10 +766,13 @@ class TournamentDetailViewModel(
      * Simuliert alle verbleibenden CPU-Matches der aktiven Runde.
      */
     fun simulateCpuMatches() {
-        viewModelScope.launch {
+        if (activeActionJob?.isActive == true) return
+        activeActionJob = viewModelScope.launch {
             _isSimulatingBatch.value = true
             try {
-                completeMatchUseCase.simulateAllOpenCpuMatches(currentTournamentId, stopAtUserMatch = true)
+                tournamentProgressionUseCase.runExclusive {
+                    completeMatchUseCase.simulateAllOpenCpuMatches(currentTournamentId, stopAtUserMatch = true)
+                }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Match simulieren", e)
             } finally {
@@ -790,7 +795,8 @@ class TournamentDetailViewModel(
      * Simuliert das gesamte Turnier bis zum Finale.
      */
     fun simulateCompleteTournament() {
-        viewModelScope.launch {
+        if (activeActionJob?.isActive == true) return
+        activeActionJob = viewModelScope.launch {
             _isSimulatingBatch.value = true
             try {
                 hasUserSelectedRound = false
@@ -807,11 +813,14 @@ class TournamentDetailViewModel(
      * Rückt das Turnier in die nächste Runde vor.
      */
     fun advanceRound() {
-        viewModelScope.launch {
+        if (activeActionJob?.isActive == true) return
+        activeActionJob = viewModelScope.launch {
             try {
-                hasUserSelectedRound = false
-                advanceTournamentRoundUseCase(currentTournamentId)
-                tournamentProgressionUseCase.applyAutoProgress(currentTournamentId)
+                tournamentProgressionUseCase.runExclusive {
+                    hasUserSelectedRound = false
+                    advanceTournamentRoundUseCase(currentTournamentId)
+                    tournamentProgressionUseCase.applyAutoProgress(currentTournamentId)
+                }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Rundenwechsel", e)
             }
@@ -822,10 +831,13 @@ class TournamentDetailViewModel(
      * Setzt den Gewinner eines User-Matches mit vordefiniertem Sieger.
      */
     fun setUserMatchWinner(matchId: Long, userWins: Boolean) {
-        viewModelScope.launch {
+        if (activeActionJob?.isActive == true) return
+        activeActionJob = viewModelScope.launch {
             try {
-                completeMatchUseCase.completeWithPresetWinner(matchId, userWins)
-                tournamentProgressionUseCase.applyAutoProgress(currentTournamentId)
+                tournamentProgressionUseCase.runExclusive {
+                    completeMatchUseCase.completeWithPresetWinner(matchId, userWins)
+                    tournamentProgressionUseCase.applyAutoProgress(currentTournamentId)
+                }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Match speichern", e)
             }
@@ -837,11 +849,13 @@ class TournamentDetailViewModel(
      */
     suspend fun setManualUserMatchScore(matchId: Long, p1Score: Int, p2Score: Int): ManualScoreResult {
         return try {
-            val result = completeMatchUseCase.completeManualMatch(matchId, p1Score, p2Score)
-            if (result is ManualScoreResult.Success) {
-                tournamentProgressionUseCase.applyAutoProgress(currentTournamentId)
+            tournamentProgressionUseCase.runExclusive {
+                val result = completeMatchUseCase.completeManualMatch(matchId, p1Score, p2Score)
+                if (result is ManualScoreResult.Success) {
+                    tournamentProgressionUseCase.applyAutoProgress(currentTournamentId)
+                }
+                result
             }
-            result
         } catch (e: Exception) {
             getApplication<Application>().appContainer.reportError("Match speichern", e)
             throw e

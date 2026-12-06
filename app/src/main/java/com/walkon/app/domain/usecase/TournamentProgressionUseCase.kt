@@ -4,7 +4,16 @@ import com.walkon.app.data.SettingsManager
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.data.db.USER_ID
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.coroutineContext
+
+private class MutexOwnerElement : CoroutineContext.Element {
+    companion object Key : CoroutineContext.Key<MutexOwnerElement>
+    override val key: CoroutineContext.Key<*> get() = Key
+}
 
 /**
  * UseCase orchestrating the overall progression of tournaments, including CPU simulation,
@@ -18,6 +27,27 @@ class TournamentProgressionUseCase(
     private val settingsManager: SettingsManager
 ) {
 
+    private val progressionMutex = Mutex()
+
+    private suspend fun <T> withLockReentrant(block: suspend () -> T): T {
+        return if (coroutineContext[MutexOwnerElement.Key] != null) {
+            block()
+        } else {
+            withContext(MutexOwnerElement()) {
+                progressionMutex.withLock {
+                    block()
+                }
+            }
+        }
+    }
+
+    /**
+     * Führt einen Block exklusiv unter dem Progression-Lock aus.
+     */
+    suspend fun <T> runExclusive(block: suspend () -> T): T = withContext(Dispatchers.IO) {
+        withLockReentrant { block() }
+    }
+
     /**
      * Startet ein Turnier: Generiert den Turnierbaum, falls noch keine Matches existieren,
      * und wendet anschließend den automatischen Fortschritt an.
@@ -25,11 +55,13 @@ class TournamentProgressionUseCase(
      * @param tournamentId Die ID des zu startenden Turniers.
      */
     suspend fun startTournament(tournamentId: Long) = withContext(Dispatchers.IO) {
-        val existingMatches = tournamentRepository.getMatchesListForTournament(tournamentId)
-        if (existingMatches.isEmpty()) {
-            requireNotNull(generateBracketUseCase) { "GenerateBracketUseCase fehlt" }.invoke(tournamentId)
+        withLockReentrant {
+            val existingMatches = tournamentRepository.getMatchesListForTournament(tournamentId)
+            if (existingMatches.isEmpty()) {
+                requireNotNull(generateBracketUseCase) { "GenerateBracketUseCase fehlt" }.invoke(tournamentId)
+            }
+            applyAutoProgressInternal(tournamentId)
         }
-        applyAutoProgress(tournamentId)
     }
 
     /**
@@ -40,6 +72,12 @@ class TournamentProgressionUseCase(
      * @return `true` wenn mindestens einmal die Runde vorgerückt wurde, ansonsten `false`.
      */
     suspend fun applyAutoProgress(tournamentId: Long): Boolean = withContext(Dispatchers.IO) {
+        withLockReentrant {
+            applyAutoProgressInternal(tournamentId)
+        }
+    }
+
+    private suspend fun applyAutoProgressInternal(tournamentId: Long): Boolean {
         var loopCount = 0
         var roundAdvanced = false
         val maxLoopCount = 200
@@ -70,7 +108,7 @@ class TournamentProgressionUseCase(
 
             break
         }
-        roundAdvanced
+        return roundAdvanced
     }
 
     /**
@@ -83,8 +121,14 @@ class TournamentProgressionUseCase(
      * @return `true` if the tournament completed successfully, `false` otherwise.
      */
     suspend fun simulateCompleteTournament(tournamentId: Long): Boolean = withContext(Dispatchers.IO) {
+        withLockReentrant {
+            simulateCompleteTournamentInternal(tournamentId)
+        }
+    }
+
+    private suspend fun simulateCompleteTournamentInternal(tournamentId: Long): Boolean {
         var tournament = tournamentRepository.getTournamentById(tournamentId)
-        if (tournament.isCompleted) return@withContext true
+        if (tournament.isCompleted) return true
 
         val existingMatches = tournamentRepository.getMatchesListForTournament(tournamentId)
         if (existingMatches.isEmpty()) {
@@ -97,7 +141,7 @@ class TournamentProgressionUseCase(
         while (loopCount < maxLoopCount) {
             loopCount++
             tournament = tournamentRepository.getTournamentById(tournamentId)
-            if (tournament.isCompleted) return@withContext true
+            if (tournament.isCompleted) return true
 
             val state = checkNotNull(advanceTournamentRoundUseCase.evaluateTournamentState(tournamentId)) {
                 "Turnier-Status konnte für ID $tournamentId nicht ermittelt werden"
@@ -142,7 +186,7 @@ class TournamentProgressionUseCase(
         check(finalTournament.isCompleted) {
             "Turnier $tournamentId wurde nach $loopCount Durchläufen nicht abgeschlossen (Runde: ${finalTournament.currentRound})"
         }
-        return@withContext true
+        return true
     }
 
     /**
@@ -155,18 +199,20 @@ class TournamentProgressionUseCase(
         targetTournamentId: Long,
         onProgress: suspend (currentIndex: Int, totalCount: Int, tournamentName: String) -> Unit
     ) = withContext(Dispatchers.IO) {
-        val targetTournament = tournamentRepository.getTournamentById(targetTournamentId)
-        val seasonTournaments = tournamentRepository.getTournamentsListForSeason(targetTournament.seasonId)
-        val toSimulate = seasonTournaments
-            .filter { !it.isCompleted && it.order <= targetTournament.order }
-            .sortedBy { it.order }
+        withLockReentrant {
+            val targetTournament = tournamentRepository.getTournamentById(targetTournamentId)
+            val seasonTournaments = tournamentRepository.getTournamentsListForSeason(targetTournament.seasonId)
+            val toSimulate = seasonTournaments
+                .filter { !it.isCompleted && it.order <= targetTournament.order }
+                .sortedBy { it.order }
 
-        if (toSimulate.isEmpty()) return@withContext
+            if (toSimulate.isEmpty()) return@withLockReentrant
 
-        for (index in 0 until toSimulate.size) {
-            val tournament = toSimulate[index]
-            onProgress(index + 1, toSimulate.size, tournament.name)
-            simulateCompleteTournament(tournament.id)
+            for (index in 0 until toSimulate.size) {
+                val tournament = toSimulate[index]
+                onProgress(index + 1, toSimulate.size, tournament.name)
+                simulateCompleteTournamentInternal(tournament.id)
+            }
         }
     }
 }

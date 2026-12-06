@@ -127,7 +127,8 @@ class AppContainer(context: Context) {
         CareerRepository(
             database.careerDao(),
             seasonRepository,
-            initializeCareerOomUseCase
+            initializeCareerOomUseCase,
+            database
         )
     }
 
