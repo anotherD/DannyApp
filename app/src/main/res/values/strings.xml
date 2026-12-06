@@ -340,10 +340,8 @@
     <string name="season_summary_tour_card_qschool">Tourcard verloren – du kannst sie über die anstehende Q-School wieder erspielen.</string>
     <string name="season_summary_world_champion_label">Weltmeister</string>
     <string name="season_summary_oom_leader_label">Nr. 1 Order of Merit</string>
-    <string name="season_summary_oom_leader_format">%1$s (%2$s)</string>
     <string name="season_summary_oom_leader_sub_format">%1$s (+%2$s Vorsprung)</string>
     <string name="season_summary_top_climber_label">Aufsteiger der Saison</string>
-    <string name="season_summary_top_climber_format">%1$s (+%2$d Plätze, +%3$s)</string>
     <string name="season_summary_top_climber_sub_format">Platz %1$d (+%2$d Plätze), +%3$s</string>
     <string name="season_summary_major_winners_label">Major-Sieger der Saison</string>
     <string name="season_summary_start_next_season_format">Nächste Saison (%d) starten</string>
