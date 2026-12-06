@@ -365,6 +365,8 @@
     <dimen name="live_match_stat_value_size">30dp</dimen>
 
     <dimen name="live_match_dart_card_corner_radius">20dp</dimen>
+    <dimen name="live_match_dart_card_stroke_width">5dp</dimen>
+    <dimen name="live_match_dart_card_inset_shadow_size">20dp</dimen>
     <dimen name="live_match_dart_score_size">65dp</dimen>
     <dimen name="live_match_dart_sector_size">32.5dp</dimen>
     <dimen name="live_match_dart_card_spacing">20dp</dimen>
