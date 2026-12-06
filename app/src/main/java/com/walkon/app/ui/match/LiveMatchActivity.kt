@@ -7,6 +7,9 @@ import android.os.Looper
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
@@ -15,6 +18,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.transition.TransitionManager
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -131,10 +135,31 @@ class LiveMatchActivity : BaseActivity() {
                     }
                 }
                 launch {
+                    viewModel.isBullOffOverlayVisible.collect { isBullOffVisible ->
+                        val overlay = findViewById<View>(R.id.layoutDartInputOverlay)
+                        val activeIndex = viewModel.activeDartInputIndex.value
+                        overlay.visibility = if (isBullOffVisible || activeIndex != null) View.VISIBLE else View.GONE
+
+                        val inputDartboardView = findViewById<InputDartboardView>(R.id.inputDartboardView)
+                        inputDartboardView.isBullOffMode = isBullOffVisible
+
+                        val btnCloseInput = findViewById<View>(R.id.btnCloseDartInput)
+                        val layoutBullOffStrip = findViewById<View>(R.id.layoutBullOffStrip)
+                        if (isBullOffVisible) {
+                            btnCloseInput.visibility = View.GONE
+                            layoutBullOffStrip.visibility = View.VISIBLE
+                        } else {
+                            btnCloseInput.visibility = View.VISIBLE
+                            layoutBullOffStrip.visibility = View.GONE
+                        }
+                    }
+                }
+                launch {
                     viewModel.activeDartInputIndex.collect { activeIndex ->
                         updateDartCardsUi(viewModel.currentTurnDarts.value, activeIndex)
                         val overlay = findViewById<View>(R.id.layoutDartInputOverlay)
-                        overlay.visibility = if (activeIndex != null) View.VISIBLE else View.GONE
+                        val isBullOffVisible = viewModel.isBullOffOverlayVisible.value
+                        overlay.visibility = if (isBullOffVisible || activeIndex != null) View.VISIBLE else View.GONE
                     }
                 }
                 launch {
@@ -276,19 +301,6 @@ class LiveMatchActivity : BaseActivity() {
         val rvRight = findViewById<RecyclerView>(R.id.rvHistoryRight)
         if (rvRight.layoutManager == null) rvRight.layoutManager = LinearLayoutManager(this)
         rvRight.adapter = LegHistoryAdapter(historyRight, isRightSide = true)
-
-        // Bull-Off vs IN_PROGRESS UI elements
-        val isBullOff = (matchState.phase == MatchPhase.BULL_OFF)
-        findViewById<InputDartboardView>(R.id.inputDartboardView)?.isBullOffMode = isBullOff
-        val btnCloseInput = findViewById<View>(R.id.btnCloseDartInput)
-        val layoutBullOffStrip = findViewById<View>(R.id.layoutBullOffStrip)
-        if (isBullOff) {
-            btnCloseInput.visibility = View.GONE
-            layoutBullOffStrip?.visibility = View.VISIBLE
-        } else {
-            btnCloseInput.visibility = View.VISIBLE
-            layoutBullOffStrip?.visibility = View.GONE
-        }
 
         updateTurnDoneButton(viewModel.currentTurnDarts.value, matchState)
     }
@@ -447,9 +459,9 @@ class LiveMatchActivity : BaseActivity() {
     }
 
     private fun renderBullOffRounds(rounds: List<BullOffRoundUi>) {
-        val stripContainer = findViewById<android.view.ViewGroup>(R.id.layoutBullOffStrip) ?: return
-        val containerP1 = findViewById<android.widget.LinearLayout>(R.id.containerBullOffPlayer1) ?: return
-        val containerP2 = findViewById<android.widget.LinearLayout>(R.id.containerBullOffPlayer2) ?: return
+        val stripContainer = findViewById<ViewGroup>(R.id.layoutBullOffStrip)
+        val containerP1 = findViewById<LinearLayout>(R.id.containerBullOffPlayer1)
+        val containerP2 = findViewById<LinearLayout>(R.id.containerBullOffPlayer2)
 
         if (rounds.isEmpty()) {
             containerP1.removeAllViews()
@@ -460,7 +472,7 @@ class LiveMatchActivity : BaseActivity() {
         val isNewRoundAdded = rounds.size > containerP1.childCount
 
         if (isNewRoundAdded && containerP1.childCount > 0) {
-            androidx.transition.TransitionManager.beginDelayedTransition(stripContainer)
+            TransitionManager.beginDelayedTransition(stripContainer)
         }
 
         // Adjust child count for Player 1 (newest round added at end -> rightmost, next to center)
@@ -475,7 +487,7 @@ class LiveMatchActivity : BaseActivity() {
         // Update Player 1 icons (Round 1 at left .. Round N at right)
         for (i in rounds.indices) {
             val view = containerP1.getChildAt(i)
-            val ivIcon = view.findViewById<android.widget.ImageView>(R.id.ivBullOffIcon)
+            val ivIcon = view.findViewById<ImageView>(R.id.ivBullOffIcon)
             ivIcon.setImageResource(getBullOffDrawableRes(rounds[i].player1Outcome))
         }
 
@@ -492,7 +504,7 @@ class LiveMatchActivity : BaseActivity() {
         val p2Rounds = rounds.reversed()
         for (i in p2Rounds.indices) {
             val view = containerP2.getChildAt(i)
-            val ivIcon = view.findViewById<android.widget.ImageView>(R.id.ivBullOffIcon)
+            val ivIcon = view.findViewById<ImageView>(R.id.ivBullOffIcon)
             ivIcon.setImageResource(getBullOffDrawableRes(p2Rounds[i].player2Outcome))
         }
     }
