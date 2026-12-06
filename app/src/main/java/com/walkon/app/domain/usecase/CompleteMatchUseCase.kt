@@ -37,7 +37,8 @@ class CompleteMatchUseCase(
     private val playerRepository: PlayerRepository,
     private val advanceTournamentRoundUseCase: AdvanceTournamentRoundUseCase,
     private val seasonRepository: SeasonRepository,
-    private val careerRepository: CareerRepository
+    private val careerRepository: CareerRepository,
+    private val random: Random = Random.Default
 ) {
 
     /**
@@ -297,7 +298,7 @@ class CompleteMatchUseCase(
         player1WinProbability: Double,
         player1Id: Long,
         player2Id: Long,
-        random: Random = Random.Default
+        random: Random = this.random
     ): MatchSimulationResult {
         val targetLegs = (matchDistance.bestOf / 2) + 1
         var player1Legs = 0
@@ -337,7 +338,7 @@ class CompleteMatchUseCase(
         player1WinProbability: Double,
         player1Id: Long,
         player2Id: Long,
-        random: Random = Random.Default
+        random: Random = this.random
     ): MatchSimulationResult {
         val targetSets = (matchDistance.bestOf / 2) + 1
         val legsPerSet = matchDistance.legsPerSet
@@ -444,8 +445,8 @@ class CompleteMatchUseCase(
         val totalLegs = maxOf(1, player1LegsWon + player2LegsWon)
         val baseTargetAvg = 22.0 + careerLevel * 3.0
 
-        val p1TargetAvg = baseTargetAvg + (skill1 - SkillLevel.DEFAULT.value) * 1.5 + Random.nextDouble(-2.0, 2.0)
-        val p2TargetAvg = baseTargetAvg + (skill2 - SkillLevel.DEFAULT.value) * 1.5 + Random.nextDouble(-2.0, 2.0)
+        val p1TargetAvg = baseTargetAvg + (skill1 - SkillLevel.DEFAULT.value) * 1.5 + random.nextDouble(-2.0, 2.0)
+        val p2TargetAvg = baseTargetAvg + (skill2 - SkillLevel.DEFAULT.value) * 1.5 + random.nextDouble(-2.0, 2.0)
 
         val p1Stats = buildSimulatedStats(
             matchId = matchId,
@@ -478,20 +479,20 @@ class CompleteMatchUseCase(
         val totalPoints = ((totalDarts.toDouble() / 3.0) * targetAverage).toInt().coerceAtLeast(0)
         val threeDartAverage = if (totalDarts > 0) Math.round(((totalPoints.toDouble() / totalDarts) * 3.0) * 100.0) / 100.0 else 0.0
 
-        val f9Offset = Random.nextDouble(1.0, 5.0)
+        val f9Offset = random.nextDouble(1.0, 5.0)
         val first9Average = Math.round((threeDartAverage + f9Offset).coerceAtMost(120.0) * 100.0) / 100.0
 
         val turns = totalDarts / 3
-        val count180 = (turns * (targetAverage / 1000.0) * Random.nextDouble(0.5, 1.5)).toInt()
-        val count140Plus = (turns * (targetAverage / 250.0) * Random.nextDouble(0.7, 1.3)).toInt().coerceAtLeast(count180)
-        val count100Plus = (turns * (targetAverage / 120.0) * Random.nextDouble(0.8, 1.2)).toInt().coerceAtLeast(count140Plus)
+        val count180 = (turns * (targetAverage / 1000.0) * random.nextDouble(0.5, 1.5)).toInt()
+        val count140Plus = (turns * (targetAverage / 250.0) * random.nextDouble(0.7, 1.3)).toInt().coerceAtLeast(count180)
+        val count100Plus = (turns * (targetAverage / 120.0) * random.nextDouble(0.8, 1.2)).toInt().coerceAtLeast(count140Plus)
 
         val highFinish = if (legsWon > 0) {
             val maxFinishProb = (targetAverage / 100.0).coerceIn(0.1, 0.9)
-            if (Random.nextDouble() < maxFinishProb) {
-                Random.nextInt(40, 171)
+            if (random.nextDouble() < maxFinishProb) {
+                random.nextInt(40, 171)
             } else {
-                Random.nextInt(16, 80)
+                random.nextInt(16, 80)
             }
         } else {
             0
@@ -500,7 +501,7 @@ class CompleteMatchUseCase(
         val checkoutsHit = legsWon
         val estCheckoutPct = (targetAverage * 0.4).coerceIn(15.0, 60.0) / 100.0
         val baseAttempts = if (estCheckoutPct > 0.0) (checkoutsHit / estCheckoutPct).toInt() else checkoutsHit
-        val checkoutAttempts = maxOf(checkoutsHit, baseAttempts + Random.nextInt(0, maxOf(1, totalLegs)))
+        val checkoutAttempts = maxOf(checkoutsHit, baseAttempts + random.nextInt(0, maxOf(1, totalLegs)))
 
         return MatchPlayerStatsEntity(
             matchId = matchId,

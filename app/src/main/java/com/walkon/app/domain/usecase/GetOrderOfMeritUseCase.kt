@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.withContext
+import kotlin.random.Random
 
 class GetOrderOfMeritUseCase(
     private val careerRepository: CareerRepository,
@@ -131,7 +132,8 @@ class GetOrderOfMeritUseCase(
             )
         }
 
-        val shuffledPlayerIds = entries.map { it.playerId }.shuffled()
+        val tieBreakerSeed = careerId * 31L + type.ordinal.toLong()
+        val shuffledPlayerIds = entries.map { it.playerId }.shuffled(Random(tieBreakerSeed))
         val randomTieBreakerMap = shuffledPlayerIds.mapIndexed { index, playerId -> playerId to index }.toMap()
 
         // PDC Countback Rule (Section 3.2): Gesamtpreisgeld DESC -> Countback Sub-Rangliste -> Countback OOM -> Los (Zufall)

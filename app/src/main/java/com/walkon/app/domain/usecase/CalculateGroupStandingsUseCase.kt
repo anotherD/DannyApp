@@ -3,6 +3,7 @@ package com.walkon.app.domain.usecase
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.model.GroupStandingEntry
+import kotlin.random.Random
 
 
 
@@ -73,7 +74,11 @@ class CalculateGroupStandingsUseCase {
             }
 
             // Zufälliger Tie-Breaker für die deterministische Auflösung von Gleichständen in der Gruppentabelle.
-            val randomTieBreaker = playerIds.shuffled().mapIndexed { index, id -> id to index }.toMap()
+            val tournamentId = matches.first().tournamentId
+            val tieBreakerSeed = tournamentId * 31L + groupLetter.hashCode().toLong()
+            val randomTieBreaker = playerIds.shuffled(Random(tieBreakerSeed))
+                .mapIndexed { index, id -> id to index }
+                .toMap()
 
             // Build the list of entries.
             val entries = playerIds.map { id ->
