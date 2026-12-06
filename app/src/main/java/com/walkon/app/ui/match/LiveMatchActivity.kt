@@ -12,6 +12,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.viewModels
+import android.view.animation.AccelerateDecelerateInterpolator
+import android.view.animation.DecelerateInterpolator
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -137,10 +139,6 @@ class LiveMatchActivity : BaseActivity() {
                 }
                 launch {
                     viewModel.isBullOffOverlayVisible.collect { isBullOffVisible ->
-                        val overlay = findViewById<View>(R.id.layoutDartInputOverlay)
-                        val activeIndex = viewModel.activeDartInputIndex.value
-                        overlay.visibility = if (isBullOffVisible || activeIndex != null) View.VISIBLE else View.GONE
-
                         val inputDartboardView = findViewById<InputDartboardView>(R.id.inputDartboardView)
                         inputDartboardView.isBullOffMode = isBullOffVisible
 
@@ -153,14 +151,16 @@ class LiveMatchActivity : BaseActivity() {
                             btnCloseInput.visibility = View.VISIBLE
                             layoutBullOffStrip.visibility = View.GONE
                         }
+
+                        val shouldShow = isBullOffVisible || viewModel.activeDartInputIndex.value != null
+                        updateInputOverlayVisibility(shouldShow)
                     }
                 }
                 launch {
                     viewModel.activeDartInputIndex.collect { activeIndex ->
                         updateDartCardsUi(viewModel.currentTurnDarts.value, activeIndex)
-                        val overlay = findViewById<View>(R.id.layoutDartInputOverlay)
-                        val isBullOffVisible = viewModel.isBullOffOverlayVisible.value
-                        overlay.visibility = if (isBullOffVisible || activeIndex != null) View.VISIBLE else View.GONE
+                        val shouldShow = viewModel.isBullOffOverlayVisible.value || activeIndex != null
+                        updateInputOverlayVisibility(shouldShow)
                     }
                 }
                 launch {
@@ -192,6 +192,138 @@ class LiveMatchActivity : BaseActivity() {
                 }
             }
         }
+    }
+
+    private data class AnimationParams(
+        val scale: Float,
+        val translationX: Float,
+        val translationY: Float
+    )
+
+    private fun calculateOverlayAnimationParams(
+        dartboardView: View,
+        inputDartboardView: InputDartboardView
+    ): AnimationParams {
+        val isBullOff = inputDartboardView.isBullOffMode
+        val displayW = dartboardView.width.toFloat()
+        val inputW = inputDartboardView.width.toFloat()
+
+        val scale = if (inputW <= 0f || displayW <= 0f) {
+            1.0f
+        } else if (isBullOff) {
+            (displayW * (0.58f / 1.32f)) / (inputW * (0.50f / 1.22f))
+        } else {
+            displayW / inputW
+        }
+
+        val displayLoc = IntArray(2)
+        val inputLoc = IntArray(2)
+        dartboardView.getLocationOnScreen(displayLoc)
+        inputDartboardView.getLocationOnScreen(inputLoc)
+
+        val displayCenterX = displayLoc[0] + displayW / 2f
+        val displayCenterY = displayLoc[1] + dartboardView.height.toFloat() / 2f
+
+        val inputCenterX = inputLoc[0] + inputW / 2f
+        val inputCenterY = inputLoc[1] + inputDartboardView.height.toFloat() / 2f
+
+        val transX = displayCenterX - inputCenterX
+        val transY = displayCenterY - inputCenterY
+
+        return AnimationParams(scale, transX, transY)
+    }
+
+    private fun updateInputOverlayVisibility(shouldShow: Boolean) {
+        val overlay = findViewById<View>(R.id.layoutDartInputOverlay)
+        val isVisible = (overlay.visibility == View.VISIBLE && overlay.alpha > 0f)
+
+        if (shouldShow) {
+            if (!isVisible) {
+                showInputOverlayAnimated()
+            }
+        } else {
+            if (overlay.visibility == View.VISIBLE) {
+                hideInputOverlayAnimated()
+            }
+        }
+    }
+
+    private fun showInputOverlayAnimated() {
+        val overlay = findViewById<View>(R.id.layoutDartInputOverlay)
+        val inputDartboardView = findViewById<InputDartboardView>(R.id.inputDartboardView)
+        val dartboardView = findViewById<View>(R.id.dartboardView)
+
+        overlay.animate().cancel()
+        inputDartboardView.animate().cancel()
+
+        overlay.visibility = View.VISIBLE
+        overlay.alpha = 0f
+
+        val runAnim = {
+            val params = calculateOverlayAnimationParams(dartboardView, inputDartboardView)
+            inputDartboardView.scaleX = params.scale
+            inputDartboardView.scaleY = params.scale
+            inputDartboardView.translationX = params.translationX
+            inputDartboardView.translationY = params.translationY
+
+            val interpolator = DecelerateInterpolator()
+            overlay.animate()
+                .alpha(1f)
+                .setDuration(260)
+                .setInterpolator(interpolator)
+                .start()
+
+            inputDartboardView.animate()
+                .scaleX(1f)
+                .scaleY(1f)
+                .translationX(0f)
+                .translationY(0f)
+                .setDuration(260)
+                .setInterpolator(interpolator)
+                .start()
+        }
+
+        if (inputDartboardView.width > 0 && dartboardView.width > 0) {
+            runAnim()
+        } else {
+            inputDartboardView.post {
+                runAnim()
+            }
+        }
+    }
+
+    private fun hideInputOverlayAnimated() {
+        val overlay = findViewById<View>(R.id.layoutDartInputOverlay)
+        val inputDartboardView = findViewById<InputDartboardView>(R.id.inputDartboardView)
+        val dartboardView = findViewById<View>(R.id.dartboardView)
+
+        overlay.animate().cancel()
+        inputDartboardView.animate().cancel()
+
+        val params = calculateOverlayAnimationParams(dartboardView, inputDartboardView)
+        val interpolator = AccelerateDecelerateInterpolator()
+
+        overlay.animate()
+            .alpha(0f)
+            .setDuration(220)
+            .setInterpolator(interpolator)
+            .withEndAction {
+                overlay.visibility = View.GONE
+                inputDartboardView.scaleX = 1f
+                inputDartboardView.scaleY = 1f
+                inputDartboardView.translationX = 0f
+                inputDartboardView.translationY = 0f
+            }
+            .start()
+
+        inputDartboardView.animate()
+            .scaleX(params.scale)
+            .scaleY(params.scale)
+            .translationX(params.translationX)
+            .translationY(params.translationY)
+            .setDuration(220)
+            .setInterpolator(interpolator)
+            .start()
     }
 
     private fun updateHeaderScores() {
