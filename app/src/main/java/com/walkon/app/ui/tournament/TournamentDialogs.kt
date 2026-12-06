@@ -295,17 +295,20 @@ object TournamentDialogs {
 
         dialog.setOnShowListener {
             DialogHelper.styleDialogButtons(dialog)
-            dialog.getButton(DialogInterface.BUTTON_POSITIVE)?.setOnClickListener {
+            val positiveButton = dialog.getButton(DialogInterface.BUTTON_POSITIVE)
+            positiveButton?.setOnClickListener {
                 val p1 = etScoreP1.text.toString().toIntOrNull() ?: -1
                 val p2 = etScoreP2.text.toString().toIntOrNull() ?: -1
                 if (p1 < 0 || p2 < 0) {
                     UIHelper.showSnackbar(dialog.window!!.decorView, context.getString(R.string.user_match_invalid_numbers), isError = true, duration = Snackbar.LENGTH_LONG)
                     return@setOnClickListener
                 }
+                positiveButton.isEnabled = false
                 coroutineScope.launch {
                     try {
                         when (val result = onSaveScore(matchModel.match.id, p1, p2)) {
                             is ManualScoreResult.ValidationError -> {
+                                positiveButton.isEnabled = true
                                 val errorMessage = when (val error = result.error) {
                                     is ScoreValidationError.NegativeScore -> context.getString(R.string.score_validation_negative)
                                     is ScoreValidationError.DrawNotAllowed -> context.getString(R.string.score_validation_draw)
@@ -333,6 +336,7 @@ object TournamentDialogs {
                             }
                         }
                     } catch (e: Exception) {
+                        positiveButton.isEnabled = true
                         UIHelper.showSnackbar(dialog.window!!.decorView, e.message ?: context.getString(R.string.error_unknown), isError = true, duration = Snackbar.LENGTH_LONG)
                     }
                 }

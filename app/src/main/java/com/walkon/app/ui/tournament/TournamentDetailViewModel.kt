@@ -848,6 +848,10 @@ class TournamentDetailViewModel(
      * Erfasst manuell das Ergebnis eines User-Matches.
      */
     suspend fun setManualUserMatchScore(matchId: Long, p1Score: Int, p2Score: Int): ManualScoreResult {
+        if (activeActionJob?.isActive == true) {
+            throw IllegalStateException("Aktion läuft bereits")
+        }
+        activeActionJob = kotlinx.coroutines.currentCoroutineContext()[Job]
         return try {
             tournamentProgressionUseCase.runExclusive {
                 val result = completeMatchUseCase.completeManualMatch(matchId, p1Score, p2Score)
