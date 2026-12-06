@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.walkon.app.R
 
@@ -47,7 +48,7 @@ class CrashActivity : AppCompatActivity() {
         val reportText = "Error:\n$errorMessageText\n\nStacktrace:\n$stacktraceText"
         val clipData = ClipData.newPlainText("Crash Report", reportText)
         clipboardManager.setPrimaryClip(clipData)
-        UIHelper.showSnackbar(findViewById(android.R.id.content), getString(R.string.crash_copied_toast))
+        Toast.makeText(this, getString(R.string.crash_copied_toast), Toast.LENGTH_SHORT).show()
     }
 
     /**
