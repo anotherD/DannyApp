@@ -349,8 +349,8 @@
     <dimen name="live_match_legs_sets_label_size">20.25dp</dimen>
     <dimen name="live_match_legs_sets_value_size">54dp</dimen>
 
-    <dimen name="live_match_stats_top_margin">31.5dp</dimen>
-    <dimen name="live_match_stats_padding_v">18dp</dimen>
+    <dimen name="live_match_stats_top_margin">9dp</dimen>
+    <dimen name="live_match_stats_padding_v">31.5dp</dimen>
     <dimen name="live_match_stat_label_size">18dp</dimen>
     <dimen name="live_match_stat_value_size">27dp</dimen>
 
