@@ -33,6 +33,10 @@ class SettingsManager(context: Context) {
         get() = prefs.getBoolean(KEY_USE_ALTERNATIVE_DARTBOARD_COLORS, false)
         set(value) { prefs.edit { putBoolean(KEY_USE_ALTERNATIVE_DARTBOARD_COLORS, value) } }
 
+    var liveScores: Boolean
+        get() = prefs.getBoolean(KEY_LIVE_SCORES, true)
+        set(value) { prefs.edit { putBoolean(KEY_LIVE_SCORES, value) } }
+
     var botDelayFirstDartMs: Long
         get() = prefs.getLong(KEY_BOT_DELAY_FIRST_DART_MS, 3000L)
         set(value) { prefs.edit { putLong(KEY_BOT_DELAY_FIRST_DART_MS, value) } }
@@ -53,6 +57,7 @@ class SettingsManager(context: Context) {
         private const val KEY_IS_BRACKET_VIEW_ENABLED = "key_is_bracket_view_enabled"
         private const val KEY_USE_MODERN_MATCH_CARD_STYLE = "key_use_modern_match_card_style"
         private const val KEY_USE_ALTERNATIVE_DARTBOARD_COLORS = "key_use_alternative_dartboard_colors"
+        private const val KEY_LIVE_SCORES = "key_live_scores"
         private const val KEY_BOT_DELAY_FIRST_DART_MS = "key_bot_delay_first_dart_ms"
         private const val KEY_BOT_DELAY_NEXT_DART_MS = "key_bot_delay_next_dart_ms"
         private const val KEY_BOT_DELAY_TAKEOUT_MS = "key_bot_delay_takeout_ms"

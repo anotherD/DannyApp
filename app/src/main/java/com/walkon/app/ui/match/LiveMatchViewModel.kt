@@ -340,6 +340,26 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         _activeDartInputIndex.value = index
     }
 
+    fun getDisplayRemainingScores(): Pair<Int, Int> {
+        val matchState = matchEngine.state.value
+        var p1Score = matchState.player1Stats.remainingScore
+        var p2Score = matchState.player2Stats.remainingScore
+
+        val settingsManager = getApplication<Application>().appContainer.settingsManager
+        if (matchState.phase == MatchPhase.IN_PROGRESS && settingsManager.liveScores) {
+            val validDarts = _currentTurnDarts.value.filterNotNull().map { it.toDartThrowInput() }
+            if (validDarts.isNotEmpty()) {
+                val eval = matchEngine.evaluateCurrentTurn(validDarts)
+                if (matchState.activePlayerId == matchState.player1Stats.playerId) {
+                    p1Score = eval.previewRemaining
+                } else if (matchState.activePlayerId == matchState.player2Stats.playerId) {
+                    p2Score = eval.previewRemaining
+                }
+            }
+        }
+        return Pair(p1Score, p2Score)
+    }
+
     fun closeDartInput() {
         if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
             // Ausbullen darf nicht manuell geschlossen werden

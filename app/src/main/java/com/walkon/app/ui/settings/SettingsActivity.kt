@@ -20,6 +20,7 @@ class SettingsActivity : BaseActivity() {
     private lateinit var switchDebugMode: MaterialSwitch
     private lateinit var switchAutoSimulateCpu: MaterialSwitch
     private lateinit var switchAutoAdvanceRound: MaterialSwitch
+    private lateinit var switchLiveScores: MaterialSwitch
     private lateinit var switchModernMatchCard: MaterialSwitch
     private lateinit var switchAlternativeDartboardColors: MaterialSwitch
     private lateinit var sliderBotDelayFirstDart: Slider
@@ -39,6 +40,7 @@ class SettingsActivity : BaseActivity() {
         switchDebugMode = findViewById(R.id.switchDebugMode)
         switchAutoSimulateCpu = findViewById(R.id.switchAutoSimulateCpu)
         switchAutoAdvanceRound = findViewById(R.id.switchAutoAdvanceRound)
+        switchLiveScores = findViewById(R.id.switchLiveScores)
         switchModernMatchCard = findViewById(R.id.switchModernMatchCard)
         switchAlternativeDartboardColors = findViewById(R.id.switchAlternativeDartboardColors)
         sliderBotDelayFirstDart = findViewById(R.id.sliderBotDelayFirstDart)
@@ -56,6 +58,7 @@ class SettingsActivity : BaseActivity() {
         switchDebugMode.isChecked = debugMode
         switchAutoSimulateCpu.isChecked = autoSimulateCpu
         switchAutoAdvanceRound.isChecked = autoAdvanceRound
+        switchLiveScores.isChecked = settingsManager.liveScores
         switchModernMatchCard.isChecked = settingsManager.useModernMatchCardStyle
         switchAlternativeDartboardColors.isChecked = settingsManager.useAlternativeDartboardColors
 
@@ -81,6 +84,10 @@ class SettingsActivity : BaseActivity() {
 
         switchAutoAdvanceRound.setOnCheckedChangeListener { _, isChecked ->
             autoAdvanceRound = isChecked
+        }
+
+        switchLiveScores.setOnCheckedChangeListener { _, isChecked ->
+            settingsManager.liveScores = isChecked
         }
 
         switchModernMatchCard.setOnCheckedChangeListener { _, isChecked ->

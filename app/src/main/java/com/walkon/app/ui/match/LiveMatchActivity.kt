@@ -132,6 +132,7 @@ class LiveMatchActivity : BaseActivity() {
                     viewModel.currentTurnDarts.collect { darts ->
                         updateDartCardsUi(darts, viewModel.activeDartInputIndex.value)
                         updateTurnDoneButton(darts, viewModel.matchEngine.state.value)
+                        updateHeaderScores()
                     }
                 }
                 launch {
@@ -193,6 +194,12 @@ class LiveMatchActivity : BaseActivity() {
         }
     }
 
+    private fun updateHeaderScores() {
+        val (p1DisplayScore, p2DisplayScore) = viewModel.getDisplayRemainingScores()
+        findViewById<TextView>(R.id.tvPlayer1Score).text = p1DisplayScore.toString()
+        findViewById<TextView>(R.id.tvPlayer2Score).text = p2DisplayScore.toString()
+    }
+
     private fun updatePlayerNames() {
         val p1Ui = viewModel.player1Ui.value
         val p2Ui = viewModel.player2Ui.value
@@ -216,8 +223,7 @@ class LiveMatchActivity : BaseActivity() {
         val isActiveP1 = (activeId == p1Stats.playerId)
 
         // Header Scores
-        findViewById<TextView>(R.id.tvPlayer1Score).text = p1Stats.remainingScore.toString()
-        findViewById<TextView>(R.id.tvPlayer2Score).text = p2Stats.remainingScore.toString()
+        updateHeaderScores()
 
         // Active Player Highlighting
         val containerP1 = findViewById<View>(R.id.containerPlayer1)
@@ -596,6 +602,7 @@ class LiveMatchActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
+        updateHeaderScores()
         findViewById<DartboardView>(R.id.dartboardView)?.invalidate()
         findViewById<DartZoomView>(R.id.zoomDart1)?.invalidate()
         findViewById<DartZoomView>(R.id.zoomDart2)?.invalidate()

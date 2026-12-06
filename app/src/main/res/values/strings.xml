@@ -202,6 +202,7 @@
     <string name="settings_section_design">Design</string>
     <string name="settings_section_bot_delay">Bot-Verzögerung</string>
     <string name="settings_section_developer">Entwickler</string>
+    <string name="settings_live_scores">Live Scores</string>
     <string name="settings_modern_match_card">Modernes Match-Kachel-Design</string>
     <string name="settings_alternative_dartboard_colors">Minimales Dartboard-Design (2-farbig)</string>
     <string name="settings_bot_delay_first_dart">Erster Dart</string>
