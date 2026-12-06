@@ -177,7 +177,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/live_match_stats_top_margin"
-                android:orientation="vertical">
+                android:background="@drawable/bg_live_match_stats"
+                android:orientation="vertical"
+                android:paddingVertical="@dimen/live_match_stats_padding_v">
 
                 <TextView
                     android:id="@+id/tvAverageLabelLeft"
@@ -495,7 +497,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/live_match_stats_top_margin"
-                android:orientation="vertical">
+                android:background="@drawable/bg_live_match_stats"
+                android:orientation="vertical"
+                android:paddingVertical="@dimen/live_match_stats_padding_v">
 
                 <TextView
                     android:id="@+id/tvAverageLabelRight"
