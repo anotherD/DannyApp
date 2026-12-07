@@ -1,5 +1,6 @@
 package com.walkon.app.domain.match
 
+import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -12,13 +13,22 @@ data class CheckoutRouteEntry(
 
 object CheckoutTableLoader {
 
-    private val routes: Map<Int, CheckoutRouteEntry> by lazy {
-        loadRoutes()
+    private var cachedRoutes: Map<Int, CheckoutRouteEntry>? = null
+
+    @Synchronized
+    fun ensureLoaded(context: Context) {
+        if (cachedRoutes != null) return
+        val jsonString = context.assets.open("checkout_routes.json").bufferedReader().use { it.readText() }
+        cachedRoutes = parseAndValidate(jsonString)
     }
 
-    fun getRoute(remaining: Int): CheckoutRouteEntry? = routes[remaining]
+    @Synchronized
+    fun getRoute(remaining: Int): CheckoutRouteEntry? {
+        val routesMap = cachedRoutes ?: loadRoutesForTest().also { cachedRoutes = it }
+        return routesMap[remaining]
+    }
 
-    private fun loadRoutes(): Map<Int, CheckoutRouteEntry> {
+    private fun loadRoutesForTest(): Map<Int, CheckoutRouteEntry> {
         val inputStream = CheckoutTableLoader::class.java.classLoader?.getResourceAsStream("checkout_routes.json")
             ?: CheckoutTableLoader::class.java.classLoader?.getResourceAsStream("assets/checkout_routes.json")
 
@@ -35,6 +45,10 @@ object CheckoutTableLoader {
             file.readText()
         }
 
+        return parseAndValidate(jsonString)
+    }
+
+    private fun parseAndValidate(jsonString: String): Map<Int, CheckoutRouteEntry> {
         val json = JSONObject(jsonString)
         val map = mutableMapOf<Int, CheckoutRouteEntry>()
 

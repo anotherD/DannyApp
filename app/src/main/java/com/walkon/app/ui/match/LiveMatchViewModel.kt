@@ -12,6 +12,7 @@ import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.enums.OrderOfMeritType
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.match.BotThrowGenerator
+import com.walkon.app.domain.match.CheckoutTableLoader
 import com.walkon.app.domain.match.CommittedDartRecord
 import com.walkon.app.domain.match.DartThrowInput
 import com.walkon.app.domain.match.MatchEngine
@@ -102,6 +103,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         currentMatchId = matchId
         currentCareerId = careerId
         opponentFormFactor = BotThrowGenerator.rollDailyFormFactor()
+
+        CheckoutTableLoader.ensureLoaded(getApplication())
 
         viewModelScope.launch {
             try {
