@@ -54,7 +54,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
     - [x] Karriere-Name nachträglich bearbeitbar machen.
     - [x] Karriere-Level hochsetzen ermöglichen (beim Saisonwechsel über die Saison-Zusammenfassung, damit die Karriere bei steigendem eigenem Können spannend bleibt).
     - [ ] Karriere-Übersicht um zentrale Infos ergänzen:
-        - [ ] Direktanzeige „Nächstes Match“ zum schnellen Losspielen (über Einstellungen ein-/ausschaltbar, um das Turnier-Feeling bei Bedarf zu erhalten).
+        - [x] Direktanzeige „Nächstes Match“ zum schnellen Losspielen (über Einstellungen ein-/ausschaltbar, Default: aus, um das Turnier-Feeling bei Bedarf zu erhalten).
         - [x] Aktuelle Saison sowie eigene Positionen in den Ranglisten (`OOM`, `PT OOM`, `PC OOM`, `ET OOM`).
         - [ ] Turnier-Qualifikationsübersicht mit Ampelstatus (Grün = fix qualifiziert, Gelb = aktuell drin/unsicher, Rot = nicht qualifiziert) – mit Caching/Performance-Fokus.
         - [ ] Eigener 3-Dart-Average (sobald Spielstatistiken erfasst werden).
