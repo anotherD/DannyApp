@@ -78,6 +78,18 @@
                         android:text="@string/settings_live_scores"
                         android:textSize="@dimen/settings_item_text_size" />
 
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/settings_divider_margin_v" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchShowNextMatch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_show_next_match"
+                        android:textSize="@dimen/settings_item_text_size" />
+
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

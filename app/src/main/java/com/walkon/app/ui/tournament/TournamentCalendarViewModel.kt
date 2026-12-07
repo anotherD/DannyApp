@@ -11,10 +11,13 @@ import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.USER_ID
+import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
+import com.walkon.app.domain.usecase.ManualScoreResult
 import com.walkon.app.domain.usecase.TournamentPhaseState
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.TournamentStatus
+import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.model.TournamentUiModel
 import kotlinx.coroutines.Dispatchers
@@ -45,8 +48,13 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
     private val advanceTournamentRoundUseCase = application.appContainer.advanceTournamentRoundUseCase
     private val tournamentProgressionUseCase = application.appContainer.tournamentProgressionUseCase
     private val getTournamentSummaryUseCase = application.appContainer.getTournamentSummaryUseCase
+    private val completeMatchUseCase = application.appContainer.completeMatchUseCase
+    private val tournamentQualificationUseCase = application.appContainer.tournamentQualificationUseCase
+    private val settingsManager = application.appContainer.settingsManager
 
     private var loadJob: Job? = null
+    private var activeActionJob: Job? = null
+    private var currentCareerId: Long = 0L
 
     private val _simulationProgress = MutableStateFlow<SimulationProgress?>(null)
 
@@ -57,6 +65,7 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
      * Lädt alle Turniere der aktuellen Saison einer Karriere und beobachtet deren Status.
      */
     fun loadTournaments(careerId: Long) {
+        currentCareerId = careerId
         loadJob?.cancel()
         if (careerId <= 0L) {
             _uiState.value = TournamentCalendarState.Error(getApplication<Application>().getString(R.string.error_invalid_career_id))
@@ -92,6 +101,15 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
     }
 
     /**
+     * Aktualisiert den State nach Änderungen in den Einstellungen.
+     */
+    fun refreshSettings() {
+        if (currentCareerId > 0L) {
+            loadTournaments(currentCareerId)
+        }
+    }
+
+    /**
      * Erstellt die UI-Modelle für alle Turniere einer Saison aus den Rohdaten.
      */
     private suspend fun buildTournamentUiModels(
@@ -104,11 +122,14 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
         val matchesByTournament = matchesList.groupBy { it.tournamentId }
         val placementsByTournament = placementsList.groupBy { it.tournamentId }
 
-        val activeRoundsByTournament: Map<Long, TournamentRound?> = tournaments
+        val progressStatesByTournament = tournaments
             .filter { !it.isCompleted && (matchesByTournament[it.id]?.isNotEmpty() == true) }
             .associate { tournament ->
-                tournament.id to advanceTournamentRoundUseCase.evaluateTournamentState(tournament.id)?.activeRound
+                tournament.id to advanceTournamentRoundUseCase.evaluateTournamentState(tournament.id)
             }
+
+        val activeRoundsByTournament: Map<Long, TournamentRound?> = progressStatesByTournament
+            .mapValues { it.value?.activeRound }
 
         val summaries = getTournamentSummaryUseCase.buildSeasonSummaries(
             tournaments = tournaments,
@@ -146,6 +167,36 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
                 TournamentUiHelper.getDisplayRoundName(reachedRound, getApplication())
             }
 
+            val tournament = summary.tournament
+            var nextUserMatch: MatchUiModel? = null
+            var isNextUserMatchStarted = false
+
+            if (status == TournamentStatus.ACTIVE && settingsManager.showNextMatchCard) {
+                val progressState = progressStatesByTournament[tournament.id]
+                val matchId = progressState?.nextPlayableUserMatchId
+                if (matchId != null) {
+                    val match = matchesByTournament[tournament.id]?.find { it.id == matchId }
+                    if (match != null) {
+                        val event = TournamentEvent.valueOf(tournament.type)
+                        val seededPlayerMap = tournamentQualificationUseCase.getSeededPlayerMap(
+                            event = event,
+                            seasonId = tournament.seasonId,
+                            tournamentId = tournament.id
+                        )
+                        nextUserMatch = TournamentDetailMapper.createMatchUiModel(
+                            context = getApplication(),
+                            match = match,
+                            careerWithProfile = careerWithProfile,
+                            allPlayersMap = allPlayers,
+                            roundKey = match.round,
+                            event = event,
+                            seededPlayerMap = seededPlayerMap
+                        )
+                        isNextUserMatchStarted = match.starterPlayerId != null || tournamentRepository.getThrowsForMatch(match.id).isNotEmpty()
+                    }
+                }
+            }
+
             TournamentUiModel(
                 tournament = summary.tournament,
                 status = status,
@@ -153,7 +204,9 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
                 winnerName = winnerName,
                 qualifierWinners = qualifierWinners,
                 userReachedRound = userReachedRound,
-                activeRoundName = activeRoundName
+                activeRoundName = activeRoundName,
+                nextUserMatch = nextUserMatch,
+                isNextUserMatchStarted = isNextUserMatchStarted
             )
         }
     }
@@ -187,6 +240,45 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
             } finally {
                 _simulationProgress.value = null
             }
+        }
+    }
+
+    /**
+     * Setzt den Gewinner eines User-Matches mit vordefiniertem Sieger.
+     */
+    fun setUserMatchWinner(tournamentId: Long, matchId: Long, userWins: Boolean) {
+        if (activeActionJob?.isActive == true) return
+        activeActionJob = viewModelScope.launch {
+            try {
+                tournamentProgressionUseCase.runExclusive {
+                    completeMatchUseCase.completeWithPresetWinner(matchId, userWins)
+                    tournamentProgressionUseCase.applyAutoProgress(tournamentId)
+                }
+            } catch (e: Exception) {
+                getApplication<Application>().appContainer.reportError("Match speichern", e)
+            }
+        }
+    }
+
+    /**
+     * Erfasst manuell das Ergebnis eines User-Matches.
+     */
+    suspend fun setManualUserMatchScore(tournamentId: Long, matchId: Long, p1Score: Int, p2Score: Int): ManualScoreResult {
+        if (activeActionJob?.isActive == true) {
+            throw IllegalStateException("Aktion läuft bereits")
+        }
+        activeActionJob = kotlinx.coroutines.currentCoroutineContext()[Job]
+        return try {
+            tournamentProgressionUseCase.runExclusive {
+                val result = completeMatchUseCase.completeManualMatch(matchId, p1Score, p2Score)
+                if (result is ManualScoreResult.Success) {
+                    tournamentProgressionUseCase.applyAutoProgress(tournamentId)
+                }
+                result
+            }
+        } catch (e: Exception) {
+            getApplication<Application>().appContainer.reportError("Match speichern", e)
+            throw e
         }
     }
 }

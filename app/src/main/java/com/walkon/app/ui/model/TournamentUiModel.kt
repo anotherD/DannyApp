@@ -10,5 +10,7 @@ data class TournamentUiModel(
     val winnerName: String?,
     val qualifierWinners: List<PlayerUiInfo>?,
     val userReachedRound: String?,
-    val activeRoundName: String?
+    val activeRoundName: String?,
+    val nextUserMatch: MatchUiModel? = null,
+    val isNextUserMatchStarted: Boolean = false
 )
