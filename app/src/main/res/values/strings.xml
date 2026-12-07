@@ -84,8 +84,8 @@
     <string name="profiles_create_country_hint">Land / Nationalität</string>
     <string name="config_title">Konfiguration</string>
     <string name="config_debug_mode">Debug-Modus</string>
-    <string name="config_auto_simulate_cpu">Automatische Simulation</string>
-    <string name="config_auto_advance_round">Automatisch zur nächsten Runde</string>
+    <string name="config_auto_simulate_cpu">Autom. CPU-Simulation</string>
+    <string name="config_auto_advance_round">Autom. nächsten Runde</string>
     <string name="config_players">Spieler</string>
     <string name="config_players_empty_state">Keine Spieler vorhanden.</string>
     <string name="sort_by_label">Sortierung:</string>
@@ -205,8 +205,8 @@
     <string name="settings_section_developer">Entwickler</string>
     <string name="settings_live_scores">Live Scores</string>
     <string name="settings_show_next_match">Schnelle Turniersteuerung</string>
-    <string name="settings_modern_match_card">Modernes Match-Kachel-Design</string>
-    <string name="settings_alternative_dartboard_colors">Minimales Dartboard-Design (2-farbig)</string>
+    <string name="settings_modern_match_card">Moderne Match-Kacheln</string>
+    <string name="settings_alternative_dartboard_colors">Dartboard 2-farbig</string>
     <string name="settings_bot_delay_first_dart">Erster Dart</string>
     <string name="settings_bot_delay_next_dart">Folgedarts</string>
     <string name="settings_bot_delay_takeout">Herausziehen</string>
