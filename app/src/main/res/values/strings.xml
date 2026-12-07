@@ -381,4 +381,17 @@
     <string name="live_match_rewind_title">Aufnahme zurücksetzen</string>
     <string name="live_match_rewind_message">Möchtest du das Leg auf Runde %1$d (Dart %2$d) zurücksetzen? Alle danach geworfenen Aufnahmen dieses Legs werden gelöscht.</string>
     <string name="live_match_rewind_confirm">Zurücksetzen</string>
+
+    <!-- Settings Info Dialogs -->
+    <string name="cd_setting_info">Info zur Einstellung</string>
+    <string name="settings_info_auto_simulate_cpu">Simuliert offene CPU-Matches der aktuellen Runde automatisch, sobald ein Turnier gestartet oder eine neue Runde erreicht wird – bis dein eigenes Match an der Reihe ist.</string>
+    <string name="settings_info_auto_advance_round">Schaltet automatisch in die nächste Turnierrunde weiter (bzw. schließt das Turnier nach dem Finale ab), sobald alle Matches der aktuellen Runde beendet sind.</string>
+    <string name="settings_info_live_scores">Aktualisiert die Restpunkte im Live-Match sofort nach jedem einzelnen Dart statt erst nach Abschluss der kompletten 3-Dart-Aufnahme.</string>
+    <string name="settings_info_show_next_match">Zeigt in der Karriere-Übersicht und im Saisonkalender direkt an der aktiven Turnier-Kachel den aktuellen Fortschritts-Button (Turnier starten, CPU simulieren, Match starten/fortsetzen, Nächste Runde) sowie eine Vorschau deines nächsten Matches an.</string>
+    <string name="settings_info_modern_match_card">Hebt eigene Matches farblich hervor und blendet Verlierer in abgeschlossenen Partien leicht ab. Deaktiviert wird das klassische kontrastreiche Kacheldesign verwendet.</string>
+    <string name="settings_info_alternative_dartboard_colors">Stellt das Dartboard im Live-Match in einem reduzierten, zweifarbigen Anthrazit-Grau-Design mit roten Treffermarkierungen dar.</string>
+    <string name="settings_info_bot_delay_first_dart">Wartezeit vor dem ersten Dart einer Bot-Aufnahme (sowie vor dem Ausbullen des Gegners), damit der Wechsel sichtbar bleibt.</string>
+    <string name="settings_info_bot_delay_next_dart">Pause zwischen dem ersten, zweiten und dritten Dart innerhalb einer Bot-Aufnahme.</string>
+    <string name="settings_info_bot_delay_takeout">Pause nach dem dritten Dart einer Bot-Aufnahme, bevor die Pfeile herausgezogen werden und du wieder an der Reihe bist.</string>
+    <string name="settings_info_debug_mode">Aktiviert Test- und Entwicklerfunktionen:\n• Schnelle Komplett-Simulation von Turnieren und ganzen Saisons (⏩)\n• Direkte Sieg-/Niederlage-Auswahl in eigenen Matches\n• Option „Kurze Test-Saison“ beim Erstellen einer Karriere\n• Bildschirm bleibt dauerhaft eingeschaltet\n• Ausführliche technische Fehlermeldungen</string>
 </resources>

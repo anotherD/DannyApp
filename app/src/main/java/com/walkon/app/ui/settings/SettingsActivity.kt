@@ -7,6 +7,7 @@ import com.walkon.app.R
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.ui.profile.ProfilesActivity
+import com.walkon.app.util.DialogHelper
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.slider.Slider
@@ -17,13 +18,6 @@ import kotlin.math.roundToLong
  */
 class SettingsActivity : BaseActivity() {
 
-    private lateinit var switchDebugMode: MaterialSwitch
-    private lateinit var switchAutoSimulateCpu: MaterialSwitch
-    private lateinit var switchAutoAdvanceRound: MaterialSwitch
-    private lateinit var switchLiveScores: MaterialSwitch
-    private lateinit var switchShowNextMatch: MaterialSwitch
-    private lateinit var switchModernMatchCard: MaterialSwitch
-    private lateinit var switchAlternativeDartboardColors: MaterialSwitch
     private lateinit var sliderBotDelayFirstDart: Slider
     private lateinit var sliderBotDelayNextDart: Slider
     private lateinit var sliderBotDelayTakeout: Slider
@@ -38,13 +32,6 @@ class SettingsActivity : BaseActivity() {
         setContentView(R.layout.activity_settings)
         setupNavigationToolbar(AppScreen.SETTINGS, rootViewId = R.id.configurationMain)
 
-        switchDebugMode = findViewById(R.id.switchDebugMode)
-        switchAutoSimulateCpu = findViewById(R.id.switchAutoSimulateCpu)
-        switchAutoAdvanceRound = findViewById(R.id.switchAutoAdvanceRound)
-        switchLiveScores = findViewById(R.id.switchLiveScores)
-        switchShowNextMatch = findViewById(R.id.switchShowNextMatch)
-        switchModernMatchCard = findViewById(R.id.switchModernMatchCard)
-        switchAlternativeDartboardColors = findViewById(R.id.switchAlternativeDartboardColors)
         sliderBotDelayFirstDart = findViewById(R.id.sliderBotDelayFirstDart)
         sliderBotDelayNextDart = findViewById(R.id.sliderBotDelayNextDart)
         sliderBotDelayTakeout = findViewById(R.id.sliderBotDelayTakeout)
@@ -57,13 +44,13 @@ class SettingsActivity : BaseActivity() {
         cardProfiles.findViewById<TextView>(R.id.tvSettingsNavTitle).setText(R.string.profiles)
         cardPlayers.findViewById<TextView>(R.id.tvSettingsNavTitle).setText(R.string.config_players)
 
-        switchDebugMode.isChecked = debugMode
-        switchAutoSimulateCpu.isChecked = autoSimulateCpu
-        switchAutoAdvanceRound.isChecked = autoAdvanceRound
-        switchLiveScores.isChecked = settingsManager.liveScores
-        switchShowNextMatch.isChecked = settingsManager.showNextMatchCard
-        switchModernMatchCard.isChecked = settingsManager.useModernMatchCardStyle
-        switchAlternativeDartboardColors.isChecked = settingsManager.useAlternativeDartboardColors
+        bindSwitchRow(R.id.rowAutoSimulateCpu, R.string.config_auto_simulate_cpu, R.string.settings_info_auto_simulate_cpu, autoSimulateCpu) { autoSimulateCpu = it }
+        bindSwitchRow(R.id.rowAutoAdvanceRound, R.string.config_auto_advance_round, R.string.settings_info_auto_advance_round, autoAdvanceRound) { autoAdvanceRound = it }
+        bindSwitchRow(R.id.rowLiveScores, R.string.settings_live_scores, R.string.settings_info_live_scores, settingsManager.liveScores) { settingsManager.liveScores = it }
+        bindSwitchRow(R.id.rowShowNextMatch, R.string.settings_show_next_match, R.string.settings_info_show_next_match, settingsManager.showNextMatchCard) { settingsManager.showNextMatchCard = it }
+        bindSwitchRow(R.id.rowModernMatchCard, R.string.settings_modern_match_card, R.string.settings_info_modern_match_card, settingsManager.useModernMatchCardStyle) { settingsManager.useModernMatchCardStyle = it }
+        bindSwitchRow(R.id.rowAlternativeDartboardColors, R.string.settings_alternative_dartboard_colors, R.string.settings_info_alternative_dartboard_colors, settingsManager.useAlternativeDartboardColors) { settingsManager.useAlternativeDartboardColors = it }
+        bindSwitchRow(R.id.rowDebugMode, R.string.config_debug_mode, R.string.settings_info_debug_mode, debugMode) { debugMode = it }
 
         val firstDartSec = settingsManager.botDelayFirstDartMs / 1000f
         sliderBotDelayFirstDart.value = firstDartSec
@@ -76,34 +63,6 @@ class SettingsActivity : BaseActivity() {
         val takeoutSec = settingsManager.botDelayTakeoutMs / 1000f
         sliderBotDelayTakeout.value = takeoutSec
         tvBotDelayTakeoutValue.text = getString(R.string.settings_bot_delay_seconds_format, takeoutSec)
-
-        switchDebugMode.setOnCheckedChangeListener { _, isChecked ->
-            debugMode = isChecked
-        }
-
-        switchAutoSimulateCpu.setOnCheckedChangeListener { _, isChecked ->
-            autoSimulateCpu = isChecked
-        }
-
-        switchAutoAdvanceRound.setOnCheckedChangeListener { _, isChecked ->
-            autoAdvanceRound = isChecked
-        }
-
-        switchLiveScores.setOnCheckedChangeListener { _, isChecked ->
-            settingsManager.liveScores = isChecked
-        }
-
-        switchShowNextMatch.setOnCheckedChangeListener { _, isChecked ->
-            settingsManager.showNextMatchCard = isChecked
-        }
-
-        switchModernMatchCard.setOnCheckedChangeListener { _, isChecked ->
-            settingsManager.useModernMatchCardStyle = isChecked
-        }
-
-        switchAlternativeDartboardColors.setOnCheckedChangeListener { _, isChecked ->
-            settingsManager.useAlternativeDartboardColors = isChecked
-        }
 
         sliderBotDelayFirstDart.addOnChangeListener { _, value, fromUser ->
             if (fromUser) {
@@ -126,6 +85,33 @@ class SettingsActivity : BaseActivity() {
             }
         }
 
+        findViewById<android.view.View>(R.id.btnInfoBotDelayFirstDart).setOnClickListener {
+            DialogHelper.showMessageDialog(
+                context = this,
+                title = getString(R.string.settings_bot_delay_first_dart),
+                message = getString(R.string.settings_info_bot_delay_first_dart),
+                positiveButtonText = getString(R.string.dialog_close)
+            )
+        }
+
+        findViewById<android.view.View>(R.id.btnInfoBotDelayNextDart).setOnClickListener {
+            DialogHelper.showMessageDialog(
+                context = this,
+                title = getString(R.string.settings_bot_delay_next_dart),
+                message = getString(R.string.settings_info_bot_delay_next_dart),
+                positiveButtonText = getString(R.string.dialog_close)
+            )
+        }
+
+        findViewById<android.view.View>(R.id.btnInfoBotDelayTakeout).setOnClickListener {
+            DialogHelper.showMessageDialog(
+                context = this,
+                title = getString(R.string.settings_bot_delay_takeout),
+                message = getString(R.string.settings_info_bot_delay_takeout),
+                positiveButtonText = getString(R.string.dialog_close)
+            )
+        }
+
         cardProfiles.setOnClickListener {
             val intent = Intent(this, ProfilesActivity::class.java)
             startActivity(intent)
@@ -134,6 +120,39 @@ class SettingsActivity : BaseActivity() {
         cardPlayers.setOnClickListener {
             val intent = Intent(this, SettingsPlayersActivity::class.java)
             startActivity(intent)
+        }
+    }
+
+    private fun bindSwitchRow(
+        rowId: Int,
+        titleResId: Int,
+        infoResId: Int,
+        initialValue: Boolean,
+        onChanged: (Boolean) -> Unit
+    ) {
+        val rowView = findViewById<android.view.View>(rowId)
+        val tvTitle = rowView.findViewById<TextView>(R.id.tvSettingTitle)
+        val switch = rowView.findViewById<MaterialSwitch>(R.id.switchSetting)
+        val btnInfo = rowView.findViewById<android.widget.ImageView>(R.id.btnSettingInfo)
+
+        tvTitle.text = getString(titleResId)
+        switch.isChecked = initialValue
+
+        switch.setOnCheckedChangeListener { _, isChecked ->
+            onChanged(isChecked)
+        }
+
+        tvTitle.setOnClickListener {
+            switch.toggle()
+        }
+
+        btnInfo.setOnClickListener {
+            DialogHelper.showMessageDialog(
+                context = this,
+                title = getString(titleResId),
+                message = getString(infoResId),
+                positiveButtonText = getString(R.string.dialog_close)
+            )
         }
     }
 }

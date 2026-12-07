@@ -47,48 +47,36 @@
                     android:orientation="vertical"
                     android:padding="@dimen/settings_padding">
 
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchAutoSimulateCpu"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/config_auto_simulate_cpu"
-                        android:textSize="@dimen/settings_item_text_size" />
+                    <include
+                        android:id="@+id/rowAutoSimulateCpu"
+                        layout="@layout/include_settings_switch_row" />
 
                     <com.google.android.material.divider.MaterialDivider
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginVertical="@dimen/settings_divider_margin_v" />
 
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchAutoAdvanceRound"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/config_auto_advance_round"
-                        android:textSize="@dimen/settings_item_text_size" />
+                    <include
+                        android:id="@+id/rowAutoAdvanceRound"
+                        layout="@layout/include_settings_switch_row" />
 
                     <com.google.android.material.divider.MaterialDivider
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginVertical="@dimen/settings_divider_margin_v" />
 
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchLiveScores"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/settings_live_scores"
-                        android:textSize="@dimen/settings_item_text_size" />
+                    <include
+                        android:id="@+id/rowLiveScores"
+                        layout="@layout/include_settings_switch_row" />
 
                     <com.google.android.material.divider.MaterialDivider
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginVertical="@dimen/settings_divider_margin_v" />
 
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchShowNextMatch"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/settings_show_next_match"
-                        android:textSize="@dimen/settings_item_text_size" />
+                    <include
+                        android:id="@+id/rowShowNextMatch"
+                        layout="@layout/include_settings_switch_row" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -112,24 +100,18 @@
                     android:orientation="vertical"
                     android:padding="@dimen/settings_padding">
 
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchModernMatchCard"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/settings_modern_match_card"
-                        android:textSize="@dimen/settings_item_text_size" />
+                    <include
+                        android:id="@+id/rowModernMatchCard"
+                        layout="@layout/include_settings_switch_row" />
 
                     <com.google.android.material.divider.MaterialDivider
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginVertical="@dimen/settings_divider_margin_v" />
 
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchAlternativeDartboardColors"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/settings_alternative_dartboard_colors"
-                        android:textSize="@dimen/settings_item_text_size" />
+                    <include
+                        android:id="@+id/rowAlternativeDartboardColors"
+                        layout="@layout/include_settings_switch_row" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -163,6 +145,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="@dimen/settings_slider_label_margin_bottom"
+                            android:gravity="center_vertical"
                             android:orientation="horizontal">
 
                             <TextView
@@ -172,6 +155,18 @@
                                 android:layout_weight="1"
                                 android:text="@string/settings_bot_delay_first_dart"
                                 android:textSize="@dimen/settings_item_text_size" />
+
+                            <ImageView
+                                android:id="@+id/btnInfoBotDelayFirstDart"
+                                android:layout_width="@dimen/dialog_info_icon_size"
+                                android:layout_height="@dimen/dialog_info_icon_size"
+                                android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:clickable="true"
+                                android:contentDescription="@string/cd_setting_info"
+                                android:focusable="true"
+                                android:src="@drawable/ic_info"
+                                app:tint="?attr/colorOnSurfaceVariant" />
 
                             <TextView
                                 android:id="@+id/tvBotDelayFirstDartValue"
@@ -208,6 +203,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="@dimen/settings_slider_label_margin_bottom"
+                            android:gravity="center_vertical"
                             android:orientation="horizontal">
 
                             <TextView
@@ -217,6 +213,18 @@
                                 android:layout_weight="1"
                                 android:text="@string/settings_bot_delay_next_dart"
                                 android:textSize="@dimen/settings_item_text_size" />
+
+                            <ImageView
+                                android:id="@+id/btnInfoBotDelayNextDart"
+                                android:layout_width="@dimen/dialog_info_icon_size"
+                                android:layout_height="@dimen/dialog_info_icon_size"
+                                android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:clickable="true"
+                                android:contentDescription="@string/cd_setting_info"
+                                android:focusable="true"
+                                android:src="@drawable/ic_info"
+                                app:tint="?attr/colorOnSurfaceVariant" />
 
                             <TextView
                                 android:id="@+id/tvBotDelayNextDartValue"
@@ -253,6 +261,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="@dimen/settings_slider_label_margin_bottom"
+                            android:gravity="center_vertical"
                             android:orientation="horizontal">
 
                             <TextView
@@ -262,6 +271,18 @@
                                 android:layout_weight="1"
                                 android:text="@string/settings_bot_delay_takeout"
                                 android:textSize="@dimen/settings_item_text_size" />
+
+                            <ImageView
+                                android:id="@+id/btnInfoBotDelayTakeout"
+                                android:layout_width="@dimen/dialog_info_icon_size"
+                                android:layout_height="@dimen/dialog_info_icon_size"
+                                android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:clickable="true"
+                                android:contentDescription="@string/cd_setting_info"
+                                android:focusable="true"
+                                android:src="@drawable/ic_info"
+                                app:tint="?attr/colorOnSurfaceVariant" />
 
                             <TextView
                                 android:id="@+id/tvBotDelayTakeoutValue"
@@ -305,12 +326,9 @@
                     android:orientation="vertical"
                     android:padding="@dimen/settings_padding">
 
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchDebugMode"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/config_debug_mode"
-                        android:textSize="@dimen/settings_item_text_size" />
+                    <include
+                        android:id="@+id/rowDebugMode"
+                        layout="@layout/include_settings_switch_row" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
