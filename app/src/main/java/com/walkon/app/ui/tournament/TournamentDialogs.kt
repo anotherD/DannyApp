@@ -1,7 +1,6 @@
 package com.walkon.app.ui.tournament
 
 import android.content.Context
-import android.content.DialogInterface
 import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
@@ -12,8 +11,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.walkon.app.R
 import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.TournamentEvent
-import com.walkon.app.domain.usecase.ManualScoreResult
-import com.walkon.app.domain.usecase.ScoreValidationError
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.match.LiveMatchActivity
 import com.walkon.app.ui.model.EntrantGroupInfo
@@ -21,17 +18,12 @@ import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PrizeMoneyItem
 import com.walkon.app.util.DialogHelper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
-import com.google.android.material.textfield.TextInputEditText
-import com.google.android.material.textfield.TextInputLayout
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
 
 /**
  * Helper object providing dialogs for tournament detail views, including prize money overview,
- * user match option selection, manual score input, set winner options, and engine placeholders.
+ * user match option selection, and set winner options.
  */
 object TournamentDialogs {
 
@@ -184,9 +176,7 @@ object TournamentDialogs {
         tournamentId: Long,
         careerName: String,
         debugMode: Boolean,
-        coroutineScope: CoroutineScope,
-        onSetWinner: (matchId: Long, userWins: Boolean) -> Unit,
-        onSaveManualScore: suspend (matchId: Long, scoreP1: Int, scoreP2: Int) -> ManualScoreResult
+        onSetWinner: (matchId: Long, userWins: Boolean) -> Unit
     ) {
         showUserMatchOptionsDialog(
             context = context,
@@ -196,14 +186,6 @@ object TournamentDialogs {
                 showSetWinnerDialog(context, match) { matchId, userWins ->
                     onSetWinner(matchId, userWins)
                 }
-            },
-            onManualScore = { match ->
-                showManualScoreInputDialog(
-                    context = context,
-                    matchModel = match,
-                    coroutineScope = coroutineScope,
-                    onSaveScore = onSaveManualScore
-                )
             },
             onLiveGame = { match ->
                 val intent = Intent(context, LiveMatchActivity::class.java).apply {
@@ -218,13 +200,12 @@ object TournamentDialogs {
     }
 
     /**
-     * Shows a selection dialog for user match actions (Set Winner, Manual Score, Live Game).
+     * Shows a selection dialog for user match actions (Set Winner, Live Game).
      *
      * @param context Host context.
      * @param matchModel Active match model.
      * @param debugMode Flag indicating if debug options (Set Winner) are enabled.
      * @param onSetWinner Callback when set winner option is chosen.
-     * @param onManualScore Callback when manual score option is chosen.
      * @param onLiveGame Callback when live game engine option is chosen.
      */
     fun showUserMatchOptionsDialog(
@@ -232,17 +213,15 @@ object TournamentDialogs {
         matchModel: MatchUiModel,
         debugMode: Boolean,
         onSetWinner: (MatchUiModel) -> Unit,
-        onManualScore: (MatchUiModel) -> Unit,
         onLiveGame: (MatchUiModel) -> Unit
     ) {
         val setWinnerOption = context.getString(R.string.user_match_option_set_winner)
-        val manualScoreOption = context.getString(R.string.user_match_option_manual_score)
         val liveGameOption = context.getString(R.string.user_match_option_live_game)
 
         val options = if (debugMode) {
-            arrayOf(setWinnerOption, manualScoreOption, liveGameOption)
+            arrayOf(setWinnerOption, liveGameOption)
         } else {
-            arrayOf(manualScoreOption, liveGameOption)
+            arrayOf(liveGameOption)
         }
 
         val dialog = MaterialAlertDialogBuilder(context)
@@ -251,7 +230,6 @@ object TournamentDialogs {
                 val selectedOption = options[which]
                 when (selectedOption) {
                     setWinnerOption -> onSetWinner(matchModel)
-                    manualScoreOption -> onManualScore(matchModel)
                     liveGameOption -> onLiveGame(matchModel)
                 }
             }
@@ -293,96 +271,6 @@ object TournamentDialogs {
 
         dialog.setOnShowListener {
             DialogHelper.styleDialogButtons(dialog)
-        }
-        dialog.show()
-        DialogHelper.configureDialogWindow(dialog)
-    }
-
-    /**
-     * Shows a manual score entry dialog with score validation and error handling.
-     *
-     * @param context Host context.
-     * @param matchModel Target match model.
-     * @param coroutineScope Coroutine scope for running validation and DB update.
-     * @param onSaveScore Suspending lambda to save score, returning [ManualScoreResult].
-     */
-    fun showManualScoreInputDialog(
-        context: Context,
-        matchModel: MatchUiModel,
-        coroutineScope: CoroutineScope,
-        onSaveScore: suspend (matchId: Long, scoreP1: Int, scoreP2: Int) -> ManualScoreResult
-    ) {
-        val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_manual_score, null)
-        val tvInfo = dialogView.findViewById<TextView>(R.id.tvManualScoreInfo)
-        val tilScoreP1 = dialogView.findViewById<TextInputLayout>(R.id.tilScoreP1)
-        val etScoreP1 = dialogView.findViewById<TextInputEditText>(R.id.etScoreP1)
-        val tilScoreP2 = dialogView.findViewById<TextInputLayout>(R.id.tilScoreP2)
-        val etScoreP2 = dialogView.findViewById<TextInputEditText>(R.id.etScoreP2)
-
-        tvInfo.text = context.getString(
-            R.string.user_match_manual_info_format,
-            matchModel.player1.name,
-            matchModel.player2.name,
-            matchModel.roundDisplayName
-        )
-        tilScoreP1.hint = context.getString(R.string.user_match_player_score_hint, matchModel.player1.name)
-        tilScoreP2.hint = context.getString(R.string.user_match_player_score_hint, matchModel.player2.name)
-
-        val dialog = MaterialAlertDialogBuilder(context)
-            .setTitle(context.getString(R.string.user_match_option_manual_score))
-            .setView(dialogView)
-            .setPositiveButton(context.getString(R.string.dialog_save), null)
-            .setNegativeButton(context.getString(R.string.dialog_cancel), null)
-            .create()
-
-        dialog.setOnShowListener {
-            DialogHelper.styleDialogButtons(dialog)
-            val positiveButton = dialog.getButton(DialogInterface.BUTTON_POSITIVE)
-            positiveButton?.setOnClickListener {
-                val p1 = etScoreP1.text.toString().toIntOrNull() ?: -1
-                val p2 = etScoreP2.text.toString().toIntOrNull() ?: -1
-                if (p1 < 0 || p2 < 0) {
-                    UIHelper.showSnackbar(dialog.window!!.decorView, context.getString(R.string.user_match_invalid_numbers), isError = true, duration = Snackbar.LENGTH_LONG)
-                    return@setOnClickListener
-                }
-                positiveButton.isEnabled = false
-                coroutineScope.launch {
-                    try {
-                        when (val result = onSaveScore(matchModel.match.id, p1, p2)) {
-                            is ManualScoreResult.ValidationError -> {
-                                positiveButton.isEnabled = true
-                                val errorMessage = when (val error = result.error) {
-                                    is ScoreValidationError.NegativeScore -> context.getString(R.string.score_validation_negative)
-                                    is ScoreValidationError.DrawNotAllowed -> context.getString(R.string.score_validation_draw)
-                                    is ScoreValidationError.InvalidTwoClearLegs -> context.getString(
-                                        R.string.score_validation_two_clear_legs,
-                                        error.targetLegs,
-                                        error.tiebreakWinnerLegs,
-                                        error.tiebreakLoserLegs
-                                    )
-                                    is ScoreValidationError.InvalidBestOfLegs -> context.getString(
-                                        R.string.score_validation_best_of_legs,
-                                        error.bestOf,
-                                        error.targetLegs
-                                    )
-                                    is ScoreValidationError.InvalidBestOfSets -> context.getString(
-                                        R.string.score_validation_best_of_sets,
-                                        error.bestOf,
-                                        error.targetSets
-                                    )
-                                }
-                                UIHelper.showSnackbar(dialog.window!!.decorView, errorMessage, isError = true, duration = Snackbar.LENGTH_LONG)
-                            }
-                            is ManualScoreResult.Success -> {
-                                dialog.dismiss()
-                            }
-                        }
-                    } catch (e: Exception) {
-                        positiveButton.isEnabled = true
-                        UIHelper.showSnackbar(dialog.window!!.decorView, e.message ?: context.getString(R.string.error_unknown), isError = true, duration = Snackbar.LENGTH_LONG)
-                    }
-                }
-            }
         }
         dialog.show()
         DialogHelper.configureDialogWindow(dialog)

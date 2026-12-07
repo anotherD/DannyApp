@@ -141,15 +141,11 @@
     <!-- User-Match-Steuerung -->
     <string name="user_match_control_title">User-Match Steuerung</string>
     <string name="user_match_option_set_winner">Sieger festlegen (Sieg/Niederlage)</string>
-    <string name="user_match_option_manual_score">Ergebnis manuell eingeben</string>
     <string name="user_match_option_live_game">Live spielen (GameEngine)</string>
     <string name="user_match_choice_win">Sieg (Du gewinnst)</string>
     <string name="user_match_choice_loss">Niederlage (Gegner gewinnt)</string>
     <string name="user_match_live_placeholder">Die automatische Scolia- und GameEngine-Anbindung wird in der nächsten Ausbaustufe für Live-Matches verknüpft.</string>
     <string name="user_match_set_winner_title">Sieger festlegen</string>
-    <string name="user_match_manual_info_format">%1$s vs %2$s\nRunde: %3$s</string>
-    <string name="user_match_player_score_hint">%s Score</string>
-    <string name="user_match_invalid_numbers">Bitte gültige Zahlen eingeben.</string>
     <string name="dialog_save">Speichern</string>
     <string name="dialog_cancel">Abbrechen</string>
     <string name="dialog_ok">OK</string>

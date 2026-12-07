@@ -70,12 +70,25 @@ data class PlayerMatchStats(
     val remainingScore: Int = 501,
     val setsWon: Int = 0,
     val legsWon: Int = 0,
+    val totalLegsWon: Int = 0,
+    val totalLegsLost: Int = 0,
+    val currentLegDarts: Int = 0,
+    val bestLegDarts: Int? = null,
+    val worstLegDarts: Int? = null,
+    val pointsTill170: Int = 0,
+    val dartsTill170: Int = 0,
+    val pointsTill100: Int = 0,
+    val dartsTill100: Int = 0,
     val totalPointsScored: Int = 0,
     val totalDartsThrown: Int = 0,
     val first9Points: Int = 0,
     val first9Darts: Int = 0,
+    val count60Plus: Int = 0,
+    val count80Plus: Int = 0,
     val count100Plus: Int = 0,
+    val count120Plus: Int = 0,
     val count140Plus: Int = 0,
+    val count160Plus: Int = 0,
     val count180: Int = 0,
     val highFinish: Int = 0,
     val checkoutAttempts: Int = 0,
@@ -100,6 +113,18 @@ data class PlayerMatchStats(
      */
     val checkoutPercentage: Int
         get() = if (checkoutAttempts == 0) 0 else ((checkoutsHit.toDouble() / checkoutAttempts) * 100.0).toInt()
+
+    /**
+     * Scoring average when remaining score is > 170.
+     */
+    val scoringAverage170: Double
+        get() = if (dartsTill170 == 0) 0.0 else (pointsTill170.toDouble() / dartsTill170) * 3.0
+
+    /**
+     * Scoring average when remaining score is > 100.
+     */
+    val scoringAverage100: Double
+        get() = if (dartsTill100 == 0) 0.0 else (pointsTill100.toDouble() / dartsTill100) * 3.0
 }
 
 /**

@@ -573,39 +573,63 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         val p2Score = if (isLegFormat) p2Stats.legsWon else p2Stats.setsWon
 
         try {
-            tournamentRepository.runInTransaction {
-                completeMatchUseCase.completeManualMatch(currentMatchId, p1Score, p2Score)
-
-                val p1Entity = MatchPlayerStatsEntity(
-                    matchId = currentMatchId,
-                    playerId = p1Stats.playerId,
-                    threeDartAverage = p1Stats.threeDartAverage,
-                    first9Average = p1Stats.first9Average,
-                    totalPointsScored = p1Stats.totalPointsScored,
-                    totalDartsThrown = p1Stats.totalDartsThrown,
-                    count100Plus = p1Stats.count100Plus,
-                    count140Plus = p1Stats.count140Plus,
-                    count180 = p1Stats.count180,
-                    highFinish = p1Stats.highFinish,
-                    checkoutAttempts = p1Stats.checkoutAttempts,
-                    checkoutsHit = p1Stats.checkoutsHit
-                )
-                val p2Entity = MatchPlayerStatsEntity(
-                    matchId = currentMatchId,
-                    playerId = p2Stats.playerId,
-                    threeDartAverage = p2Stats.threeDartAverage,
-                    first9Average = p2Stats.first9Average,
-                    totalPointsScored = p2Stats.totalPointsScored,
-                    totalDartsThrown = p2Stats.totalDartsThrown,
-                    count100Plus = p2Stats.count100Plus,
-                    count140Plus = p2Stats.count140Plus,
-                    count180 = p2Stats.count180,
-                    highFinish = p2Stats.highFinish,
-                    checkoutAttempts = p2Stats.checkoutAttempts,
-                    checkoutsHit = p2Stats.checkoutsHit
-                )
-                tournamentRepository.saveMatchPlayerStats(listOf(p1Entity, p2Entity))
-            }
+            val p1Entity = MatchPlayerStatsEntity(
+                matchId = currentMatchId,
+                playerId = p1Stats.playerId,
+                threeDartAverage = p1Stats.threeDartAverage,
+                first9Average = p1Stats.first9Average,
+                totalPointsScored = p1Stats.totalPointsScored,
+                totalDartsThrown = p1Stats.totalDartsThrown,
+                count100Plus = p1Stats.count100Plus,
+                count140Plus = p1Stats.count140Plus,
+                count180 = p1Stats.count180,
+                highFinish = p1Stats.highFinish,
+                checkoutAttempts = p1Stats.checkoutAttempts,
+                checkoutsHit = p1Stats.checkoutsHit,
+                setsWon = p1Stats.setsWon,
+                setsLost = p2Stats.setsWon,
+                legsWon = p1Stats.totalLegsWon,
+                legsLost = p1Stats.totalLegsLost,
+                bestLegDarts = p1Stats.bestLegDarts,
+                worstLegDarts = p1Stats.worstLegDarts,
+                pointsTill170 = p1Stats.pointsTill170,
+                dartsTill170 = p1Stats.dartsTill170,
+                pointsTill100 = p1Stats.pointsTill100,
+                dartsTill100 = p1Stats.dartsTill100,
+                count60Plus = p1Stats.count60Plus,
+                count80Plus = p1Stats.count80Plus,
+                count120Plus = p1Stats.count120Plus,
+                count160Plus = p1Stats.count160Plus
+            )
+            val p2Entity = MatchPlayerStatsEntity(
+                matchId = currentMatchId,
+                playerId = p2Stats.playerId,
+                threeDartAverage = p2Stats.threeDartAverage,
+                first9Average = p2Stats.first9Average,
+                totalPointsScored = p2Stats.totalPointsScored,
+                totalDartsThrown = p2Stats.totalDartsThrown,
+                count100Plus = p2Stats.count100Plus,
+                count140Plus = p2Stats.count140Plus,
+                count180 = p2Stats.count180,
+                highFinish = p2Stats.highFinish,
+                checkoutAttempts = p2Stats.checkoutAttempts,
+                checkoutsHit = p2Stats.checkoutsHit,
+                setsWon = p2Stats.setsWon,
+                setsLost = p1Stats.setsWon,
+                legsWon = p2Stats.totalLegsWon,
+                legsLost = p2Stats.totalLegsLost,
+                bestLegDarts = p2Stats.bestLegDarts,
+                worstLegDarts = p2Stats.worstLegDarts,
+                pointsTill170 = p2Stats.pointsTill170,
+                dartsTill170 = p2Stats.dartsTill170,
+                pointsTill100 = p2Stats.pointsTill100,
+                dartsTill100 = p2Stats.dartsTill100,
+                count60Plus = p2Stats.count60Plus,
+                count80Plus = p2Stats.count80Plus,
+                count120Plus = p2Stats.count120Plus,
+                count160Plus = p2Stats.count160Plus
+            )
+            completeMatchUseCase.completeLiveMatch(currentMatchId, p1Score, p2Score, listOf(p1Entity, p2Entity))
         } catch (exception: Exception) {
             getApplication<Application>().appContainer.reportError("LiveMatchViewModel Match-Abschluss", exception)
         }

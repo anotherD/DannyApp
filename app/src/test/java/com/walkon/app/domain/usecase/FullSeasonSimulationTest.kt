@@ -621,5 +621,9 @@ class FullSeasonSimulationTest {
         override suspend fun deleteThrowsForMatch(matchId: Long) {
             throwsList.removeIf { it.matchId == matchId }
         }
+
+        override suspend fun deleteThrowsFromId(matchId: Long, setNumber: Int, legNumber: Int, firstThrowIdToDelete: Long) {
+            throwsList.removeIf { it.matchId == matchId && (it.setNumber > setNumber || (it.setNumber == setNumber && it.legNumber > legNumber) || (it.setNumber == setNumber && it.legNumber == legNumber && it.id >= firstThrowIdToDelete)) }
+        }
     }
 }

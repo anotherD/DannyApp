@@ -455,21 +455,33 @@ class MatchEngine(
 
         val dartsInLegBefore = activeStats.history.size * 3
 
-        val newTotalDartsThrown = activeStats.totalDartsThrown + if (isBust) 3 else dartsUsed
-        val newTotalPointsScored = activeStats.totalPointsScored + if (isBust) 0 else scoredInTurn
+        val addedDartsInTurn = if (isBust) 3 else dartsUsed
+        val addedPointsInTurn = if (isBust) 0 else scoredInTurn
+
+        val newCurrentLegDarts = activeStats.currentLegDarts + addedDartsInTurn
+
+        val newPointsTill170 = if (startScore > 170) activeStats.pointsTill170 + addedPointsInTurn else activeStats.pointsTill170
+        val newDartsTill170 = if (startScore > 170) activeStats.dartsTill170 + addedDartsInTurn else activeStats.dartsTill170
+        val newPointsTill100 = if (startScore > 100) activeStats.pointsTill100 + addedPointsInTurn else activeStats.pointsTill100
+        val newDartsTill100 = if (startScore > 100) activeStats.dartsTill100 + addedDartsInTurn else activeStats.dartsTill100
+
+        val newTotalDartsThrown = activeStats.totalDartsThrown + addedDartsInTurn
+        val newTotalPointsScored = activeStats.totalPointsScored + addedPointsInTurn
         val newRemainingScore = if (isBust) startScore else remaining
 
         val (newFirst9Points, newFirst9Darts) = if (dartsInLegBefore < 9) {
-            val addedDarts = if (isBust) 3 else dartsUsed
-            val addedPoints = if (isBust) 0 else scoredInTurn
-            Pair(activeStats.first9Points + addedPoints, activeStats.first9Darts + addedDarts)
+            Pair(activeStats.first9Points + addedPointsInTurn, activeStats.first9Darts + addedDartsInTurn)
         } else {
             Pair(activeStats.first9Points, activeStats.first9Darts)
         }
 
+        val count60Add = if (!isBust && scoredInTurn in 60..79) 1 else 0
+        val count80Add = if (!isBust && scoredInTurn in 80..99) 1 else 0
+        val count100Add = if (!isBust && scoredInTurn in 100..119) 1 else 0
+        val count120Add = if (!isBust && scoredInTurn in 120..139) 1 else 0
+        val count140Add = if (!isBust && scoredInTurn in 140..159) 1 else 0
+        val count160Add = if (!isBust && scoredInTurn in 160..179) 1 else 0
         val count180Add = if (!isBust && scoredInTurn == 180) 1 else 0
-        val count140Add = if (!isBust && scoredInTurn in 140..179) 1 else 0
-        val count100Add = if (!isBust && scoredInTurn in 100..139) 1 else 0
 
         val newHighFinish = if (isCheckout) maxOf(activeStats.highFinish, startScore) else activeStats.highFinish
         val newCheckoutAttempts = activeStats.checkoutAttempts + if (isCheckout) maxOf(1, checkoutDartsInTurn) else checkoutDartsInTurn
@@ -490,8 +502,17 @@ class MatchEngine(
             totalDartsThrown = newTotalDartsThrown,
             first9Points = newFirst9Points,
             first9Darts = newFirst9Darts,
+            currentLegDarts = newCurrentLegDarts,
+            pointsTill170 = newPointsTill170,
+            dartsTill170 = newDartsTill170,
+            pointsTill100 = newPointsTill100,
+            dartsTill100 = newDartsTill100,
+            count60Plus = activeStats.count60Plus + count60Add,
+            count80Plus = activeStats.count80Plus + count80Add,
             count100Plus = activeStats.count100Plus + count100Add,
+            count120Plus = activeStats.count120Plus + count120Add,
             count140Plus = activeStats.count140Plus + count140Add,
+            count160Plus = activeStats.count160Plus + count160Add,
             count180 = activeStats.count180 + count180Add,
             highFinish = newHighFinish,
             checkoutAttempts = newCheckoutAttempts,
@@ -519,11 +540,24 @@ class MatchEngine(
         }
 
         // Handle Checkout & Leg/Set/Match Progression
-        val legWinnerStats = updatedActiveStats.copy(legsWon = updatedActiveStats.legsWon + 1)
+        val bestLeg = minOf(updatedActiveStats.bestLegDarts ?: Int.MAX_VALUE, newCurrentLegDarts)
+        val worstLeg = maxOf(updatedActiveStats.worstLegDarts ?: 0, newCurrentLegDarts)
+
+        val legWinnerStats = updatedActiveStats.copy(
+            legsWon = updatedActiveStats.legsWon + 1,
+            totalLegsWon = updatedActiveStats.totalLegsWon + 1,
+            bestLegDarts = bestLeg,
+            worstLegDarts = worstLeg
+        )
         val p1Id = currentState.player1Stats.playerId
         val p2Id = currentState.player2Stats.playerId
-        val p1Stats = if (activeId == p1Id) legWinnerStats else inactiveStats
-        val p2Stats = if (activeId == p2Id) legWinnerStats else inactiveStats
+        val legLoserStats = if (activeId == p1Id) currentState.player2Stats else currentState.player1Stats
+        val updatedLegLoserStats = legLoserStats.copy(
+            totalLegsLost = legLoserStats.totalLegsLost + 1
+        )
+
+        val p1Stats = if (activeId == p1Id) legWinnerStats else updatedLegLoserStats
+        val p2Stats = if (activeId == p2Id) legWinnerStats else updatedLegLoserStats
 
         val p1Legs = p1Stats.legsWon
         val p2Legs = p2Stats.legsWon
@@ -546,13 +580,13 @@ class MatchEngine(
                 _state.value = currentState.copy(
                     phase = MatchPhase.MATCH_FINISHED,
                     winnerId = activeId,
-                    player1Stats = p1Stats,
-                    player2Stats = p2Stats
+                    player1Stats = p1Stats.copy(currentLegDarts = 0),
+                    player2Stats = p2Stats.copy(currentLegDarts = 0)
                 )
             } else {
                 val nextLegStarterId = if (currentState.legStarterId == p1Id) p2Id else p1Id
-                val resetP1 = p1Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList())
-                val resetP2 = p2Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList())
+                val resetP1 = p1Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList(), currentLegDarts = 0)
+                val resetP2 = p2Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList(), currentLegDarts = 0)
                 _state.value = currentState.copy(
                     player1Stats = resetP1,
                     player2Stats = resetP2,
@@ -584,14 +618,16 @@ class MatchEngine(
                     legsWon = 0,
                     remainingScore = 501,
                     hasDoubledIn = false,
-                    history = emptyList()
+                    history = emptyList(),
+                    currentLegDarts = 0
                 )
                 val resetP2 = p2Stats.copy(
                     setsWon = newP2Sets,
                     legsWon = 0,
                     remainingScore = 501,
                     hasDoubledIn = false,
-                    history = emptyList()
+                    history = emptyList(),
+                    currentLegDarts = 0
                 )
 
                 if (isMatchWon) {
@@ -616,8 +652,8 @@ class MatchEngine(
             } else {
                 // Set still running, next leg in set
                 val nextLegStarterId = if (currentState.legStarterId == p1Id) p2Id else p1Id
-                val resetP1 = p1Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList())
-                val resetP2 = p2Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList())
+                val resetP1 = p1Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList(), currentLegDarts = 0)
+                val resetP2 = p2Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList(), currentLegDarts = 0)
                 _state.value = currentState.copy(
                     player1Stats = resetP1,
                     player2Stats = resetP2,

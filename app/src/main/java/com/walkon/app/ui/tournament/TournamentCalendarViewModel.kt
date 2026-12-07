@@ -14,7 +14,6 @@ import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.model.TournamentAdvanceAction
-import com.walkon.app.domain.usecase.ManualScoreResult
 import com.walkon.app.domain.usecase.TournamentPhaseState
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.TournamentStatus
@@ -319,28 +318,6 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Match speichern", e)
             }
-        }
-    }
-
-    /**
-     * Erfasst manuell das Ergebnis eines User-Matches.
-     */
-    suspend fun setManualUserMatchScore(tournamentId: Long, matchId: Long, p1Score: Int, p2Score: Int): ManualScoreResult {
-        if (activeActionJob?.isActive == true) {
-            throw IllegalStateException("Aktion läuft bereits")
-        }
-        activeActionJob = kotlinx.coroutines.currentCoroutineContext()[Job]
-        return try {
-            tournamentProgressionUseCase.runExclusive {
-                val result = completeMatchUseCase.completeManualMatch(matchId, p1Score, p2Score)
-                if (result is ManualScoreResult.Success) {
-                    tournamentProgressionUseCase.applyAutoProgress(tournamentId)
-                }
-                result
-            }
-        } catch (e: Exception) {
-            getApplication<Application>().appContainer.reportError("Match speichern", e)
-            throw e
         }
     }
 }

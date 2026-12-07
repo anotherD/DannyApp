@@ -17,7 +17,7 @@ import androidx.room.PrimaryKey
         )
     ],
     indices = [
-        Index(value = ["tournament_id"]),
+        Index(value = ["tournament_id", "round", "is_completed"]),
         Index(value = ["player_1_id"]),
         Index(value = ["player_2_id"])
     ]

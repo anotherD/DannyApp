@@ -19,17 +19,7 @@ import kotlin.random.Random
 
 /**
  * Central domain UseCase serving as Single Source of Truth for match completion and simulation.
- * Manages manual match completion, debug-winner completion, single match simulation (CPU or User),
- * and batch CPU match simulation for active tournament rounds.
- */
-sealed interface ManualScoreResult {
-    object Success : ManualScoreResult
-    data class ValidationError(val error: ScoreValidationError) : ManualScoreResult
-}
-
-/**
- * Central domain UseCase serving as Single Source of Truth for match completion and simulation.
- * Manages manual match completion, debug-winner completion, single match simulation (CPU or User),
+ * Manages live match completion, debug-winner completion, single match simulation (CPU or User),
  * and batch CPU match simulation for active tournament rounds.
  */
 class CompleteMatchUseCase(
@@ -42,15 +32,20 @@ class CompleteMatchUseCase(
 ) {
 
     /**
-     * Completes a match with manually entered scores.
+     * Completes a live match with final scores and player statistics in an atomic transaction.
      * Validates scores against the match format and distance rules.
      *
      * @param matchId The ID of the match to complete.
      * @param player1Score The leg or set score for player 1.
      * @param player2Score The leg or set score for player 2.
-     * @return [ManualScoreResult.Success] if completed successfully, or [ManualScoreResult.ValidationError] if invalid.
+     * @param stats Aggregated player statistics for both participants.
      */
-    suspend fun completeManualMatch(matchId: Long, player1Score: Int, player2Score: Int): ManualScoreResult = withContext(Dispatchers.IO) {
+    suspend fun completeLiveMatch(
+        matchId: Long,
+        player1Score: Int,
+        player2Score: Int,
+        stats: List<MatchPlayerStatsEntity>
+    ) = withContext(Dispatchers.IO) {
         tournamentRepository.runInTransaction {
             val match = tournamentRepository.getMatchById(matchId)
             check(!match.isCompleted) { "Match $matchId ist bereits abgeschlossen" }
@@ -68,9 +63,8 @@ class CompleteMatchUseCase(
                 player2Score = player2Score,
                 matchDistance = matchDistance
             )
-
-            if (validationError != null) {
-                return@runInTransaction ManualScoreResult.ValidationError(validationError)
+            require(validationError == null) {
+                "Ungültiges Live-Match-Ergebnis ($player1Score:$player2Score) für Match $matchId: $validationError"
             }
 
             val winnerId = if (player1Score > player2Score) match.player1Id else match.player2Id
@@ -83,8 +77,8 @@ class CompleteMatchUseCase(
             )
 
             tournamentRepository.updateMatch(updatedMatch)
+            tournamentRepository.saveMatchPlayerStats(stats)
             advanceTournamentRoundUseCase.propagateWinnerOnMatchCompleted(updatedMatch)
-            ManualScoreResult.Success
         }
     }
 
@@ -130,7 +124,7 @@ class CompleteMatchUseCase(
             val career = getCareerForSeason(tournament.seasonId)
             val skill1 = getPlayerSkill(match.player1Id)
             val skill2 = getPlayerSkill(match.player2Id)
-            val (player1LegsWon, player2LegsWon) = estimateLegsWon(
+            val matchCounts = estimateLegsWon(
                 player1Score = player1Score,
                 player2Score = player2Score,
                 matchDistance = matchDistance
@@ -142,8 +136,10 @@ class CompleteMatchUseCase(
                 skill1 = skill1,
                 skill2 = skill2,
                 careerLevel = career.level,
-                player1LegsWon = player1LegsWon,
-                player2LegsWon = player2LegsWon
+                player1SetsWon = matchCounts.player1SetsWon,
+                player2SetsWon = matchCounts.player2SetsWon,
+                player1LegsWon = matchCounts.player1LegsWon,
+                player2LegsWon = matchCounts.player2LegsWon
             )
             tournamentRepository.saveMatchPlayerStats(statsEntities)
 
@@ -218,6 +214,8 @@ class CompleteMatchUseCase(
                 skill1 = skill1,
                 skill2 = skill2,
                 careerLevel = career.level,
+                player1SetsWon = simResult.player1SetsWon,
+                player2SetsWon = simResult.player2SetsWon,
                 player1LegsWon = simResult.player1LegsWon,
                 player2LegsWon = simResult.player2LegsWon
             )
@@ -289,6 +287,15 @@ class CompleteMatchUseCase(
         val player1Score: Int,
         val player2Score: Int,
         val winnerId: Long,
+        val player1SetsWon: Int,
+        val player2SetsWon: Int,
+        val player1LegsWon: Int,
+        val player2LegsWon: Int
+    )
+
+    private data class EstimatedMatchCounts(
+        val player1SetsWon: Int,
+        val player2SetsWon: Int,
         val player1LegsWon: Int,
         val player2LegsWon: Int
     )
@@ -311,23 +318,23 @@ class CompleteMatchUseCase(
             if (matchDistance.twoClearLegsRule) {
                 val maxLegs = targetLegs + 3
                 if (player1Legs >= targetLegs && player1Legs - player2Legs >= 2) {
-                    return MatchSimulationResult(player1Legs, player2Legs, player1Id, player1Legs, player2Legs)
+                    return MatchSimulationResult(player1Legs, player2Legs, player1Id, 0, 0, player1Legs, player2Legs)
                 }
                 if (player2Legs >= targetLegs && player2Legs - player1Legs >= 2) {
-                    return MatchSimulationResult(player1Legs, player2Legs, player2Id, player1Legs, player2Legs)
+                    return MatchSimulationResult(player1Legs, player2Legs, player2Id, 0, 0, player1Legs, player2Legs)
                 }
                 if (player1Legs == maxLegs) {
-                    return MatchSimulationResult(player1Legs, player2Legs, player1Id, player1Legs, player2Legs)
+                    return MatchSimulationResult(player1Legs, player2Legs, player1Id, 0, 0, player1Legs, player2Legs)
                 }
                 if (player2Legs == maxLegs) {
-                    return MatchSimulationResult(player1Legs, player2Legs, player2Id, player1Legs, player2Legs)
+                    return MatchSimulationResult(player1Legs, player2Legs, player2Id, 0, 0, player1Legs, player2Legs)
                 }
             } else {
                 if (player1Legs == targetLegs) {
-                    return MatchSimulationResult(player1Legs, player2Legs, player1Id, player1Legs, player2Legs)
+                    return MatchSimulationResult(player1Legs, player2Legs, player1Id, 0, 0, player1Legs, player2Legs)
                 }
                 if (player2Legs == targetLegs) {
-                    return MatchSimulationResult(player1Legs, player2Legs, player2Id, player1Legs, player2Legs)
+                    return MatchSimulationResult(player1Legs, player2Legs, player2Id, 0, 0, player1Legs, player2Legs)
                 }
             }
         }
@@ -400,6 +407,8 @@ class CompleteMatchUseCase(
             player1Score = player1Sets,
             player2Score = player2Sets,
             winnerId = winnerId,
+            player1SetsWon = player1Sets,
+            player2SetsWon = player2Sets,
             player1LegsWon = player1TotalLegs,
             player2LegsWon = player2TotalLegs
         )
@@ -420,15 +429,25 @@ class CompleteMatchUseCase(
         player1Score: Int,
         player2Score: Int,
         matchDistance: MatchDistance
-    ): Pair<Int, Int> {
+    ): EstimatedMatchCounts {
         return if (matchDistance.format == MatchFormatType.LEGS) {
-            Pair(player1Score, player2Score)
+            EstimatedMatchCounts(
+                player1SetsWon = 0,
+                player2SetsWon = 0,
+                player1LegsWon = player1Score,
+                player2LegsWon = player2Score
+            )
         } else {
             val legsPerSet = matchDistance.legsPerSet
             val targetLegsInSet = (legsPerSet / 2) + 1
             val p1Est = player1Score * targetLegsInSet + player2Score * (targetLegsInSet / 2)
             val p2Est = player2Score * targetLegsInSet + player1Score * (targetLegsInSet / 2)
-            Pair(maxOf(0, p1Est), maxOf(0, p2Est))
+            EstimatedMatchCounts(
+                player1SetsWon = player1Score,
+                player2SetsWon = player2Score,
+                player1LegsWon = maxOf(0, p1Est),
+                player2LegsWon = maxOf(0, p2Est)
+            )
         }
     }
 
@@ -439,6 +458,8 @@ class CompleteMatchUseCase(
         skill1: Int,
         skill2: Int,
         careerLevel: Int,
+        player1SetsWon: Int,
+        player2SetsWon: Int,
         player1LegsWon: Int,
         player2LegsWon: Int
     ): List<MatchPlayerStatsEntity> {
@@ -452,7 +473,10 @@ class CompleteMatchUseCase(
             matchId = matchId,
             playerId = player1Id,
             targetAverage = p1TargetAvg.coerceIn(30.0, 115.0),
+            setsWon = player1SetsWon,
+            setsLost = player2SetsWon,
             legsWon = player1LegsWon,
+            legsLost = player2LegsWon,
             totalLegs = totalLegs
         )
 
@@ -460,7 +484,10 @@ class CompleteMatchUseCase(
             matchId = matchId,
             playerId = player2Id,
             targetAverage = p2TargetAvg.coerceIn(30.0, 115.0),
+            setsWon = player2SetsWon,
+            setsLost = player1SetsWon,
             legsWon = player2LegsWon,
+            legsLost = player1LegsWon,
             totalLegs = totalLegs
         )
 
@@ -471,7 +498,10 @@ class CompleteMatchUseCase(
         matchId: Long,
         playerId: Long,
         targetAverage: Double,
+        setsWon: Int,
+        setsLost: Int,
         legsWon: Int,
+        legsLost: Int,
         totalLegs: Int
     ): MatchPlayerStatsEntity {
         val estDartsPerLeg = ((501.0 / targetAverage) * 3.0).coerceIn(11.0, 45.0)
@@ -482,10 +512,48 @@ class CompleteMatchUseCase(
         val f9Offset = random.nextDouble(1.0, 5.0)
         val first9Average = Math.round((threeDartAverage + f9Offset).coerceAtMost(120.0) * 100.0) / 100.0
 
-        val turns = totalDarts / 3
-        val count180 = (turns * (targetAverage / 1000.0) * random.nextDouble(0.5, 1.5)).toInt()
-        val count140Plus = (turns * (targetAverage / 250.0) * random.nextDouble(0.7, 1.3)).toInt().coerceAtLeast(count180)
-        val count100Plus = (turns * (targetAverage / 120.0) * random.nextDouble(0.8, 1.2)).toInt().coerceAtLeast(count140Plus)
+        val turns = maxOf(1, totalDarts / 3)
+        val skillFactor = ((targetAverage - 20.0) / 95.0).coerceIn(0.05, 1.0)
+        val count180 = (turns * (0.002 + 0.065 * skillFactor * skillFactor) * random.nextDouble(0.5, 1.5))
+            .toInt().coerceIn(0, turns)
+        var remainingTurns = (turns - count180).coerceAtLeast(0)
+        val count160Plus = (turns * (0.002 + 0.025 * skillFactor * skillFactor) * random.nextDouble(0.5, 1.5))
+            .toInt().coerceIn(0, remainingTurns)
+        remainingTurns = (remainingTurns - count160Plus).coerceAtLeast(0)
+        val count140Plus = (turns * (0.01 + 0.14 * skillFactor * skillFactor) * random.nextDouble(0.7, 1.3))
+            .toInt().coerceIn(0, remainingTurns)
+        remainingTurns = (remainingTurns - count140Plus).coerceAtLeast(0)
+        val count120Plus = (turns * (0.015 + 0.12 * skillFactor) * random.nextDouble(0.7, 1.3))
+            .toInt().coerceIn(0, remainingTurns)
+        remainingTurns = (remainingTurns - count120Plus).coerceAtLeast(0)
+        val count100Plus = (turns * (0.03 + 0.22 * skillFactor) * random.nextDouble(0.8, 1.2))
+            .toInt().coerceIn(0, remainingTurns)
+        remainingTurns = (remainingTurns - count100Plus).coerceAtLeast(0)
+        val count80Plus = (turns * (0.06 + 0.15 * skillFactor) * random.nextDouble(0.8, 1.2))
+            .toInt().coerceIn(0, remainingTurns)
+        remainingTurns = (remainingTurns - count80Plus).coerceAtLeast(0)
+        val count60Plus = (turns * (0.12 + 0.10 * (1.0 - skillFactor * 0.3)) * random.nextDouble(0.8, 1.2))
+            .toInt().coerceIn(0, remainingTurns)
+
+        val (bestLegDarts, worstLegDarts) = when {
+            legsWon <= 0 -> Pair(null, null)
+            legsWon == 1 -> {
+                val legDarts = (estDartsPerLeg * random.nextDouble(0.85, 1.15)).toInt().coerceAtLeast(9)
+                Pair(legDarts, legDarts)
+            }
+            else -> {
+                val best = (estDartsPerLeg * random.nextDouble(0.65, 0.92)).toInt().coerceAtLeast(9)
+                val worst = (estDartsPerLeg * random.nextDouble(1.05, 1.40)).toInt().coerceAtLeast(best)
+                Pair(best, worst)
+            }
+        }
+
+        val dartsTill100 = (totalDarts * random.nextDouble(0.75, 0.88)).toInt().coerceIn(0, totalDarts)
+        val dartsTill170 = (dartsTill100 * random.nextDouble(0.76, 0.88)).toInt().coerceIn(0, dartsTill100)
+        val scoringAvg170 = (threeDartAverage + random.nextDouble(1.0, 5.0)).coerceAtMost(120.0)
+        val scoringAvg100 = (threeDartAverage + random.nextDouble(0.5, 3.5)).coerceAtMost(scoringAvg170)
+        val pointsTill170 = ((dartsTill170.toDouble() / 3.0) * scoringAvg170).toInt().coerceIn(0, totalPoints)
+        val pointsTill100 = ((dartsTill100.toDouble() / 3.0) * scoringAvg100).toInt().coerceIn(pointsTill170, totalPoints)
 
         val highFinish = if (legsWon > 0) {
             val maxFinishProb = (targetAverage / 100.0).coerceIn(0.1, 0.9)
@@ -515,7 +583,21 @@ class CompleteMatchUseCase(
             count180 = count180,
             highFinish = highFinish,
             checkoutAttempts = checkoutAttempts,
-            checkoutsHit = checkoutsHit
+            checkoutsHit = checkoutsHit,
+            setsWon = setsWon,
+            setsLost = setsLost,
+            legsWon = legsWon,
+            legsLost = legsLost,
+            bestLegDarts = bestLegDarts,
+            worstLegDarts = worstLegDarts,
+            pointsTill170 = pointsTill170,
+            dartsTill170 = dartsTill170,
+            pointsTill100 = pointsTill100,
+            dartsTill100 = dartsTill100,
+            count60Plus = count60Plus,
+            count80Plus = count80Plus,
+            count120Plus = count120Plus,
+            count160Plus = count160Plus
         )
     }
 }

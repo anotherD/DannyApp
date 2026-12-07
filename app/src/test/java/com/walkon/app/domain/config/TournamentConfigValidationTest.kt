@@ -94,6 +94,7 @@ class TournamentConfigValidationTest {
             override suspend fun insertMatchThrows(throws: List<MatchThrowEntity>) {}
             override suspend fun getThrowsForMatch(matchId: Long): List<MatchThrowEntity> = emptyList()
             override suspend fun deleteThrowsForMatch(matchId: Long) {}
+            override suspend fun deleteThrowsFromId(matchId: Long, setNumber: Int, legNumber: Int, firstThrowIdToDelete: Long) {}
         }
 
         val tournamentRepository = TournamentRepository(dummyDao, dummyMatchDao, dummyParticipantDao, null, dummyMatchStatsDao)

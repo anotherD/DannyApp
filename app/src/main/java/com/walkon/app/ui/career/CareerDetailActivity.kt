@@ -276,12 +276,8 @@ class CareerDetailActivity : BaseActivity() {
                     tournamentId = tournamentId,
                     careerName = careerName,
                     debugMode = debugMode,
-                    coroutineScope = lifecycleScope,
                     onSetWinner = { matchId, userWins ->
                         calendarViewModel.setUserMatchWinner(tournamentId, matchId, userWins)
-                    },
-                    onSaveManualScore = { matchId, p1, p2 ->
-                        calendarViewModel.setManualUserMatchScore(tournamentId, matchId, p1, p2)
                     }
                 )
             }

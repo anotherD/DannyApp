@@ -48,6 +48,34 @@ data class MatchPlayerStatsEntity(
     val checkoutAttempts: Int,
     @ColumnInfo(name = "checkouts_hit")
     val checkoutsHit: Int,
+    @ColumnInfo(name = "sets_won")
+    val setsWon: Int = 0,
+    @ColumnInfo(name = "sets_lost")
+    val setsLost: Int = 0,
+    @ColumnInfo(name = "legs_won")
+    val legsWon: Int = 0,
+    @ColumnInfo(name = "legs_lost")
+    val legsLost: Int = 0,
+    @ColumnInfo(name = "best_leg_darts")
+    val bestLegDarts: Int? = null,
+    @ColumnInfo(name = "worst_leg_darts")
+    val worstLegDarts: Int? = null,
+    @ColumnInfo(name = "points_till_170")
+    val pointsTill170: Int = 0,
+    @ColumnInfo(name = "darts_till_170")
+    val dartsTill170: Int = 0,
+    @ColumnInfo(name = "points_till_100")
+    val pointsTill100: Int = 0,
+    @ColumnInfo(name = "darts_till_100")
+    val dartsTill100: Int = 0,
+    @ColumnInfo(name = "count_60_plus")
+    val count60Plus: Int = 0,
+    @ColumnInfo(name = "count_80_plus")
+    val count80Plus: Int = 0,
+    @ColumnInfo(name = "count_120_plus")
+    val count120Plus: Int = 0,
+    @ColumnInfo(name = "count_160_plus")
+    val count160Plus: Int = 0,
     @ColumnInfo(name = "created_at")
     val createdAt: Long = System.currentTimeMillis()
 ) {
@@ -61,5 +89,30 @@ data class MatchPlayerStatsEntity(
         require(checkoutAttempts >= checkoutsHit) {
             "Checkout-Versuche ($checkoutAttempts) dürfen nicht kleiner sein als erfolgreiche Checkouts ($checkoutsHit)"
         }
+        require(setsWon >= 0) { "Sets won cannot be negative, got $setsWon" }
+        require(setsLost >= 0) { "Sets lost cannot be negative, got $setsLost" }
+        require(legsWon >= 0) { "Legs won cannot be negative, got $legsWon" }
+        require(legsLost >= 0) { "Legs lost cannot be negative, got $legsLost" }
+        bestLegDarts?.let {
+            require(it >= 9) { "Best leg darts must be >= 9, got $it" }
+        }
+        worstLegDarts?.let { worst ->
+            require(worst >= 9) { "Worst leg darts must be >= 9, got $worst" }
+            bestLegDarts?.let { best ->
+                require(worst >= best) { "Worst leg darts ($worst) cannot be less than best leg darts ($best)" }
+            }
+        }
+        require(pointsTill170 >= 0) { "Points till 170 cannot be negative, got $pointsTill170" }
+        require(dartsTill170 >= 0) { "Darts till 170 cannot be negative, got $dartsTill170" }
+        require(pointsTill100 >= 0) { "Points till 100 cannot be negative, got $pointsTill100" }
+        require(dartsTill100 >= 0) { "Darts till 100 cannot be negative, got $dartsTill100" }
+        require(count60Plus >= 0) { "Count 60+ cannot be negative, got $count60Plus" }
+        require(count80Plus >= 0) { "Count 80+ cannot be negative, got $count80Plus" }
+        require(count120Plus >= 0) { "Count 120+ cannot be negative, got $count120Plus" }
+        require(count160Plus >= 0) { "Count 160+ cannot be negative, got $count160Plus" }
+        require(count100Plus >= 0) { "Count 100+ cannot be negative, got $count100Plus" }
+        require(count140Plus >= 0) { "Count 140+ cannot be negative, got $count140Plus" }
+        require(count180 >= 0) { "Count 180 cannot be negative, got $count180" }
+        require(highFinish >= 0) { "High finish cannot be negative, got $highFinish" }
     }
 }
