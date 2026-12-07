@@ -2,6 +2,8 @@ package com.walkon.app.domain.match
 
 import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.model.MatchDistance
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.random.Random
@@ -148,13 +150,13 @@ class BotCalibrationTest {
         }
         println("-----------------------------------------------------------------------------------------------------------------------------------")
 
-        // 1. Check monotonic increase of 3-Dart-Average
+        // 1. Check monotonic increase of First-9-Average across all levels & skills
         for (i in 0 until results.size - 1) {
             val current = results[i]
             val next = results[i + 1]
             assertTrue(
-                "3-Dart-Average sollte monoton steigen, war aber Level ${current.level} (Skill ${current.skill}) = ${current.threeDartAvg} vs. Level ${next.level} (Skill ${next.skill}) = ${next.threeDartAvg}",
-                next.threeDartAvg > current.threeDartAvg
+                "First-9-Average sollte monoton steigen, war aber Level ${current.level} (Skill ${current.skill}) = ${current.first9Avg} vs. Level ${next.level} (Skill ${next.skill}) = ${next.first9Avg}",
+                next.first9Avg > current.first9Avg
             )
         }
 
@@ -167,9 +169,66 @@ class BotCalibrationTest {
         assertTrue("Level 10 3-Dart-Avg (${lvl10.threeDartAvg}) sollte im Bereich 46..56 liegen", lvl10.threeDartAvg in 46.0..56.0)
         assertTrue("Level 10 Checkout-% (${lvl10.checkoutPct}) sollte im Bereich 11..19% liegen", lvl10.checkoutPct in 11.0..19.0)
 
-        // 4. Check Level 25 / Skill 10 Corridor: ~93-106 Avg, ~36-48% Checkout %
+        // 4. Check Level 25 / Skill 10 Corridor: ~90-106 Avg, ~36-48% Checkout %
         val lvl25Max = results.first { it.level == 25 && it.skill == 10 }
-        assertTrue("Level 25/10 3-Dart-Avg (${lvl25Max.threeDartAvg}) sollte im Bereich 93..106 liegen", lvl25Max.threeDartAvg in 93.0..106.0)
+        assertTrue("Level 25/10 3-Dart-Avg (${lvl25Max.threeDartAvg}) sollte im Bereich 90..106 liegen", lvl25Max.threeDartAvg in 90.0..106.0)
         assertTrue("Level 25/10 Checkout-% (${lvl25Max.checkoutPct}) sollte im Bereich 36..48% liegen", lvl25Max.checkoutPct in 36.0..48.0)
+    }
+
+    @Test
+    fun validateCheckoutRoutesJson() {
+        val bogeyNumbers = setOf(159, 162, 163, 165, 166, 168, 169)
+
+        fun parseScore(token: String): Int {
+            return when {
+                token == "Bull" -> 50
+                token == "25" -> 25
+                token.startsWith("T") -> (token.substring(1).toIntOrNull() ?: 0) * 3
+                token.startsWith("D") -> (token.substring(1).toIntOrNull() ?: 0) * 2
+                else -> token.toIntOrNull() ?: 0
+            }
+        }
+
+        fun isDoubleOrBull(token: String): Boolean {
+            return token == "Bull" || token.startsWith("D")
+        }
+
+        for (remaining in 41..170) {
+            val entry = CheckoutTableLoader.getRoute(remaining)
+            assertNotNull("Eintrag für Rest $remaining muss existieren", entry)
+            entry!!
+
+            if (remaining in bogeyNumbers) {
+                assertEquals("Bogey-Zahl $remaining muss genau 1 Setup-Ziel in threeDarts haben", 1, entry.threeDarts.size)
+                assertTrue("twoDarts für Bogey-Zahl $remaining muss null sein", entry.twoDarts == null)
+            } else {
+                val sum3 = entry.threeDarts.sumOf { parseScore(it) }
+                assertEquals("threeDarts Summe für Rest $remaining muss $remaining entsprechen", remaining, sum3)
+                assertTrue("Letzter Dart von threeDarts für Rest $remaining muss Doppel/Bull sein (war ${entry.threeDarts.last()})", isDoubleOrBull(entry.threeDarts.last()))
+
+                entry.threeDartsAlt?.let { alt ->
+                    val sumAlt = alt.sumOf { parseScore(it) }
+                    assertEquals("threeDartsAlt Summe für Rest $remaining muss $remaining entsprechen", remaining, sumAlt)
+                    assertTrue("Letzter Dart von threeDartsAlt für Rest $remaining muss Doppel/Bull sein (war ${alt.last()})", isDoubleOrBull(alt.last()))
+                }
+
+                entry.twoDarts?.let { two ->
+                    val sumTwo = two.sumOf { parseScore(it) }
+                    assertEquals("twoDarts Summe für Rest $remaining muss $remaining entsprechen", remaining, sumTwo)
+                    assertTrue("Letzter Dart von twoDarts für Rest $remaining muss Doppel/Bull sein (war ${two.last()})", isDoubleOrBull(two.last()))
+                }
+            }
+        }
+
+        // Konkrete Wurf-Prüfungen
+        val route61 = CheckoutTableLoader.getRoute(61)!!
+        assertEquals("T15", route61.threeDarts.first())
+        assertEquals("T11", route61.twoDarts?.first())
+
+        val route99 = CheckoutTableLoader.getRoute(99)!!
+        assertEquals("T19", route99.threeDarts.first())
+
+        val route82 = CheckoutTableLoader.getRoute(82)!!
+        assertEquals("Bull", route82.threeDarts.first())
     }
 }

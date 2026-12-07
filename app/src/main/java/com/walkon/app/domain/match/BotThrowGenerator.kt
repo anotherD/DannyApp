@@ -28,8 +28,6 @@ object BotThrowGenerator {
     /** Offizielle Reihenfolge der 20 Zahlenfelder im Uhrzeigersinn (startend oben bei 20). */
     private val BOARD_SECTORS = intArrayOf(20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5)
 
-    private val T19_SETUP_SCORES = setOf(167, 164, 161, 158)
-
     // Dartboard-Geometrieradien in Millimetern (bezogen auf den äußeren Double-Draht bei 170.0 mm)
     const val RADIUS_DOUBLE_OUTER_MM = 170.0
     const val RADIUS_DOUBLE_INNER_MM = 162.0
@@ -130,7 +128,8 @@ object BotThrowGenerator {
         var checkoutDartsInTurn = 0
         val darts = mutableListOf<DartThrowInput>()
 
-        repeat(3) {
+        for (dartIndex in 0 until 3) {
+            val dartsLeft = 3 - dartIndex
             if (needsDoubledIn) {
                 val target = TargetSpec.DoubleTarget(20)
                 val pressureFactor = PRESSURE_DOUBLE_IN
@@ -143,7 +142,7 @@ object BotThrowGenerator {
                     needsDoubledIn = false
                     currentRemaining -= dart.score
                     if (isBust(currentRemaining, isDouble = dart.isValidDoubleOut())) {
-                        return@repeat
+                        break
                     }
                 }
             } else if (currentRemaining == 50 || (currentRemaining in 2..40 && currentRemaining % 2 == 0)) {
@@ -166,14 +165,14 @@ object BotThrowGenerator {
                 val isDoubleOut = dart.isValidDoubleOut()
                 val newRemaining = currentRemaining - dart.score
                 if (isBust(newRemaining, isDouble = isDoubleOut)) {
-                    return@repeat
+                    break
                 }
                 currentRemaining = newRemaining
                 if (currentRemaining == 0 && isDoubleOut) {
-                    return@repeat
+                    break
                 }
             } else if (currentRemaining in 41..170) {
-                val target = determineSetupTarget(currentRemaining)
+                val target = determineSetupTarget(currentRemaining, dartsLeft)
                 val pressureFactor = PRESSURE_SCORING
                 val effectiveSigmaMm = baseSigmaMm * dailyFormFactor * pressureFactor
 
@@ -183,11 +182,11 @@ object BotThrowGenerator {
                 val isDoubleOut = dart.isValidDoubleOut()
                 val newRemaining = currentRemaining - dart.score
                 if (isBust(newRemaining, isDouble = isDoubleOut)) {
-                    return@repeat
+                    break
                 }
                 currentRemaining = newRemaining
                 if (currentRemaining == 0 && isDoubleOut) {
-                    return@repeat
+                    break
                 }
             } else {
                 val target = TargetSpec.TripleTarget(20)
@@ -200,11 +199,11 @@ object BotThrowGenerator {
                 val isDoubleOut = dart.isValidDoubleOut()
                 val newRemaining = currentRemaining - dart.score
                 if (isBust(newRemaining, isDouble = isDoubleOut)) {
-                    return@repeat
+                    break
                 }
                 currentRemaining = newRemaining
                 if (currentRemaining == 0 && isDoubleOut) {
-                    return@repeat
+                    break
                 }
             }
         }
@@ -212,29 +211,36 @@ object BotThrowGenerator {
         return BotTurnPlan(darts = darts, checkoutDartsInTurn = checkoutDartsInTurn)
     }
 
-    private fun determineSetupTarget(remaining: Int): TargetSpec {
-        if (remaining in 41..60) {
-            val single = remaining - 40
-            if (single in 1..20) {
-                return TargetSpec.OuterSingleTarget(single)
+    private fun determineSetupTarget(remaining: Int, dartsLeft: Int): TargetSpec {
+        val entry = CheckoutTableLoader.getRoute(remaining) ?: return TargetSpec.TripleTarget(20)
+        val token = if (dartsLeft == 2) {
+            entry.twoDarts?.firstOrNull() ?: entry.threeDarts.first()
+        } else {
+            entry.threeDarts.first()
+        }
+        return parseTargetSpec(token)
+    }
+
+    private fun parseTargetSpec(token: String): TargetSpec {
+        return when {
+            token == "Bull" -> TargetSpec.Bullseye
+            token == "25" -> TargetSpec.OuterBull
+            token.startsWith("T") -> {
+                val num = token.substring(1).toIntOrNull()
+                requireNotNull(num) { "Ungültiges Triple-Token: $token" }
+                TargetSpec.TripleTarget(num)
+            }
+            token.startsWith("D") -> {
+                val num = token.substring(1).toIntOrNull()
+                requireNotNull(num) { "Ungültiges Double-Token: $token" }
+                TargetSpec.DoubleTarget(num)
+            }
+            else -> {
+                val num = token.toIntOrNull()
+                requireNotNull(num) { "Ungültiges Target-Token: $token" }
+                TargetSpec.OuterSingleTarget(num)
             }
         }
-        if (remaining in 61..98) {
-            val preferredDoubles = listOf(40, 32, 36, 24, 16)
-            for (desiredRest in preferredDoubles) {
-                val diff = remaining - desiredRest
-                if (diff > 0 && diff % 3 == 0 && (diff / 3) in 1..20) {
-                    return TargetSpec.TripleTarget(diff / 3)
-                }
-                if (diff in 1..20) {
-                    return TargetSpec.OuterSingleTarget(diff)
-                }
-            }
-        }
-        if (remaining in T19_SETUP_SCORES) {
-            return TargetSpec.TripleTarget(19)
-        }
-        return TargetSpec.TripleTarget(20)
     }
 
     private fun executeThrow(target: TargetSpec, effectiveSigmaMm: Double, random: Random): DartThrowInput {
