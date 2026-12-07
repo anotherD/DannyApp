@@ -113,7 +113,7 @@
   "152": { "threeDarts": ["T20", "T20", "D16"] },
   "153": { "threeDarts": ["T20", "T19", "D18"] },
   "154": { "threeDarts": ["T20", "T18", "D20"] },
-  "155": { "threeDarts": ["T20", "T19", "D19"], "threeDartsAlt": ["25", "T20", "D5"] },
+  "155": { "threeDarts": ["T20", "T19", "D19"] },
   "156": { "threeDarts": ["T20", "T20", "D18"] },
   "157": { "threeDarts": ["T20", "T19", "D20"] },
   "158": { "threeDarts": ["T20", "T20", "D19"] },

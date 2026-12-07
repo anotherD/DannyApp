@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Process
 import android.util.Log
 import com.walkon.app.domain.config.TournamentConfigLoader
+import com.walkon.app.domain.match.CheckoutTableLoader
 import com.walkon.app.ui.CrashActivity
 import kotlin.system.exitProcess
 
@@ -26,6 +27,7 @@ class WalkOnApp : Application() {
         super.onCreate()
         setupUncaughtExceptionHandler()
         TournamentConfigLoader.loadFromAssets(this)
+        CheckoutTableLoader.ensureLoaded(this)
     }
 
     /**
