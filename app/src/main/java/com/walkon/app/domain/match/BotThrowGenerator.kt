@@ -1,7 +1,9 @@
 package com.walkon.app.domain.match
 
 import com.walkon.app.domain.enums.MatchFormatType
+import kotlin.math.atan2
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.sin
 import kotlin.random.Random
 
@@ -17,7 +19,8 @@ data class BotTurnPlan(
 )
 
 /**
- * Domain-Komponente zur realistischen Simulation von CPU-Aufnahmen im Live-Match.
+ * Domain-Komponente zur realistischen 2D-Millimeter-Simulation von CPU-Aufnahmen im Live-Match
+ * und in der CPU-Turniersimulation.
  * Arbeitet rein auf Domain-Modellen ohne Android-Framework-Abhängigkeiten.
  */
 object BotThrowGenerator {
@@ -25,29 +28,86 @@ object BotThrowGenerator {
     /** Offizielle Reihenfolge der 20 Zahlenfelder im Uhrzeigersinn (startend oben bei 20). */
     private val BOARD_SECTORS = intArrayOf(20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5)
 
-    // Normierte Ring-Radien auf dem Anzeige-Dartboard (0.0 = Bullseye-Mitte, 1.0 = Außenkante Double-Ring)
-    private const val RADIUS_BULLSEYE_CENTER = 0.01f
-    private const val RADIUS_OUTER_BULL_CENTER = 0.065f
-    private const val RADIUS_INNER_SINGLE_CENTER = 0.40f
-    private const val RADIUS_TRIPLE_CENTER = 0.605f
-    private const val RADIUS_OUTER_SINGLE_CENTER = 0.79f
-    private const val RADIUS_DOUBLE_CENTER = 0.975f
-    private const val RADIUS_OUTSIDE_DOUBLE_MISS = 1.08f
+    // Dartboard-Geometrieradien in Millimetern (bezogen auf den äußeren Double-Draht bei 170.0 mm)
+    const val RADIUS_DOUBLE_OUTER_MM = 170.0
+    const val RADIUS_DOUBLE_INNER_MM = 162.0
+    const val RADIUS_DOUBLE_CENTER_MM = 166.0
 
-    // Zufallsstreuung der Einschlagkoordinaten innerhalb des getroffenen Feldes
-    private const val RADIAL_JITTER_RANGE = 0.03
-    private const val ANGULAR_JITTER_DEGREES = 12.0
-    private const val SECTOR_WIDTH_DEGREES = 18.0
-    private const val TOP_SECTOR_ANGLE_DEGREES = -90.0
+    const val RADIUS_OUTER_SINGLE_CENTER_MM = 134.5
+
+    const val RADIUS_TRIPLE_OUTER_MM = 107.0
+    const val RADIUS_TRIPLE_INNER_MM = 99.0
+    const val RADIUS_TRIPLE_CENTER_MM = 103.0
+
+    const val RADIUS_INNER_SINGLE_CENTER_MM = 57.5
+
+    const val RADIUS_OUTER_BULL_MM = 15.9
+    const val RADIUS_BULLSEYE_MM = 6.35
+
+    // Multiplikatoren für situativen Druck
+    private const val PRESSURE_SCORING = 1.00
+    private const val PRESSURE_DOUBLE_IN = 1.03
+    private const val PRESSURE_LEG_DART = 1.08
+    private const val PRESSURE_SET_DART = 1.10
+    private const val PRESSURE_MATCH_DART = 1.18
+
+    private sealed interface TargetSpec {
+        object Bullseye : TargetSpec
+        object OuterBull : TargetSpec
+        data class DoubleTarget(val number: Int) : TargetSpec
+        data class TripleTarget(val number: Int) : TargetSpec
+        data class OuterSingleTarget(val number: Int) : TargetSpec
+        data class InnerSingleTarget(val number: Int) : TargetSpec
+    }
 
     /**
-     * Erzeugt eine vollständige 3-Dart-Aufnahme für den CPU-Bot anhand von Reststand, Spielmodus und Spielstärke.
+     * Zieht einmalig pro Match einen Tagesform-Faktor aus einer Normalverteilung um 1.00
+     * mit Standardabweichung 0.07, begrenzt auf [0.85, 1.15].
+     */
+    fun rollDailyFormFactor(random: Random = Random.Default): Double {
+        val raw = 1.0 + nextGaussian(random) * 0.07
+        return raw.coerceIn(0.85, 1.15)
+    }
+
+    /**
+     * Berechnet die Basis-Streuung sigma_base (in mm) anhand von Karriere-Level (1..25)
+     * und CPU-Skill (1..10) basierend auf den Kalibrierungs-Zielkorridoren.
+     */
+    fun calculateBaseSigmaMm(careerLevel: Int, cpuSkill: Int): Double {
+        val effectiveLevel = (careerLevel + (cpuSkill - 5) * 0.6).coerceIn(1.0, 27.0)
+        val anchors = listOf(
+            1.0 to 34.0,
+            4.0 to 27.5,
+            7.5 to 21.0,
+            9.5 to 16.0,
+            13.0 to 13.0,
+            18.0 to 9.8,
+            23.0 to 8.0,
+            25.0 to 7.4,
+            27.0 to 6.8
+        )
+        for (i in 0 until anchors.size - 1) {
+            val (l1, s1) = anchors[i]
+            val (l2, s2) = anchors[i + 1]
+            if (effectiveLevel in l1..l2) {
+                val t = (effectiveLevel - l1) / (l2 - l1)
+                return s1 + t * (s2 - s1)
+            }
+        }
+        return anchors.last().second
+    }
+
+    /**
+     * Erzeugt eine vollständige 3-Dart-Aufnahme für den CPU-Bot anhand des 2D-Millimeter-Streuungsmodells.
      *
      * @param remainingScore Aktueller Reststand des Bots zu Beginn der Aufnahme.
      * @param hasDoubledIn Gibt an, ob der Bot im aktuellen Leg bereits ein Doppel getroffen hat (für Double-In).
      * @param format Aktuelles Match-Format (z. B. LEGS oder SETS_DOUBLE_IN_OUT).
      * @param careerLevel Schwierigkeitsgrad der Karriere (1..25).
      * @param cpuSkill Relatives Skill-Level des Gegners (1..10, Standard 5).
+     * @param dailyFormFactor Individueller Tagesform-Faktor für das Match (0.85..1.15, Standard 1.0).
+     * @param isSetDart Gibt an, ob ein Leg-Gewinn in diesem Leg zum Satzgewinn führen würde.
+     * @param isMatchDart Gibt an, ob ein Leg-Gewinn in diesem Leg zum Matchgewinn führen würde.
      * @param random Injizierbare Random-Instanz für deterministische Tests.
      */
     fun generateTurn(
@@ -56,10 +116,12 @@ object BotThrowGenerator {
         format: MatchFormatType,
         careerLevel: Int,
         cpuSkill: Int,
+        dailyFormFactor: Double = 1.0,
+        isSetDart: Boolean = false,
+        isMatchDart: Boolean = false,
         random: Random = Random.Default
     ): BotTurnPlan {
-        // Ziel-Average aus Karriere-Level (Basis 25..97) + relativem Spieler-Skill (-6..+7.5)
-        val targetAverage = (22.0 + (careerLevel * 3.0) + ((cpuSkill - 5) * 1.5)).coerceIn(20.0, 115.0)
+        val baseSigmaMm = calculateBaseSigmaMm(careerLevel, cpuSkill)
 
         var currentRemaining = remainingScore
         var needsDoubledIn = (format == MatchFormatType.SETS_DOUBLE_IN_OUT && !hasDoubledIn)
@@ -68,240 +130,244 @@ object BotThrowGenerator {
 
         repeat(3) {
             if (needsDoubledIn) {
-                // 1. Double-In-Phase: Bot zielt auf D20, bis ein Doppel getroffen wird
-                val doubleInHitChance = (targetAverage / 140.0).coerceIn(0.12, 0.70)
-                if (random.nextDouble() < doubleInHitChance) {
-                    val dart = createDartInput(
-                        sector = "D20",
-                        score = 40,
-                        isDouble = true,
-                        isBullseye = false,
-                        targetNumber = 20,
-                        centerRadius = RADIUS_DOUBLE_CENTER,
-                        random = random
-                    )
-                    darts.add(dart)
+                val target = TargetSpec.DoubleTarget(20)
+                val pressureFactor = PRESSURE_DOUBLE_IN
+                val effectiveSigmaMm = baseSigmaMm * dailyFormFactor * pressureFactor
+
+                val dart = executeThrow(target, effectiveSigmaMm, random)
+                darts.add(dart)
+
+                if (dart.isValidDoubleIn()) {
                     needsDoubledIn = false
-                    currentRemaining -= 40
-                    if (isBust(currentRemaining, isDouble = true)) {
+                    currentRemaining -= dart.score
+                    if (isBust(currentRemaining, isDouble = dart.isValidDoubleOut())) {
                         return@repeat
                     }
-                } else {
-                    // Fehlwurf beim Double-In auf D20 -> Single 20, Nachbarfelder (1 / 5) oder Miss
-                    val missRoll = random.nextDouble()
-                    val dart = when {
-                        missRoll < 0.70 -> createDartInput("20", 20, isDouble = false, isBullseye = false, targetNumber = 20, centerRadius = RADIUS_OUTER_SINGLE_CENTER, random = random)
-                        missRoll < 0.82 -> createDartInput("1", 1, isDouble = false, isBullseye = false, targetNumber = 1, centerRadius = RADIUS_OUTER_SINGLE_CENTER, random = random)
-                        missRoll < 0.94 -> createDartInput("5", 5, isDouble = false, isBullseye = false, targetNumber = 5, centerRadius = RADIUS_OUTER_SINGLE_CENTER, random = random)
-                        else -> createDartInput("MISS", 0, isDouble = false, isBullseye = false, targetNumber = 20, centerRadius = RADIUS_OUTSIDE_DOUBLE_MISS, random = random)
-                    }
-                    darts.add(dart)
-                    // Vor erfolgreichem Double-In zählen 0 Punkte; Reststand bleibt unverändert
                 }
             } else if (currentRemaining == 50 || (currentRemaining in 2..40 && currentRemaining % 2 == 0)) {
-                // 2. Direkter 1-Dart-Checkout möglich (Bullseye = 50 oder gerades Doppel 2..40)
                 checkoutDartsInTurn++
-                val checkoutHitChance = (targetAverage * 0.45 / 100.0).coerceIn(0.10, 0.65)
-
-                if (currentRemaining == 50) {
-                    // Ziel: Bullseye (50) -> bei Fehlwurf meist Outer Bull (25) oder Miss
-                    if (random.nextDouble() < checkoutHitChance) {
-                        val dart = createDartInput("Bull", 50, isDouble = false, isBullseye = true, targetNumber = null, centerRadius = RADIUS_BULLSEYE_CENTER, random = random)
-                        darts.add(dart)
-                        currentRemaining = 0
-                        return@repeat
-                    } else {
-                        val missRoll = random.nextDouble()
-                        val dart = if (missRoll < 0.80) {
-                            createDartInput("25", 25, isDouble = false, isBullseye = false, targetNumber = null, centerRadius = RADIUS_OUTER_BULL_CENTER, random = random)
-                        } else {
-                            createDartInput("MISS", 0, isDouble = false, isBullseye = false, targetNumber = null, centerRadius = RADIUS_OUTSIDE_DOUBLE_MISS, random = random)
-                        }
-                        darts.add(dart)
-                        currentRemaining -= dart.score
-                        if (isBust(currentRemaining, isDouble = dart.isValidDoubleOut())) {
-                            return@repeat
-                        }
-                    }
+                val pressureFactor = when {
+                    isMatchDart -> PRESSURE_MATCH_DART
+                    isSetDart -> PRESSURE_SET_DART
+                    else -> PRESSURE_LEG_DART
+                }
+                val target = if (currentRemaining == 50) {
+                    TargetSpec.Bullseye
                 } else {
-                    // Ziel: Doppel-Ring (D1 bis D20) -> bei Fehlwurf meist Single-Segment oder Miss
-                    val targetDoubleNumber = currentRemaining / 2
-                    if (random.nextDouble() < checkoutHitChance) {
-                        val dart = createDartInput("D$targetDoubleNumber", targetDoubleNumber * 2, isDouble = true, isBullseye = false, targetNumber = targetDoubleNumber, centerRadius = RADIUS_DOUBLE_CENTER, random = random)
-                        darts.add(dart)
-                        currentRemaining = 0
-                        return@repeat
-                    } else {
-                        val missRoll = random.nextDouble()
-                        val dart = when {
-                            missRoll < 0.75 -> {
-                                val singleRadius = if (random.nextBoolean()) RADIUS_INNER_SINGLE_CENTER else RADIUS_OUTER_SINGLE_CENTER
-                                createDartInput(targetDoubleNumber.toString(), targetDoubleNumber, isDouble = false, isBullseye = false, targetNumber = targetDoubleNumber, centerRadius = singleRadius, random = random)
-                            }
-                            else -> createDartInput("MISS", 0, isDouble = false, isBullseye = false, targetNumber = targetDoubleNumber, centerRadius = RADIUS_OUTSIDE_DOUBLE_MISS, random = random)
-                        }
-                        darts.add(dart)
-                        val newRemaining = currentRemaining - dart.score
-                        if (isBust(newRemaining, isDouble = false)) {
-                            return@repeat
-                        }
-                        currentRemaining = newRemaining
-                    }
+                    TargetSpec.DoubleTarget(currentRemaining / 2)
+                }
+                val effectiveSigmaMm = baseSigmaMm * dailyFormFactor * pressureFactor
+
+                val dart = executeThrow(target, effectiveSigmaMm, random)
+                darts.add(dart)
+
+                val isDoubleOut = dart.isValidDoubleOut()
+                val newRemaining = currentRemaining - dart.score
+                if (isBust(newRemaining, isDouble = isDoubleOut)) {
+                    return@repeat
+                }
+                currentRemaining = newRemaining
+                if (currentRemaining == 0 && isDoubleOut) {
+                    return@repeat
                 }
             } else if (currentRemaining in 41..170) {
-                // 3. Setup-Phase (41..170 Rest): Bot stellt sich ein sauberes Doppel (z. B. D20 oder D16)
                 val target = determineSetupTarget(currentRemaining)
-                val dart = simulateSetupThrow(target, targetAverage, random)
+                val pressureFactor = PRESSURE_SCORING
+                val effectiveSigmaMm = baseSigmaMm * dailyFormFactor * pressureFactor
+
+                val dart = executeThrow(target, effectiveSigmaMm, random)
                 darts.add(dart)
+
+                val isDoubleOut = dart.isValidDoubleOut()
                 val newRemaining = currentRemaining - dart.score
-                if (isBust(newRemaining, isDouble = dart.isValidDoubleOut())) {
+                if (isBust(newRemaining, isDouble = isDoubleOut)) {
                     return@repeat
                 }
                 currentRemaining = newRemaining
+                if (currentRemaining == 0 && isDoubleOut) {
+                    return@repeat
+                }
             } else {
-                // 4. Scoring-Phase (> 170 Rest): Bot wirft auf T20 für maximale Punkte
-                val dart = simulateScoringThrow(targetAverage, random)
+                val target = TargetSpec.TripleTarget(20)
+                val pressureFactor = PRESSURE_SCORING
+                val effectiveSigmaMm = baseSigmaMm * dailyFormFactor * pressureFactor
+
+                val dart = executeThrow(target, effectiveSigmaMm, random)
                 darts.add(dart)
+
+                val isDoubleOut = dart.isValidDoubleOut()
                 val newRemaining = currentRemaining - dart.score
-                if (isBust(newRemaining, isDouble = dart.isValidDoubleOut())) {
+                if (isBust(newRemaining, isDouble = isDoubleOut)) {
                     return@repeat
                 }
                 currentRemaining = newRemaining
+                if (currentRemaining == 0 && isDoubleOut) {
+                    return@repeat
+                }
             }
         }
 
         return BotTurnPlan(darts = darts, checkoutDartsInTurn = checkoutDartsInTurn)
     }
 
-    /** Prüft, ob der Reststand nach dem Wurf überworfen (Bust) ist. */
+    private fun determineSetupTarget(remaining: Int): TargetSpec {
+        if (remaining in 41..60) {
+            val single = remaining - 40
+            if (single in 1..20) {
+                return TargetSpec.OuterSingleTarget(single)
+            }
+        }
+        if (remaining in 61..98) {
+            val preferredDoubles = listOf(40, 32, 36, 24, 16)
+            for (desiredRest in preferredDoubles) {
+                val diff = remaining - desiredRest
+                if (diff > 0 && diff % 3 == 0 && (diff / 3) in 1..20) {
+                    return TargetSpec.TripleTarget(diff / 3)
+                }
+                if (diff in 1..20) {
+                    return TargetSpec.OuterSingleTarget(diff)
+                }
+            }
+        }
+        if (remaining > 98) {
+            if (remaining in listOf(167, 164, 161, 158)) {
+                return TargetSpec.TripleTarget(19)
+            }
+            return TargetSpec.TripleTarget(20)
+        }
+        return TargetSpec.TripleTarget(20)
+    }
+
+    private fun executeThrow(target: TargetSpec, effectiveSigmaMm: Double, random: Random): DartThrowInput {
+        val (tx, ty) = getTargetCoordinatesMm(target)
+        val hitXMm = tx + nextGaussian(random) * effectiveSigmaMm
+        val hitYMm = ty + nextGaussian(random) * effectiveSigmaMm
+        return evaluateHit(hitXMm, hitYMm)
+    }
+
+    private fun getTargetCoordinatesMm(target: TargetSpec): Pair<Double, Double> {
+        return when (target) {
+            is TargetSpec.Bullseye -> Pair(0.0, 0.0)
+            is TargetSpec.OuterBull -> Pair(0.0, -(RADIUS_BULLSEYE_MM + RADIUS_OUTER_BULL_MM) / 2.0)
+            is TargetSpec.DoubleTarget -> getSectorCoordinatesMm(target.number, RADIUS_DOUBLE_CENTER_MM)
+            is TargetSpec.TripleTarget -> getSectorCoordinatesMm(target.number, RADIUS_TRIPLE_CENTER_MM)
+            is TargetSpec.OuterSingleTarget -> getSectorCoordinatesMm(target.number, RADIUS_OUTER_SINGLE_CENTER_MM)
+            is TargetSpec.InnerSingleTarget -> getSectorCoordinatesMm(target.number, RADIUS_INNER_SINGLE_CENTER_MM)
+        }
+    }
+
+    private fun getSectorCoordinatesMm(sectorNumber: Int, radiusMm: Double): Pair<Double, Double> {
+        val sectorIndex = BOARD_SECTORS.indexOf(sectorNumber)
+        require(sectorIndex != -1) { "Ungültiger Sektor: $sectorNumber" }
+        val angleDeg = -90.0 + sectorIndex * 18.0
+        val angleRad = Math.toRadians(angleDeg)
+        val x = radiusMm * cos(angleRad)
+        val y = radiusMm * sin(angleRad)
+        return Pair(x, y)
+    }
+
+    private fun evaluateHit(hitXMm: Double, hitYMm: Double): DartThrowInput {
+        val rMm = hypot(hitXMm, hitYMm)
+
+        val hitX = (hitXMm / RADIUS_DOUBLE_OUTER_MM).toFloat()
+        val hitY = (hitYMm / RADIUS_DOUBLE_OUTER_MM).toFloat()
+
+        if (rMm <= RADIUS_BULLSEYE_MM) {
+            return DartThrowInput(
+                sector = "Bull",
+                score = 50,
+                isDouble = false,
+                isBullseye = true,
+                hitX = hitX,
+                hitY = hitY
+            )
+        }
+
+        if (rMm <= RADIUS_OUTER_BULL_MM) {
+            return DartThrowInput(
+                sector = "25",
+                score = 25,
+                isDouble = false,
+                isBullseye = false,
+                hitX = hitX,
+                hitY = hitY
+            )
+        }
+
+        if (rMm > RADIUS_DOUBLE_OUTER_MM) {
+            return DartThrowInput(
+                sector = "MISS",
+                score = 0,
+                isDouble = false,
+                isBullseye = false,
+                hitX = hitX,
+                hitY = hitY
+            )
+        }
+
+        val angleRad = atan2(hitYMm, hitXMm)
+        val angleDeg = Math.toDegrees(angleRad)
+        var shiftedDeg = (angleDeg + 90.0 + 9.0) % 360.0
+        if (shiftedDeg < 0) {
+            shiftedDeg += 360.0
+        }
+        val sectorIndex = (shiftedDeg / 18.0).toInt() % 20
+        val sectorNumber = BOARD_SECTORS[sectorIndex]
+
+        return when {
+            rMm <= RADIUS_TRIPLE_INNER_MM -> {
+                DartThrowInput(
+                    sector = sectorNumber.toString(),
+                    score = sectorNumber,
+                    isDouble = false,
+                    isBullseye = false,
+                    hitX = hitX,
+                    hitY = hitY
+                )
+            }
+            rMm <= RADIUS_TRIPLE_OUTER_MM -> {
+                DartThrowInput(
+                    sector = "T$sectorNumber",
+                    score = sectorNumber * 3,
+                    isDouble = false,
+                    isBullseye = false,
+                    hitX = hitX,
+                    hitY = hitY
+                )
+            }
+            rMm <= RADIUS_DOUBLE_INNER_MM -> {
+                DartThrowInput(
+                    sector = sectorNumber.toString(),
+                    score = sectorNumber,
+                    isDouble = false,
+                    isBullseye = false,
+                    hitX = hitX,
+                    hitY = hitY
+                )
+            }
+            else -> {
+                DartThrowInput(
+                    sector = "D$sectorNumber",
+                    score = sectorNumber * 2,
+                    isDouble = true,
+                    isBullseye = false,
+                    hitX = hitX,
+                    hitY = hitY
+                )
+            }
+        }
+    }
+
     private fun isBust(remaining: Int, isDouble: Boolean): Boolean {
         return remaining < 0 || remaining == 1 || (remaining == 0 && !isDouble)
     }
 
-    private sealed interface TargetSpec {
-        data class TripleTarget(val number: Int) : TargetSpec
-        data class SingleTarget(val number: Int) : TargetSpec
-    }
-
-    /** Bestimmt das ideale Setup-Ziel bei Restständen zwischen 41 und 170 (bevorzugt D20 = 40 oder D16 = 32). */
-    private fun determineSetupTarget(remaining: Int): TargetSpec {
-        if (remaining > 100) {
-            return TargetSpec.TripleTarget(20)
+    private fun nextGaussian(random: Random): Double {
+        var u1 = random.nextDouble()
+        while (u1 <= 1e-15) {
+            u1 = random.nextDouble()
         }
-        if (remaining in 41..60) {
-            val pointsToLeave40 = remaining - 40
-            return TargetSpec.SingleTarget(pointsToLeave40)
-        }
-        val pointsToLeave32 = remaining - 32
-        return if (pointsToLeave32 in 1..20) TargetSpec.SingleTarget(pointsToLeave32) else TargetSpec.TripleTarget(20)
-    }
-
-    /** Simuliert einen gezielten Setup-Wurf auf ein Triple- oder Single-Feld inkl. Nachbarfeld-Streuung. */
-    private fun simulateSetupThrow(target: TargetSpec, targetAverage: Double, random: Random): DartThrowInput {
-        return when (target) {
-            is TargetSpec.TripleTarget -> {
-                val targetNumber = target.number
-                val tripleHitChance = (targetAverage / 150.0).coerceIn(0.10, 0.65)
-                if (random.nextDouble() < tripleHitChance) {
-                    createDartInput("T$targetNumber", targetNumber * 3, isDouble = false, isBullseye = false, targetNumber = targetNumber, centerRadius = RADIUS_TRIPLE_CENTER, random = random)
-                } else {
-                    val missRoll = random.nextDouble()
-                    when {
-                        missRoll < 0.70 -> createDartInput(targetNumber.toString(), targetNumber, isDouble = false, isBullseye = false, targetNumber = targetNumber, centerRadius = RADIUS_OUTER_SINGLE_CENTER, random = random)
-                        missRoll < 0.85 -> {
-                            val neighbor = getNeighborSector(targetNumber, random)
-                            createDartInput(neighbor.toString(), neighbor, isDouble = false, isBullseye = false, targetNumber = neighbor, centerRadius = RADIUS_OUTER_SINGLE_CENTER, random = random)
-                        }
-                        else -> createDartInput("MISS", 0, isDouble = false, isBullseye = false, targetNumber = targetNumber, centerRadius = RADIUS_OUTSIDE_DOUBLE_MISS, random = random)
-                    }
-                }
-            }
-            is TargetSpec.SingleTarget -> {
-                val targetNumber = target.number.coerceIn(1, 20)
-                val singleHitChance = (0.50 + targetAverage / 200.0).coerceIn(0.60, 0.95)
-                if (random.nextDouble() < singleHitChance) {
-                    val singleRadius = if (random.nextBoolean()) RADIUS_INNER_SINGLE_CENTER else RADIUS_OUTER_SINGLE_CENTER
-                    createDartInput(targetNumber.toString(), targetNumber, isDouble = false, isBullseye = false, targetNumber = targetNumber, centerRadius = singleRadius, random = random)
-                } else {
-                    val missRoll = random.nextDouble()
-                    if (missRoll < 0.80) {
-                        val neighbor = getNeighborSector(targetNumber, random)
-                        createDartInput(neighbor.toString(), neighbor, isDouble = false, isBullseye = false, targetNumber = neighbor, centerRadius = RADIUS_OUTER_SINGLE_CENTER, random = random)
-                    } else {
-                        createDartInput("MISS", 0, isDouble = false, isBullseye = false, targetNumber = targetNumber, centerRadius = RADIUS_OUTSIDE_DOUBLE_MISS, random = random)
-                    }
-                }
-            }
-        }
-    }
-
-    /** Simuliert einen Scoring-Wurf auf T20 (Treffer T20, Single 20, Nachbarfelder 1/5 oder Miss). */
-    private fun simulateScoringThrow(targetAverage: Double, random: Random): DartThrowInput {
-        val tripleHitChance = (targetAverage / 160.0).coerceIn(0.08, 0.60)
-        val singleHitChance = (0.60 + targetAverage / 300.0).coerceIn(0.65, 0.90)
-
-        return if (random.nextDouble() < tripleHitChance) {
-            createDartInput("T20", 60, isDouble = false, isBullseye = false, targetNumber = 20, centerRadius = RADIUS_TRIPLE_CENTER, random = random)
-        } else if (random.nextDouble() < singleHitChance) {
-            createDartInput("20", 20, isDouble = false, isBullseye = false, targetNumber = 20, centerRadius = RADIUS_OUTER_SINGLE_CENTER, random = random)
-        } else {
-            val missRoll = random.nextDouble()
-            when {
-                missRoll < 0.45 -> createDartInput("1", 1, isDouble = false, isBullseye = false, targetNumber = 1, centerRadius = RADIUS_OUTER_SINGLE_CENTER, random = random)
-                missRoll < 0.90 -> createDartInput("5", 5, isDouble = false, isBullseye = false, targetNumber = 5, centerRadius = RADIUS_OUTER_SINGLE_CENTER, random = random)
-                else -> createDartInput("MISS", 0, isDouble = false, isBullseye = false, targetNumber = 20, centerRadius = RADIUS_OUTSIDE_DOUBLE_MISS, random = random)
-            }
-        }
-    }
-
-    /** Liefert zufällig das linke oder rechte Nachbarfeld eines Sektors auf dem Dartboard. */
-    private fun getNeighborSector(sectorNumber: Int, random: Random): Int {
-        val sectorIndex = BOARD_SECTORS.indexOf(sectorNumber)
-        if (sectorIndex == -1) return 1
-        val leftNeighbor = BOARD_SECTORS[(sectorIndex + 19) % 20]
-        val rightNeighbor = BOARD_SECTORS[(sectorIndex + 1) % 20]
-        return if (random.nextBoolean()) leftNeighbor else rightNeighbor
-    }
-
-    /**
-     * Erzeugt das [DartThrowInput]-Objekt samt realistischen (x, y)-Einschlagkoordinaten.
-     * Streut den Einschlagpunkt leicht um den Ring-Mittelpunkt ([centerRadius]) und den Sektorwinkel,
-     * damit nicht alle Darts exakt auf demselben Pixel landen.
-     */
-    private fun createDartInput(
-        sector: String,
-        score: Int,
-        isDouble: Boolean,
-        isBullseye: Boolean,
-        targetNumber: Int?,
-        centerRadius: Float,
-        random: Random
-    ): DartThrowInput {
-        // Zufällige radiale Abweichung (-0.015 .. +0.015) um den Ring-Mittelpunkt
-        val radialOffset = (random.nextDouble() - 0.5) * RADIAL_JITTER_RANGE
-        val radius = (centerRadius + radialOffset).toFloat()
-
-        // Winkel des Sektors auf dem Board bestimmen und leicht innerhalb des 18°-Segments streuen (-6° .. +6°)
-        val angleRadians = if (targetNumber != null && targetNumber in 1..20) {
-            val sectorIndex = BOARD_SECTORS.indexOf(targetNumber)
-            val sectorCenterRadians = Math.toRadians(TOP_SECTOR_ANGLE_DEGREES + sectorIndex * SECTOR_WIDTH_DEGREES)
-            val angularOffsetRadians = (random.nextDouble() - 0.5) * Math.toRadians(ANGULAR_JITTER_DEGREES)
-            sectorCenterRadians + angularOffsetRadians
-        } else {
-            // Für Bull / Outer Bull / Miss ohne Zielsektor: beliebiger Winkel (0..360°)
-            random.nextDouble() * 2.0 * Math.PI
-        }
-
-        val hitX = (radius * cos(angleRadians)).toFloat()
-        val hitY = (radius * sin(angleRadians)).toFloat()
-
-        return DartThrowInput(
-            sector = sector,
-            score = score,
-            isDouble = isDouble,
-            isBullseye = isBullseye,
-            hitX = hitX,
-            hitY = hitY
-        )
+        val u2 = random.nextDouble()
+        return kotlin.math.sqrt(-2.0 * kotlin.math.ln(u1)) * cos(2.0 * Math.PI * u2)
     }
 }

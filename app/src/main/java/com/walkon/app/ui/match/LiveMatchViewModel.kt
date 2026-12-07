@@ -90,6 +90,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
     private var careerLevel: Int = 1
     private var opponentSkill: Int = 5
+    private var opponentFormFactor: Double = 1.0
     private var botTurnJob: Job? = null
 
     fun initializeMatch(matchId: Long, careerId: Long) {
@@ -100,6 +101,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
         currentMatchId = matchId
         currentCareerId = careerId
+        opponentFormFactor = BotThrowGenerator.rollDailyFormFactor()
 
         viewModelScope.launch {
             try {
@@ -524,12 +526,16 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         botTurnJob = viewModelScope.launch {
             try {
                 val activeStats = state.activePlayerStats
+                val (isSetDart, isMatchDart) = state.isActivePlayerOnSetOrMatchDart()
                 val plan = BotThrowGenerator.generateTurn(
                     remainingScore = activeStats.remainingScore,
                     hasDoubledIn = activeStats.hasDoubledIn,
                     format = state.matchDistance.format,
                     careerLevel = careerLevel,
-                    cpuSkill = opponentSkill
+                    cpuSkill = opponentSkill,
+                    dailyFormFactor = opponentFormFactor,
+                    isSetDart = isSetDart,
+                    isMatchDart = isMatchDart
                 )
 
                 val currentDarts = arrayOfNulls<DartInputResult>(3)

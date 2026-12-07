@@ -1,5 +1,6 @@
 package com.walkon.app.domain.match
 
+import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.model.MatchDistance
 
 /**
@@ -220,6 +221,47 @@ data class MatchState(
             player1Stats.playerId -> player1Stats
             player2Stats.playerId -> player2Stats
             else -> error("Spieler-ID $playerId gehört nicht zu diesem Match (Spieler 1: ${player1Stats.playerId}, Spieler 2: ${player2Stats.playerId}).")
+        }
+    }
+
+    /**
+     * Determines whether a leg win by the active player would win the current set and/or the match.
+     *
+     * @return A Pair where first is isSetDart and second is isMatchDart.
+     */
+    fun isActivePlayerOnSetOrMatchDart(): Pair<Boolean, Boolean> {
+        if (phase != MatchPhase.IN_PROGRESS) return Pair(false, false)
+
+        val activeStats = activePlayerStats
+        val inactiveStats = inactivePlayerStats
+        val potentialWinnerLegs = activeStats.legsWon + 1
+        val loserLegs = inactiveStats.legsWon
+
+        return if (matchDistance.format == MatchFormatType.LEGS) {
+            val targetLegs = (matchDistance.bestOf / 2) + 1
+            val isMatchWon = if (matchDistance.twoClearLegsRule) {
+                (potentialWinnerLegs >= targetLegs && potentialWinnerLegs - loserLegs >= 2) || potentialWinnerLegs == targetLegs + 3
+            } else {
+                potentialWinnerLegs == targetLegs
+            }
+            Pair(false, isMatchWon)
+        } else {
+            val targetSets = (matchDistance.bestOf / 2) + 1
+            val targetLegsInSet = (matchDistance.legsPerSet / 2) + 1
+            val isDecidingSet = (activeStats.setsWon == targetSets - 1 && inactiveStats.setsWon == targetSets - 1 && matchDistance.twoClearLegsRule)
+
+            val isSetWon = if (isDecidingSet) {
+                (potentialWinnerLegs >= targetLegsInSet && potentialWinnerLegs - loserLegs >= 2) || potentialWinnerLegs == targetLegsInSet + 3
+            } else {
+                potentialWinnerLegs == targetLegsInSet
+            }
+
+            if (isSetWon) {
+                val isMatchWon = (activeStats.setsWon + 1 == targetSets)
+                Pair(true, isMatchWon)
+            } else {
+                Pair(false, false)
+            }
         }
     }
 }
