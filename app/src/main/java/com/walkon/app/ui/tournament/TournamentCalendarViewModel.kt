@@ -13,6 +13,7 @@ import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
+import com.walkon.app.domain.model.TournamentAdvanceAction
 import com.walkon.app.domain.usecase.ManualScoreResult
 import com.walkon.app.domain.usecase.TournamentPhaseState
 import com.walkon.app.ui.UIHelper
@@ -169,10 +170,11 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
 
             val tournament = summary.tournament
             var nextUserMatch: MatchUiModel? = null
-            var isNextUserMatchStarted = false
+            var advanceAction: TournamentAdvanceAction? = null
 
-            if (status == TournamentStatus.ACTIVE && settingsManager.showNextMatchCard) {
+            if (!tournament.isCompleted && settingsManager.showNextMatchCard) {
                 val progressState = progressStatesByTournament[tournament.id]
+                var isNextUserMatchStarted = false
                 val matchId = progressState?.nextPlayableUserMatchId
                 if (matchId != null) {
                     val match = matchesByTournament[tournament.id]?.find { it.id == matchId }
@@ -195,6 +197,15 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
                         isNextUserMatchStarted = match.starterPlayerId != null || tournamentRepository.getThrowsForMatch(match.id).isNotEmpty()
                     }
                 }
+                advanceAction = TournamentAdvanceAction.resolve(
+                    isCompleted = tournament.isCompleted,
+                    isStarted = status == TournamentStatus.ACTIVE,
+                    isNextPlanned = summary.isNextPlanned,
+                    progressState = progressState,
+                    isNextUserMatchStarted = isNextUserMatchStarted,
+                    autoSimulateCpu = settingsManager.autoSimulateCpu,
+                    autoAdvanceRound = settingsManager.autoAdvanceRound
+                )
             }
 
             TournamentUiModel(
@@ -206,8 +217,22 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
                 userReachedRound = userReachedRound,
                 activeRoundName = activeRoundName,
                 nextUserMatch = nextUserMatch,
-                isNextUserMatchStarted = isNextUserMatchStarted
+                advanceAction = advanceAction
             )
+        }
+    }
+
+    /**
+     * Startet ein Turnier und wendet automatischen Fortschritt an (Schnelle Turniersteuerung).
+     */
+    fun startTournamentAndProgress(tournamentId: Long) {
+        if (activeActionJob?.isActive == true) return
+        activeActionJob = viewModelScope.launch {
+            try {
+                tournamentProgressionUseCase.startTournament(tournamentId)
+            } catch (e: Exception) {
+                getApplication<Application>().appContainer.reportError("Turnier starten", e)
+            }
         }
     }
 
@@ -221,6 +246,43 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
         } catch (e: Exception) {
             getApplication<Application>().appContainer.reportError("Turnier starten", e)
             false
+        }
+    }
+
+    /**
+     * Simuliert alle verbleibenden CPU-Matches der aktiven Runde eines Turniers.
+     */
+    fun simulateCpuMatches(tournamentId: Long) {
+        if (activeActionJob?.isActive == true) return
+        activeActionJob = viewModelScope.launch {
+            _simulationProgress.value = SimulationProgress(1, 1, "")
+            try {
+                tournamentProgressionUseCase.runExclusive {
+                    completeMatchUseCase.simulateAllOpenCpuMatches(tournamentId, stopAtUserMatch = true)
+                    tournamentProgressionUseCase.applyAutoProgress(tournamentId)
+                }
+            } catch (e: Exception) {
+                getApplication<Application>().appContainer.reportError("Match simulieren", e)
+            } finally {
+                _simulationProgress.value = null
+            }
+        }
+    }
+
+    /**
+     * Rückt das Turnier in die nächste Runde vor.
+     */
+    fun advanceRound(tournamentId: Long) {
+        if (activeActionJob?.isActive == true) return
+        activeActionJob = viewModelScope.launch {
+            try {
+                tournamentProgressionUseCase.runExclusive {
+                    advanceTournamentRoundUseCase(tournamentId)
+                    tournamentProgressionUseCase.applyAutoProgress(tournamentId)
+                }
+            } catch (e: Exception) {
+                getApplication<Application>().appContainer.reportError("Rundenwechsel", e)
+            }
         }
     }
 

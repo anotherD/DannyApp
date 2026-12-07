@@ -16,6 +16,7 @@ import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
+import com.walkon.app.domain.model.TournamentAdvanceAction
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.TournamentStatus
 import com.walkon.app.ui.model.MatchUiModel
@@ -326,7 +327,7 @@ object TournamentUiHelper {
             cardMatch.setOnClickListener(clickAction)
             btnStartNextUserMatch.setOnClickListener(clickAction)
 
-            btnStartNextUserMatch.setText(if (model.isNextUserMatchStarted) R.string.btn_resume_user_match else R.string.btn_start_user_match)
+            btnStartNextUserMatch.setText(if (model.advanceAction == TournamentAdvanceAction.RESUME_USER_MATCH) R.string.btn_resume_user_match else R.string.btn_start_user_match)
         } else {
             layoutNextUserMatchSection.visibility = View.GONE
         }

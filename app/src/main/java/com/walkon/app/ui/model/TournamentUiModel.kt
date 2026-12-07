@@ -1,6 +1,7 @@
 package com.walkon.app.ui.model
 
 import com.walkon.app.data.db.Tournament
+import com.walkon.app.domain.model.TournamentAdvanceAction
 import com.walkon.app.ui.enums.TournamentStatus
 
 data class TournamentUiModel(
@@ -12,5 +13,5 @@ data class TournamentUiModel(
     val userReachedRound: String?,
     val activeRoundName: String?,
     val nextUserMatch: MatchUiModel? = null,
-    val isNextUserMatchStarted: Boolean = false
+    val advanceAction: TournamentAdvanceAction? = null
 )
