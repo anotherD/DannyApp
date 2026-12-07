@@ -12,8 +12,10 @@ class BotCalibrationTest {
         val level: Int,
         val skill: Int,
         val sigmaMm: Double,
+        val targetAvg: String,
         val threeDartAvg: Double,
         val first9Avg: Double,
+        val targetCheckout: String,
         val checkoutPct: Double,
         val count180PerLeg: Double,
         val avgDartsPerLeg: Double
@@ -34,11 +36,25 @@ class BotCalibrationTest {
             25 to 10
         )
 
+        val targetCorridors = mapOf(
+            (1 to 5) to ("~25" to "3-5%"),
+            (4 to 5) to ("~33" to "6-9%"),
+            (7 to 5) to ("~41" to "9-12%"),
+            (10 to 5) to ("~50" to "12-16%"),
+            (13 to 5) to ("~60" to "18-22%"),
+            (16 to 5) to ("~70" to "23-27%"),
+            (19 to 5) to ("~80" to "28-32%"),
+            (22 to 5) to ("~86" to "31-35%"),
+            (25 to 5) to ("~92" to "33-38%"),
+            (25 to 10) to ("~100" to "37-43%")
+        )
+
         val results = mutableListOf<CalibrationResult>()
 
         for ((level, skill) in configs) {
             val random = Random(42)
             val legsToSimulate = 1000
+            val (targetAvg, targetCheckout) = checkNotNull(targetCorridors[level to skill])
 
             var totalPointsScored = 0L
             var totalDartsThrown = 0L
@@ -107,8 +123,10 @@ class BotCalibrationTest {
                     level = level,
                     skill = skill,
                     sigmaMm = sigmaMm,
+                    targetAvg = targetAvg,
                     threeDartAvg = threeDartAvg,
                     first9Avg = first9Avg,
+                    targetCheckout = targetCheckout,
                     checkoutPct = checkoutPct,
                     count180PerLeg = count180PerLeg,
                     avgDartsPerLeg = avgDartsPerLeg
@@ -116,18 +134,19 @@ class BotCalibrationTest {
             )
         }
 
-        println("---------------------------------------------------------------------------------------------------------")
-        println(String.format("%-7s | %-5s | %-9s | %-11s | %-11s | %-10s | %-10s | %-12s", "Level", "Skill", "Sigma(mm)", "3-Dart-Avg", "First-9-Avg", "Checkout-%", "180s/Leg", "Ø Darts/Leg"))
-        println("---------------------------------------------------------------------------------------------------------")
+        println("=== BOT KALIBRIERUNG (1.000 Legs pro Stufe) ===")
+        println("-----------------------------------------------------------------------------------------------------------------------------------")
+        println(String.format("%-7s | %-5s | %-9s | %-8s | %-11s | %-11s | %-10s | %-10s | %-10s | %-12s", "Level", "Skill", "Sigma(mm)", "Soll-Avg", "3-Dart-Avg", "First-9-Avg", "Soll-Chk-%", "Checkout-%", "180s/Leg", "Ø Darts/Leg"))
+        println("-----------------------------------------------------------------------------------------------------------------------------------")
         for (res in results) {
             println(
                 String.format(
-                    "Level %-2d | %-5d | %-9.2f | %-11.2f | %-11.2f | %-9.1f%% | %-10.3f | %-12.2f",
-                    res.level, res.skill, res.sigmaMm, res.threeDartAvg, res.first9Avg, res.checkoutPct, res.count180PerLeg, res.avgDartsPerLeg
+                    "Level %-2d | %-5d | %-9.2f | %-8s | %-11.2f | %-11.2f | %-10s | %-9.1f%% | %-10.3f | %-12.2f",
+                    res.level, res.skill, res.sigmaMm, res.targetAvg, res.threeDartAvg, res.first9Avg, res.targetCheckout, res.checkoutPct, res.count180PerLeg, res.avgDartsPerLeg
                 )
             )
         }
-        println("---------------------------------------------------------------------------------------------------------")
+        println("-----------------------------------------------------------------------------------------------------------------------------------")
 
         // 1. Check monotonic increase of 3-Dart-Average
         for (i in 0 until results.size - 1) {

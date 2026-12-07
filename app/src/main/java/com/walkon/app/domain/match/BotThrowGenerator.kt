@@ -28,6 +28,8 @@ object BotThrowGenerator {
     /** Offizielle Reihenfolge der 20 Zahlenfelder im Uhrzeigersinn (startend oben bei 20). */
     private val BOARD_SECTORS = intArrayOf(20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5)
 
+    private val T19_SETUP_SCORES = setOf(167, 164, 161, 158)
+
     // Dartboard-Geometrieradien in Millimetern (bezogen auf den äußeren Double-Draht bei 170.0 mm)
     const val RADIUS_DOUBLE_OUTER_MM = 170.0
     const val RADIUS_DOUBLE_INNER_MM = 162.0
@@ -229,11 +231,8 @@ object BotThrowGenerator {
                 }
             }
         }
-        if (remaining > 98) {
-            if (remaining in listOf(167, 164, 161, 158)) {
-                return TargetSpec.TripleTarget(19)
-            }
-            return TargetSpec.TripleTarget(20)
+        if (remaining in T19_SETUP_SCORES) {
+            return TargetSpec.TripleTarget(19)
         }
         return TargetSpec.TripleTarget(20)
     }
