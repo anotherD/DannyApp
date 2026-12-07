@@ -26,6 +26,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - 📱 **[Turnier-UI, Simulation & Ranglisten-Ansicht](docs/TURNIER_UI_UND_FLOW.md)**: Benutzeroberfläche, Interaktions-Flow, Test-Modi und Order of Merit Ansicht.
 - 🔍 **[PDC-Regel- & Kalender-Update-Checkliste](docs/PDC_REGEL_UPDATE_CHECKLISTE.md)**: Offene 2027er-Reformen und Prompt-Vorlage für zukünftige PDC-Regelprüfungen.
 - 🔍 **[Live-Match & Engine](docs/LIVE_MATCH_UND_ENGINE.md)**: Architektur, die Interaktionsabläufe und die Fachregeln für das **Live-Match**, die **manuelle Dart-Eingabe**, die **Match-Engine** sowie die spätere **Bot- und Scolia-Anbindung**.
+- 🤖 **[Geometrische Bot-Simulation & Kalibrierung](docs/BOT_SIMULATION.md)**: 2D-Dartboard-Geometrie in Millimetern, Checkout-Wege, Tagesform- & Druckfaktoren sowie Kalibrierungs-Zielkorridore.
 
 ---
 

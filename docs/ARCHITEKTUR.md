@@ -30,7 +30,7 @@ Die App folgt dem **Model-View-ViewModel (MVVM)** Muster mit **Kotlin Coroutines
 * **Lokale Datenbank (`data/db/AppDatabase.kt`):** Alle Room-Entitäten, DAOs, Repositories und Migrationen liegen zentral im Paket `data/db/`.
 * **Saison-Konfiguration (`assets/season_calendar_2027.json` & `TournamentConfigLoader`):** Single Source of Truth für alle Saisonturniere, Austragungsorte, Runden-Preisgelder und Match-Distanzen (inkl. Fail-Fast-Validierung beim Laden).
 * **Eingefrorene Turnier-Setzlisten (`tournament_participants`):** Beim Turnierstart (`GenerateBracketUseCase`) – bzw. bei vorgeschalteten Qualifiern bereits beim Qualifier-Start (`PreQualifyMainTournamentUseCase`) – werden qualifizierte Teilnehmer, ihre Setzlistenposition sowie erreichte Runden und Preisgelder gespeichert, damit sich der Turnierbaum während eines laufenden Turniers nicht mehr verschiebt.
-* **Match-Statistiken & Einzelwürfe (`match_player_stats` & `match_throws`):** Aggregierte Spielerstatistiken (Averages, Scoring-Averages bis 170/100, exklusive Ton-Plus-Verteilung `60+` bis `180`, High Finish, Checkouts, gewonnene/verlorene Sets & Legs sowie Best-/Worst-Leg-Darts) werden für alle abgeschlossenen Matches in `match_player_stats` gespeichert; bei gespielten Live-Matches wird zusätzlich jeder geworfene Dart einzeln nach Aufnahme-Abschluss in `match_throws` protokolliert (inkl. `is_leg_starter` zur Auswertung von Statistiken bei eigenem/gegnerischem Anwurf). Der Gewinner des Ausbullens wird direkt am Match (`TournamentMatch.starter_player_id`) persistiert, sodass ein unterbrochenes Match ohne erneutes Ausbullen fortgesetzt wird.
+* **Match-Statistiken & Einzelwürfe (`match_player_stats` & `match_throws`):** Aggregierte Spielerstatistiken (Averages, Scoring-Averages bis 170/100, exklusive Ton-Plus-Verteilung `60+` bis `180`, High Finish, Checkouts, gewonnene/verlorene Sets & Legs sowie Best-/Worst-Leg-Darts) werden für alle abgeschlossenen Matches in `match_player_stats` gespeichert; bei gespielten Live-Matches wird zusätzlich jeder geworfene Dart einzeln nach Aufnahme-Abschluss in `match_throws` protokolliert (inkl. `is_leg_starter` zur Auswertung von Statistiken bei eigenem/gegnerischem Anwurf). **Simulierte CPU-vs.-CPU-Matches schreiben wegen der Datenmenge bewusst keine Einzelwürfe in `match_throws`, sondern ausschließlich das Match-Ergebnis und die aggregierten Kennzahlen in `match_player_stats`.** Der Gewinner des Ausbullens wird direkt am Match (`TournamentMatch.starter_player_id`) persistiert, sodass ein unterbrochenes Match ohne erneutes Ausbullen fortgesetzt wird.
 * **Globale Konventionen:**
     * `USER_ID = -1L`: Feste ID für den menschlichen Spieler in Tourcards, Matches und Preisgeld-Platzierungen.
     * `SkillLevel`: Spielstärken von `1` bis `10` (Default: `5`).
@@ -109,7 +109,7 @@ Wenn du `initial_placements.csv` in den Assets bearbeitest:
 * **`GetSeasonSummaryUseCase`**: Berechnet nach Abschluss aller Saisonturniere die persönliche Bilanz (Endplatzierungen, Match-Bilanz, bestes Ergebnis, Tourcard-Status) sowie die Saison-Highlights (Weltmeister, Major-Sieger, OOM-Spitzenreiter, Aufsteiger der Saison).
 * **`AdvanceSeasonUseCase`**: Schließt die aktuelle Saison atomar in einer Transaktion ab, vergibt die 128 Tourcards für Saison N+1 (Top 64 OOM + Q-School-Simulation), aktualisiert `Career.season` sowie optional `Career.level` und erzeugt den neuen Saisonkalender.
 * **`GetPlayersUseCase`**: Reaktiver Zugriff auf sortierte Spielerlisten für die Spielerkonfiguration (`SettingsPlayersActivity`).
-* **`MatchEngine` & `BotThrowGenerator` (`domain/match/`)**: Zentrale 501-Match-Engine (PDC-Ausbullen, Double-In/Double-Out, vorzeitiges Leg-Ende, Live-Statistiken) sowie konfigurierbare Bot-Wurf-Generierung.
+* **`MatchEngine` & `BotThrowGenerator` (`domain/match/`)**: Zentrale 501-Match-Engine (PDC-Ausbullen, Double-In/Double-Out, vorzeitiges Leg-Ende, Live-Statistiken) sowie einheitliche geometrische 2D-Bot-Simulation für Live-Matches und CPU-Turniersimulation (siehe [BOT_SIMULATION.md](BOT_SIMULATION.md)).
 
 ### 5.2 UI-Paketstruktur & Helper (`ui/`)
 * **`ui/UIHelper.kt`**: Zentrale Helper für Flaggen-Rendering (`formatFlagAndText`), dynamische Namenskürzungen (`bindSmartPlayerName`) und Match-Kachel-Stile (`applyMatchCardStyle`).
@@ -142,6 +142,7 @@ Wenn du `initial_placements.csv` in den Assets bearbeitest:
 * [🎯 Fachkonzept & Saison-Logik](SAISON_LOGIK.md)
 * [📅 Saisonkalender, Turniere & Preisgeld](SAISON_KALENDER_UND_TURNIERE.md)
 * [📱 Turnier-UI, Simulation & Ranglisten-Ansicht](TURNIER_UI_UND_FLOW.md)
+* [🤖 Geometrische Bot-Simulation & Kalibrierung](BOT_SIMULATION.md)
 * [🎯 Scolia Architektur & Kernkonzept](SCOLIA_ARCHITEKTUR_UND_KERNKONZEPT.md)
 * [🔬 Scolia Integration & Research](SCOLIA_INTEGRATION_RESEARCH.md)
 * [📊 Scolia Match 501 Guest Analysis](scolia_match_501_guest_analysis.md)
