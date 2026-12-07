@@ -75,5 +75,48 @@
             app:layout_constraintBottom_toBottomOf="@id/tvTournamentTypeBadge"
             tools:visibility="visible" />
 
+        <LinearLayout
+            android:id="@+id/layoutNextUserMatchSection"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tournament_spacing_medium"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTournamentTypeBadge"
+            tools:visibility="visible">
+
+            <com.google.android.material.divider.MaterialDivider
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/tournament_spacing_small" />
+
+            <TextView
+                android:id="@+id/tvNextUserMatchHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/tournament_spacing_tiny"
+                android:text="@string/tournament_next_match_header"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/tournament_card_details_size"
+                android:textStyle="bold" />
+
+            <include
+                android:id="@+id/includeNextUserMatch"
+                layout="@layout/item_tournament_match" />
+
+            <Button
+                android:id="@+id/btnStartNextUserMatch"
+                style="@style/Widget.WalkOn.Button.AdvanceGame"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/tournament_spacing_medium"
+                tools:text="Match starten" />
+        </LinearLayout>
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

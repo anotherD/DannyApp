@@ -5,6 +5,8 @@ import android.view.LayoutInflater
 import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.DimenRes
 import androidx.core.content.ContextCompat
@@ -16,6 +18,7 @@ import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.TournamentStatus
+import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.model.TournamentUiModel
 import com.google.android.material.button.MaterialButton
@@ -141,7 +144,7 @@ object TournamentUiHelper {
     fun bindQualifierWinnersList(
         context: Context,
         headerTextView: TextView,
-        containerLayout: android.widget.LinearLayout,
+        containerLayout: LinearLayout,
         winners: List<PlayerUiInfo>?,
         @DimenRes textSizeResId: Int? = null,
         textColorResId: Int? = null
@@ -189,7 +192,8 @@ object TournamentUiHelper {
         model: TournamentUiModel,
         onTournamentClick: (TournamentUiModel) -> Unit,
         onSimulateCompleteClick: (TournamentUiModel) -> Unit,
-        simulatingTournamentId: Long? = null
+        simulatingTournamentId: Long? = null,
+        onStartUserMatchClick: ((TournamentUiModel, MatchUiModel) -> Unit)? = null
     ) {
         val context = itemView.context
         val tournament = model.tournament
@@ -285,6 +289,46 @@ object TournamentUiHelper {
             btnSimulateCompleteTournament.setOnClickListener { if (!isSimulatingAny) onSimulateCompleteClick(model) }
         } else {
             btnSimulateCompleteTournament.visibility = View.GONE
+        }
+
+        val layoutNextUserMatchSection: LinearLayout = itemView.findViewById(R.id.layoutNextUserMatchSection)
+        val btnStartNextUserMatch: Button = itemView.findViewById(R.id.btnStartNextUserMatch)
+
+        val nextMatch = model.nextUserMatch
+        if (nextMatch != null && context.appContainer.settingsManager.showNextMatchCard) {
+            layoutNextUserMatchSection.visibility = View.VISIBLE
+
+            val layoutBoardHeader: View = itemView.findViewById(R.id.layoutBoardHeader)
+            val cardMatch: MaterialCardView = itemView.findViewById(R.id.cardMatch)
+            val tvMatchRoundIndex: TextView = itemView.findViewById(R.id.tvMatchRoundIndex)
+            val tvPlayer1Name: TextView = itemView.findViewById(R.id.tvPlayer1Name)
+            val tvPlayer1Score: TextView = itemView.findViewById(R.id.tvPlayer1Score)
+            val tvScoreDivider: TextView = itemView.findViewById(R.id.tvScoreDivider)
+            val tvPlayer2Name: TextView = itemView.findViewById(R.id.tvPlayer2Name)
+            val tvPlayer2Score: TextView = itemView.findViewById(R.id.tvPlayer2Score)
+
+            layoutBoardHeader.visibility = View.GONE
+            tvMatchRoundIndex.text = formatMatchBadgeText(context, nextMatch.match)
+            UIHelper.bindSmartPlayerName(tvPlayer1Name, nextMatch.player1)
+            UIHelper.bindSmartPlayerName(tvPlayer2Name, nextMatch.player2, isLeft = false)
+            UIHelper.applyMatchCardStyle(
+                card = cardMatch,
+                item = nextMatch,
+                player1Name = tvPlayer1Name,
+                player1Score = tvPlayer1Score,
+                player2Name = tvPlayer2Name,
+                player2Score = tvPlayer2Score,
+                matchIndexBadge = tvMatchRoundIndex,
+                scoreDivider = tvScoreDivider
+            )
+
+            val clickAction = View.OnClickListener { onStartUserMatchClick?.invoke(model, nextMatch) }
+            cardMatch.setOnClickListener(clickAction)
+            btnStartNextUserMatch.setOnClickListener(clickAction)
+
+            btnStartNextUserMatch.setText(if (model.isNextUserMatchStarted) R.string.btn_resume_user_match else R.string.btn_start_user_match)
+        } else {
+            layoutNextUserMatchSection.visibility = View.GONE
         }
 
         itemView.setOnClickListener { onTournamentClick(model) }

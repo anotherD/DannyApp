@@ -19,6 +19,8 @@ import com.walkon.app.domain.model.OrderOfMeritEntry
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.TournamentStatus
+import com.walkon.app.ui.match.LiveMatchActivity
+import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.TournamentUiModel
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.ui.oom.OrderOfMeritActivity
@@ -27,6 +29,7 @@ import com.walkon.app.ui.tournament.SeasonCalendarActivity
 import com.walkon.app.ui.tournament.TournamentCalendarState
 import com.walkon.app.ui.tournament.TournamentCalendarViewModel
 import com.walkon.app.ui.tournament.TournamentDetailActivity
+import com.walkon.app.ui.tournament.TournamentDialogs
 import com.walkon.app.ui.tournament.TournamentUiHelper
 import com.google.android.material.card.MaterialCardView
 import kotlinx.coroutines.launch
@@ -237,6 +240,7 @@ class CareerDetailActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
+        calendarViewModel.refreshSettings()
         val model = boundTournamentModel
         if (model != null) {
             containerActiveTournament.visibility = View.VISIBLE
@@ -254,6 +258,39 @@ class CareerDetailActivity : BaseActivity() {
         careerViewModel.loadCareer(careerId)
         calendarViewModel.loadTournaments(careerId)
         oomViewModel.loadOrderOfMerit(careerId)
+    }
+
+    private fun showUserMatchOptionsDialog(tournamentModel: TournamentUiModel, matchModel: MatchUiModel) {
+        val tournamentId = tournamentModel.tournament.id
+        TournamentDialogs.showUserMatchOptionsDialog(
+            context = this,
+            matchModel = matchModel,
+            debugMode = debugMode,
+            onSetWinner = { match ->
+                TournamentDialogs.showSetWinnerDialog(this, match) { matchId, userWins ->
+                    calendarViewModel.setUserMatchWinner(tournamentId, matchId, userWins)
+                }
+            },
+            onManualScore = { match ->
+                TournamentDialogs.showManualScoreInputDialog(
+                    context = this,
+                    matchModel = match,
+                    coroutineScope = lifecycleScope,
+                    onSaveScore = { matchId, p1, p2 ->
+                        calendarViewModel.setManualUserMatchScore(tournamentId, matchId, p1, p2)
+                    }
+                )
+            },
+            onLiveGame = { match ->
+                val intent = Intent(this, LiveMatchActivity::class.java).apply {
+                    putExtra(LiveMatchActivity.EXTRA_MATCH_ID, match.match.id)
+                    putExtra(LiveMatchActivity.EXTRA_CAREER_ID, careerId)
+                    putExtra(LiveMatchActivity.EXTRA_TOURNAMENT_ID, tournamentId)
+                    putExtra(LiveMatchActivity.EXTRA_CAREER_NAME, careerName)
+                }
+                startActivity(intent)
+            }
+        )
     }
 
     private fun bindRankingEntry(targetCellView: View, entries: List<OrderOfMeritEntry>) {
@@ -289,7 +326,10 @@ class CareerDetailActivity : BaseActivity() {
                     calendarViewModel.simulateUpToTournament(uiModel.tournament.id)
                 }
             },
-            simulatingTournamentId = simulatingTournamentId
+            simulatingTournamentId = simulatingTournamentId,
+            onStartUserMatchClick = { tournamentModel, matchModel ->
+                showUserMatchOptionsDialog(tournamentModel, matchModel)
+            }
         )
 
         container.addView(itemView)
