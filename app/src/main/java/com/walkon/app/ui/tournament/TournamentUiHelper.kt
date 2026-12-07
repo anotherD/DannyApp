@@ -9,6 +9,7 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.DimenRes
+import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import com.walkon.app.R
 import com.walkon.app.appContainer
@@ -26,6 +27,18 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 
 object TournamentUiHelper {
+
+    @StringRes
+    fun getAdvanceActionLabelResId(action: TournamentAdvanceAction): Int {
+        return when (action) {
+            TournamentAdvanceAction.START_TOURNAMENT -> R.string.tournament_start
+            TournamentAdvanceAction.START_USER_MATCH -> R.string.btn_start_user_match
+            TournamentAdvanceAction.RESUME_USER_MATCH -> R.string.btn_resume_user_match
+            TournamentAdvanceAction.SIMULATE_CPU -> R.string.btn_simulate_cpu
+            TournamentAdvanceAction.ADVANCE_ROUND -> R.string.btn_advance_round
+            TournamentAdvanceAction.FINISH_TOURNAMENT -> R.string.btn_finish_tournament
+        }
+    }
 
     /**
      * Wandelt die Runden-Kennung [roundKey] in ein kurzes Präfix um.
@@ -194,7 +207,7 @@ object TournamentUiHelper {
         onTournamentClick: (TournamentUiModel) -> Unit,
         onSimulateCompleteClick: (TournamentUiModel) -> Unit,
         simulatingTournamentId: Long? = null,
-        onStartUserMatchClick: ((TournamentUiModel, MatchUiModel) -> Unit)? = null
+        onAdvanceActionClick: ((TournamentUiModel) -> Unit)? = null
     ) {
         val context = itemView.context
         val tournament = model.tournament
@@ -293,41 +306,52 @@ object TournamentUiHelper {
         }
 
         val layoutNextUserMatchSection: LinearLayout = itemView.findViewById(R.id.layoutNextUserMatchSection)
+        val tvNextUserMatchHeader: TextView = itemView.findViewById(R.id.tvNextUserMatchHeader)
+        val includeNextUserMatch: View = itemView.findViewById(R.id.includeNextUserMatch)
         val btnStartNextUserMatch: Button = itemView.findViewById(R.id.btnStartNextUserMatch)
 
-        val nextMatch = model.nextUserMatch
-        if (nextMatch != null && context.appContainer.settingsManager.showNextMatchCard) {
+        val action = model.advanceAction
+        if (action != null && context.appContainer.settingsManager.showNextMatchCard) {
             layoutNextUserMatchSection.visibility = View.VISIBLE
+            btnStartNextUserMatch.setText(getAdvanceActionLabelResId(action))
+            btnStartNextUserMatch.setOnClickListener { onAdvanceActionClick?.invoke(model) }
 
-            val layoutBoardHeader: View = itemView.findViewById(R.id.layoutBoardHeader)
-            val cardMatch: MaterialCardView = itemView.findViewById(R.id.cardMatch)
-            val tvMatchRoundIndex: TextView = itemView.findViewById(R.id.tvMatchRoundIndex)
-            val tvPlayer1Name: TextView = itemView.findViewById(R.id.tvPlayer1Name)
-            val tvPlayer1Score: TextView = itemView.findViewById(R.id.tvPlayer1Score)
-            val tvScoreDivider: TextView = itemView.findViewById(R.id.tvScoreDivider)
-            val tvPlayer2Name: TextView = itemView.findViewById(R.id.tvPlayer2Name)
-            val tvPlayer2Score: TextView = itemView.findViewById(R.id.tvPlayer2Score)
+            val nextMatch = model.nextUserMatch
+            val showMatchCard = nextMatch != null && (action == TournamentAdvanceAction.START_USER_MATCH || action == TournamentAdvanceAction.RESUME_USER_MATCH)
 
-            layoutBoardHeader.visibility = View.GONE
-            tvMatchRoundIndex.text = formatMatchBadgeText(context, nextMatch.match)
-            UIHelper.bindSmartPlayerName(tvPlayer1Name, nextMatch.player1)
-            UIHelper.bindSmartPlayerName(tvPlayer2Name, nextMatch.player2, isLeft = false)
-            UIHelper.applyMatchCardStyle(
-                card = cardMatch,
-                item = nextMatch,
-                player1Name = tvPlayer1Name,
-                player1Score = tvPlayer1Score,
-                player2Name = tvPlayer2Name,
-                player2Score = tvPlayer2Score,
-                matchIndexBadge = tvMatchRoundIndex,
-                scoreDivider = tvScoreDivider
-            )
+            if (showMatchCard && nextMatch != null) {
+                tvNextUserMatchHeader.visibility = View.VISIBLE
+                includeNextUserMatch.visibility = View.VISIBLE
 
-            val clickAction = View.OnClickListener { onStartUserMatchClick?.invoke(model, nextMatch) }
-            cardMatch.setOnClickListener(clickAction)
-            btnStartNextUserMatch.setOnClickListener(clickAction)
+                val layoutBoardHeader: View = itemView.findViewById(R.id.layoutBoardHeader)
+                val cardMatch: MaterialCardView = itemView.findViewById(R.id.cardMatch)
+                val tvMatchRoundIndex: TextView = itemView.findViewById(R.id.tvMatchRoundIndex)
+                val tvPlayer1Name: TextView = itemView.findViewById(R.id.tvPlayer1Name)
+                val tvPlayer1Score: TextView = itemView.findViewById(R.id.tvPlayer1Score)
+                val tvScoreDivider: TextView = itemView.findViewById(R.id.tvScoreDivider)
+                val tvPlayer2Name: TextView = itemView.findViewById(R.id.tvPlayer2Name)
+                val tvPlayer2Score: TextView = itemView.findViewById(R.id.tvPlayer2Score)
 
-            btnStartNextUserMatch.setText(if (model.advanceAction == TournamentAdvanceAction.RESUME_USER_MATCH) R.string.btn_resume_user_match else R.string.btn_start_user_match)
+                layoutBoardHeader.visibility = View.GONE
+                tvMatchRoundIndex.text = formatMatchBadgeText(context, nextMatch.match)
+                UIHelper.bindSmartPlayerName(tvPlayer1Name, nextMatch.player1)
+                UIHelper.bindSmartPlayerName(tvPlayer2Name, nextMatch.player2, isLeft = false)
+                UIHelper.applyMatchCardStyle(
+                    card = cardMatch,
+                    item = nextMatch,
+                    player1Name = tvPlayer1Name,
+                    player1Score = tvPlayer1Score,
+                    player2Name = tvPlayer2Name,
+                    player2Score = tvPlayer2Score,
+                    matchIndexBadge = tvMatchRoundIndex,
+                    scoreDivider = tvScoreDivider
+                )
+
+                cardMatch.setOnClickListener { onAdvanceActionClick?.invoke(model) }
+            } else {
+                tvNextUserMatchHeader.visibility = View.GONE
+                includeNextUserMatch.visibility = View.GONE
+            }
         } else {
             layoutNextUserMatchSection.visibility = View.GONE
         }

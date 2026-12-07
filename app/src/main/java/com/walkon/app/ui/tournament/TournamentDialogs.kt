@@ -2,6 +2,7 @@ package com.walkon.app.ui.tournament
 
 import android.content.Context
 import android.content.DialogInterface
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
@@ -14,6 +15,7 @@ import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.usecase.ManualScoreResult
 import com.walkon.app.domain.usecase.ScoreValidationError
 import com.walkon.app.ui.UIHelper
+import com.walkon.app.ui.match.LiveMatchActivity
 import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PrizeMoneyItem
@@ -173,6 +175,46 @@ object TournamentDialogs {
             TournamentEvent.QUALIFIER_WM -> R.string.tournament_rules_qualifier_wm
             TournamentEvent.QUALIFIER_WORLD_MASTERS -> R.string.tournament_rules_qualifier_world_masters
         }
+    }
+
+    fun openUserMatchFlow(
+        context: Context,
+        matchModel: MatchUiModel,
+        careerId: Long,
+        tournamentId: Long,
+        careerName: String,
+        debugMode: Boolean,
+        coroutineScope: CoroutineScope,
+        onSetWinner: (matchId: Long, userWins: Boolean) -> Unit,
+        onSaveManualScore: suspend (matchId: Long, scoreP1: Int, scoreP2: Int) -> ManualScoreResult
+    ) {
+        showUserMatchOptionsDialog(
+            context = context,
+            matchModel = matchModel,
+            debugMode = debugMode,
+            onSetWinner = { match ->
+                showSetWinnerDialog(context, match) { matchId, userWins ->
+                    onSetWinner(matchId, userWins)
+                }
+            },
+            onManualScore = { match ->
+                showManualScoreInputDialog(
+                    context = context,
+                    matchModel = match,
+                    coroutineScope = coroutineScope,
+                    onSaveScore = onSaveManualScore
+                )
+            },
+            onLiveGame = { match ->
+                val intent = Intent(context, LiveMatchActivity::class.java).apply {
+                    putExtra(LiveMatchActivity.EXTRA_MATCH_ID, match.match.id)
+                    putExtra(LiveMatchActivity.EXTRA_CAREER_ID, careerId)
+                    putExtra(LiveMatchActivity.EXTRA_TOURNAMENT_ID, tournamentId)
+                    putExtra(LiveMatchActivity.EXTRA_CAREER_NAME, careerName)
+                }
+                context.startActivity(intent)
+            }
+        )
     }
 
     /**

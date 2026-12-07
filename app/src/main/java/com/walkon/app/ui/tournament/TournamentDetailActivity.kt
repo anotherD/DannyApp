@@ -16,10 +16,10 @@ import androidx.viewpager2.widget.ViewPager2
 import com.walkon.app.R
 import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.TournamentEvent
+import com.walkon.app.domain.model.TournamentAdvanceAction
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.RoundStatus
-import com.walkon.app.ui.match.LiveMatchActivity
 import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.GrandSlamGroupItem
 import com.walkon.app.ui.model.MatchUiModel
@@ -293,7 +293,7 @@ class TournamentDetailActivity : BaseActivity() {
                 if (state.isNextPlanned) {
                     layoutHeroActionRow.visibility = View.VISIBLE
                     btnHeroAdvanceAction.visibility = View.VISIBLE
-                    btnHeroAdvanceAction.setText(R.string.tournament_start)
+                    btnHeroAdvanceAction.setText(TournamentUiHelper.getAdvanceActionLabelResId(TournamentAdvanceAction.START_TOURNAMENT))
                     btnHeroAdvanceAction.setOnClickListener { viewModel.startTournament() }
                     btnSimulateComplete.visibility = View.GONE
                 } else {
@@ -325,26 +325,33 @@ class TournamentDetailActivity : BaseActivity() {
 
                 btnSimulateComplete.visibility = if (debugMode) View.VISIBLE else View.GONE
 
-                if (state.nextPlayableUserMatchId != null) {
+                val action = when {
+                    state.nextPlayableUserMatchId != null ->
+                        if (state.isNextUserMatchStarted) TournamentAdvanceAction.RESUME_USER_MATCH else TournamentAdvanceAction.START_USER_MATCH
+                    !autoSimulateCpu && state.hasOpenCpuMatchesInActiveRound ->
+                        TournamentAdvanceAction.SIMULATE_CPU
+                    !autoAdvanceRound && state.canAdvanceRound ->
+                        if (state.isFinalRound) TournamentAdvanceAction.FINISH_TOURNAMENT else TournamentAdvanceAction.ADVANCE_ROUND
+                    else -> null
+                }
+
+                if (action != null) {
                     btnHeroAdvanceAction.visibility = View.VISIBLE
-                    btnHeroAdvanceAction.setText(if (state.isNextUserMatchStarted) R.string.btn_resume_user_match else R.string.btn_start_user_match)
+                    btnHeroAdvanceAction.setText(TournamentUiHelper.getAdvanceActionLabelResId(action))
                     btnHeroAdvanceAction.setOnClickListener {
-                        val userMatch = viewModel.getNextPlayableUserMatch()
-                        if (userMatch != null) {
-                            showUserMatchOptionsDialog(userMatch)
+                        when (action) {
+                            TournamentAdvanceAction.START_USER_MATCH,
+                            TournamentAdvanceAction.RESUME_USER_MATCH -> {
+                                val userMatch = viewModel.getNextPlayableUserMatch()
+                                if (userMatch != null) {
+                                    showUserMatchOptionsDialog(userMatch)
+                                }
+                            }
+                            TournamentAdvanceAction.SIMULATE_CPU -> viewModel.simulateCpuMatches()
+                            TournamentAdvanceAction.ADVANCE_ROUND,
+                            TournamentAdvanceAction.FINISH_TOURNAMENT -> viewModel.advanceRound()
+                            else -> Unit
                         }
-                    }
-                } else if (!autoSimulateCpu && state.hasOpenCpuMatchesInActiveRound) {
-                    btnHeroAdvanceAction.visibility = View.VISIBLE
-                    btnHeroAdvanceAction.setText(R.string.btn_simulate_cpu)
-                    btnHeroAdvanceAction.setOnClickListener {
-                        viewModel.simulateCpuMatches()
-                    }
-                } else if (!autoAdvanceRound && state.canAdvanceRound) {
-                    btnHeroAdvanceAction.visibility = View.VISIBLE
-                    btnHeroAdvanceAction.setText(if (state.isFinalRound) R.string.btn_finish_tournament else R.string.btn_advance_round)
-                    btnHeroAdvanceAction.setOnClickListener {
-                        viewModel.advanceRound()
                     }
                 } else {
                     btnHeroAdvanceAction.visibility = View.GONE
@@ -545,36 +552,18 @@ class TournamentDetailActivity : BaseActivity() {
     }
 
     private fun showUserMatchOptionsDialog(matchModel: MatchUiModel) {
-        TournamentDialogs.showUserMatchOptionsDialog(
+        TournamentDialogs.openUserMatchFlow(
             context = this,
             matchModel = matchModel,
+            careerId = careerId,
+            tournamentId = tournamentId,
+            careerName = careerName,
             debugMode = debugMode,
-            onSetWinner = { showSetWinnerDialog(it) },
-            onManualScore = { showManualScoreInputDialog(it) },
-            onLiveGame = { match ->
-                val intent = Intent(this, LiveMatchActivity::class.java).apply {
-                    putExtra(LiveMatchActivity.EXTRA_MATCH_ID, match.match.id)
-                    putExtra(LiveMatchActivity.EXTRA_CAREER_ID, careerId)
-                    putExtra(LiveMatchActivity.EXTRA_TOURNAMENT_ID, tournamentId)
-                    putExtra(LiveMatchActivity.EXTRA_CAREER_NAME, careerName)
-                }
-                startActivity(intent)
-            }
-        )
-    }
-
-    private fun showSetWinnerDialog(matchModel: MatchUiModel) {
-        TournamentDialogs.showSetWinnerDialog(this, matchModel) { matchId, userWins ->
-            viewModel.setUserMatchWinner(matchId, userWins)
-        }
-    }
-
-    private fun showManualScoreInputDialog(matchModel: MatchUiModel) {
-        TournamentDialogs.showManualScoreInputDialog(
-            context = this,
-            matchModel = matchModel,
             coroutineScope = lifecycleScope,
-            onSaveScore = { matchId, p1, p2 ->
+            onSetWinner = { matchId, userWins ->
+                viewModel.setUserMatchWinner(matchId, userWins)
+            },
+            onSaveManualScore = { matchId, p1, p2 ->
                 viewModel.setManualUserMatchScore(matchId, p1, p2)
             }
         )

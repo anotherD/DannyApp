@@ -14,14 +14,13 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.walkon.app.R
 import com.walkon.app.domain.enums.TournamentEvent
+import com.walkon.app.domain.model.TournamentAdvanceAction
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.career.CareerDetailActivity
 import com.walkon.app.ui.career.CareerDetailState
 import com.walkon.app.ui.career.CareerDetailViewModel
 import com.walkon.app.ui.enums.TournamentStatus
-import com.walkon.app.ui.match.LiveMatchActivity
-import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.TournamentUiModel
 import com.walkon.app.ui.navigation.AppScreen
 import com.google.android.material.chip.Chip
@@ -109,8 +108,8 @@ class SeasonCalendarActivity : BaseActivity() {
                     calendarViewModel.simulateUpToTournament(model.tournament.id)
                 }
             },
-            onStartUserMatchClick = { tournamentModel, matchModel ->
-                showUserMatchOptionsDialog(tournamentModel, matchModel)
+            onAdvanceActionClick = { model ->
+                handleTournamentAdvanceAction(model)
             }
         )
         rvTournaments.adapter = adapter
@@ -240,37 +239,34 @@ class SeasonCalendarActivity : BaseActivity() {
         }
     }
 
-    private fun showUserMatchOptionsDialog(tournamentModel: TournamentUiModel, matchModel: MatchUiModel) {
-        val tournamentId = tournamentModel.tournament.id
-        TournamentDialogs.showUserMatchOptionsDialog(
-            context = this,
-            matchModel = matchModel,
-            debugMode = debugMode,
-            onSetWinner = { match ->
-                TournamentDialogs.showSetWinnerDialog(this, match) { matchId, userWins ->
-                    calendarViewModel.setUserMatchWinner(tournamentId, matchId, userWins)
-                }
-            },
-            onManualScore = { match ->
-                TournamentDialogs.showManualScoreInputDialog(
+    private fun handleTournamentAdvanceAction(model: TournamentUiModel) {
+        val tournamentId = model.tournament.id
+        when (model.advanceAction) {
+            TournamentAdvanceAction.START_TOURNAMENT -> calendarViewModel.startTournamentAndProgress(tournamentId)
+            TournamentAdvanceAction.SIMULATE_CPU -> calendarViewModel.simulateCpuMatches(tournamentId)
+            TournamentAdvanceAction.ADVANCE_ROUND,
+            TournamentAdvanceAction.FINISH_TOURNAMENT -> calendarViewModel.advanceRound(tournamentId)
+            TournamentAdvanceAction.START_USER_MATCH,
+            TournamentAdvanceAction.RESUME_USER_MATCH -> {
+                val matchModel = model.nextUserMatch ?: return
+                TournamentDialogs.openUserMatchFlow(
                     context = this,
-                    matchModel = match,
+                    matchModel = matchModel,
+                    careerId = careerId,
+                    tournamentId = tournamentId,
+                    careerName = careerName,
+                    debugMode = debugMode,
                     coroutineScope = lifecycleScope,
-                    onSaveScore = { matchId, p1, p2 ->
+                    onSetWinner = { matchId, userWins ->
+                        calendarViewModel.setUserMatchWinner(tournamentId, matchId, userWins)
+                    },
+                    onSaveManualScore = { matchId, p1, p2 ->
                         calendarViewModel.setManualUserMatchScore(tournamentId, matchId, p1, p2)
                     }
                 )
-            },
-            onLiveGame = { match ->
-                val intent = Intent(this, LiveMatchActivity::class.java).apply {
-                    putExtra(LiveMatchActivity.EXTRA_MATCH_ID, match.match.id)
-                    putExtra(LiveMatchActivity.EXTRA_CAREER_ID, careerId)
-                    putExtra(LiveMatchActivity.EXTRA_TOURNAMENT_ID, tournamentId)
-                    putExtra(LiveMatchActivity.EXTRA_CAREER_NAME, careerName)
-                }
-                startActivity(intent)
             }
-        )
+            null -> Unit
+        }
     }
 
     override fun onResume() {

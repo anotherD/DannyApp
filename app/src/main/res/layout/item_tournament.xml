@@ -114,7 +114,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="@dimen/tournament_spacing_medium"
+                android:layout_marginTop="@dimen/tournament_spacing_small"
                 tools:text="Match starten" />
         </LinearLayout>
 
