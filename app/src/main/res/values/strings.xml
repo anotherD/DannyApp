@@ -393,5 +393,5 @@
     <string name="settings_info_bot_delay_first_dart">Wartezeit vor dem ersten Dart einer Bot-Aufnahme (sowie vor dem Ausbullen des Gegners), damit der Wechsel sichtbar bleibt.</string>
     <string name="settings_info_bot_delay_next_dart">Pause zwischen dem ersten, zweiten und dritten Dart innerhalb einer Bot-Aufnahme.</string>
     <string name="settings_info_bot_delay_takeout">Pause nach dem dritten Dart einer Bot-Aufnahme, bevor die Pfeile herausgezogen werden und du wieder an der Reihe bist.</string>
-    <string name="settings_info_debug_mode">Aktiviert Test- und Entwicklerfunktionen:\n• Schnelle Komplett-Simulation von Turnieren und ganzen Saisons (⏩)\n• Direkte Sieg-/Niederlage-Auswahl in eigenen Matches\n• Option „Kurze Test-Saison“ beim Erstellen einer Karriere\n• Bildschirm bleibt dauerhaft eingeschaltet\n• Ausführliche technische Fehlermeldungen</string>
+    <string name="settings_info_debug_mode">Aktiviert Test- und Entwicklerfunktionen:\n• Schnelle Komplett-Simulation von Turnieren und ganzen Saisons (⏩)\n• Direkte Sieg-/Niederlage-Auswahl in eigenen Matches\n• Option „Kurze Test-Saison“ beim Erstellen einer Karriere\n• Ausführliche technische Fehlermeldungen</string>
 </resources>

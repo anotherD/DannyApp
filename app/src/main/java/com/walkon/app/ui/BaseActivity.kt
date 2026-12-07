@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.Display
 import android.view.View
 import android.view.ViewTreeObserver
+import android.view.WindowManager
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
@@ -167,6 +168,7 @@ abstract class BaseActivity : AppCompatActivity() {
             true
         )
         super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this)
         if (externalDisplay != null && !ExternalDisplayHelper.isOnExternalDisplay(this)) {
@@ -254,15 +256,6 @@ abstract class BaseActivity : AppCompatActivity() {
             windowInsetsController.hide(WindowInsetsCompat.Type.systemBars())
         } else {
             windowInsetsController.show(WindowInsetsCompat.Type.systemBars())
-        }
-        updateKeepScreenOn()
-    }
-
-    fun updateKeepScreenOn() {
-        if (ExternalDisplayHelper.isOnExternalDisplay(this) || settingsManager.debugMode) {
-            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        } else {
-            window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
     }
 
