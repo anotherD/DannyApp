@@ -26,4 +26,20 @@ interface MatchStatsDao {
 
     @Query("DELETE FROM match_throws WHERE match_id = :matchId")
     suspend fun deleteThrowsForMatch(matchId: Long)
+
+    @Query("""
+        DELETE FROM match_throws
+        WHERE match_id = :matchId
+          AND (
+              set_number > :setNumber
+              OR (set_number = :setNumber AND leg_number > :legNumber)
+              OR (set_number = :setNumber AND leg_number = :legNumber AND id >= :firstThrowIdToDelete)
+          )
+    """)
+    suspend fun deleteThrowsFromId(
+        matchId: Long,
+        setNumber: Int,
+        legNumber: Int,
+        firstThrowIdToDelete: Long
+    )
 }

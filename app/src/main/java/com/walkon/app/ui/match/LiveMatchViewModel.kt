@@ -623,6 +623,106 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         )
     }
 
+    fun rewindLegToTurn(targetTurnIndex: Int) {
+        if (_isBotTurnActive.value || matchEngine.state.value.phase != MatchPhase.IN_PROGRESS) return
+        require(targetTurnIndex > 0) { "Ungültiger targetTurnIndex: $targetTurnIndex" }
+
+        botTurnJob?.cancel()
+        viewModelScope.launch {
+            try {
+                tournamentRepository.runInTransaction {
+                    val currentState = matchEngine.state.value
+                    val currentSetNumber = currentState.currentSetNumber
+                    val currentLegNumber = currentState.currentLegNumber
+                    val player1Id = currentState.player1Stats.playerId
+                    val player2Id = currentState.player2Stats.playerId
+                    val matchDistance = currentState.matchDistance
+
+                    val match = tournamentRepository.getMatchById(currentMatchId)
+
+                    val allThrows = tournamentRepository.getThrowsForMatch(currentMatchId)
+                    val targetTurnThrows = allThrows.filter {
+                        it.setNumber == currentSetNumber &&
+                            it.legNumber == currentLegNumber &&
+                            it.playerId == USER_ID &&
+                            it.turnIndex == targetTurnIndex
+                    }
+                    require(targetTurnThrows.isNotEmpty()) {
+                        "Keine Würfe für Turn $targetTurnIndex in Satz $currentSetNumber, Leg $currentLegNumber gefunden"
+                    }
+
+                    val firstThrowIdToDelete = targetTurnThrows.first().id
+                    tournamentRepository.deleteThrowsFromId(
+                        matchId = currentMatchId,
+                        setNumber = currentSetNumber,
+                        legNumber = currentLegNumber,
+                        firstThrowIdToDelete = firstThrowIdToDelete
+                    )
+
+                    val remainingThrows = tournamentRepository.getThrowsForMatch(currentMatchId)
+
+                    if (remainingThrows.isNotEmpty()) {
+                        val savedDartRecords = remainingThrows.map { entity ->
+                            CommittedDartRecord(
+                                playerId = entity.playerId,
+                                setNumber = entity.setNumber,
+                                legNumber = entity.legNumber,
+                                turnIndex = entity.turnIndex,
+                                dartIndex = entity.dartIndex,
+                                sector = entity.sector,
+                                score = entity.score,
+                                hitX = entity.hitX,
+                                hitY = entity.hitY,
+                                remainingBefore = entity.remainingBefore,
+                                remainingAfter = entity.remainingAfter,
+                                isBust = entity.isBust,
+                                isCheckout = entity.isCheckout,
+                                isCheckoutAttempt = entity.isCheckoutAttempt,
+                                isLegStarter = entity.isLegStarter
+                            )
+                        }
+                        matchEngine.restoreFromThrows(
+                            player1Id = player1Id,
+                            player2Id = player2Id,
+                            matchDistance = matchDistance,
+                            savedThrows = savedDartRecords
+                        )
+                    } else {
+                        val starterId = requireNotNull(match.starterPlayerId) { "starterPlayerId darf nicht null sein" }
+                        matchEngine.startMatchWithStarter(
+                            player1Id = player1Id,
+                            player2Id = player2Id,
+                            starterPlayerId = starterId,
+                            matchDistance = matchDistance
+                        )
+                    }
+
+                    val newDarts = arrayOfNulls<DartInputResult>(3)
+                    for ((index, entity) in targetTurnThrows.withIndex()) {
+                        if (index < 3) {
+                            newDarts[index] = DartInputResult(
+                                sector = entity.sector,
+                                score = entity.score,
+                                hitPoint = DartHitPoint(
+                                    x = entity.hitX ?: 0f,
+                                    y = entity.hitY ?: 0f,
+                                    isMiss = (entity.score == 0)
+                                )
+                            )
+                        }
+                    }
+
+                    _currentTurnDarts.value = newDarts
+                    _activeDartInputIndex.value = null
+                    _isBotTurnActive.value = false
+                }
+            } catch (exception: Exception) {
+                if (exception is CancellationException) throw exception
+                getApplication<Application>().appContainer.reportError("LiveMatchViewModel rewindLegToTurn", exception)
+            }
+        }
+    }
+
     override fun onCleared() {
         botTurnJob?.cancel()
         super.onCleared()

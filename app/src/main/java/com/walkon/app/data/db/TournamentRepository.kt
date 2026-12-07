@@ -251,4 +251,20 @@ class TournamentRepository(
         require(matchId > 0L) { "Ungültige Match-ID: $matchId" }
         matchStatsDao.deleteThrowsForMatch(matchId)
     }
+
+    /**
+     * Löscht alle Würfe eines Matches ab einschließlich einer bestimmten Throw-ID im aktuellen Satz und Leg.
+     *
+     * @throws IllegalArgumentException wenn [matchId] <= 0 oder [firstThrowIdToDelete] <= 0.
+     */
+    suspend fun deleteThrowsFromId(
+        matchId: Long,
+        setNumber: Int,
+        legNumber: Int,
+        firstThrowIdToDelete: Long
+    ) {
+        require(matchId > 0L) { "Ungültige Match-ID: $matchId" }
+        require(firstThrowIdToDelete > 0L) { "Ungültige Throw-ID: $firstThrowIdToDelete" }
+        matchStatsDao.deleteThrowsFromId(matchId, setNumber, legNumber, firstThrowIdToDelete)
+    }
 }

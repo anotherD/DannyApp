@@ -376,4 +376,7 @@
     <string name="live_match_finished_title">Match beendet</string>
     <string name="live_match_finished_message">Sieger: %1$s (%2$d : %3$d)\n3-Dart-Average: %4$.2f vs. %5$.2f</string>
     <string name="live_match_bust">BUST</string>
+    <string name="live_match_rewind_title">Aufnahme zurücksetzen</string>
+    <string name="live_match_rewind_message">Möchtest du das Leg auf Runde %1$d (Dart %2$d) zurücksetzen? Alle danach geworfenen Aufnahmen dieses Legs werden gelöscht.</string>
+    <string name="live_match_rewind_confirm">Zurücksetzen</string>
 </resources>

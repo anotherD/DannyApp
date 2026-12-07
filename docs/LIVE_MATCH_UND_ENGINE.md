@@ -63,6 +63,10 @@ Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboa
 ### 2.4 Abschluss der Aufnahme („Fertig“-Button)
 * Sobald **alle 3 Dart-Kacheln erfasst (rot)** sind oder durch Checkout/Bust ein **vorzeitiges Leg-Ende** eintritt, erscheint unterhalb der 3 Dart-Kacheln der primäre Spielfortschritts-Button **„Fertig“** (`@style/Widget.WalkOn.Button.AdvanceGame`).
 
+### 2.5 Korrektur vorheriger Aufnahmen im laufenden Leg (Rewind via Long-Click)
+* **Auslöser:** Ein langer Druck (Long-Click) auf eine bereits abgeschlossene eigene Aufnahme in der Leg-Wurf-Historie (gesperrt während eines laufenden Bot-Zugs) öffnet einen Bestätigungsdialog.
+* **Ablauf & Wiederherstellung:** Nach Bestätigung werden alle Würfe ab einschließlich der gewählten Aufnahme im aktuellen Satz und Leg aus `match_throws` gelöscht, der Spielstand deterministisch über `MatchEngine.restoreFromThrows` rekonstruiert und die bis zu 3 Darts der gewählten Aufnahme wieder in die Dart-Kacheln geladen, sodass einzelne Darts direkt korrigiert werden können.
+
 ---
 
 ## ⚙️ 3. Stufe 2: `MatchEngine`, PDC-Ausbullen & 501-Regelwerk

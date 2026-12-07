@@ -10,13 +10,16 @@ import com.walkon.app.R
 data class LegHistoryItem(
     val dartCount: Int,
     val scoreText: String,
-    val isPlaceholder: Boolean = false
+    val isPlaceholder: Boolean = false,
+    val turnIndex: Int = 0
 )
 
 class LegHistoryAdapter(
     private var items: List<LegHistoryItem> = emptyList(),
     private val isRightSide: Boolean = false
 ) : RecyclerView.Adapter<LegHistoryAdapter.ViewHolder>() {
+
+    var onTurnLongClick: ((turnIndex: Int) -> Unit)? = null
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvRoundLeft: TextView = view.findViewById(R.id.tvHistoryRoundLeft)
@@ -34,6 +37,8 @@ class LegHistoryAdapter(
         val item = items[position]
         if (item.isPlaceholder) {
             holder.itemView.visibility = View.INVISIBLE
+            holder.itemView.setOnLongClickListener(null)
+            holder.itemView.isLongClickable = false
         } else {
             holder.itemView.visibility = View.VISIBLE
             holder.tvScore.text = item.scoreText
@@ -45,6 +50,17 @@ class LegHistoryAdapter(
                 holder.tvRoundRight.visibility = View.GONE
                 holder.tvRoundLeft.visibility = View.VISIBLE
                 holder.tvRoundLeft.text = item.dartCount.toString()
+            }
+
+            val longClickListener = onTurnLongClick
+            if (longClickListener != null) {
+                holder.itemView.setOnLongClickListener {
+                    longClickListener.invoke(item.turnIndex)
+                    true
+                }
+            } else {
+                holder.itemView.setOnLongClickListener(null)
+                holder.itemView.isLongClickable = false
             }
         }
     }

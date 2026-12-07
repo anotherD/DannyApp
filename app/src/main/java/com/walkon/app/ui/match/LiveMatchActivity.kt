@@ -28,6 +28,7 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
+import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.match.MatchPhase
 import com.walkon.app.domain.match.MatchState
@@ -527,7 +528,8 @@ class LiveMatchActivity : BaseActivity() {
                     LegHistoryItem(
                         dartCount = (i + 1) * 3,
                         scoreText = if (entry.isBust) bustText else entry.scored.toString(),
-                        isPlaceholder = false
+                        isPlaceholder = false,
+                        turnIndex = i + 1
                     )
                 )
             } else {
@@ -535,7 +537,8 @@ class LiveMatchActivity : BaseActivity() {
                     LegHistoryItem(
                         dartCount = (i + 1) * 3,
                         scoreText = "",
-                        isPlaceholder = true
+                        isPlaceholder = true,
+                        turnIndex = i + 1
                     )
                 )
             }
@@ -549,7 +552,8 @@ class LiveMatchActivity : BaseActivity() {
                     LegHistoryItem(
                         dartCount = (i + 1) * 3,
                         scoreText = if (entry.isBust) bustText else entry.scored.toString(),
-                        isPlaceholder = false
+                        isPlaceholder = false,
+                        turnIndex = i + 1
                     )
                 )
             } else {
@@ -557,10 +561,54 @@ class LiveMatchActivity : BaseActivity() {
                     LegHistoryItem(
                         dartCount = (i + 1) * 3,
                         scoreText = "",
-                        isPlaceholder = true
+                        isPlaceholder = true,
+                        turnIndex = i + 1
                     )
                 )
             }
+        }
+
+        if (p1Stats.playerId == USER_ID) {
+            historyRightAdapter.onTurnLongClick = null
+            historyLeftAdapter.onTurnLongClick = { turnIndex ->
+                if (!viewModel.isBotTurnActive.value) {
+                    val dartNumber = (turnIndex - 1) * 3 + 1
+                    val message = getString(R.string.live_match_rewind_message, turnIndex, dartNumber)
+                    DialogHelper.showMessageDialog(
+                        context = this,
+                        title = getString(R.string.live_match_rewind_title),
+                        message = message,
+                        positiveButtonText = getString(R.string.live_match_rewind_confirm),
+                        negativeButtonText = getString(R.string.dialog_cancel),
+                        isDestructive = true,
+                        onPositiveClick = {
+                            viewModel.rewindLegToTurn(turnIndex)
+                        }
+                    )
+                }
+            }
+        } else if (p2Stats.playerId == USER_ID) {
+            historyLeftAdapter.onTurnLongClick = null
+            historyRightAdapter.onTurnLongClick = { turnIndex ->
+                if (!viewModel.isBotTurnActive.value) {
+                    val dartNumber = (turnIndex - 1) * 3 + 1
+                    val message = getString(R.string.live_match_rewind_message, turnIndex, dartNumber)
+                    DialogHelper.showMessageDialog(
+                        context = this,
+                        title = getString(R.string.live_match_rewind_title),
+                        message = message,
+                        positiveButtonText = getString(R.string.live_match_rewind_confirm),
+                        negativeButtonText = getString(R.string.dialog_cancel),
+                        isDestructive = true,
+                        onPositiveClick = {
+                            viewModel.rewindLegToTurn(turnIndex)
+                        }
+                    )
+                }
+            }
+        } else {
+            historyLeftAdapter.onTurnLongClick = null
+            historyRightAdapter.onTurnLongClick = null
         }
 
         val shouldScrollToBottom = maxRounds > 0 && maxRounds != previousHistoryRoundCount
