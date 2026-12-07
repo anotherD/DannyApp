@@ -62,12 +62,12 @@ object BotThrowGenerator {
         val targetAverage = (22.0 + (careerLevel * 3.0) + ((cpuSkill - 5) * 1.5)).coerceIn(20.0, 115.0)
 
         var currentRemaining = remainingScore
-        var isDoubledIn = (format != MatchFormatType.SETS_DOUBLE_IN_OUT || hasDoubledIn)
+        var needsDoubledIn = (format == MatchFormatType.SETS_DOUBLE_IN_OUT && !hasDoubledIn)
         var checkoutDartsInTurn = 0
         val darts = mutableListOf<DartThrowInput>()
 
         repeat(3) {
-            if (format == MatchFormatType.SETS_DOUBLE_IN_OUT && !isDoubledIn) {
+            if (needsDoubledIn) {
                 // 1. Double-In-Phase: Bot zielt auf D20, bis ein Doppel getroffen wird
                 val doubleInHitChance = (targetAverage / 140.0).coerceIn(0.12, 0.70)
                 if (random.nextDouble() < doubleInHitChance) {
@@ -81,7 +81,7 @@ object BotThrowGenerator {
                         random = random
                     )
                     darts.add(dart)
-                    isDoubledIn = true
+                    needsDoubledIn = false
                     currentRemaining -= 40
                     if (isBust(currentRemaining, isDouble = true)) {
                         return@repeat
