@@ -552,8 +552,9 @@ class CompleteMatchUseCase(
         val dartsTill170 = (dartsTill100 * random.nextDouble(0.76, 0.88)).toInt().coerceIn(0, dartsTill100)
         val scoringAvg170 = (threeDartAverage + random.nextDouble(1.0, 5.0)).coerceAtMost(120.0)
         val scoringAvg100 = (threeDartAverage + random.nextDouble(0.5, 3.5)).coerceAtMost(scoringAvg170)
-        val pointsTill170 = ((dartsTill170.toDouble() / 3.0) * scoringAvg170).toInt().coerceIn(0, totalPoints)
-        val pointsTill100 = ((dartsTill100.toDouble() / 3.0) * scoringAvg100).toInt().coerceIn(pointsTill170, totalPoints)
+        val rawPointsTill170 = ((dartsTill170.toDouble() / 3.0) * scoringAvg170).toInt().coerceIn(0, totalPoints)
+        val pointsTill100 = ((dartsTill100.toDouble() / 3.0) * scoringAvg100).toInt().coerceIn(0, totalPoints)
+        val pointsTill170 = rawPointsTill170.coerceAtMost(pointsTill100)
 
         val highFinish = if (legsWon > 0) {
             val maxFinishProb = (targetAverage / 100.0).coerceIn(0.1, 0.9)

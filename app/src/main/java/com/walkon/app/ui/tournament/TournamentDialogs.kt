@@ -178,25 +178,35 @@ object TournamentDialogs {
         debugMode: Boolean,
         onSetWinner: (matchId: Long, userWins: Boolean) -> Unit
     ) {
-        showUserMatchOptionsDialog(
-            context = context,
-            matchModel = matchModel,
-            debugMode = debugMode,
-            onSetWinner = { match ->
-                showSetWinnerDialog(context, match) { matchId, userWins ->
-                    onSetWinner(matchId, userWins)
-                }
-            },
-            onLiveGame = { match ->
-                val intent = Intent(context, LiveMatchActivity::class.java).apply {
-                    putExtra(LiveMatchActivity.EXTRA_MATCH_ID, match.match.id)
-                    putExtra(LiveMatchActivity.EXTRA_CAREER_ID, careerId)
-                    putExtra(LiveMatchActivity.EXTRA_TOURNAMENT_ID, tournamentId)
-                    putExtra(LiveMatchActivity.EXTRA_CAREER_NAME, careerName)
-                }
-                context.startActivity(intent)
+        if (!debugMode) {
+            val intent = Intent(context, LiveMatchActivity::class.java).apply {
+                putExtra(LiveMatchActivity.EXTRA_MATCH_ID, matchModel.match.id)
+                putExtra(LiveMatchActivity.EXTRA_CAREER_ID, careerId)
+                putExtra(LiveMatchActivity.EXTRA_TOURNAMENT_ID, tournamentId)
+                putExtra(LiveMatchActivity.EXTRA_CAREER_NAME, careerName)
             }
-        )
+            context.startActivity(intent)
+        } else {
+            showUserMatchOptionsDialog(
+                context = context,
+                matchModel = matchModel,
+                debugMode = debugMode,
+                onSetWinner = { match ->
+                    showSetWinnerDialog(context, match) { matchId, userWins ->
+                        onSetWinner(matchId, userWins)
+                    }
+                },
+                onLiveGame = { match ->
+                    val intent = Intent(context, LiveMatchActivity::class.java).apply {
+                        putExtra(LiveMatchActivity.EXTRA_MATCH_ID, match.match.id)
+                        putExtra(LiveMatchActivity.EXTRA_CAREER_ID, careerId)
+                        putExtra(LiveMatchActivity.EXTRA_TOURNAMENT_ID, tournamentId)
+                        putExtra(LiveMatchActivity.EXTRA_CAREER_NAME, careerName)
+                    }
+                    context.startActivity(intent)
+                }
+            )
+        }
     }
 
     /**
