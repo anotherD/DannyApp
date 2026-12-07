@@ -112,9 +112,11 @@
     <dimen name="tournament_list_max_width">515.41dp</dimen><!-- [curve=medium] -->
     <dimen name="tournament_card_corner_radius">14.7dp</dimen>
     <dimen name="tournament_card_stroke_thin">1.22dp</dimen>
-    <dimen name="tournament_card_stroke_thick">2.45dp</dimen>
+    <dimen name="tournament_card_stroke_thick">3.06dp</dimen>
     <dimen name="tournament_card_elevation_active">19.6dp</dimen>
     <dimen name="tournament_card_margin_bottom">9.8dp</dimen>
+    <dimen name="tournament_card_margin_h">7.35dp</dimen>
+    <dimen name="tournament_card_margin_h_active">0dp</dimen>
     <dimen name="tournament_card_padding">14.7dp</dimen>
     <dimen name="tournament_card_padding_active">22.05dp</dimen>
     <dimen name="tournament_card_title_size">19.6dp</dimen>
