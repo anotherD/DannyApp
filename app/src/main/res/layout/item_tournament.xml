@@ -5,7 +5,10 @@
     style="@style/Widget.WalkOn.Card.Tournament"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/tournament_card_margin_bottom">
+    android:layout_marginHorizontal="@dimen/tournament_card_margin_h"
+    android:layout_marginBottom="@dimen/tournament_card_margin_bottom"
+    android:outlineSpotShadowColor="@color/black"
+    android:outlineAmbientShadowColor="@color/black">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"

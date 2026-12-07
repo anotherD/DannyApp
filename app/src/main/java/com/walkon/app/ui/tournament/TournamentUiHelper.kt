@@ -218,6 +218,8 @@ object TournamentUiHelper {
         val cardView = itemView as? MaterialCardView
         val innerLayout = (itemView as? ViewGroup)?.getChildAt(0)
 
+        val isHighlighted = model.status == TournamentStatus.ACTIVE || model.isNextPlanned
+
         when {
             model.status == TournamentStatus.COMPLETED -> {
                 innerLayout?.alpha = 0.65f
@@ -227,7 +229,7 @@ object TournamentUiHelper {
                     cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_card_stroke_thin)
                 }
             }
-            model.status == TournamentStatus.ACTIVE || model.isNextPlanned -> {
+            isHighlighted -> {
                 innerLayout?.alpha = 1.0f
                 if (cardView != null) {
                     applyTournamentEventCardStyle(context, cardView, event)
@@ -244,7 +246,18 @@ object TournamentUiHelper {
         }
 
         if (cardView != null) {
-            if (model.status == TournamentStatus.ACTIVE) {
+            val horizontalMargin = context.resources.getDimensionPixelSize(
+                if (isHighlighted) R.dimen.tournament_card_margin_h_active else R.dimen.tournament_card_margin_h
+            )
+            (cardView.layoutParams as? ViewGroup.MarginLayoutParams)?.let { params ->
+                if (params.marginStart != horizontalMargin || params.marginEnd != horizontalMargin) {
+                    params.marginStart = horizontalMargin
+                    params.marginEnd = horizontalMargin
+                    cardView.layoutParams = params
+                }
+            }
+
+            if (isHighlighted) {
                 val elevationPx = context.resources.getDimension(R.dimen.tournament_card_elevation_active)
                 cardView.cardElevation = elevationPx
                 cardView.translationZ = elevationPx
@@ -254,7 +267,7 @@ object TournamentUiHelper {
             }
         }
 
-        val paddingDimen = if (model.status == TournamentStatus.ACTIVE) {
+        val paddingDimen = if (isHighlighted) {
             R.dimen.tournament_card_padding_active
         } else {
             R.dimen.tournament_card_padding
