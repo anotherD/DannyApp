@@ -33,6 +33,7 @@ object CheckoutTableLoader {
 
     /**
      * Liefert dynamische Checkout-Vorschläge basierend auf den Restpunkten und verbleibenden Darts der Aufnahme.
+     * Wird nur für den User verwendet. Der Bot nutzt direkt CheckoutTableLoader.getRoute
      */
     fun getCheckoutSuggestion(remaining: Int, dartsLeft: Int): List<String> {
         if (dartsLeft !in 1..3 || remaining !in 2..170 || remaining in BOGEY_SCORES) {
