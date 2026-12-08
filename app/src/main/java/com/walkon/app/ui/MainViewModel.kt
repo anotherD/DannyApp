@@ -4,14 +4,14 @@ import android.app.Application
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.walkon.app.appContainer
 import com.walkon.app.data.ScoliaEvent
-import com.walkon.app.data.ScoliaRepository
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
-    val scoliaRepository = ScoliaRepository.getInstance(application)
+    val scoliaRepository = application.appContainer.scoliaRepository
     val scoliaEvents: SharedFlow<ScoliaEvent> = scoliaRepository.scoliaEvents
 
     init {

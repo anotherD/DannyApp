@@ -1,5 +1,11 @@
 package com.walkon.app.data
 
+enum class ScoliaConnectionState {
+    DISCONNECTED,
+    CONNECTED,
+    IN_GAME
+}
+
 data class DartThrow(
     val sector: String,          // z.B. "T20", "D16", "s5", "Bull", "25", "None"
     val score: Int,              // z.B. 60, 32, 5, 50, 0

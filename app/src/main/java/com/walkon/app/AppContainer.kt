@@ -2,6 +2,7 @@ package com.walkon.app
 
 import android.content.Context
 import android.util.Log
+import com.walkon.app.data.ScoliaRepository
 import com.walkon.app.data.SettingsManager
 import com.walkon.app.data.db.AppDatabase
 import com.walkon.app.data.db.CareerRepository
@@ -61,6 +62,11 @@ class AppContainer(context: Context) {
      * Singleton instance of the Room database.
      */
     val database: AppDatabase by lazy { AppDatabase.getDatabase(appContext) }
+
+    /**
+     * Singleton instance of Scolia repository.
+     */
+    val scoliaRepository: ScoliaRepository by lazy { ScoliaRepository(appContext) }
 
     /**
      * Singleton instance of SharedPreferences settings manager.

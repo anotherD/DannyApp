@@ -108,8 +108,14 @@ class ScoliaEventParser {
 
             for (tripletKey in validTripletKeys) {
                 val throwArray = playerTriplets.optJSONArray(tripletKey) ?: continue
-                if (throwArray.length() > 0) {
-                    val lastThrowObj = throwArray.optJSONObject(throwArray.length() - 1) ?: continue
+                var foundForPlayer = false
+                for (i in throwArray.length() - 1 downTo 0) {
+                    val lastThrowObj = throwArray.optJSONObject(i) ?: continue
+
+                    // Darts mit throwMode "AddedByTheGameService" (automatische Auffüllung durch Scolia) überspringen
+                    if (lastThrowObj.optString("throwMode", "") == "AddedByTheGameService") {
+                        continue
+                    }
 
                     val sector = lastThrowObj.optString("sector", "None")
                     val score = if (lastThrowObj.has("score")) lastThrowObj.optInt("score") else calculateScoreFromSector(sector)
@@ -137,7 +143,10 @@ class ScoliaEventParser {
 
                     val tripletIndex = tripletKey.filter { it.isDigit() }.toIntOrNull() ?: 0
                     candidates.add(Triple(tripletIndex, detectionTime, dartThrow))
-                    // Pro Spieler den neuesten Triplet berücksichtigen
+                    foundForPlayer = true
+                    break
+                }
+                if (foundForPlayer) {
                     break
                 }
             }
