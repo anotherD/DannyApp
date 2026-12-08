@@ -24,101 +24,59 @@ class BotCalibrationTest {
         val targetCheckout: String,
         val checkoutPct: Double,
         val count180PerLeg: Double,
-        val avgDartsPerLeg: Double
+        val avgDartsPerLeg: Double,
+        val legDartBuckets: Map<Int, Int>
     )
 
     @Test
     fun printCalibrationTable() {
-        val configs = listOf( // level -> skill
-            1 to 1,
-            1 to 5,
-            1 to 10,
-            2 to 5,
-            3 to 5,
-            4 to 5,
-            5 to 1,
-            5 to 5,
-            5 to 10,
-            6 to 5,
-            7 to 5,
-            8 to 5,
-            9 to 1,
-            9 to 3,
-            9 to 5,
-            9 to 6,
-            9 to 8,
-            9 to 10,
-            10 to 1,
-            10 to 3,
-            10 to 4,
-            10 to 5,
-            10 to 6,
-            10 to 8,
-            10 to 10,
-            11 to 1,
-            11 to 3,
-            11 to 4,
-            11 to 5,
-            11 to 6,
-            11 to 8,
-            11 to 10,
-            12 to 5,
-            13 to 5,
-            14 to 5,
-            15 to 5,
-            16 to 5,
-            17 to 5,
-            18 to 1,
-            18 to 5,
-            18 to 10,
-            19 to 5,
-            20 to 5,
-            21 to 5,
-            22 to 5,
-            23 to 5,
-            24 to 5,
-            25 to 1,
-            25 to 5,
-            25 to 10
-        )
+        val configs = mutableListOf<Pair<Int, Int>>()
+        for (level in 1..25) {
+            when (level) {
+                in 1..7, in 12..25 -> {
+                    configs.add(level to 1)
+                    configs.add(level to 5)
+                    configs.add(level to 10)
+                }
+                in 8..11 -> {
+                    for (skill in 1..10) {
+                        configs.add(level to skill)
+                    }
+                }
+            }
+        }
 
         /**
-         * Kalibrierungs-Zielkorridore für alle 25 Karriere-Level sowie Skill-Spreizungen.
+         * Kalibrierungs-Zielkorridore für alle 25 Karriere-Level (ausschließlich für Skill 5).
          * - Das Karriere-Level (1–25) steigt in ca. 3-Average-Schritten an, damit der Spieler
          *   bei eigener Leistungssteigerung beim Saisonwechsel passend hochstufen kann.
-         * - Ein SkillLevel-Punkt (1..10) entspricht im BotThrowGenerator 0.6 Karriere-Leveln
-         *   (Gesamtspreizung Skill 1..10 = 5.4 Karriere-Level), sodass Level 23–25 realistisches
-         *   PDC-Tour-Niveau (~86–100 Avg) abbilden und die Checkout-Korridore aus empirischen
-         *   Amateur-/Liga-/PDC-Statistiken stammen.
          */
         val targetCorridors = mapOf(
-            (1 to 5) to ("~25" to "3-5%"),
-            (2 to 5) to ("~28" to "4-6%"),
-            (3 to 5) to ("~31" to "5-7%"),
-            (4 to 5) to ("~34" to "6-9%"),
-            (5 to 5) to ("~37" to "7-10%"),
-            (6 to 5) to ("~40" to "8-11%"),
-            (7 to 5) to ("~43" to "9-12%"),
-            (8 to 5) to ("~46" to "10-14%"),
-            (9 to 5) to ("~49" to "11-15%"),
-            (10 to 5) to ("~52" to "12-16%"),
-            (11 to 5) to ("~55" to "14-18%"),
-            (12 to 5) to ("~58" to "16-20%"),
-            (13 to 5) to ("~61" to "18-22%"),
-            (14 to 5) to ("~64" to "19-23%"),
-            (15 to 5) to ("~67" to "21-25%"),
-            (16 to 5) to ("~70" to "23-27%"),
-            (17 to 5) to ("~73" to "25-29%"),
-            (18 to 5) to ("~76" to "27-31%"),
-            (19 to 5) to ("~79" to "28-32%"),
-            (20 to 5) to ("~82" to "29-33%"),
-            (21 to 5) to ("~84" to "30-34%"),
-            (22 to 5) to ("~86" to "31-35%"),
-            (23 to 5) to ("~88" to "32-36%"),
-            (24 to 5) to ("~90" to "33-37%"),
-            (25 to 1) to ("~85" to "30-34%"),
-            (25 to 5) to ("~93" to "33-38%"),
-            (25 to 10) to ("~100" to "37-43%")
+            1 to ("~25" to "3-5%"),
+            2 to ("~28" to "4-6%"),
+            3 to ("~31" to "5-7%"),
+            4 to ("~34" to "6-9%"),
+            5 to ("~37" to "7-10%"),
+            6 to ("~40" to "8-11%"),
+            7 to ("~43" to "9-12%"),
+            8 to ("~46" to "10-14%"),
+            9 to ("~49" to "11-15%"),
+            10 to ("~52" to "12-16%"),
+            11 to ("~55" to "14-18%"),
+            12 to ("~58" to "16-20%"),
+            13 to ("~61" to "18-22%"),
+            14 to ("~64" to "19-23%"),
+            15 to ("~67" to "21-25%"),
+            16 to ("~70" to "23-27%"),
+            17 to ("~73" to "25-29%"),
+            18 to ("~76" to "27-31%"),
+            19 to ("~79" to "28-32%"),
+            20 to ("~82" to "29-33%"),
+            21 to ("~84" to "30-34%"),
+            22 to ("~86" to "31-35%"),
+            23 to ("~88" to "32-36%"),
+            24 to ("~90" to "33-37%"),
+            25 to ("~93" to "33-38%")
         )
 
         val results = mutableListOf<CalibrationResult>()
@@ -126,7 +84,11 @@ class BotCalibrationTest {
         for ((level, skill) in configs) {
             val random = Random(42)
             val legsToSimulate = LEGS_PER_CONFIG
-            val (targetAvg, targetCheckout) = targetCorridors[level to skill] ?: ("-" to "-")
+            val (targetAvg, targetCheckout) = if (skill == 5) {
+                targetCorridors[level] ?: ("-" to "-")
+            } else {
+                "-" to "-"
+            }
 
             var totalPointsScored = 0L
             var totalDartsThrown = 0L
@@ -136,6 +98,7 @@ class BotCalibrationTest {
             var totalCheckoutsHit = 0L
             var total180s = 0L
             var totalWinningLegDarts = 0L
+            val legDartBuckets = mutableMapOf<Int, Int>()
 
             repeat(legsToSimulate) { legIndex ->
                 val formP1 = BotThrowGenerator.rollDailyFormFactor(random)
@@ -180,6 +143,9 @@ class BotCalibrationTest {
                 totalCheckoutsHit += p1.checkoutsHit + p2.checkoutsHit
                 total180s += p1.count180 + p2.count180
                 totalWinningLegDarts += winnerStats.totalDartsThrown
+
+                val bucketDarts = ((winnerStats.totalDartsThrown + 2) / 3) * 3
+                legDartBuckets[bucketDarts] = (legDartBuckets[bucketDarts] ?: 0) + 1
             }
 
             val sigmaMm = BotThrowGenerator.calculateBaseSigmaMm(level, skill)
@@ -200,7 +166,8 @@ class BotCalibrationTest {
                     targetCheckout = targetCheckout,
                     checkoutPct = checkoutPct,
                     count180PerLeg = count180PerLeg,
-                    avgDartsPerLeg = avgDartsPerLeg
+                    avgDartsPerLeg = avgDartsPerLeg,
+                    legDartBuckets = legDartBuckets
                 )
             )
         }
@@ -224,6 +191,30 @@ class BotCalibrationTest {
         }
         println("-----------------------------------------------------------------------------------------------------------------------------------")
 
+        println()
+        println("=== LEG-DARTS VERTEILUNG PRO LEVEL (alle getesteten Skills, nur > 1,0 %) ===")
+        val groupedByLevel = results.groupBy { it.level }.toSortedMap()
+        for ((lvl, lvlResults) in groupedByLevel) {
+            val totalLegsForLevel = lvlResults.sumOf { res -> res.legDartBuckets.values.sum() }
+            if (totalLegsForLevel == 0) continue
+            val mergedBuckets = mutableMapOf<Int, Int>()
+            for (res in lvlResults) {
+                for ((bucket, count) in res.legDartBuckets) {
+                    mergedBuckets[bucket] = (mergedBuckets[bucket] ?: 0) + count
+                }
+            }
+            val significantBuckets = mergedBuckets.entries
+                .map { (bucket, count) -> bucket to (count.toDouble() / totalLegsForLevel) * 100.0 }
+                .filter { (_, pct) -> pct > 1.0 }
+                .sortedBy { it.first }
+
+            if (significantBuckets.isNotEmpty()) {
+                val bucketStrings = significantBuckets.map { (bucket, pct) -> String.format("%d: %.1f%%", bucket, pct) }
+                println(String.format("Level %-2d | %s", lvl, bucketStrings.joinToString(" | ")))
+            }
+        }
+        println()
+
         // 1. Check monotonic increase of First-9-Average across standard level progression (skill == 5)
         val skill5Results = results.filter { it.skill == 5 }.sortedBy { it.level }
         for (i in 0 until skill5Results.size - 1) {
@@ -235,21 +226,54 @@ class BotCalibrationTest {
             )
         }
 
-        // 2. Check Level 1 Corridor: ~20-30 Avg
-        results.find { it.level == 1 && it.skill == 5 }?.let { lvl1 ->
-            assertTrue("Level 1 3-Dart-Avg (${lvl1.threeDartAvg}) sollte im Bereich 20..30 liegen", lvl1.threeDartAvg in 20.0..30.0)
+        // 2. Check monotonic increase of threeDartAvg with increasing Skill within each level
+        for ((lvl, lvlResults) in results.groupBy { it.level }) {
+            val sortedBySkill = lvlResults.sortedBy { it.skill }
+            for (i in 0 until sortedBySkill.size - 1) {
+                val current = sortedBySkill[i]
+                val next = sortedBySkill[i + 1]
+                assertTrue(
+                    "3-Dart-Avg sollte für Level $lvl mit steigendem Skill monoton steigen (Skill ${current.skill}: ${current.threeDartAvg} vs. Skill ${next.skill}: ${next.threeDartAvg})",
+                    next.threeDartAvg >= current.threeDartAvg
+                )
+            }
         }
 
-        // 3. Check Level 10 Corridor: ~46-56 Avg, ~11-19% Checkout %
+        // 3. Check spread (Skill 10 - Skill 1) in range 12.0..21.0 for all levels >= 6 where both exist
+        for (lvl in 6..25) {
+            val lvlResults = results.filter { it.level == lvl }
+            val skill1 = lvlResults.find { it.skill == 1 }
+            val skill10 = lvlResults.find { it.skill == 10 }
+            if (skill1 != null && skill10 != null) {
+                val spread = skill10.threeDartAvg - skill1.threeDartAvg
+                assertTrue(
+                    "Spreizung für Level $lvl (Skill 10 - Skill 1 = $spread) sollte im Bereich 12.0..21.0 liegen",
+                    spread in 12.0..21.0
+                )
+            }
+        }
+
+        // 4. Specific checks:
+        // Level 10 / Skill 5
         results.find { it.level == 10 && it.skill == 5 }?.let { lvl10 ->
-            assertTrue("Level 10 3-Dart-Avg (${lvl10.threeDartAvg}) sollte im Bereich 46..56 liegen", lvl10.threeDartAvg in 46.0..56.0)
-            assertTrue("Level 10 Checkout-% (${lvl10.checkoutPct}) sollte im Bereich 11..19% liegen", lvl10.checkoutPct in 11.0..19.0)
+            assertTrue("Level 10/5 3-Dart-Avg (${lvl10.threeDartAvg}) sollte im Bereich 46..56 liegen", lvl10.threeDartAvg in 46.0..56.0)
+            assertTrue("Level 10/5 Checkout-% (${lvl10.checkoutPct}) sollte im Bereich 11..19% liegen", lvl10.checkoutPct in 11.0..19.0)
         }
 
-        // 4. Check Level 25 / Skill 10 Corridor: ~90-106 Avg, ~36-48% Checkout %
-        results.find { it.level == 25 && it.skill == 10 }?.let { lvl25Max ->
-            assertTrue("Level 25/10 3-Dart-Avg (${lvl25Max.threeDartAvg}) sollte im Bereich 90..106 liegen", lvl25Max.threeDartAvg in 90.0..106.0)
-            assertTrue("Level 25/10 Checkout-% (${lvl25Max.checkoutPct}) sollte im Bereich 36..48% liegen", lvl25Max.checkoutPct in 36.0..48.0)
+        // Level 25 / Skill 1
+        results.find { it.level == 25 && it.skill == 1 }?.let { lvl25_1 ->
+            assertTrue("Level 25/1 3-Dart-Avg (${lvl25_1.threeDartAvg}) sollte im Bereich 83.0..88.5 liegen", lvl25_1.threeDartAvg in 83.0..88.5)
+        }
+
+        // Level 25 / Skill 5
+        results.find { it.level == 25 && it.skill == 5 }?.let { lvl25_5 ->
+            assertTrue("Level 25/5 3-Dart-Avg (${lvl25_5.threeDartAvg}) sollte im Bereich 90.0..96.0 liegen", lvl25_5.threeDartAvg in 90.0..96.0)
+        }
+
+        // Level 25 / Skill 10
+        results.find { it.level == 25 && it.skill == 10 }?.let { lvl25_10 ->
+            assertTrue("Level 25/10 3-Dart-Avg (${lvl25_10.threeDartAvg}) sollte im Bereich 97.0..104.0 liegen", lvl25_10.threeDartAvg in 97.0..104.0)
+            assertTrue("Level 25/10 Checkout-% (${lvl25_10.checkoutPct}) sollte im Bereich 36..48% liegen", lvl25_10.checkoutPct in 36.0..48.0)
         }
     }
 
