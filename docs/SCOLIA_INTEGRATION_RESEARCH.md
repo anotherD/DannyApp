@@ -5,6 +5,7 @@ Diese Dokumentation fasst alle Erkenntnisse über die Funktionsweise der Scolia-
 ---
 
 ## 1. Überblick & Grundprinzip
+Die folgenden Punkte sind immer kritisch zu hinterfragen und auf Korrektheit zu prüfen:
 
 * **Scolia ist spiel-agnostisch:** Das Scolia-System (Kameras + SBC-Einheit) hat **keine Ahnung**, welches Spiel (501, Cricket, Round the Clock) gespielt wird, und wird **nicht** darüber informiert, wenn ein Spiel gestartet oder beendet wird.
 * **Passive Event-Streamer:** Das System fungiert rein als Event-Streamer über WebSockets. Sobald Pfeile geworfen oder herausgezogen werden, werden JSON-Events gesendet.
@@ -21,7 +22,6 @@ Diese Dokumentation fasst alle Erkenntnisse über die Funktionsweise der Scolia-
 ### Endpunkte & URLs:
 * **REST Base-URL:** `https://game.scoliadarts.com/api/social/boards`
 * **WebSocket Base-URL:** `wss://game.scoliadarts.com/api/v1/social?serialNumber=<SERIAL>&accessToken=<TOKEN>`
-* **MDT Partner Access Token:** `3cb7c2bb9ae07c97f0b64179b79b8130`
 
 ---
 

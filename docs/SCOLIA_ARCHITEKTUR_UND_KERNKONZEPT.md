@@ -31,7 +31,7 @@ Nutzung des Scolia-Kamerasystems als reiner, lokaler **Hardware-Sensor zur Wurfe
                              ├── Menschlicher Wurf (Event-Empfang)
                              ├── Bot-Wurf (Lokale Simulation)
                              ├── Caller & Sound-Engine (SoundPool)
-                             └── Karrieremodus & UI-Anzeige
+                             └── UI-Anzeige
 ```
 
 ---
