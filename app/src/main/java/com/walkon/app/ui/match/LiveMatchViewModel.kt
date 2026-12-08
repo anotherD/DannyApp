@@ -364,7 +364,19 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun openDartInput(index: Int) {
         if (_isBotTurnActive.value) return
+        val state = matchEngine.state.value
+        if (state.phase == MatchPhase.BULL_OFF) {
+            if (state.bullOffState?.currentThrowerId == USER_ID) {
+                _activeDartInputIndex.value = 0
+                _isBullOffOverlayVisible.value = true
+            }
+            return
+        }
         _activeDartInputIndex.value = index
+    }
+
+    fun onDartCardClicked(index: Int) {
+        openDartInput(index)
     }
 
     fun openDartInputFromBoard() {
@@ -422,13 +434,26 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             if (isFirstThrowOfRound) {
                 handleBullOffPhase()
             } else {
-                // 2. Wurf der Runde durch User -> Kein Takeout Delay abwarten
+                // 2. Wurf der Runde durch User -> Warten bei Gleichstand wenn User als naechstes wirft
                 val newState = matchEngine.state.value
                 if (newState.phase == MatchPhase.BULL_OFF) {
                     val bullOffState = checkNotNull(newState.bullOffState) { "BullOffState fehlt bei Gleichstand" }
                     appendNextBullOffRound(bullOffState.roundNumber)
-                    _isBotTurnActive.value = false
-                    handleBullOffPhase()
+                    if (bullOffState.currentThrowerId == USER_ID) {
+                        _currentTurnDarts.value = arrayOf(result, null, null)
+                        _isBullOffOverlayVisible.value = false
+                        _activeDartInputIndex.value = null
+                        viewModelScope.launch {
+                            val settingsManager = getApplication<Application>().appContainer.settingsManager
+                            delay(settingsManager.botDelayTakeoutMs)
+                            _currentTurnDarts.value = arrayOfNulls(3)
+                            _isBotTurnActive.value = false
+                            handleBullOffPhase()
+                        }
+                    } else {
+                        _isBotTurnActive.value = false
+                        handleBullOffPhase()
+                    }
                 } else if (newState.phase == MatchPhase.IN_PROGRESS) {
                     viewModelScope.launch {
                         try {

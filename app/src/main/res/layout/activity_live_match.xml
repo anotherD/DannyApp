@@ -193,6 +193,8 @@
         android:id="@+id/layoutMiddleContent"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:paddingHorizontal="0dp"
         android:paddingVertical="@dimen/live_match_padding_v"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -361,6 +363,8 @@
             android:id="@+id/containerCenter"
             android:layout_width="0dp"
             android:layout_height="0dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
             android:paddingHorizontal="0dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/layoutStatsRight"
@@ -372,6 +376,8 @@
                 android:id="@+id/layoutCenterStack"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
                 android:orientation="vertical"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -384,7 +390,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:baselineAligned="false"
-                    android:orientation="horizontal">
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/live_match_dart_card_spacing">
 
                     <!-- Card Dart 1 -->
                     <LinearLayout

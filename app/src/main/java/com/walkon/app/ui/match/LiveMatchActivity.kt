@@ -142,9 +142,9 @@ class LiveMatchActivity : BaseActivity() {
     }
 
     private fun setupInputListeners() {
-        findViewById<View>(R.id.cardDart1).setOnClickListener { viewModel.openDartInput(0) }
-        findViewById<View>(R.id.cardDart2).setOnClickListener { viewModel.openDartInput(1) }
-        findViewById<View>(R.id.cardDart3).setOnClickListener { viewModel.openDartInput(2) }
+        findViewById<View>(R.id.cardDart1).setOnClickListener { viewModel.onDartCardClicked(0) }
+        findViewById<View>(R.id.cardDart2).setOnClickListener { viewModel.onDartCardClicked(1) }
+        findViewById<View>(R.id.cardDart3).setOnClickListener { viewModel.onDartCardClicked(2) }
         findViewById<View>(R.id.dartboardView).setOnClickListener {
             viewModel.openDartInputFromBoard()
         }
@@ -702,20 +702,20 @@ class LiveMatchActivity : BaseActivity() {
                     null
                 }
 
-                card.setBackgroundResource(R.drawable.bg_dart_card_neutral)
+                card.setBackgroundResource(R.drawable.bg_dart_card_anthracite)
                 if (suggestedToken != null) {
                     tvScore.text = suggestedToken
                     tvScore.setTextColor(ContextCompat.getColor(this, R.color.grau_text_gedaempft))
                     tvSector.text = ""
                 } else {
-                    tvScore.text = getString(R.string.live_match_dart_empty)
-                    tvScore.setTextColor(ContextCompat.getColor(this, R.color.weiss))
+                    tvScore.text = getString(R.string.live_match_dart_placeholder)
+                    tvScore.setTextColor(ContextCompat.getColor(this, R.color.white))
                     tvSector.text = ""
                 }
             } else {
                 card.setBackgroundResource(R.drawable.bg_dart_card_red)
                 tvScore.text = dart.score.toString()
-                tvScore.setTextColor(ContextCompat.getColor(this, R.color.weiss))
+                tvScore.setTextColor(ContextCompat.getColor(this, R.color.white))
                 if (matchState.phase == MatchPhase.BULL_OFF && dart.score == 0) {
                     tvSector.text = getString(R.string.live_match_dart_miss)
                 } else {
