@@ -45,12 +45,12 @@ class BotCalibrationTest {
         val configs = mutableListOf<Pair<Int, Int>>()
         for (level in 1..25) {
             when (level) {
-                in 1..7, in 12..25 -> {
+                in 1..6, in 11..25 -> {
                     configs.add(level to 1)
                     configs.add(level to 5)
                     configs.add(level to 10)
                 }
-                in 8..11 -> {
+                in 7..10 -> {
                     for (skill in 1..10) {
                         configs.add(level to skill)
                     }
