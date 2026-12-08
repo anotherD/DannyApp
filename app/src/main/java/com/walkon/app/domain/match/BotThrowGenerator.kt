@@ -1,6 +1,5 @@
 package com.walkon.app.domain.match
 
-import com.walkon.app.domain.enums.MatchFormatType
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -120,8 +119,7 @@ object BotThrowGenerator {
      * Erzeugt eine vollständige 3-Dart-Aufnahme für den CPU-Bot anhand des 2D-Millimeter-Streuungsmodells.
      *
      * @param remainingScore Aktueller Reststand des Bots zu Beginn der Aufnahme.
-     * @param hasDoubledIn Gibt an, ob der Bot im aktuellen Leg bereits ein Doppel getroffen hat (für Double-In).
-     * @param format Aktuelles Match-Format (z. B. LEGS oder SETS_DOUBLE_IN_OUT).
+     * @param needsDoubleIn Gibt an, ob der Bot im aktuellen Leg noch ein Doppel/Bullseye treffen muss, um zu punkten.
      * @param careerLevel Schwierigkeitsgrad der Karriere (1..25).
      * @param cpuSkill Relatives Skill-Level des Gegners (1..10, Standard 5).
      * @param dailyFormFactor Individueller Tagesform-Faktor für das Match (0.85..1.15, Standard 1.0).
@@ -131,8 +129,7 @@ object BotThrowGenerator {
      */
     fun generateTurn(
         remainingScore: Int,
-        hasDoubledIn: Boolean,
-        format: MatchFormatType,
+        needsDoubleIn: Boolean,
         careerLevel: Int,
         cpuSkill: Int,
         dailyFormFactor: Double = 1.0,
@@ -143,13 +140,13 @@ object BotThrowGenerator {
         val baseSigmaMm = calculateBaseSigmaMm(careerLevel, cpuSkill)
 
         var currentRemaining = remainingScore
-        var needsDoubledIn = (format == MatchFormatType.SETS_DOUBLE_IN_OUT && !hasDoubledIn)
+        var currentNeedsDoubleIn = needsDoubleIn
         var checkoutDartsInTurn = 0
         val darts = mutableListOf<DartThrowInput>()
 
         for (dartIndex in 0 until 3) {
             val dartsLeft = 3 - dartIndex
-            if (needsDoubledIn) {
+            if (currentNeedsDoubleIn) {
                 val target = TargetSpec.DoubleTarget(20)
                 val pressureFactor = PRESSURE_DOUBLE_IN
                 val effectiveSigmaMm = baseSigmaMm * dailyFormFactor * pressureFactor
@@ -158,7 +155,7 @@ object BotThrowGenerator {
                 darts.add(dart)
 
                 if (dart.isValidDoubleIn()) {
-                    needsDoubledIn = false
+                    currentNeedsDoubleIn = false
                     currentRemaining -= dart.score
                     if (isBust(currentRemaining, isDouble = dart.isValidDoubleOut())) {
                         break

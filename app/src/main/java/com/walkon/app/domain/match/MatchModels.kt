@@ -63,7 +63,7 @@ data class TurnHistoryEntry(
  * @property highFinish Highest checkout score achieved in the match.
  * @property checkoutAttempts Total number of darts thrown with a checkout opportunity.
  * @property checkoutsHit Total successful checkouts.
- * @property hasDoubledIn Indicates if the player has successfully doubled in for the current leg (Double-In format).
+ * @property needsDoubleIn True if the player still needs to hit a double/bullseye to start scoring in the current leg.
  * @property history Turn history entries for the current active leg.
  */
 data class PlayerMatchStats(
@@ -94,7 +94,7 @@ data class PlayerMatchStats(
     val highFinish: Int = 0,
     val checkoutAttempts: Int = 0,
     val checkoutsHit: Int = 0,
-    val hasDoubledIn: Boolean = false,
+    val needsDoubleIn: Boolean = false,
     val history: List<TurnHistoryEntry> = emptyList()
 ) {
     /**

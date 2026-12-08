@@ -316,8 +316,7 @@ class CompleteMatchUseCase(
 
             val plan = BotThrowGenerator.generateTurn(
                 remainingScore = activeStats.remainingScore,
-                hasDoubledIn = activeStats.hasDoubledIn,
-                format = matchDistance.format,
+                needsDoubleIn = activeStats.needsDoubleIn,
                 careerLevel = careerLevel,
                 cpuSkill = skill,
                 dailyFormFactor = formFactor,

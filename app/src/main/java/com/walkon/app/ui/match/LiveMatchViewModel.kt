@@ -620,8 +620,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 val (isSetDart, isMatchDart) = state.isActivePlayerOnSetOrMatchDart()
                 val plan = BotThrowGenerator.generateTurn(
                     remainingScore = activeStats.remainingScore,
-                    hasDoubledIn = activeStats.hasDoubledIn,
-                    format = state.matchDistance.format,
+                    needsDoubleIn = activeStats.needsDoubleIn,
                     careerLevel = careerLevel,
                     cpuSkill = opponentSkill,
                     dailyFormFactor = opponentFormFactor,

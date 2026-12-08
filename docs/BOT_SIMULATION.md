@@ -36,7 +36,7 @@ Die Simulation arbeitet auf den offiziellen Turnier-Maßen eines Standard-Dartbo
 ## 🧠 3. Zielauswahl & Checkout-Logik
 
 0. **Ausbullen (`BULL_OFF`):** Ziel ist `Bullseye` (`0, 0`) mit regulärer Tagesform-Streuung ($\sigma_{\text{base}} \cdot f_{\text{form}}$, Faktor `1.00`).
-1. **Double-In-Phase (`SETS_DOUBLE_IN_OUT` und `!hasDoubledIn`):** Ziel ist `D20` (Mitte bei `166,0 mm`, `-90°`).
+1. **Double-In-Phase (`SETS_DOUBLE_IN_OUT` und `needsDoubleIn == true`):** Ziel ist `D20` (Mitte bei `166,0 mm`, `-90°`).
 2. **Direkter 1-Dart-Checkout (`50` oder gerade Zahl `2..40`):**
    * Bei `50`: Ziel ist `Bullseye` (`0, 0`).
    * Bei geradem Rest `2..40`: Ziel ist das entsprechende Doppelfeld `D(rest / 2)` (Mitte bei `166,0 mm`).

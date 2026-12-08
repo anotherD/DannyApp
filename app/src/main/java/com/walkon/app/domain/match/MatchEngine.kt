@@ -57,11 +57,12 @@ class MatchEngine(
             roundNumber = 1
         )
 
+        val initialNeedsDoubleIn = (matchDistance.format == MatchFormatType.SETS_DOUBLE_IN_OUT)
         _state.value = MatchState(
             phase = MatchPhase.BULL_OFF,
             bullOffState = initialBullOff,
-            player1Stats = PlayerMatchStats(playerId = player1Id, remainingScore = 501),
-            player2Stats = PlayerMatchStats(playerId = player2Id, remainingScore = 501),
+            player1Stats = PlayerMatchStats(playerId = player1Id, remainingScore = 501, needsDoubleIn = initialNeedsDoubleIn),
+            player2Stats = PlayerMatchStats(playerId = player2Id, remainingScore = 501, needsDoubleIn = initialNeedsDoubleIn),
             activePlayerId = higherRankedPlayerId,
             legStarterId = higherRankedPlayerId,
             setStarterId = higherRankedPlayerId,
@@ -93,11 +94,12 @@ class MatchEngine(
             "Der Starter ($starterPlayerId) muss entweder Spieler 1 ($player1Id) oder Spieler 2 ($player2Id) sein."
         }
 
+        val initialNeedsDoubleIn = (matchDistance.format == MatchFormatType.SETS_DOUBLE_IN_OUT)
         _state.value = MatchState(
             phase = MatchPhase.IN_PROGRESS,
             bullOffState = null,
-            player1Stats = PlayerMatchStats(playerId = player1Id, remainingScore = 501),
-            player2Stats = PlayerMatchStats(playerId = player2Id, remainingScore = 501),
+            player1Stats = PlayerMatchStats(playerId = player1Id, remainingScore = 501, needsDoubleIn = initialNeedsDoubleIn),
+            player2Stats = PlayerMatchStats(playerId = player2Id, remainingScore = 501, needsDoubleIn = initialNeedsDoubleIn),
             activePlayerId = starterPlayerId,
             legStarterId = starterPlayerId,
             setStarterId = starterPlayerId,
@@ -244,9 +246,8 @@ class MatchEngine(
      */
     fun getCheckoutSuggestion(darts: List<DartThrowInput> = emptyList()): List<String> {
         val currentState = _state.value
-        val isDoubledIn = (currentState.matchDistance.format != MatchFormatType.SETS_DOUBLE_IN_OUT) || currentState.activePlayerStats.hasDoubledIn
 
-        if (currentState.phase != MatchPhase.IN_PROGRESS || darts.size >= 3 || !isDoubledIn) {
+        if (currentState.phase != MatchPhase.IN_PROGRESS || darts.size >= 3 || currentState.activePlayerStats.needsDoubleIn) {
             return emptyList()
         }
 
@@ -276,15 +277,10 @@ class MatchEngine(
         require(darts.size <= 3) { "Dart-Liste darf maximal 3 Darts enthalten (war ${darts.size})." }
 
         val activeStats = currentState.activePlayerStats
-        val format = currentState.matchDistance.format
         val startScore = activeStats.remainingScore
 
         var remaining = startScore
-        var isDoubledIn = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT) {
-            activeStats.hasDoubledIn
-        } else {
-            true
-        }
+        var needsDoubleIn = activeStats.needsDoubleIn
 
         var maxPossibleCheckoutDarts = 0
 
@@ -292,13 +288,13 @@ class MatchEngine(
             val dart = darts[i]
             val dartsUsed = i + 1
 
-            if (isDoubledIn && isOneDartCheckoutPossible(remaining)) {
+            if (!needsDoubleIn && isOneDartCheckoutPossible(remaining)) {
                 maxPossibleCheckoutDarts++
             }
 
-            val points = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT && !isDoubledIn) {
+            val points = if (needsDoubleIn) {
                 if (dart.isValidDoubleIn()) {
-                    isDoubledIn = true
+                    needsDoubleIn = false
                     dart.score
                 } else {
                     0
@@ -369,11 +365,7 @@ class MatchEngine(
         val startScore = activeStats.remainingScore
 
         var remaining = startScore
-        var isDoubledIn = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT) {
-            activeStats.hasDoubledIn
-        } else {
-            true
-        }
+        var needsDoubleIn = activeStats.needsDoubleIn
 
         var scoredInTurn = 0
         var dartsUsed = 0
@@ -395,9 +387,9 @@ class MatchEngine(
             dartsUsed = i + 1
             val remBefore = remaining
 
-            val points = if (format == MatchFormatType.SETS_DOUBLE_IN_OUT && !isDoubledIn) {
+            val points = if (needsDoubleIn) {
                 if (dart.isValidDoubleIn()) {
-                    isDoubledIn = true
+                    needsDoubleIn = false
                     dart.score
                 } else {
                     0
@@ -511,7 +503,7 @@ class MatchEngine(
         val newHighFinish = if (isCheckout) maxOf(activeStats.highFinish, startScore) else activeStats.highFinish
         val newCheckoutAttempts = activeStats.checkoutAttempts + if (isCheckout) maxOf(1, checkoutDartsInTurn) else checkoutDartsInTurn
         val newCheckoutsHit = activeStats.checkoutsHit + if (isCheckout) 1 else 0
-        val newHasDoubledIn = if (isBust) activeStats.hasDoubledIn else isDoubledIn
+        val newNeedsDoubleIn = if (isBust) activeStats.needsDoubleIn else needsDoubleIn
 
         val historyEntry = TurnHistoryEntry(
             remainingAfter = newRemainingScore,
@@ -542,7 +534,7 @@ class MatchEngine(
             highFinish = newHighFinish,
             checkoutAttempts = newCheckoutAttempts,
             checkoutsHit = newCheckoutsHit,
-            hasDoubledIn = newHasDoubledIn,
+            needsDoubleIn = newNeedsDoubleIn,
             history = updatedHistory
         )
 
@@ -610,8 +602,9 @@ class MatchEngine(
                 )
             } else {
                 val nextLegStarterId = if (currentState.legStarterId == p1Id) p2Id else p1Id
-                val resetP1 = p1Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList(), currentLegDarts = 0)
-                val resetP2 = p2Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList(), currentLegDarts = 0)
+                val initialNeedsDoubleIn = (format == MatchFormatType.SETS_DOUBLE_IN_OUT)
+                val resetP1 = p1Stats.copy(remainingScore = 501, needsDoubleIn = initialNeedsDoubleIn, history = emptyList(), currentLegDarts = 0)
+                val resetP2 = p2Stats.copy(remainingScore = 501, needsDoubleIn = initialNeedsDoubleIn, history = emptyList(), currentLegDarts = 0)
                 _state.value = currentState.copy(
                     player1Stats = resetP1,
                     player2Stats = resetP2,
@@ -638,11 +631,12 @@ class MatchEngine(
                 val winnerSets = if (activeId == p1Id) newP1Sets else newP2Sets
                 val isMatchWon = winnerSets == targetSets
 
+                val initialNeedsDoubleIn = (format == MatchFormatType.SETS_DOUBLE_IN_OUT)
                 val resetP1 = p1Stats.copy(
                     setsWon = newP1Sets,
                     legsWon = 0,
                     remainingScore = 501,
-                    hasDoubledIn = false,
+                    needsDoubleIn = initialNeedsDoubleIn,
                     history = emptyList(),
                     currentLegDarts = 0
                 )
@@ -650,7 +644,7 @@ class MatchEngine(
                     setsWon = newP2Sets,
                     legsWon = 0,
                     remainingScore = 501,
-                    hasDoubledIn = false,
+                    needsDoubleIn = initialNeedsDoubleIn,
                     history = emptyList(),
                     currentLegDarts = 0
                 )
@@ -677,8 +671,9 @@ class MatchEngine(
             } else {
                 // Set still running, next leg in set
                 val nextLegStarterId = if (currentState.legStarterId == p1Id) p2Id else p1Id
-                val resetP1 = p1Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList(), currentLegDarts = 0)
-                val resetP2 = p2Stats.copy(remainingScore = 501, hasDoubledIn = false, history = emptyList(), currentLegDarts = 0)
+                val initialNeedsDoubleIn = (format == MatchFormatType.SETS_DOUBLE_IN_OUT)
+                val resetP1 = p1Stats.copy(remainingScore = 501, needsDoubleIn = initialNeedsDoubleIn, history = emptyList(), currentLegDarts = 0)
+                val resetP2 = p2Stats.copy(remainingScore = 501, needsDoubleIn = initialNeedsDoubleIn, history = emptyList(), currentLegDarts = 0)
                 _state.value = currentState.copy(
                     player1Stats = resetP1,
                     player2Stats = resetP2,

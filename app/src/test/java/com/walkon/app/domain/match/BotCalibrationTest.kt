@@ -84,8 +84,7 @@ class BotCalibrationTest {
 
                     val plan = BotThrowGenerator.generateTurn(
                         remainingScore = activeStats.remainingScore,
-                        hasDoubledIn = activeStats.hasDoubledIn,
-                        format = MatchFormatType.LEGS,
+                        needsDoubleIn = activeStats.needsDoubleIn,
                         careerLevel = level,
                         cpuSkill = skill,
                         dailyFormFactor = formFactor,
