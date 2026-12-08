@@ -86,9 +86,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         val matchState = matchEngine.state.value
         val settingsManager = getApplication<Application>().appContainer.settingsManager
         val isUserTurn = matchState.phase == MatchPhase.IN_PROGRESS && matchState.activePlayerId == USER_ID
-        val isDoubledIn = (matchState.matchDistance.format != MatchFormatType.SETS_DOUBLE_IN_OUT) || matchState.activePlayerStats.hasDoubledIn
 
-        if (!isUserTurn || !settingsManager.showCheckoutSuggestions || !isDoubledIn) {
+        if (!isUserTurn || !settingsManager.showCheckoutSuggestions) {
             _checkoutSuggestions.value = emptyList()
             return
         }
@@ -101,19 +100,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             return
         }
 
-        val suggestion = if (firstEmptyIndex > 0) {
-            val dartsBeforeEmpty = darts.take(firstEmptyIndex).filterNotNull().map { it.toDartThrowInput() }
-            val eval = matchEngine.evaluateCurrentTurn(dartsBeforeEmpty)
-            if (!eval.isBust) {
-                CheckoutTableLoader.getCheckoutSuggestion(remaining = eval.previewRemaining, dartsLeft = 3 - firstEmptyIndex)
-            } else {
-                emptyList()
-            }
-        } else {
-            CheckoutTableLoader.getCheckoutSuggestion(remaining = matchState.activePlayerStats.remainingScore, dartsLeft = 3)
-        }
-
-        _checkoutSuggestions.value = suggestion
+        val dartsBeforeEmpty = darts.take(firstEmptyIndex).filterNotNull().map { it.toDartThrowInput() }
+        _checkoutSuggestions.value = matchEngine.getCheckoutSuggestion(dartsBeforeEmpty)
     }
 
     fun refreshCheckoutSuggestions() {

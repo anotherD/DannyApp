@@ -237,6 +237,31 @@ class MatchEngine(
     }
 
     /**
+     * Liefert Checkout-Vorschläge basierend auf dem aktuellen Match-Zustand und den in der laufenden Aufnahme bereits geworfenen Darts.
+     *
+     * @param darts Bereits geworfene Darts in der aktuellen Aufnahme (0 bis 2).
+     * @return Liste mit Checkout-Vorschlägen oder [emptyList], wenn kein Checkout möglich/erlaubt ist.
+     */
+    fun getCheckoutSuggestion(darts: List<DartThrowInput> = emptyList()): List<String> {
+        val currentState = _state.value
+        val isDoubledIn = (currentState.matchDistance.format != MatchFormatType.SETS_DOUBLE_IN_OUT) || currentState.activePlayerStats.hasDoubledIn
+
+        if (currentState.phase != MatchPhase.IN_PROGRESS || darts.size >= 3 || !isDoubledIn) {
+            return emptyList()
+        }
+
+        val remaining = if (darts.isEmpty()) {
+            currentState.activePlayerStats.remainingScore
+        } else {
+            val eval = evaluateCurrentTurn(darts)
+            if (eval.isBust) return emptyList()
+            eval.previewRemaining
+        }
+
+        return CheckoutTableLoader.getCheckoutSuggestion(remaining = remaining, dartsLeft = 3 - darts.size)
+    }
+
+    /**
      * Evaluates a turn of up to 3 darts for the active player without modifying state.
      *
      * @param darts List of 1 to 3 dart inputs.
