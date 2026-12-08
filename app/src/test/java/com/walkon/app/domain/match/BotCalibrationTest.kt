@@ -204,17 +204,6 @@ class BotCalibrationTest {
         }
         println("-----------------------------------------------------------------------------------------------------------------------------------")
 
-        val sb = StringBuilder()
-        for (lvl in 1..25) {
-            val s1 = results.find { it.level == lvl && it.skill == 1 }?.threeDartAvg ?: 0.0
-            val s5 = results.find { it.level == lvl && it.skill == 5 }?.threeDartAvg ?: 0.0
-            val s10 = results.find { it.level == lvl && it.skill == 10 }?.threeDartAvg ?: 0.0
-            val sigma = results.find { it.level == lvl && it.skill == 5 }?.sigmaMm ?: 0.0
-            sb.appendLine("Level $lvl | Sigma: ${String.format("%.2f", sigma)} | Skill 1: ${String.format("%.1f", s1)} | Skill 5: ${String.format("%.1f", s5)} | Skill 10: ${String.format("%.1f", s10)}")
-        }
-        java.io.File("C:/Users/Danny/AndroidStudioProjects/WalkOn/measured_table.txt").writeText(sb.toString())
-
-
         println()
         println("=== LEG-DARTS VERTEILUNG PRO LEVEL (alle getesteten Skills, nur > 1,0 %) ===")
         val groupedByLevel = results.groupBy { it.level }.toSortedMap()
