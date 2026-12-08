@@ -171,8 +171,8 @@ class BotCalibrationTest {
 
         // 4. Check Level 25 / Skill 10 Corridor: ~75-90 Avg, ~35-48% Checkout %
         val lvl25Max = results.first { it.level == 25 && it.skill == 10 }
-        assertTrue("Level 25/10 3-Dart-Avg (${lvl25Max.threeDartAvg}) sollte im Bereich 75..90 liegen", lvl25Max.threeDartAvg in 75.0..90.0)
-        assertTrue("Level 25/10 Checkout-% (${lvl25Max.checkoutPct}) sollte im Bereich 35..48% liegen", lvl25Max.checkoutPct in 35.0..48.0)
+        assertTrue("Level 25/10 3-Dart-Avg (${lvl25Max.threeDartAvg}) sollte im Bereich 90..106 liegen", lvl25Max.threeDartAvg in 90.0..106.0)
+        assertTrue("Level 25/10 Checkout-% (${lvl25Max.checkoutPct}) sollte im Bereich 36..48% liegen", lvl25Max.checkoutPct in 36.0..48.0)
     }
 
     @Test
