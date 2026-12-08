@@ -25,28 +25,71 @@ class BotCalibrationTest {
 
     @Test
     fun printCalibrationTable() {
-        val configs = listOf(
+        val configs = listOf( // level -> skill
             1 to 5,
+            2 to 5,
+            3 to 5,
             4 to 5,
+            5 to 5,
+            6 to 5,
             7 to 5,
+            8 to 5,
+            9 to 5,
             10 to 5,
+            11 to 5,
+            12 to 5,
             13 to 5,
+            14 to 5,
+            15 to 5,
             16 to 5,
+            17 to 5,
+            18 to 5,
             19 to 5,
+            20 to 5,
+            21 to 5,
             22 to 5,
+            25 to 1,
+            23 to 5,
+            24 to 5,
             25 to 5,
             25 to 10
         )
 
+        /**
+         * Kalibrierungs-Zielkorridore für alle 25 Karriere-Level sowie Skill-Spreizungen.
+         * - Das Karriere-Level (1–25) steigt in ca. 3-Average-Schritten an, damit der Spieler
+         *   bei eigener Leistungssteigerung beim Saisonwechsel passend hochstufen kann.
+         * - Ein SkillLevel-Punkt (1..10) entspricht im BotThrowGenerator 0.6 Karriere-Leveln
+         *   (Gesamtspreizung Skill 1..10 = 5.4 Karriere-Level), sodass Level 23–25 realistisches
+         *   PDC-Tour-Niveau (~86–100 Avg) abbilden und die Checkout-Korridore aus empirischen
+         *   Amateur-/Liga-/PDC-Statistiken stammen.
+         */
         val targetCorridors = mapOf(
             (1 to 5) to ("~25" to "3-5%"),
-            (4 to 5) to ("~33" to "6-9%"),
-            (7 to 5) to ("~41" to "9-12%"),
-            (10 to 5) to ("~50" to "12-16%"),
-            (13 to 5) to ("~60" to "18-22%"),
+            (2 to 5) to ("~28" to "4-6%"),
+            (3 to 5) to ("~31" to "5-7%"),
+            (4 to 5) to ("~34" to "6-9%"),
+            (5 to 5) to ("~37" to "7-10%"),
+            (6 to 5) to ("~40" to "8-11%"),
+            (7 to 5) to ("~43" to "9-12%"),
+            (8 to 5) to ("~46" to "10-14%"),
+            (9 to 5) to ("~49" to "11-15%"),
+            (10 to 5) to ("~52" to "12-16%"),
+            (11 to 5) to ("~55" to "14-18%"),
+            (12 to 5) to ("~58" to "16-20%"),
+            (13 to 5) to ("~61" to "18-22%"),
+            (14 to 5) to ("~64" to "19-23%"),
+            (15 to 5) to ("~67" to "21-25%"),
             (16 to 5) to ("~70" to "23-27%"),
-            (19 to 5) to ("~80" to "28-32%"),
+            (17 to 5) to ("~73" to "25-29%"),
+            (18 to 5) to ("~76" to "27-31%"),
+            (19 to 5) to ("~79" to "28-32%"),
+            (20 to 5) to ("~82" to "29-33%"),
+            (21 to 5) to ("~84" to "30-34%"),
             (22 to 5) to ("~86" to "31-35%"),
+            (25 to 1) to ("~85" to "30-34%"),
+            (23 to 5) to ("~88" to "32-36%"),
+            (24 to 5) to ("~90" to "33-37%"),
             (25 to 5) to ("~92" to "33-38%"),
             (25 to 10) to ("~100" to "37-43%")
         )
@@ -137,7 +180,7 @@ class BotCalibrationTest {
 
         println("=== BOT KALIBRIERUNG (1.000 Legs pro Stufe) ===")
         println("-----------------------------------------------------------------------------------------------------------------------------------")
-        println(String.format("%-7s | %-5s | %-9s | %-8s | %-11s | %-11s | %-10s | %-10s | %-10s | %-12s", "Level", "Skill", "Sigma(mm)", "Soll-Avg", "3-Dart-Avg", "First-9-Avg", "Soll-Chk-%", "Checkout-%", "180s/Leg", "Ø Darts/Leg"))
+        println(String.format("%-8s | %-5s | %-9s | %-8s | %-11s | %-11s | %-10s | %-10s | %-10s | %-12s", "Level", "Skill", "Sigma(mm)", "Soll-Avg", "3-Dart-Avg", "First-9-Avg", "Soll-Chk-%", "Checkout-%", "180s/Leg", "Ø Darts/Leg"))
         println("-----------------------------------------------------------------------------------------------------------------------------------")
         for (res in results) {
             println(
