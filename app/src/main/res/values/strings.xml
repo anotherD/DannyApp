@@ -386,4 +386,11 @@
     <string name="settings_info_bot_delay_next_dart">Pause zwischen dem ersten, zweiten und dritten Dart innerhalb einer Bot-Aufnahme.</string>
     <string name="settings_info_bot_delay_takeout">Pause nach dem dritten Dart einer Bot-Aufnahme, bevor die Pfeile herausgezogen werden und du wieder an der Reihe bist.</string>
     <string name="settings_info_debug_mode">Aktiviert Test- und Entwicklerfunktionen:\n• Schnelle Komplett-Simulation von Turnieren und ganzen Saisons (⏩)\n• Direkte Sieg-/Niederlage-Auswahl in eigenen Matches\n• Option „Kurze Test-Saison“ beim Erstellen einer Karriere\n• Ausführliche technische Fehlermeldungen</string>
+
+    <!-- Career Level Info Dialog -->
+    <string name="career_level_info_title">Karriere-Level im Überblick</string>
+    <string name="career_level_info_description">Das Karriere-Level (1–25) bestimmt die Grundstärke und Wurfpräzision deiner CPU-Gegner. Innerhalb jedes Levels sorgt das individuelle Spieler-Skill-Level (1–10) zusätzlich für eine gleichmäßige Leistungs-Spanne von ca. ±7–8 Average-Punkten um den Richtwert.</string>
+    <string name="career_level_info_col_level">Level</string>
+    <string name="career_level_info_col_avg">Ø Average (Skill 5)</string>
+    <string name="career_level_info_avg_format">~ %d</string>
 </resources>

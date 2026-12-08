@@ -42,18 +42,40 @@
 
     </com.google.android.material.textfield.TextInputLayout>
 
-    <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.WalkOn.TextInputLayout.Dropdown"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/dialog_field_spacing"
-        android:hint="@string/careers_create_level">
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="@dimen/dialog_field_spacing">
 
-        <AutoCompleteTextView
-            android:id="@+id/autoCompleteLevel"
-            style="@style/Widget.WalkOn.AutoCompleteTextView.Dropdown" />
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.WalkOn.TextInputLayout.Dropdown"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:hint="@string/careers_create_level">
 
-    </com.google.android.material.textfield.TextInputLayout>
+            <AutoCompleteTextView
+                android:id="@+id/autoCompleteLevel"
+                style="@style/Widget.WalkOn.AutoCompleteTextView.Dropdown" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <ImageView
+            android:id="@+id/btnCareerLevelInfo"
+            android:layout_width="@dimen/dialog_info_icon_size"
+            android:layout_height="@dimen/dialog_info_icon_size"
+            android:layout_marginStart="@dimen/info_dialog_spacing_medium"
+            android:layout_marginEnd="0dp"
+            android:src="@drawable/ic_info"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/career_level_info_title"
+            app:tint="?attr/colorOnSurfaceVariant" />
+
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"

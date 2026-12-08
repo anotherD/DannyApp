@@ -167,6 +167,7 @@ class CareersActivity : BaseActivity() {
         val dialogView = layoutInflater.inflate(R.layout.dialog_new_career, null)
         val etCareerName = dialogView.findViewById<TextInputEditText>(R.id.etCareerName)
         val autoCompleteLevel = dialogView.findViewById<AutoCompleteTextView>(R.id.autoCompleteLevel)
+        val btnCareerLevelInfo = dialogView.findViewById<android.widget.ImageView>(R.id.btnCareerLevelInfo)
         val levels = (Career.MIN_LEVEL..Career.MAX_LEVEL).toList()
         val levelLabels = levels.map { getString(R.string.career_level_format, it) }
         var selectedLevel = Career.MIN_LEVEL
@@ -176,6 +177,10 @@ class CareersActivity : BaseActivity() {
         UIHelper.setupDropdownAutoComplete(autoCompleteLevel)
         autoCompleteLevel.setOnItemClickListener { _, _, position, _ ->
             selectedLevel = levels[position]
+        }
+
+        btnCareerLevelInfo.setOnClickListener {
+            CareerLevelInfoDialog.show(this, selectedLevel = selectedLevel)
         }
 
         val autoCompleteProfile = dialogView.findViewById<AutoCompleteTextView>(R.id.autoCompleteProfile)

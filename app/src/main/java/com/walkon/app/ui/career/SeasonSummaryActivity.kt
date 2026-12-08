@@ -129,6 +129,7 @@ class SeasonSummaryActivity : BaseActivity() {
 
             val dialogView = layoutInflater.inflate(R.layout.dialog_select_level, null)
             val autoCompleteLevel = dialogView.findViewById<AutoCompleteTextView>(R.id.autoCompleteSelectLevel)
+            val btnCareerLevelInfo = dialogView.findViewById<android.widget.ImageView>(R.id.btnCareerLevelInfo)
 
             val levelValues = (Career.MIN_LEVEL..Career.MAX_LEVEL).toList()
             val levelLabels = levelValues.map { getString(R.string.career_level_format, it) }
@@ -140,6 +141,10 @@ class SeasonSummaryActivity : BaseActivity() {
             UIHelper.setupDropdownAutoComplete(autoCompleteLevel)
             autoCompleteLevel.setOnItemClickListener { _, _, position, _ ->
                 selectedLevel = levelValues.getOrElse(position) { summary.currentCareerLevel }
+            }
+
+            btnCareerLevelInfo.setOnClickListener {
+                CareerLevelInfoDialog.show(this, selectedLevel = selectedLevel)
             }
 
             MaterialAlertDialogBuilder(this)

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tvLevelInfoDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/info_dialog_padding_h"
+        android:paddingVertical="@dimen/info_dialog_padding_v"
+        android:text="@string/career_level_info_description"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textSize="@dimen/info_dialog_body_size" />
+
+    <LinearLayout
+        android:id="@+id/layoutLevelTableHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/info_dialog_padding_h"
+        android:paddingVertical="@dimen/info_dialog_spacing_tiny">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:text="@string/career_level_info_col_level"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="@dimen/info_dialog_sub_size"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:maxLines="1"
+            android:text="@string/career_level_info_col_avg"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="@dimen/info_dialog_sub_size"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/info_dialog_padding_h" />
+
+    <ScrollView
+        android:id="@+id/scrollLevelTable"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/info_dialog_table_height"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/layoutLevelTableContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/info_dialog_padding_h"
+            android:paddingVertical="@dimen/info_dialog_padding_v" />
+
+    </ScrollView>
+
+</LinearLayout>
