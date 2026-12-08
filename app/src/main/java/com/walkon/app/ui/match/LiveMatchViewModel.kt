@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 enum class BullOffThrowOutcome { PENDING, BULL, OUTER_BULL, MISS }
@@ -69,6 +70,55 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
     private val _currentTurnDarts = MutableStateFlow<Array<DartInputResult?>>(arrayOfNulls(3))
     val currentTurnDarts: StateFlow<Array<DartInputResult?>> = _currentTurnDarts.asStateFlow()
+
+    private val _checkoutSuggestions = MutableStateFlow<List<String>>(emptyList())
+    val checkoutSuggestions: StateFlow<List<String>> = _checkoutSuggestions.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            combine(_currentTurnDarts, matchEngine.state) { _, _ ->
+                updateCheckoutSuggestions()
+            }.collect {}
+        }
+    }
+
+    private fun updateCheckoutSuggestions() {
+        val matchState = matchEngine.state.value
+        val settingsManager = getApplication<Application>().appContainer.settingsManager
+        val isUserTurn = matchState.phase == MatchPhase.IN_PROGRESS && matchState.activePlayerId == USER_ID
+        val isDoubledIn = (matchState.matchDistance.format != MatchFormatType.SETS_DOUBLE_IN_OUT) || matchState.activePlayerStats.hasDoubledIn
+
+        if (!isUserTurn || !settingsManager.showCheckoutSuggestions || !isDoubledIn) {
+            _checkoutSuggestions.value = emptyList()
+            return
+        }
+
+        val darts = _currentTurnDarts.value
+        val firstEmptyIndex = darts.indexOfFirst { it == null }
+
+        if (firstEmptyIndex !in 0..2) {
+            _checkoutSuggestions.value = emptyList()
+            return
+        }
+
+        val suggestion = if (firstEmptyIndex > 0) {
+            val dartsBeforeEmpty = darts.take(firstEmptyIndex).filterNotNull().map { it.toDartThrowInput() }
+            val eval = matchEngine.evaluateCurrentTurn(dartsBeforeEmpty)
+            if (!eval.isBust) {
+                CheckoutTableLoader.getCheckoutSuggestion(remaining = eval.previewRemaining, dartsLeft = 3 - firstEmptyIndex)
+            } else {
+                emptyList()
+            }
+        } else {
+            CheckoutTableLoader.getCheckoutSuggestion(remaining = matchState.activePlayerStats.remainingScore, dartsLeft = 3)
+        }
+
+        _checkoutSuggestions.value = suggestion
+    }
+
+    fun refreshCheckoutSuggestions() {
+        updateCheckoutSuggestions()
+    }
 
     private val _activeDartInputIndex = MutableStateFlow<Int?>(null)
     val activeDartInputIndex: StateFlow<Int?> = _activeDartInputIndex.asStateFlow()
