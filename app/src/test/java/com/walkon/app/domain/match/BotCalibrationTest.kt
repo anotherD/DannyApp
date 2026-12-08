@@ -12,6 +12,18 @@ class BotCalibrationTest {
 
     companion object {
         private const val LEGS_PER_CONFIG = 10_000
+        private val SKILL_DISTRIBUTION_WEIGHTS = mapOf(
+            1 to 24.0 * 0.125,
+            2 to 32.0 * 0.25,
+            3 to 26.0 * 0.5,
+            4 to 18.0,
+            5 to 10.0,
+            6 to 6.0,
+            7 to 6.0,
+            8 to 3.0,
+            9 to 2.0,
+            10 to 1.0
+        )
     }
 
     private data class CalibrationResult(
@@ -45,6 +57,7 @@ class BotCalibrationTest {
                 }
             }
         }
+        val distinctConfigs = configs.distinct()
 
         /**
          * Kalibrierungs-Zielkorridore für alle 25 Karriere-Level (ausschließlich für Skill 5).
@@ -81,7 +94,7 @@ class BotCalibrationTest {
 
         val results = mutableListOf<CalibrationResult>()
 
-        for ((level, skill) in configs) {
+        for ((level, skill) in distinctConfigs) {
             val random = Random(42)
             val legsToSimulate = LEGS_PER_CONFIG
             val (targetAvg, targetCheckout) = if (skill == 5) {
@@ -195,22 +208,25 @@ class BotCalibrationTest {
         println("=== LEG-DARTS VERTEILUNG PRO LEVEL (alle getesteten Skills, nur > 1,0 %) ===")
         val groupedByLevel = results.groupBy { it.level }.toSortedMap()
         for ((lvl, lvlResults) in groupedByLevel) {
-            val totalLegsForLevel = lvlResults.sumOf { res -> res.legDartBuckets.values.sum() }
-            if (totalLegsForLevel == 0) continue
-            val mergedBuckets = mutableMapOf<Int, Int>()
+            val mergedWeightedBuckets = mutableMapOf<Int, Double>()
             for (res in lvlResults) {
+                val weight = requireNotNull(SKILL_DISTRIBUTION_WEIGHTS[res.skill])
                 for ((bucket, count) in res.legDartBuckets) {
-                    mergedBuckets[bucket] = (mergedBuckets[bucket] ?: 0) + count
+                    val weightedCount = count * weight
+                    mergedWeightedBuckets[bucket] = (mergedWeightedBuckets[bucket] ?: 0.0) + weightedCount
                 }
             }
-            val significantBuckets = mergedBuckets.entries
-                .map { (bucket, count) -> bucket to (count.toDouble() / totalLegsForLevel) * 100.0 }
+            val totalWeightedLegs = mergedWeightedBuckets.values.sum()
+            if (totalWeightedLegs == 0.0) continue
+
+            val significantBuckets = mergedWeightedBuckets.entries
+                .map { (bucket, weightedCount) -> bucket to (weightedCount / totalWeightedLegs) * 100.0 }
                 .filter { (_, pct) -> pct > 1.0 }
                 .sortedBy { it.first }
 
             if (significantBuckets.isNotEmpty()) {
                 val bucketStrings = significantBuckets.map { (bucket, pct) -> String.format("%d: %.1f%%", bucket, pct) }
-                println(String.format("Level %-2d | %s", lvl, bucketStrings.joinToString(" | ")))
+                println(String.format("Level %-2d \n %s", lvl, bucketStrings.joinToString(" \n ")))
             }
         }
         println()
