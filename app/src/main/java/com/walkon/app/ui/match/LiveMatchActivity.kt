@@ -192,13 +192,10 @@ class LiveMatchActivity : BaseActivity() {
                         inputDartboardView.isBullOffMode = isBullOffVisible
 
                         val btnCloseInput = findViewById<View>(R.id.btnCloseDartInput)
-                        val layoutBullOffStrip = findViewById<View>(R.id.layoutBullOffStrip)
                         if (isBullOffVisible) {
                             btnCloseInput.visibility = View.GONE
-                            layoutBullOffStrip.visibility = View.VISIBLE
                         } else {
                             btnCloseInput.visibility = View.VISIBLE
-                            layoutBullOffStrip.visibility = View.GONE
                         }
 
                         val shouldShow = isBullOffVisible || viewModel.activeDartInputIndex.value != null
@@ -393,6 +390,7 @@ class LiveMatchActivity : BaseActivity() {
 
     private fun renderMatchState(matchState: MatchState) {
         updatePlayerNames()
+        findViewById<View>(R.id.layoutBullOffStrip).visibility = if (matchState.phase == MatchPhase.BULL_OFF) View.VISIBLE else View.GONE
         val p1Stats = matchState.player1Stats
         val p2Stats = matchState.player2Stats
         val activeId = matchState.activePlayerId
@@ -670,7 +668,12 @@ class LiveMatchActivity : BaseActivity() {
             } else {
                 card.setBackgroundResource(R.drawable.bg_dart_card_red)
                 tvScore.text = dart.score.toString()
-                tvSector.text = dart.sector
+                val matchState = viewModel.matchEngine.state.value
+                if (matchState.phase == MatchPhase.BULL_OFF && dart.score == 0) {
+                    tvSector.text = getString(R.string.live_match_dart_miss)
+                } else {
+                    tvSector.text = dart.sector
+                }
             }
 
             if (isActive) {

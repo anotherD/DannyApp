@@ -151,6 +151,43 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>
 
+    <!-- Horizontale Leiste für Ausbull-Grafiken -->
+    <LinearLayout
+        android:id="@+id/layoutBullOffStrip"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutHeader">
+
+        <!-- Linke Hälfte (Spieler 1): rechtsbündig zur Mitte -->
+        <LinearLayout
+            android:id="@+id/containerBullOffPlayer1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:clipChildren="true"
+            android:clipToPadding="true"
+            android:gravity="end|center_vertical"
+            android:orientation="horizontal"
+            android:paddingVertical="@dimen/live_match_bull_strip_padding_v" />
+
+        <!-- Rechte Hälfte (Spieler 2): linksbündig zur Mitte -->
+        <LinearLayout
+            android:id="@+id/containerBullOffPlayer2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:clipChildren="true"
+            android:clipToPadding="true"
+            android:gravity="start|center_vertical"
+            android:orientation="horizontal"
+            android:paddingVertical="@dimen/live_match_bull_strip_padding_v" />
+    </LinearLayout>
+
     <!-- Middle Section: 3 Columns (Left Stats | Center Column | Right Stats) -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutMiddleContent"
@@ -161,7 +198,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/layoutHeader">
+        app:layout_constraintTop_toBottomOf="@id/layoutBullOffStrip">
 
         <!-- Left Stats Column (Narrow) -->
         <LinearLayout
@@ -669,43 +706,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/layoutHeader">
-
-        <!-- Horizontale Leiste für Ausbull-Grafiken -->
-        <LinearLayout
-            android:id="@+id/layoutBullOffStrip"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:baselineAligned="false"
-            android:orientation="horizontal"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <!-- Linke Hälfte (Spieler 1): rechtsbündig zur Mitte -->
-            <LinearLayout
-                android:id="@+id/containerBullOffPlayer1"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:clipChildren="true"
-                android:clipToPadding="true"
-                android:gravity="end|center_vertical"
-                android:orientation="horizontal"
-                android:paddingVertical="@dimen/live_match_bull_strip_padding_v" />
-
-            <!-- Rechte Hälfte (Spieler 2): linksbündig zur Mitte -->
-            <LinearLayout
-                android:id="@+id/containerBullOffPlayer2"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:clipChildren="true"
-                android:clipToPadding="true"
-                android:gravity="start|center_vertical"
-                android:orientation="horizontal"
-                android:paddingVertical="@dimen/live_match_bull_strip_padding_v" />
-        </LinearLayout>
+        app:layout_constraintTop_toBottomOf="@id/layoutBullOffStrip">
 
         <com.walkon.app.ui.match.InputDartboardView
             android:id="@+id/inputDartboardView"

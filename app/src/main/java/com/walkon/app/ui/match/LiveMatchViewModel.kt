@@ -159,7 +159,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                         matchEngine.startMatch(match.player1Id, match.player2Id, higherRankedPlayerId, matchDistance)
 
                         if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
-                            _isBullOffOverlayVisible.value = true
+                            val bullOffState = matchEngine.state.value.bullOffState
+                            val currentThrower = bullOffState?.currentThrowerId
+                            _isBullOffOverlayVisible.value = (currentThrower == USER_ID)
                             _bullOffRounds.value = listOf(
                                 BullOffRoundUi(
                                     roundNumber = 1,
@@ -218,6 +220,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         if (state.phase != MatchPhase.BULL_OFF) {
             _activeDartInputIndex.value = null
             _isBotTurnActive.value = false
+            _isBullOffOverlayVisible.value = false
             return
         }
 
@@ -226,14 +229,21 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
         if (currentThrower != USER_ID) {
             // CPU Throw
+            _isBullOffOverlayVisible.value = false
+            _isBotTurnActive.value = true
+            _activeDartInputIndex.value = null
+            _currentTurnDarts.value = arrayOfNulls(3)
+
             botTurnJob?.cancel()
             botTurnJob = viewModelScope.launch {
                 executeCpuBullOffTurn()
             }
         } else {
             // User Throw
+            _isBullOffOverlayVisible.value = true
             _isBotTurnActive.value = false
             _activeDartInputIndex.value = 0
+            _currentTurnDarts.value = arrayOfNulls(3)
         }
     }
 
@@ -243,6 +253,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             if (state.phase != MatchPhase.BULL_OFF) {
                 _activeDartInputIndex.value = null
                 _isBotTurnActive.value = false
+                _isBullOffOverlayVisible.value = false
                 return
             }
 
@@ -251,7 +262,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             val isFirstThrowOfRound = (bullOff.firstThrowScore == null)
 
             _isBotTurnActive.value = true
+            _isBullOffOverlayVisible.value = false
             _activeDartInputIndex.value = null
+            _currentTurnDarts.value = arrayOfNulls(3)
 
             val settingsManager = getApplication<Application>().appContainer.settingsManager
             delay(settingsManager.botDelayFirstDartMs)
@@ -263,10 +276,28 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             )
             val cpuScore = if (throwResult.score == 50 || throwResult.score == 25) throwResult.score else 0
             val outcome = rawScoreToOutcome(cpuScore)
+
+            val hitPoint = DartHitPoint(
+                x = throwResult.hitX ?: 0f,
+                y = throwResult.hitY ?: 0f,
+                isMiss = (cpuScore == 0)
+            )
+            val sectorStr = when (cpuScore) {
+                50 -> "DB"
+                25 -> "B"
+                else -> "0"
+            }
+            val dartResult = DartInputResult(
+                sector = sectorStr,
+                score = cpuScore,
+                hitPoint = hitPoint
+            )
+            _currentTurnDarts.value = arrayOf(dartResult, null, null)
             updateBullOffOutcome(currentThrower, outcome)
 
             delay(settingsManager.botDelayTakeoutMs)
 
+            _currentTurnDarts.value = arrayOfNulls(3)
             matchEngine.submitBullOffThrow(cpuScore)
 
             val newState = matchEngine.state.value
@@ -275,12 +306,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                     val bullOffState = checkNotNull(newState.bullOffState) { "BullOffState fehlt bei Gleichstand" }
                     appendNextBullOffRound(bullOffState.roundNumber)
                 }
-                val nextThrower = checkNotNull(newState.bullOffState).currentThrowerId
-                if (nextThrower != USER_ID) {
-                    executeCpuBullOffTurn()
-                } else {
-                    handleBullOffPhase()
-                }
+                handleBullOffPhase()
             } else if (newState.phase == MatchPhase.IN_PROGRESS) {
                 val starterId = matchEngine.state.value.legStarterId
                 val match = tournamentRepository.getMatchById(currentMatchId)
@@ -295,6 +321,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             if (exception is CancellationException) throw exception
             getApplication<Application>().appContainer.reportError("LiveMatchViewModel CPU BullOff", exception)
             _isBotTurnActive.value = false
+            _isBullOffOverlayVisible.value = false
         }
     }
 
@@ -387,6 +414,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             val isFirstThrowOfRound = (bullOff.firstThrowScore == null)
             val outcome = rawScoreToOutcome(result.score)
             updateBullOffOutcome(currentThrower, outcome)
+            _isBullOffOverlayVisible.value = false
+            _isBotTurnActive.value = true
+            _activeDartInputIndex.value = null
             matchEngine.submitBullOffThrow(result.score)
 
             if (isFirstThrowOfRound) {
