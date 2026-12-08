@@ -48,7 +48,7 @@ class BotCalibrationTest {
             (19 to 5) to ("~80" to "28-32%"),
             (22 to 5) to ("~86" to "31-35%"),
             (25 to 5) to ("~92" to "33-38%"),
-            (25 to 10) to ("~80" to "37-43%")
+            (25 to 10) to ("~100" to "37-43%")
         )
 
         val results = mutableListOf<CalibrationResult>()
@@ -169,7 +169,7 @@ class BotCalibrationTest {
         assertTrue("Level 10 3-Dart-Avg (${lvl10.threeDartAvg}) sollte im Bereich 46..56 liegen", lvl10.threeDartAvg in 46.0..56.0)
         assertTrue("Level 10 Checkout-% (${lvl10.checkoutPct}) sollte im Bereich 11..19% liegen", lvl10.checkoutPct in 11.0..19.0)
 
-        // 4. Check Level 25 / Skill 10 Corridor: ~75-90 Avg, ~35-48% Checkout %
+        // 4. Check Level 25 / Skill 10 Corridor: ~90-106 Avg, ~36-48% Checkout %
         val lvl25Max = results.first { it.level == 25 && it.skill == 10 }
         assertTrue("Level 25/10 3-Dart-Avg (${lvl25Max.threeDartAvg}) sollte im Bereich 90..106 liegen", lvl25Max.threeDartAvg in 90.0..106.0)
         assertTrue("Level 25/10 Checkout-% (${lvl25Max.checkoutPct}) sollte im Bereich 36..48% liegen", lvl25Max.checkoutPct in 36.0..48.0)
