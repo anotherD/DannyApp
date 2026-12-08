@@ -98,7 +98,15 @@ Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboa
 
 ---
 
-## 🔜 4. Ausblick: Nächste Ausbaustufen (Noch zu spezifizieren)
+## 🤖 4. Stufe 3: Geometrische Bot-Wurf-Engine & Animation
 
-* **Stufe 3 – Geometrische Bot-Wurf-Engine (siehe [BOT_SIMULATION.md](BOT_SIMULATION.md)):** `BotThrowGenerator` (`domain/match/`) erzeugt über ein 2D-Millimeter-Streuungsmodell (inkl. Tagesform und situativen Druckfaktoren) realistische 3-Dart-Aufnahmen samt Board-Koordinaten `(hitX, hitY)` und `checkoutDartsInTurn` für Live-Matches und CPU-Turniersimulationen. `LiveMatchViewModel` steuert im Live-Match den zeitlichen Ablauf über die in `SettingsManager` konfigurierbaren Verzögerungen (`Erster Dart`, `Folgedarts`, `Herausziehen`) und sperrt währenddessen die manuelle Eingabe.
+* **2D-Wurf-Simulation (siehe [BOT_SIMULATION.md](BOT_SIMULATION.md)):** `BotThrowGenerator` (`domain/match/`) erzeugt über ein 2D-Millimeter-Streuungsmodell (inkl. Tagesform und situativen Druckfaktoren) realistische 3-Dart-Aufnahmen samt Board-Koordinaten `(hitX, hitY)` und `checkoutDartsInTurn` für Live-Matches und CPU-Turniersimulationen. `LiveMatchViewModel` steuert im Live-Match den zeitlichen Ablauf über die in `SettingsManager` konfigurierbaren Verzögerungen (`Erster Dart`, `Folgedarts`, `Herausziehen`) und sperrt währenddessen die manuelle Eingabe.
+* **CPU-Wurf-Animation & Takeout-Anzeige (Konfigurierbar in `SettingsManager`):**
+    * Bei aktivierter Einstellung *„CPU-Wurf Animation“* (`showCpuThrowAnimation`, Standard: `true`) fliegt bei Bot-Würfen (inkl. CPU-Ausbullen) ein perspektivischer 2D-Dart ins Anzeige-Dartboard, sofern die jeweilige Wurf-Verzögerung (`botDelayFirstDartMs` bzw. `botDelayNextDartMs`) mindestens `400 ms` beträgt (darunter wird die Animation übersprungen).
+    * Bei zusätzlich aktiver Option *„CPU-Darts bleiben“* (`keepCpuDartsInBoard`, Standard: `true`) bleiben die getroffenen Bot-Darts nach dem Einschlag im Board stecken und verschwinden erst zu Beginn der Herauszieh-Phase (`botDelayTakeoutMs`), damit die Trefferpunkte frei erkennbar sind.
+
+---
+
+## 🔜 5. Ausblick: Nächste Ausbaustufen (Noch zu spezifizieren)
+
 * **Stufe 4 – Scolia Hardware-Integration (Offen):** Anbindung der `ScoliaEvent`-Streams (`ThrowDetected`, `TakeoutFinished`, `GameEnded`) an dieselbe `MatchEngine` inklusive manueller Korrekturmöglichkeit über die 3 Dart-Kacheln.

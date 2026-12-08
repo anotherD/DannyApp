@@ -29,6 +29,7 @@
 - **Zentrale Fehlerbehandlung (`AppContainer.reportError`):** Unerwartete Exceptions in ViewModels oder Coroutines dürfen niemals still verschluckt werden (`catch (_: Exception) {}`), sondern werden zentral über `appContainer.reportError(actionLabel, e)` gemeldet (die Toast-Anzeige übernimmt `BaseActivity` automatisch).
 - **Live-Aktualisierung bei Settings-Änderungen (`onResume`):** Jede Activity und jedes Fragment, das von `SettingsManager`-Flags (z. B. `debugMode`, `autoSimulateCpu`, `autoAdvanceRound`, `useModernMatchCardStyle`) abhängige UI-Elemente oder Abläufe steuert, muss diese in `onResume()` aktualisieren bzw. neu auswerten.
 - Verwende für alle Schriftgrößen strikt `dp` statt `sp` und nutze für Filter-/Auswahl-Chip-Leisten `android:layout_width="wrap_content"` + `app:layout_constrainedWidth="true"`, damit sie auf großen Monitoren mittig zentriert und auf schmalen Smartphones scrollbar sind.
+- **Info-Dialog-Pflicht für alle Einstellungen (`SettingsActivity`):** Jede neue Einstellung (Switch, Slider oder Auswahlfeld) in `SettingsActivity` muss zwingend ein Info-Icon (`@drawable/ic_info`) samt erklärendem Info-Dialog (`DialogHelper.showMessageDialog`) erhalten (inkl. Hinweis auf Abhängigkeiten zu anderen Settings oder Schwellwerten).
 
 ---
 
