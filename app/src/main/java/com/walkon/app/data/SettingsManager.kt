@@ -33,6 +33,14 @@ class SettingsManager(context: Context) {
         get() = prefs.getBoolean(KEY_USE_ALTERNATIVE_DARTBOARD_COLORS, false)
         set(value) { prefs.edit { putBoolean(KEY_USE_ALTERNATIVE_DARTBOARD_COLORS, value) } }
 
+    var showCpuThrowAnimation: Boolean
+        get() = prefs.getBoolean(KEY_SHOW_CPU_THROW_ANIMATION, true)
+        set(value) { prefs.edit { putBoolean(KEY_SHOW_CPU_THROW_ANIMATION, value) } }
+
+    var keepCpuDartsInBoard: Boolean
+        get() = prefs.getBoolean(KEY_KEEP_CPU_DARTS_IN_BOARD, true)
+        set(value) { prefs.edit { putBoolean(KEY_KEEP_CPU_DARTS_IN_BOARD, value) } }
+
     var liveScores: Boolean
         get() = prefs.getBoolean(KEY_LIVE_SCORES, true)
         set(value) { prefs.edit { putBoolean(KEY_LIVE_SCORES, value) } }
@@ -65,6 +73,8 @@ class SettingsManager(context: Context) {
         private const val KEY_IS_BRACKET_VIEW_ENABLED = "key_is_bracket_view_enabled"
         private const val KEY_USE_MODERN_MATCH_CARD_STYLE = "key_use_modern_match_card_style"
         private const val KEY_USE_ALTERNATIVE_DARTBOARD_COLORS = "key_use_alternative_dartboard_colors"
+        private const val KEY_SHOW_CPU_THROW_ANIMATION = "key_show_cpu_throw_animation"
+        private const val KEY_KEEP_CPU_DARTS_IN_BOARD = "key_keep_cpu_darts_in_board"
         private const val KEY_LIVE_SCORES = "key_live_scores"
         private const val KEY_SHOW_CHECKOUT_SUGGESTIONS = "key_show_checkout_suggestions"
         private const val KEY_SHOW_NEXT_MATCH_CARD = "key_show_next_match_card"

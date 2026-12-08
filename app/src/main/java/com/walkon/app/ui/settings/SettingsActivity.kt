@@ -51,6 +51,26 @@ class SettingsActivity : BaseActivity() {
         bindSwitchRow(R.id.rowShowNextMatch, R.string.settings_show_next_match, R.string.settings_info_show_next_match, settingsManager.showNextMatchCard) { settingsManager.showNextMatchCard = it }
         bindSwitchRow(R.id.rowModernMatchCard, R.string.settings_modern_match_card, R.string.settings_info_modern_match_card, settingsManager.useModernMatchCardStyle) { settingsManager.useModernMatchCardStyle = it }
         bindSwitchRow(R.id.rowAlternativeDartboardColors, R.string.settings_alternative_dartboard_colors, R.string.settings_info_alternative_dartboard_colors, settingsManager.useAlternativeDartboardColors) { settingsManager.useAlternativeDartboardColors = it }
+
+        val rowKeepCpuDarts = findViewById<android.view.View>(R.id.rowKeepCpuDartsInBoard)
+        val tvKeepCpuDartsTitle = rowKeepCpuDarts.findViewById<TextView>(R.id.tvSettingTitle)
+        val switchKeepCpuDarts = rowKeepCpuDarts.findViewById<MaterialSwitch>(R.id.switchSetting)
+
+        fun updateKeepCpuDartsState(enabled: Boolean) {
+            val alpha = if (enabled) 1.0f else 0.5f
+            switchKeepCpuDarts.isEnabled = enabled
+            switchKeepCpuDarts.alpha = alpha
+            tvKeepCpuDartsTitle.isEnabled = enabled
+            tvKeepCpuDartsTitle.alpha = alpha
+        }
+
+        bindSwitchRow(R.id.rowCpuThrowAnimation, R.string.settings_cpu_throw_animation, R.string.settings_info_cpu_throw_animation, settingsManager.showCpuThrowAnimation) { isChecked ->
+            settingsManager.showCpuThrowAnimation = isChecked
+            updateKeepCpuDartsState(isChecked)
+        }
+        bindSwitchRow(R.id.rowKeepCpuDartsInBoard, R.string.settings_keep_cpu_darts, R.string.settings_info_keep_cpu_darts, settingsManager.keepCpuDartsInBoard) { settingsManager.keepCpuDartsInBoard = it }
+        updateKeepCpuDartsState(settingsManager.showCpuThrowAnimation)
+
         bindSwitchRow(R.id.rowDebugMode, R.string.config_debug_mode, R.string.settings_info_debug_mode, debugMode) { debugMode = it }
 
         val firstDartSec = settingsManager.botDelayFirstDartMs / 1000f
@@ -144,7 +164,9 @@ class SettingsActivity : BaseActivity() {
         }
 
         tvTitle.setOnClickListener {
-            switch.toggle()
+            if (switch.isEnabled) {
+                switch.toggle()
+            }
         }
 
         btnInfo.setOnClickListener {

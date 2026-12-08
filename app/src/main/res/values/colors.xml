@@ -91,6 +91,14 @@
     <color name="dartboard_alt_numbers">@color/grau_rahmen</color>
     <color name="dartboard_alt_border">@color/anthrazit_tief</color>
 
+    <!-- Stylized 2D Dart Colors -->
+    <color name="dart_flight_primary">#FFD32F2F</color>
+    <color name="dart_flight_secondary">#FFB71C1C</color>
+    <color name="dart_shaft">#FF212121</color>
+    <color name="dart_barrel">#FFD0D0D0</color>
+    <color name="dart_barrel_grip">#FF757575</color>
+    <color name="dart_point">#FFEEEEEE</color>
+
     <!-- Bull-Off Hit Colors -->
     <color name="bull_off_hit_red">@color/dartboard_red</color>
     <color name="bull_off_hit_green">@color/dartboard_green</color>

@@ -197,6 +197,8 @@
     <string name="settings_show_next_match">Schnelle Turniersteuerung</string>
     <string name="settings_modern_match_card">Moderne Match-Kacheln</string>
     <string name="settings_alternative_dartboard_colors">Dartboard 2-farbig</string>
+    <string name="settings_cpu_throw_animation">CPU-Wurf Animation</string>
+    <string name="settings_keep_cpu_darts">CPU-Darts bleiben</string>
     <string name="settings_bot_delay_first_dart">Erster Dart</string>
     <string name="settings_bot_delay_next_dart">Folgedarts</string>
     <string name="settings_bot_delay_takeout">Herausziehen</string>
@@ -382,8 +384,10 @@
     <string name="settings_info_show_next_match">Zeigt in der Karriere-Übersicht und im Saisonkalender direkt an der aktiven Turnier-Kachel den aktuellen Fortschritts-Button (Turnier starten, CPU simulieren, Match starten/fortsetzen, Nächste Runde) sowie eine Vorschau deines nächsten Matches an.</string>
     <string name="settings_info_modern_match_card">Hebt eigene Matches farblich hervor und blendet Verlierer in abgeschlossenen Partien leicht ab. Deaktiviert wird das klassische kontrastreiche Kacheldesign verwendet.</string>
     <string name="settings_info_alternative_dartboard_colors">Stellt das Dartboard im Live-Match in einem reduzierten, zweifarbigen Anthrazit-Grau-Design mit roten Treffermarkierungen dar.</string>
-    <string name="settings_info_bot_delay_first_dart">Wartezeit vor dem ersten Dart einer Bot-Aufnahme (sowie vor dem Ausbullen des Gegners), damit der Wechsel sichtbar bleibt.</string>
-    <string name="settings_info_bot_delay_next_dart">Pause zwischen dem ersten, zweiten und dritten Dart innerhalb einer Bot-Aufnahme.</string>
+    <string name="settings_info_cpu_throw_animation">Zeigt bei Würfen des CPU-Gegners im Live-Match einen animierten Dart, der ins Dartboard fliegt. Hinweis: Damit die Flugbahn sichtbar ist, muss unter „Bot-Verzögerung“ für „Erster Dart“ bzw. „Folgedarts“ mindestens 0,4 s eingestellt sein – bei kürzeren Zeiten wird die Animation übersprungen.</string>
+    <string name="settings_info_keep_cpu_darts">Lässt die geworfenen Darts des CPU-Gegners nach dem Einschlag im Board stecken, bis die Herauszieh-Phase („Herausziehen“) beginnt. Bei Deaktivierung verschwindet der Dart direkt nach dem Einschlag und es bleibt nur der Trefferpunkt sichtbar (wirkt nur bei aktiver CPU-Wurf Animation).</string>
+    <string name="settings_info_bot_delay_first_dart">Wartezeit vor dem ersten Dart einer Bot-Aufnahme (sowie vor dem Ausbullen des Gegners), damit der Wechsel sichtbar bleibt.\n\nHinweis: Für eine sichtbare CPU-Wurf Animation sind mindestens 0,4 s erforderlich.</string>
+    <string name="settings_info_bot_delay_next_dart">Pause zwischen dem ersten, zweiten und dritten Dart innerhalb einer Bot-Aufnahme.\n\nHinweis: Für eine sichtbare CPU-Wurf Animation sind mindestens 0,4 s erforderlich.</string>
     <string name="settings_info_bot_delay_takeout">Pause nach dem dritten Dart einer Bot-Aufnahme, bevor die Pfeile herausgezogen werden und du wieder an der Reihe bist.</string>
     <string name="settings_info_debug_mode">Aktiviert Test- und Entwicklerfunktionen:\n• Schnelle Komplett-Simulation von Turnieren und ganzen Saisons (⏩)\n• Direkte Sieg-/Niederlage-Auswahl in eigenen Matches\n• Option „Kurze Test-Saison“ beim Erstellen einer Karriere\n• Ausführliche technische Fehlermeldungen</string>
 
