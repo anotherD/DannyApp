@@ -51,6 +51,21 @@ object CheckoutTableLoader {
     private fun parseAndValidate(jsonString: String): Map<Int, CheckoutRouteEntry> {
         val json = JSONObject(jsonString)
         val map = mutableMapOf<Int, CheckoutRouteEntry>()
+        val bogeyNumbers = setOf(159, 162, 163, 165, 166, 168, 169)
+
+        fun parseScore(token: String): Int {
+            return when {
+                token == "Bull" -> 50
+                token == "25" -> 25
+                token.startsWith("T") -> token.substring(1).toInt() * 3
+                token.startsWith("D") -> token.substring(1).toInt() * 2
+                else -> token.toInt()
+            }
+        }
+
+        fun isDoubleOrBull(token: String): Boolean {
+            return token == "Bull" || (token.startsWith("D") && token.substring(1).toIntOrNull() in 1..20)
+        }
 
         for (remaining in 41..170) {
             val key = remaining.toString()
@@ -75,6 +90,27 @@ object CheckoutTableLoader {
             val twoDarts = obj.optStringList("twoDarts")?.also { list ->
                 list.forEach { token ->
                     require(isValidToken(token)) { "Ungültiges Token '$token' in twoDarts für Rest $remaining" }
+                }
+            }
+
+            if (remaining in bogeyNumbers) {
+                require(threeDarts.size == 1) { "Bogey-Zahl $remaining muss genau 1 Setup-Ziel in threeDarts haben" }
+                require(twoDarts == null) { "twoDarts für Bogey-Zahl $remaining muss null sein" }
+            } else {
+                val sum3 = threeDarts.sumOf { parseScore(it) }
+                require(sum3 == remaining) { "threeDarts Summe ($sum3) für Rest $remaining entspricht nicht $remaining" }
+                require(isDoubleOrBull(threeDarts.last())) { "Letzter Dart von threeDarts für Rest $remaining muss Doppel oder Bull sein (war '${threeDarts.last()}')" }
+
+                threeDartsAlt?.let { alt ->
+                    val sumAlt = alt.sumOf { parseScore(it) }
+                    require(sumAlt == remaining) { "threeDartsAlt Summe ($sumAlt) für Rest $remaining entspricht nicht $remaining" }
+                    require(isDoubleOrBull(alt.last())) { "Letzter Dart von threeDartsAlt für Rest $remaining muss Doppel oder Bull sein (war '${alt.last()}')" }
+                }
+
+                twoDarts?.let { two ->
+                    val sumTwo = two.sumOf { parseScore(it) }
+                    require(sumTwo == remaining) { "twoDarts Summe ($sumTwo) für Rest $remaining entspricht nicht $remaining" }
+                    require(isDoubleOrBull(two.last())) { "Letzter Dart von twoDarts für Rest $remaining muss Doppel oder Bull sein (war '${two.last()}')" }
                 }
             }
 

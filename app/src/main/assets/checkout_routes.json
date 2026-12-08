@@ -103,7 +103,7 @@
   "142": { "threeDarts": ["T20", "T14", "D20"], "threeDartsAlt": ["T19", "T19", "D14"] },
   "143": { "threeDarts": ["T20", "T17", "D16"], "threeDartsAlt": ["T19", "T18", "D16"] },
   "144": { "threeDarts": ["T20", "T20", "D12"] },
-  "145": { "threeDarts": ["T20", "T15", "D20"], "threeDartsAlt": ["T19", "T19", "D14"] },
+  "145": { "threeDarts": ["T20", "T15", "D20"], "threeDartsAlt": ["T20", "T19", "D14"] },
   "146": { "threeDarts": ["T20", "T18", "D16"], "threeDartsAlt": ["T19", "T19", "D16"] },
   "147": { "threeDarts": ["T20", "T17", "D18"], "threeDartsAlt": ["T19", "T18", "D18"] },
   "148": { "threeDarts": ["T20", "T20", "D14"], "threeDartsAlt": ["T19", "T17", "D20"] },

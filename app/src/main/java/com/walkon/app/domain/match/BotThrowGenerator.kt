@@ -98,6 +98,25 @@ object BotThrowGenerator {
     }
 
     /**
+     * Generiert einen Ausbull-Wurf (Bull-Off) auf das Bullseye (0, 0) mit regulärer Tagesform-Streuung
+     * (kein zusätzlicher Finish-Druck).
+     *
+     * @param careerLevel Schwierigkeitsgrad der Karriere (1..25).
+     * @param cpuSkill Relatives Skill-Level des Gegners (1..10).
+     * @param dailyFormFactor Individueller Tagesform-Faktor für das Match (0.85..1.15, Standard 1.0).
+     * @param random Injizierbare Random-Instanz für deterministische Tests.
+     */
+    fun generateBullOffThrow(
+        careerLevel: Int,
+        cpuSkill: Int,
+        dailyFormFactor: Double = 1.0,
+        random: Random = Random.Default
+    ): DartThrowInput {
+        val effectiveSigmaMm = calculateBaseSigmaMm(careerLevel, cpuSkill) * dailyFormFactor
+        return executeThrow(TargetSpec.Bullseye, effectiveSigmaMm, random)
+    }
+
+    /**
      * Erzeugt eine vollständige 3-Dart-Aufnahme für den CPU-Bot anhand des 2D-Millimeter-Streuungsmodells.
      *
      * @param remainingScore Aktueller Reststand des Bots zu Beginn der Aufnahme.

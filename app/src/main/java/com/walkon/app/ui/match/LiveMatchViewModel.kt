@@ -30,7 +30,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlin.random.Random
 
 enum class BullOffThrowOutcome { PENDING, BULL, OUTER_BULL, MISS }
 
@@ -257,7 +256,12 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             val settingsManager = getApplication<Application>().appContainer.settingsManager
             delay(settingsManager.botDelayFirstDartMs)
 
-            val cpuScore = generateCpuBullOffScore()
+            val throwResult = BotThrowGenerator.generateBullOffThrow(
+                careerLevel = careerLevel,
+                cpuSkill = opponentSkill,
+                dailyFormFactor = opponentFormFactor
+            )
+            val cpuScore = if (throwResult.score == 50 || throwResult.score == 25) throwResult.score else 0
             val outcome = rawScoreToOutcome(cpuScore)
             updateBullOffOutcome(currentThrower, outcome)
 
@@ -291,15 +295,6 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             if (exception is CancellationException) throw exception
             getApplication<Application>().appContainer.reportError("LiveMatchViewModel CPU BullOff", exception)
             _isBotTurnActive.value = false
-        }
-    }
-
-    private fun generateCpuBullOffScore(): Int {
-        val randomValue = Random.nextDouble()
-        return when {
-            randomValue < 0.15 -> 50
-            randomValue < 0.45 -> 25
-            else -> 0
         }
     }
 
