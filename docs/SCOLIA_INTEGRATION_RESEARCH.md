@@ -1,111 +1,49 @@
-# Scolia API & WebSocket Integration Research
+# 🔬 Scolia WebSocket-Protokoll & Event-Referenz
 
-Diese Dokumentation fasst alle Erkenntnisse über die Funktionsweise der Scolia-Anbindung aus der Analyse des *MyDartTraining*-Quellcodes sowie die Architektur-Blaupause für eine eigene Custom-App zusammen.
+Dieses Dokument fasst die technischen Erkenntnisse zum WebSocket-Protokoll der Scolia-Web-App (`https://game.scoliadarts.com`) für den **WebView-Proxy-Ansatz** zusammen (siehe [SCOLIA_ARCHITEKTUR_UND_KERNKONZEPT.md](SCOLIA_ARCHITEKTUR_UND_KERNKONZEPT.md)).
 
----
-
-## 1. Überblick & Grundprinzip
-Die folgenden Punkte sind immer kritisch zu hinterfragen und auf Korrektheit zu prüfen:
-
-* **Scolia ist spiel-agnostisch:** Das Scolia-System (Kameras + SBC-Einheit) hat **keine Ahnung**, welches Spiel (501, Cricket, Round the Clock) gespielt wird, und wird **nicht** darüber informiert, wenn ein Spiel gestartet oder beendet wird.
-* **Passive Event-Streamer:** Das System fungiert rein als Event-Streamer über WebSockets. Sobald Pfeile geworfen oder herausgezogen werden, werden JSON-Events gesendet.
-* **Spiellogik liegt zu 100 % im Client:** Punktezählung, Spielerwechsel, Legs, Sets, Checkout-Logik und Bust-Regeln werden vollständig in der eigenen App verarbeitet.
+> **Hinweis zur Architektur-Entscheidung:** Frühere Überlegungen zur Nutzung fremder Partner-Tokens (MyDartTraining) oder manueller Browser-Token-Extraktion wurden verworfen, da Session-Tokens ablaufen und nur eine parallele WebSocket-Verbindung erlaubt ist. Die Walk-On App nutzt ausschließlich die eingebettete `WebView` mit dem `WebSocket Proxy` als passiven Hardware-Sensor.
 
 ---
 
-## 2. Technische Details aus MyDartTraining (Partner-API)
+## 1. Grundprinzip des Scolia-Systems
 
-### Referenz-Dateien im Projekt:
-* Class: `at.steirersoft.mydarttraining.scolia.ScoliaHelper`
-* Interfaces: `IScoliaGameService`, `IScoliaNetwork`
-
-### Endpunkte & URLs:
-* **REST Base-URL:** `https://game.scoliadarts.com/api/social/boards`
-* **WebSocket Base-URL:** `wss://game.scoliadarts.com/api/v1/social?serialNumber=<SERIAL>&accessToken=<TOKEN>`
+* **Scolia ist spiel-agnostisch:** Die Kamera-Hardware sendet lediglich erkannte Board-Treffer und Takeout-Zustände an die aktive Web-Session.
+* **100 % Spiellogik in Walk-On:** Punktezählung (501 Double-In/Double-Out), Spielerwechsel (User vs. Bot), Legs/Sets, Checkouts und Busts werden ausschließlich in der lokalen `MatchEngine` berechnet.
 
 ---
 
-## 3. REST API Protokoll
+## 2. Relevante WebSocket-Events (Scolia Web-App)
 
-Die REST-API dient ausschließlich der Board-Registrierung beim Service-Account.
+Die Web-App kommuniziert über JSON-Nachrichten mit dem Feld `type`. Für die Walk-On App sind folgende Event-Typen relevant (vollständige Beispiel-Payloads siehe [scolia_match_501_guest_analysis.md](scolia_match_501_guest_analysis.md)):
 
-| Methode      | Endpunkt                            | Header / Parameter                                        | Beschreibung                                               |
-|:-------------|:------------------------------------|:----------------------------------------------------------|:-----------------------------------------------------------|
-| **`GET`**    | `/api/social/boards`                | `Authorization: <TOKEN>`                                  | Fragt eine JSON-Liste aller aktuell verknüpften Boards ab. |
-| **`PUT`**    | `/api/social/boards`                | `Authorization: <TOKEN>`<br>Body: `serialNumber=<SERIAL>` | Registriert ein Board beim Service-Account.                |
-| **`DELETE`** | `/api/social/boards/{serialNumber}` | `Authorization: <TOKEN>`                                  | Meldet das Board vom Service-Account ab.                   |
-
----
-
-## 4. WebSocket Event-Formate
-
-### A. Empfangene Events (Scolia ➔ App):
-
-#### 1. Wurf erkannt (`THROW_DETECTED`):
-```json
-{
-  "type": "THROW_DETECTED",
-  "payload": {
-    "sector": "T20"
-  }
-}
-```
-*Mögliche Werte für `sector`:*
-* `"T20"`, `"D20"`, `"S20"` (Triple, Double, Single Sektoren)
-* `"25"` (Single Bull / Outer Bull)
-* `"BULL"` (Double Bull / Inner Bull)
-* `"None"` (Fehlwurf / Ausrutscher außerhalb der Segmente)
-
-#### 2. Darts herausgezogen (`TAKEOUT_FINISHED`):
-```json
-{
-  "type": "TAKEOUT_FINISHED"
-}
-```
-
-#### 3. Board-Status geändert (`SBC_STATUS_CHANGED` / `HELLO_CLIENT`):
-```json
-{
-  "type": "SBC_STATUS_CHANGED",
-  "payload": {
-    "boardStatus": "OK"
-  }
-}
-```
-
-### B. Gesendete Events (App ➔ Scolia):
-
-#### Neu kalibrieren (`RECALIBRATE`):
-```json
-{
-  "type": "RECALIBRATE"
-}
-```
+| Event-Typ (`type`) | Bedeutung | Verwendung in Walk-On |
+| :--- | :--- | :--- |
+| `API::GAME::GAME_STATE_CHANGED` | Enthält in `payload.state.game.lastTriplets` die geworfenen Darts (`sector`, `score`, `coordinates` in mm, `bounceout`, `detectionTime`) sowie `currentGamePhase`. | **Primäres Wurf-Event:** Liefert jeden einzelnen Dart im User-Zug (wird während Bot-Zügen ignoriert). |
+| `API::COMMON::TAKEOUT_STARTED` | Spieler greift ans Board / zieht Darts heraus. | Optionaler Status-Hinweis („Darts werden gezogen“). |
+| `API::COMMON::TAKEOUT_FINISHED` | Darts wurden vollständig aus dem Board gezogen (`falseTakeout: false`). | **Aufnahme-Abschluss:** Schließt den aktuellen User-Zug in der `MatchEngine` ab und startet den Bot-Zug. |
+| `API::COMMON::PUBLISH` | Enthält u. a. `boardCurrentStateUpdate` (`Online`, `Calibrating`, `Throw`, `Takeout`). | Live-Verbindungs- und Kamera-Statusanzeige im Match-Header. |
+| `API::GAME::GAME_ENDED_STATISTICS` / `API::X01::GAME_DELETED` | Spiel in der Scolia-Web-App wurde beendet. | Trigger für automatisches Rematch / Neustart des 9999er-Solo-Spiels. |
+| `API::COMMON::PONG` | WebSocket-Heartbeat. | Verbindungstest / Online-Status. |
 
 ---
 
-## 5. Blaupause für eine eigene Custom App (Option 2: eigenes Web-Session-Token)
+## 3. Sektor- & Koordinaten-Format von Scolia
 
-Um eine eigene App ohne Abhängigkeit von MyDartTraining oder kostenpflichtige B2B-Lizenzen zu entwickeln:
-
-### Schritte zur Umsetzung:
-1. **Token beschaffen:** 
-   * Logge dich auf `game.scoliadarts.com` im Browser ein.
-   * Öffne `F12` (Entwicklertools) ➔ **Netzwerk (Network)** ➔ Filter **WS**.
-   * Kopiere den `accessToken` aus der WebSocket-URL oder dem Auth-Header.
-2. **WebSocket in eigener App verbinden:**
-   * Verbinde dich per WebSocket mit der URL:
-     `wss://game.scoliadarts.com/api/v1/social?serialNumber=<DEINE_SERIAL>&accessToken=<DEIN_USER_TOKEN>`
-3. **Event-Loop implementieren:**
-   * Verarbeite eingehende JSON-Nachrichten (`THROW_DETECTED`, `TAKEOUT_FINISHED`).
-   * Sende alle 20–30 Sekunden einen WebSocket-Ping (Heartbeat), damit die Verbindung nicht abbricht.
+* **Sektoren (`sector`):**
+  * Single: `"s20"` oder `"S20"` (Achtung: in Scolia oft kleingeschriebenes `s` → in Walk-On auf `"20"` normieren).
+  * Double / Triple: `"D20"`, `"T20"`.
+  * Bull: `"Bull"` oder `"DB"` (50 Punkte), `"25"` oder `"SB"` (25 Punkte).
+  * Fehlwurf / außerhalb: `"None"` oder `"0"` (0 Punkte → in Walk-On `"MISS"`).
+* **Koordinaten (`coordinates: [x, y]`):**
+  * Angaben in **Millimetern** bezogen auf den Board-Mittelpunkt `(0, 0)` (äußerer Double-Draht = `170.0 mm`).
+  * Für `DartHitPoint` / `DartThrowInput` werden die Werte durch `170.0f` geteilt (`[-1.0f .. +1.0f]`).
+  * **Noch zu prüfen (9999er-Test):** Vorzeichen der Y-Achse (`+y` oben vs. `-y` oben) im realen Log abgleichen.
 
 ---
 
-## 6. Risiko-Analyse & Lösungsansätze
+## 4. Bekannte Rahmenbedingungen & Lösungsansätze
 
-1. **Token Expiration:** Web-Session-Tokens verfallen nach einiger Zeit. 
-   * *Lösung:* In der eigenen App einen Mechanismus einbauen, der den Token bei Bedarf erneuert oder aus liest.
-2. **Parallele Verbindungen:** Der Scolia-Server erlaubt in der Regel nur 1 aktive WebSocket-Verbindung pro Board.
-   * *Lösung:* Scolia-Webseite im Browser schließen, wenn die eigene App läuft.
-3. **Server-Abhängigkeit:** Das Scolia-Board benötigt immer Internetkontakt zu `game.scoliadarts.com`, um Würfe auszuwerten.
+1. **Nur eine aktive WebSocket-Verbindung pro Board:** Während die Walk-On App verbunden ist, darf Scolia nicht parallel in einem anderen Browser/Tab geöffnet sein.
+2. **Einmaliger Login:** Der User loggt sich einmalig in der `WebView` ein; Cookies und `domStorage` halten die Session dauerhaft aktiv.
+3. **JS-Automatisierung für Dauerbetrieb:** Damit das 9999er-Solo-Spiel ohne manuelles Eingreifen am Tablet läuft, kann per `evaluateJavascript(...)` automatisch ein neues 9999er-Spiel gestartet werden, sobald `GAME_ENDED_STATISTICS` eintritt oder der Reststand unter `200` fällt.
