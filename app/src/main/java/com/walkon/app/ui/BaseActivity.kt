@@ -9,9 +9,11 @@ import android.view.Display
 import android.view.View
 import android.view.ViewTreeObserver
 import android.view.WindowManager
+import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -24,9 +26,11 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.walkon.app.AppContainer
 import com.walkon.app.WalkOnApp
 import com.walkon.app.R
+import com.walkon.app.data.ScoliaConnectionState
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.ui.navigation.ExternalDisplayHelper
 import com.walkon.app.ui.settings.SettingsActivity
+import com.walkon.app.util.DialogHelper
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
@@ -189,9 +193,16 @@ abstract class BaseActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                appContainer.errorEvents.collect { message ->
-                    showMessage(message, isError = true, duration = Snackbar.LENGTH_INDEFINITE)
-                    appContainer.consumeErrorEvent()
+                launch {
+                    appContainer.errorEvents.collect { message ->
+                        showMessage(message, isError = true, duration = Snackbar.LENGTH_INDEFINITE)
+                        appContainer.consumeErrorEvent()
+                    }
+                }
+                launch {
+                    appContainer.scoliaRepository.connectionState.collect { state ->
+                        updateScoliaStatusIcon(state)
+                    }
                 }
             }
         }
@@ -285,6 +296,34 @@ abstract class BaseActivity : AppCompatActivity() {
         showMessage(getString(messageResId), isError, duration)
     }
 
+    private fun updateScoliaStatusIcon(state: ScoliaConnectionState) {
+        val ivStatus = toolbar?.findViewById<ImageView>(R.id.ivToolbarScoliaStatus)
+            ?: findViewById<ImageView>(R.id.ivToolbarScoliaStatus) ?: return
+
+        val colorRes = when (state) {
+            ScoliaConnectionState.DISCONNECTED -> R.color.scolia_status_disconnected
+            ScoliaConnectionState.CONNECTED -> R.color.scolia_status_connected
+            ScoliaConnectionState.IN_GAME -> R.color.scolia_status_in_game
+        }
+        val color = ContextCompat.getColor(this, colorRes)
+        ivStatus.setColorFilter(color)
+    }
+
+    private fun showScoliaStatusDialog() {
+        val state = appContainer.scoliaRepository.connectionState.value
+        val messageResId = when (state) {
+            ScoliaConnectionState.DISCONNECTED -> R.string.scolia_status_disconnected
+            ScoliaConnectionState.CONNECTED -> R.string.scolia_status_connected
+            ScoliaConnectionState.IN_GAME -> R.string.scolia_status_in_game
+        }
+        DialogHelper.showMessageDialog(
+            context = this,
+            title = getString(R.string.scolia_status_title),
+            message = getString(messageResId),
+            positiveButtonText = getString(R.string.dialog_close)
+        )
+    }
+
     protected fun setupToolbar(
         titleText: String,
         subtitleText: CharSequence? = null,
@@ -304,6 +343,12 @@ abstract class BaseActivity : AppCompatActivity() {
             } else {
                 tb.navigationIcon = null
             }
+
+            val ivScoliaStatus = tb.findViewById<ImageView>(R.id.ivToolbarScoliaStatus)
+            ivScoliaStatus?.setOnClickListener {
+                showScoliaStatusDialog()
+            }
+            updateScoliaStatusIcon(appContainer.scoliaRepository.connectionState.value)
 
             if (menuResId != 0) {
                 tb.menu.clear()

@@ -11,4 +11,15 @@
     android:background="@color/black"
     app:titleTextAppearance="@style/TextAppearance.WalkOn.ToolbarTitle"
     app:subtitleTextAppearance="@style/TextAppearance.WalkOn.ToolbarSubtitle"
-    tools:ignore="Overdraw" />
+    tools:ignore="Overdraw">
+
+    <ImageView
+        android:id="@+id/ivToolbarScoliaStatus"
+        android:layout_width="@dimen/toolbar_scolia_status_size"
+        android:layout_height="@dimen/toolbar_scolia_status_size"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="@dimen/toolbar_scolia_status_margin_end"
+        android:contentDescription="@string/cd_scolia_status"
+        android:src="@drawable/ic_dart_throw" />
+
+</com.google.android.material.appbar.MaterialToolbar>

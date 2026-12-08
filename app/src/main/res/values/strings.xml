@@ -397,4 +397,11 @@
     <string name="career_level_info_col_level">Level</string>
     <string name="career_level_info_col_avg">Ø Average (Skill 5)</string>
     <string name="career_level_info_avg_format">~ %d</string>
+
+    <!-- Scolia Hardware-Status -->
+    <string name="scolia_status_title">Scolia Hardware-Status</string>
+    <string name="scolia_status_disconnected">Status: Nicht verbunden\n\nWebSocket-Verbindung zur Scolia Web-App ist nicht aktiv. Öffne auf der Startseite den Scolia Browser und melde dich an.</string>
+    <string name="scolia_status_connected">Status: Verbunden (Bereit)\n\nWebSocket-Verbindung aktiv. Starte in der Scolia Web-App ein 9999-Punkte-Spiel (1–8 Spieler), um Würfe zu erfassen.</string>
+    <string name="scolia_status_in_game">Status: Match aktiv (Sensor empfängt)\n\nWebSocket verbunden und Wurf-/Takeout-Events werden in Echtzeit empfangen.</string>
+    <string name="cd_scolia_status">Scolia Verbindungsstatus</string>
 </resources>

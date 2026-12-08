@@ -71,6 +71,18 @@ class ScoliaRepository(context: Context) {
                 _scoliaEvents.emit(event)
             }
         }
+
+        @Suppress("unused")
+        @JavascriptInterface
+        fun onWebSocketStateChanged(isOpen: Boolean) {
+            if (isOpen) {
+                if (_connectionState.value == ScoliaConnectionState.DISCONNECTED) {
+                    _connectionState.value = ScoliaConnectionState.CONNECTED
+                }
+            } else {
+                _connectionState.value = ScoliaConnectionState.DISCONNECTED
+            }
+        }
     }
 
     val javaScriptInterface = ScoliaJavaScriptInterface()

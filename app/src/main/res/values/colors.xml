@@ -56,6 +56,11 @@
     <color name="status_completed">#383838</color>
     <color name="status_planned">#5C1414</color>
 
+    <!-- Scolia Status Colors -->
+    <color name="scolia_status_disconnected">@color/grau_text_mittel</color>
+    <color name="scolia_status_connected">#FFFFB300</color>
+    <color name="scolia_status_in_game">#FF4CAF50</color>
+
     <!-- Skill Level Colors (1 to 10) -->
     <color name="skill_level_1">#FF4FC3F7</color>
     <color name="skill_level_2">#FF26A69A</color>

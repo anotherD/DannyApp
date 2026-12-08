@@ -92,7 +92,9 @@ class ScoliaWebViewManager(
                     construct(target, args) {
                         const ws = new target(...args);
                         
-                        ws.addEventListener('message', function(event) {
+                        function handleMessage(event) {
+                            if (event.__scoliaProcessed) return;
+                            event.__scoliaProcessed = true;
                             try {
                                 if (window.AndroidApp && window.AndroidApp.onScoliaMessage) {
                                     window.AndroidApp.onScoliaMessage(event.data);
@@ -100,6 +102,51 @@ class ScoliaWebViewManager(
                             } catch (e) {
                                 // Ignoriert Fehler
                             }
+                        }
+
+                        ws.addEventListener('open', function() {
+                            try {
+                                if (window.AndroidApp && window.AndroidApp.onWebSocketStateChanged) {
+                                    window.AndroidApp.onWebSocketStateChanged(true);
+                                }
+                            } catch (e) {}
+                        });
+
+                        ws.addEventListener('close', function() {
+                            try {
+                                if (window.AndroidApp && window.AndroidApp.onWebSocketStateChanged) {
+                                    window.AndroidApp.onWebSocketStateChanged(false);
+                                }
+                            } catch (e) {}
+                        });
+
+                        ws.addEventListener('error', function() {
+                            try {
+                                if (window.AndroidApp && window.AndroidApp.onWebSocketStateChanged) {
+                                    window.AndroidApp.onWebSocketStateChanged(false);
+                                }
+                            } catch (e) {}
+                        });
+
+                        ws.addEventListener('message', handleMessage);
+
+                        let realOnMessage = null;
+                        Object.defineProperty(ws, 'onmessage', {
+                            get() {
+                                return realOnMessage;
+                            },
+                            set(fn) {
+                                if (typeof fn === 'function') {
+                                    realOnMessage = function(event) {
+                                        handleMessage(event);
+                                        return fn.apply(this, arguments);
+                                    };
+                                } else {
+                                    realOnMessage = fn;
+                                }
+                            },
+                            configurable: true,
+                            enumerable: true
                         });
                         
                         return ws;

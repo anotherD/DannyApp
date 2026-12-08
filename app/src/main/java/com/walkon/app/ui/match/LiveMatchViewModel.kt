@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.walkon.app.appContainer
+import com.walkon.app.data.ScoliaEvent
 import com.walkon.app.data.db.MatchPlayerStatsEntity
 import com.walkon.app.data.db.MatchThrowEntity
 import com.walkon.app.data.db.USER_ID
@@ -17,6 +18,7 @@ import com.walkon.app.domain.match.CommittedDartRecord
 import com.walkon.app.domain.match.DartThrowInput
 import com.walkon.app.domain.match.MatchEngine
 import com.walkon.app.domain.match.MatchPhase
+import com.walkon.app.domain.match.ScoliaDomainMapper
 import com.walkon.app.domain.usecase.QualificationHelper
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.PlayerUiInfo
@@ -59,6 +61,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     private val careerRepository = application.appContainer.careerRepository
     private val getOrderOfMeritUseCase = application.appContainer.getOrderOfMeritUseCase
     private val completeMatchUseCase = application.appContainer.completeMatchUseCase
+    private val scoliaRepository = application.appContainer.scoliaRepository
 
     val matchEngine = MatchEngine()
 
@@ -79,6 +82,115 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             combine(_currentTurnDarts, matchEngine.state) { _, _ ->
                 updateCheckoutSuggestions()
             }.collect {}
+        }
+
+        viewModelScope.launch {
+            scoliaRepository.scoliaEvents.collect { event ->
+                handleScoliaEvent(event)
+            }
+        }
+    }
+
+    private fun handleScoliaEvent(event: ScoliaEvent) {
+        if (_isBotTurnActive.value || matchEngine.state.value.phase == MatchPhase.MATCH_FINISHED) {
+            return
+        }
+
+        val matchState = matchEngine.state.value
+        when (matchState.phase) {
+            MatchPhase.BULL_OFF -> {
+                if (matchState.bullOffState?.currentThrowerId != USER_ID) return
+
+                when (event) {
+                    is ScoliaEvent.ThrowDetected -> {
+                        val mapped = ScoliaDomainMapper.mapToDartThrowInput(event.dartThrow)
+                        val result = DartInputResult(
+                            sector = mapped.sector,
+                            score = mapped.score,
+                            hitPoint = DartHitPoint(
+                                x = mapped.hitX ?: 0f,
+                                y = mapped.hitY ?: 0f,
+                                isMiss = mapped.score == 0
+                            )
+                        )
+                        _currentTurnDarts.value = arrayOf(result, null, null)
+                        _isBullOffOverlayVisible.value = false
+                        _activeDartInputIndex.value = null
+                        updateBullOffOutcome(USER_ID, rawScoreToOutcome(result.score))
+                    }
+                    is ScoliaEvent.TakeoutFinished -> {
+                        val pendingResult = _currentTurnDarts.value[0]
+                        if (pendingResult != null) {
+                            val pendingScore = pendingResult.score
+                            _currentTurnDarts.value = arrayOfNulls(3)
+
+                            val bullOff = checkNotNull(matchState.bullOffState) { "BullOffState fehlt" }
+                            val isFirstThrowOfRound = (bullOff.firstThrowScore == null)
+                            matchEngine.submitBullOffThrow(pendingScore)
+
+                            val newState = matchEngine.state.value
+                            if (newState.phase == MatchPhase.BULL_OFF) {
+                                if (!isFirstThrowOfRound) {
+                                    val bullOffState = checkNotNull(newState.bullOffState) { "BullOffState fehlt bei Gleichstand" }
+                                    appendNextBullOffRound(bullOffState.roundNumber)
+                                }
+                                handleBullOffPhase()
+                            } else if (newState.phase == MatchPhase.IN_PROGRESS) {
+                                viewModelScope.launch {
+                                    try {
+                                        val starterId = matchEngine.state.value.legStarterId
+                                        val match = tournamentRepository.getMatchById(currentMatchId)
+                                        tournamentRepository.updateMatch(match.copy(starterPlayerId = starterId))
+                                    } catch (exception: Exception) {
+                                        getApplication<Application>().appContainer.reportError("LiveMatchViewModel save starter", exception)
+                                    }
+                                }
+
+                                _isBullOffOverlayVisible.value = false
+                                _isBotTurnActive.value = false
+                                _activeDartInputIndex.value = null
+                                triggerBotTurnIfNeeded()
+                            }
+                        }
+                    }
+                    else -> { /* Sonstige Events beim Ausbullen ignorieren */ }
+                }
+            }
+            MatchPhase.IN_PROGRESS -> {
+                if (matchState.activePlayerId != USER_ID) return
+
+                when (event) {
+                    is ScoliaEvent.ThrowDetected -> {
+                        val mapped = ScoliaDomainMapper.mapToDartThrowInput(event.dartThrow)
+                        val hitX = mapped.hitX ?: 0f
+                        val hitY = mapped.hitY ?: 0f
+                        val result = DartInputResult(
+                            sector = mapped.sector,
+                            score = mapped.score,
+                            hitPoint = DartHitPoint(
+                                x = hitX,
+                                y = hitY,
+                                isMiss = mapped.score == 0
+                            )
+                        )
+
+                        val darts = _currentTurnDarts.value.copyOf()
+                        val freeIndex = darts.indexOfFirst { it == null }
+                        if (freeIndex in 0..2) {
+                            darts[freeIndex] = result
+                            _currentTurnDarts.value = darts
+                            _activeDartInputIndex.value = null
+                        }
+                    }
+                    is ScoliaEvent.TakeoutFinished -> {
+                        if (_currentTurnDarts.value.any { it != null } && _activeDartInputIndex.value == null) {
+                            requestCompleteTurn()
+                        }
+                    }
+                    else -> { /* Sonstige Events ignorieren */ }
+                }
+            }
+            else -> { /* Keine Aktion in anderen Phasen */ }
         }
     }
 
