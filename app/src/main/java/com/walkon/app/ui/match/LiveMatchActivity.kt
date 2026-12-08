@@ -220,13 +220,7 @@ class LiveMatchActivity : BaseActivity() {
                     }
                 }
                 launch {
-                    var wasBotTurnActive = viewModel.isBotTurnActive.value
                     viewModel.isBotTurnActive.collect { isBotActive ->
-                        if (wasBotTurnActive && !isBotActive) {
-                            findViewById<DartboardView>(R.id.dartboardView)?.clearStuckBotDartsForTakeout()
-                        }
-                        wasBotTurnActive = isBotActive
-
                         findViewById<View>(R.id.cardDart1).isEnabled = !isBotActive
                         findViewById<View>(R.id.cardDart2).isEnabled = !isBotActive
                         findViewById<View>(R.id.cardDart3).isEnabled = !isBotActive

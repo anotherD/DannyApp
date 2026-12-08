@@ -40,8 +40,8 @@ class DartboardView @JvmOverloads constructor(
     companion object {
         private const val MIN_ANIMATION_DELAY_MS = 400L
         private const val FLIGHT_DURATION_MS = 260L
-        private const val WOBBLE_DURATION_MS = 180L
-        private const val WOBBLE_MAX_AMPLITUDE_DEG = 7.5
+        private const val WOBBLE_DURATION_MS = 120L
+        private const val WOBBLE_MAX_AMPLITUDE_DEG = 5.5
     }
 
     private val dartHits = mutableListOf<DartHitPoint>()
@@ -56,7 +56,6 @@ class DartboardView @JvmOverloads constructor(
 
     private var lastDartList: List<DartHitPoint> = emptyList()
     private var lastIsBotTurn: Boolean = false
-    private var isTakeoutCleared: Boolean = false
 
     fun setDarts(darts: List<DartHitPoint>, isBotTurn: Boolean = false) {
         if (!isBotTurn || darts.isEmpty()) {
@@ -69,7 +68,6 @@ class DartboardView @JvmOverloads constructor(
             visibleHitPoints.addAll(darts)
             lastDartList = darts.toList()
             lastIsBotTurn = isBotTurn
-            isTakeoutCleared = false
             invalidate()
             return
         }
@@ -80,7 +78,6 @@ class DartboardView @JvmOverloads constructor(
 
         cancelActiveAnimator()
         animatingDart = null
-        isTakeoutCleared = false
 
         dartHits.clear()
         dartHits.addAll(darts)
@@ -159,7 +156,7 @@ class DartboardView @JvmOverloads constructor(
                     visibleHitPoints.clear()
                     visibleHitPoints.addAll(dartHits)
                     stuckBotDarts.clear()
-                    if (!isTakeoutCleared && context.appContainer.settingsManager.keepCpuDartsInBoard) {
+                    if (context.appContainer.settingsManager.keepCpuDartsInBoard) {
                         stuckBotDarts.addAll(dartHits)
                     }
                     activeAnimator = null
@@ -170,16 +167,6 @@ class DartboardView @JvmOverloads constructor(
 
         activeAnimator = animatorSet
         animatorSet.start()
-    }
-
-    fun clearStuckBotDartsForTakeout() {
-        cancelActiveAnimator()
-        animatingDart = null
-        stuckBotDarts.clear()
-        visibleHitPoints.clear()
-        visibleHitPoints.addAll(dartHits)
-        isTakeoutCleared = true
-        invalidate()
     }
 
     fun addDart(dart: DartHitPoint) {
@@ -196,7 +183,6 @@ class DartboardView @JvmOverloads constructor(
         visibleHitPoints.clear()
         lastDartList = emptyList()
         lastIsBotTurn = false
-        isTakeoutCleared = false
         invalidate()
     }
 
@@ -234,6 +220,10 @@ class DartboardView @JvmOverloads constructor(
         val maxBoardRadius = (min(viewW, viewH) / 2f).coerceAtLeast(10f)
         val mainBoardDoubleRadius = (maxBoardRadius - 6f.dpToPx()) / 1.32f
 
+        val settingsManager = context.appContainer.settingsManager
+        val hideMainBoardHitMarkers =
+            lastIsBotTurn && settingsManager.showCpuThrowAnimation && settingsManager.keepCpuDartsInBoard
+
         // Haupt-Dartboard inklusive Trefferpunkte zeichnen
         renderer.drawBoardContent(
             canvas,
@@ -241,7 +231,7 @@ class DartboardView @JvmOverloads constructor(
             mainBoardCy,
             mainBoardDoubleRadius,
             isZoomView = false,
-            dartHits = visibleHitPoints
+            dartHits = if (hideMainBoardHitMarkers) emptyList() else visibleHitPoints
         )
 
         // Steckende Bot-Darts zeichnen
