@@ -30,24 +30,47 @@ class BotCalibrationTest {
     @Test
     fun printCalibrationTable() {
         val configs = listOf( // level -> skill
+            1 to 1,
             1 to 5,
+            1 to 10,
             2 to 5,
             3 to 5,
             4 to 5,
+            5 to 1,
             5 to 5,
+            5 to 10,
             6 to 5,
             7 to 5,
             8 to 5,
+            9 to 1,
+            9 to 3,
             9 to 5,
+            9 to 6,
+            9 to 8,
+            9 to 10,
+            10 to 1,
+            10 to 3,
+            10 to 4,
             10 to 5,
+            10 to 6,
+            10 to 8,
+            10 to 10,
+            11 to 1,
+            11 to 3,
+            11 to 4,
             11 to 5,
+            11 to 6,
+            11 to 8,
+            11 to 10,
             12 to 5,
             13 to 5,
             14 to 5,
             15 to 5,
             16 to 5,
             17 to 5,
+            18 to 1,
             18 to 5,
+            18 to 10,
             19 to 5,
             20 to 5,
             21 to 5,
@@ -94,7 +117,7 @@ class BotCalibrationTest {
             (23 to 5) to ("~88" to "32-36%"),
             (24 to 5) to ("~90" to "33-37%"),
             (25 to 1) to ("~85" to "30-34%"),
-            (25 to 5) to ("~92" to "33-38%"),
+            (25 to 5) to ("~93" to "33-38%"),
             (25 to 10) to ("~100" to "37-43%")
         )
 
@@ -186,7 +209,12 @@ class BotCalibrationTest {
         println("-----------------------------------------------------------------------------------------------------------------------------------")
         println(String.format("%-8s | %-5s | %-9s | %-8s | %-11s | %-11s | %-10s | %-10s | %-10s | %-12s", "Level", "Skill", "Sigma(mm)", "Soll-Avg", "3-Dart-Avg", "First-9-Avg", "Soll-Chk-%", "Checkout-%", "180s/Leg", "Ø Darts/Leg"))
         println("-----------------------------------------------------------------------------------------------------------------------------------")
+        var previousLevel = -1
         for (res in results) {
+            if (previousLevel != -1 && res.level != previousLevel) {
+                println("-----------------------------------------------------------------------------------------------------------------------------------")
+            }
+            previousLevel = res.level
             println(
                 String.format(
                     "Level %-2d | %-5d | %-9.2f | %-8s | %-11.2f | %-11.2f | %-10s | %-9.1f%% | %-10.3f | %-12.2f",

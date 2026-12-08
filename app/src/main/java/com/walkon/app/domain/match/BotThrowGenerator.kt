@@ -73,17 +73,17 @@ object BotThrowGenerator {
      * und CPU-Skill (1..10) basierend auf den Kalibrierungs-Zielkorridoren.
      */
     fun calculateBaseSigmaMm(careerLevel: Int, cpuSkill: Int): Double {
-        val effectiveLevel = (careerLevel + (cpuSkill - 5) * 0.6).coerceIn(1.0, 27.0)
+        val skillWeight = 0.35 + ((careerLevel - 1) / 24.0) * 0.65
+        val effectiveLevel = (careerLevel + (cpuSkill - 5) * skillWeight).coerceIn(1.0, 28.0)
         val anchors = listOf(
             1.0 to 34.0,
-            4.0 to 27.5,
-            7.5 to 21.0,
-            9.5 to 16.0,
-            13.0 to 13.0,
-            18.0 to 9.8,
-            23.0 to 8.0,
-            25.0 to 7.4,
-            27.0 to 6.8
+            4.0 to 26.0,
+            7.0 to 20.0,
+            10.0 to 15.6,
+            15.0 to 12.0,
+            21.0 to 9.1,
+            25.0 to 7.9,
+            28.0 to 6.8
         )
         for (i in 0 until anchors.size - 1) {
             val (l1, s1) = anchors[i]
