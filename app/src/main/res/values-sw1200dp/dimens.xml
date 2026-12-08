@@ -350,9 +350,9 @@
     <dimen name="live_match_header_stroke_inactive">3.33dp</dimen>
     <dimen name="live_match_header_padding_top">26.67dp</dimen>
     <dimen name="live_match_header_padding_bottom">20dp</dimen>
-    <dimen name="live_match_header_name_size">66.67dp</dimen>
+    <dimen name="live_match_header_name_size">53.33dp</dimen>
     <dimen name="live_match_header_name_padding_h">20dp</dimen>
-    <dimen name="live_match_header_score_size">226.67dp</dimen>
+    <dimen name="live_match_header_score_size">213.33dp</dimen>
     <dimen name="live_match_header_starter_icon_size">60dp</dimen>
     <dimen name="live_match_header_starter_icon_margin">26.67dp</dimen>
     <dimen name="live_match_header_turn_arrow_size">66.67dp</dimen>
