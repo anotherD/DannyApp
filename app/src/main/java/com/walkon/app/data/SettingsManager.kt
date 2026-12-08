@@ -37,6 +37,10 @@ class SettingsManager(context: Context) {
         get() = prefs.getBoolean(KEY_LIVE_SCORES, true)
         set(value) { prefs.edit { putBoolean(KEY_LIVE_SCORES, value) } }
 
+    var showCheckoutSuggestions: Boolean
+        get() = prefs.getBoolean(KEY_SHOW_CHECKOUT_SUGGESTIONS, true)
+        set(value) { prefs.edit { putBoolean(KEY_SHOW_CHECKOUT_SUGGESTIONS, value) } }
+
     var showNextMatchCard: Boolean
         get() = prefs.getBoolean(KEY_SHOW_NEXT_MATCH_CARD, false)
         set(value) { prefs.edit { putBoolean(KEY_SHOW_NEXT_MATCH_CARD, value) } }
@@ -62,6 +66,7 @@ class SettingsManager(context: Context) {
         private const val KEY_USE_MODERN_MATCH_CARD_STYLE = "key_use_modern_match_card_style"
         private const val KEY_USE_ALTERNATIVE_DARTBOARD_COLORS = "key_use_alternative_dartboard_colors"
         private const val KEY_LIVE_SCORES = "key_live_scores"
+        private const val KEY_SHOW_CHECKOUT_SUGGESTIONS = "key_show_checkout_suggestions"
         private const val KEY_SHOW_NEXT_MATCH_CARD = "key_show_next_match_card"
         private const val KEY_BOT_DELAY_FIRST_DART_MS = "key_bot_delay_first_dart_ms"
         private const val KEY_BOT_DELAY_NEXT_DART_MS = "key_bot_delay_next_dart_ms"

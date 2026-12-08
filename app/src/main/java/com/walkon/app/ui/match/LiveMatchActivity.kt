@@ -648,7 +648,20 @@ class LiveMatchActivity : BaseActivity() {
         btnTurnDone.visibility = if (allSet || isFinishedEarly) View.VISIBLE else View.GONE
     }
 
+    /**
+     * Aktualisiert die UI der 3 Dart-Kacheln im Live-Match.
+     *
+     * @param darts Array der bereits erfassten Würfe der aktuellen Aufnahme.
+     * @param activeIndex Der Index des aktuell aktiven Darts (0 bis 2) oder null, falls kein Dart aktiv ist.
+     *
+     * Seiteneffekte:
+     * - Aktualisiert Score- und Sektor-Anzeigen der 3 Wurfpunkte-Kacheln.
+     * - Berechnet und zeigt optionale Checkout-Vorschläge für offene Darts (sofern in Einstellungen aktiviert).
+     * - Hebt die aktuell aktive Kachel optisch per Skalierung und Elevation hervor.
+     * - Synchronisiert Trefferpunkte auf der [DartboardView], den drei [DartZoomView]-Kacheln sowie den Hinweistext tvInputDartHint.
+     */
     private fun updateDartCardsUi(darts: Array<DartInputResult?>, activeIndex: Int?) {
+        // 1. Zuordnung der 3 Dart-Kacheln (cardDart1..3, Score-TextView, Sektor-TextView)
         val cards = listOf(
             Triple(findViewById<View>(R.id.cardDart1), findViewById<TextView>(R.id.tvDart1Score), findViewById<TextView>(R.id.tvDart1Sector)),
             Triple(findViewById<View>(R.id.cardDart2), findViewById<TextView>(R.id.tvDart2Score), findViewById<TextView>(R.id.tvDart2Sector)),
@@ -660,6 +673,7 @@ class LiveMatchActivity : BaseActivity() {
         val matchState = viewModel.matchEngine.state.value
         val isUserTurn = matchState.phase == MatchPhase.IN_PROGRESS && matchState.activePlayerId == USER_ID
 
+        // 2. Simulation des aktuellen Reststands über bereits gesetzte Darts der Aufnahme (inkl. Double-In- und Bust-Prüfung)
         var currentRemaining = matchState.activePlayerStats.remainingScore
         var doubledIn = matchState.activePlayerStats.hasDoubledIn
         var isBust = false
@@ -684,12 +698,14 @@ class LiveMatchActivity : BaseActivity() {
             }
         }
 
-        val suggestion = if (isUserTurn && doubledIn && !isBust && firstEmptyIndex in 0..2) {
+        // 3. Abfrage der Checkout-Vorschläge über CheckoutTableLoader.getCheckoutSuggestion(...) (nur bei aktivem User-Zug, gültigem Double-In, ohne Bust und aktivierter Einstellung settingsManager.showCheckoutSuggestions)
+        val suggestion = if (isUserTurn && settingsManager.showCheckoutSuggestions && doubledIn && !isBust && firstEmptyIndex in 0..2) {
             CheckoutTableLoader.getCheckoutSuggestion(remaining = currentRemaining, dartsLeft = 3 - firstEmptyIndex)
         } else {
             emptyList()
         }
 
+        // 4. Aktualisierung jeder einzelnen Dart-Kachel (offen mit optionalem Checkout-Vorschlag vs. erfasst in Rot, inklusive Bull-Off-Miss-Anzeige)
         for (i in 0..2) {
             val (card, tvScore, tvSector) = cards[i]
             val dart = darts.getOrNull(i)
@@ -723,6 +739,7 @@ class LiveMatchActivity : BaseActivity() {
                 }
             }
 
+            // 5. Fokus-Skalierung (scaleX/scaleY und elevation) der aktuell ausgewählten Dart-Kachel
             if (isActive) {
                 card.scaleX = 1.08f
                 card.scaleY = 1.08f
@@ -734,6 +751,7 @@ class LiveMatchActivity : BaseActivity() {
             }
         }
 
+        // 6. Synchronisation der Trefferpunkte auf DartboardView, der 3 DartZoomView-Kacheln sowie des Hinweis-Textes tvInputDartHint
         val hits = darts.filterNotNull().map { it.hitPoint }
         findViewById<DartboardView>(R.id.dartboardView)?.setDarts(hits)
         findViewById<DartZoomView>(R.id.zoomDart1)?.setDartHit(darts.getOrNull(0)?.hitPoint)

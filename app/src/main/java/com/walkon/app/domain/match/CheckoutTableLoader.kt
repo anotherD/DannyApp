@@ -16,6 +16,7 @@ object CheckoutTableLoader {
     private var cachedRoutes: Map<Int, CheckoutRouteEntry>? = null
 
     val BOGEY_SCORES = setOf(159, 162, 163, 165, 166, 168, 169)
+    val BOGEY_SCORES_SMALL = setOf(99, 102, 103, 105, 106, 108, 109)
 
     @Synchronized
     fun ensureLoaded(context: Context) {

@@ -45,6 +45,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - [ ] **Live-Match & Scolia-Anbindung:**
     - [x] User-Match Live-Ansicht (Scoreboard, Restpunkte, Legs/Sets gemäß `MatchDistance` & Double-In/Out, manuelle Eingabe über Touch-Dartboard).
     - [x] Spielsteuerung & Match-Engine (PDC-Ausbullen, Wurf-Verarbeitung, Bot-Wurf-Engine mit konfigurierbarer Verzögerung, Persistenz in Room).
+    - [x] Dynamische Checkout-Vorschläge im Live-Match (in den Einstellungen konfigurierbar).
     - [ ] Caller / SoundPool-Engine im Live-Match.
     - [ ] Scolia-Steuerung (Match starten, beenden, neustarten, Reconnect & Fehlerbehandlung).
 - [ ] **Saison-Abschluss & Folgesaisons (Basis):**
