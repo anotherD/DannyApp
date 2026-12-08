@@ -5,6 +5,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.walkon.app.domain.enums.CareerLevel
 import com.walkon.app.domain.enums.MatchDistancePreset
 
 @Entity(
@@ -44,7 +45,7 @@ data class Career(
     }
 
     companion object {
-        const val MIN_LEVEL = 1
-        const val MAX_LEVEL = 25
+        const val MIN_LEVEL = CareerLevel.MIN_VALUE
+        const val MAX_LEVEL = CareerLevel.MAX_VALUE
     }
 }

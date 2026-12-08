@@ -27,9 +27,21 @@ Die Simulation arbeitet auf den offiziellen Turnier-Maßen eines Standard-Dartbo
 | **Double-Ring** | `162,00 mm – 170,00 mm` (Mitte: `166,0 mm`) | `0.9529 – 1.0000` |
 | **Miss (Zahlenring)** | `> 170,00 mm` | `> 1.0000` |
 
-* **2D-Normalverteilung:** Aus dem gewählten Zielpunkt $(x_{\text{ziel}}, y_{\text{ziel}})$ (in mm) und der effektiven Standardabweichung $\sigma_{\text{eff}}$ (in mm) wird der Einschlagpunkt per Box-Muller-Transformation ermittelt:
+* **2D-Normalverteilung & Effektives Level:** Aus dem gewählten Zielpunkt $(x_{\text{ziel}}, y_{\text{ziel}})$ (in mm) und der effektiven Standardabweichung $\sigma_{\text{eff}}$ (in mm) wird der Einschlagpunkt per Box-Muller-Transformation ermittelt:
   $$x_{\text{hit}} = x_{\text{ziel}} + \mathcal{N}(0, \sigma_{\text{eff}}^2), \quad y_{\text{hit}} = y_{\text{ziel}} + \mathcal{N}(0, \sigma_{\text{eff}}^2)$$
-  Dadurch ergeben sich Streuungen in Nachbarsektoren (z. B. S5/S1 oder 12/18 bei schwächeren Spielern), Single-Treffer statt Doppel (inkl. automatischem Herunterstellen) sowie versehentliche Treffer im Zahlenring organisch aus der Board-Geometrie.
+  Das effektive Level berechnet sich dynamisch aus Karriere-Level und CPU-Skill:
+  $$\text{skillWeight} = 0.35 + \frac{\text{careerLevel} - 1}{24.0} \cdot 0.65$$
+  $$\text{effectiveLevel} = \left(\text{careerLevel} + (\text{cpuSkill} - 5) \cdot \text{skillWeight}\right).\text{coerceIn}(1.0, 28.0)$$
+  Dabei dienen folgende 8 Ankerpunkte ($\text{effectiveLevel} \rightarrow \sigma_{\text{base}}$) als Interpolationsbasis:
+  * `1.0 \rightarrow 34.0`
+  * `4.0 \rightarrow 26.0`
+  * `7.0 \rightarrow 20.0`
+  * `10.0 \rightarrow 15.6`
+  * `15.0 \rightarrow 12.0`
+  * `21.0 \rightarrow 9.1`
+  * `25.0 \rightarrow 7.9`
+  * `28.0 \rightarrow 6.8`
+  Dadurch ergeben sich Streuungen in Nachbarsektoren, Single-Treffer statt Doppel sowie versehentliche Treffer im Zahlenring organisch aus der Board-Geometrie.
 
 ---
 
@@ -70,22 +82,37 @@ $$\sigma_{\text{eff}} = \sigma_{\text{base}} \cdot f_{\text{form}} \cdot f_{\tex
 
 ---
 
-## 📊 5. Kalibrierungs-Zielkorridore (Abgleich mit realen Statistiken)
+## 📊 5. Kalibrierungs-Referenztabelle (25 Stufen)
 
-Die Zuordnung von `Career.level` (`1..25`) und `SkillLevel` (`1..10`) auf $\sigma_{\text{base}}$ (in mm) ist über Ankerpunkte im `BotThrowGenerator` kalibriert und wird im JVM-Test (`BotCalibrationTest` mit 1.000 Legs pro Stufe) gegen reale statistische Zielkorridore geprüft:
+Vollständige 25-Stufen-Referenztabelle (gemessene Averages aus `BotCalibrationTest` für Skill 1, Skill 5 und Skill 10):
 
-| Stufe (`Level` / `Skill`) | Kalibriertes $\sigma_{\text{base}}$ | Erwarteter 3-Dart-Avg | Erwartete Doppelquote | Einordnung |
-| :--- | :--- | :--- | :--- | :--- |
-| **Level 1 / Skill 5** | `34,00 mm` | `~ 25` (`20–30`) | `~ 3 % – 5 %` | Anfänger |
-| **Level 4 / Skill 5** | `27,50 mm` | `~ 31 – 33` | `~ 5 % – 8 %` | Einsteiger |
-| **Level 7 / Skill 5** | `21,93 mm` | `~ 38 – 41` | `~ 7 % – 11 %` | Hobbyspieler |
-| **Level 10 / Skill 5** | `16,00 mm` | `~ 50` (`46–56`) | `~ 12 % – 16 %` | Untere Liga |
-| **Level 13 / Skill 5** | `13,00 mm` | `~ 60 – 62` | `~ 18 % – 22 %` | Guter Vereinsspieler |
-| **Level 16 / Skill 5** | `11,08 mm` | `~ 70` | `~ 23 % – 27 %` | Oberes Amateurniveau |
-| **Level 19 / Skill 5** | `9,36 mm` | `~ 80` | `~ 28 % – 32 %` | Q-School / Semi-Profi |
-| **Level 22 / Skill 5** | `8,04 mm` | `~ 85 – 86` | `~ 30 % – 35 %` | Tourcard-Niveau |
-| **Level 25 / Skill 5** | `7,40 mm` | `~ 92` | `~ 33 % – 38 %` | PDC-Tour-Durchschnitt |
-| **Level 25 / Skill 10** | `6,80 mm` | `~ 99 – 100` | `~ 37 % – 43 %` | Weltspitze |
+| Karriere-Level | Skill 1 (3-Dart-Avg) | Skill 5 (3-Dart-Avg) | Skill 10 (3-Dart-Avg) |
+| :--- | :--- | :--- | :--- |
+| **Level 1** | 25.9 | 26 | 30.1 |
+| **Level 2** | 25.9 | 28 | 33.4 |
+| **Level 3** | 26.8 | 31 | 36.4 |
+| **Level 4** | 28.9 | 34 | 40.0 |
+| **Level 5** | 31.1 | 36 | 44.1 |
+| **Level 6** | 33.9 | 39 | 48.1 |
+| **Level 7** | 36.1 | 43 | 52.7 |
+| **Level 8** | 39.0 | 47 | 56.4 |
+| **Level 9** | 42.3 | 50 | 59.4 |
+| **Level 10** | 45.2 | 55 | 62.8 |
+| **Level 11** | 48.3 | 57 | 66.0 |
+| **Level 12** | 52.0 | 60 | 69.8 |
+| **Level 13** | 55.3 | 63 | 72.6 |
+| **Level 14** | 57.6 | 66 | 75.4 |
+| **Level 15** | 60.1 | 69 | 78.5 |
+| **Level 16** | 62.8 | 72 | 81.7 |
+| **Level 17** | 65.3 | 74 | 85.1 |
+| **Level 18** | 68.5 | 77 | 87.2 |
+| **Level 19** | 70.9 | 79 | 89.5 |
+| **Level 20** | 73.1 | 82 | 91.8 |
+| **Level 21** | 75.3 | 85 | 94.5 |
+| **Level 22** | 77.8 | 87 | 97.5 |
+| **Level 23** | 80.0 | 89 | 100.6 |
+| **Level 24** | 82.8 | 91 | 101.5 |
+| **Level 25** | 85.5 | 93 | 101.5 |
 
 ---
 
