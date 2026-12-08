@@ -220,7 +220,13 @@ class LiveMatchActivity : BaseActivity() {
                     }
                 }
                 launch {
+                    var wasBotTurnActive = viewModel.isBotTurnActive.value
                     viewModel.isBotTurnActive.collect { isBotActive ->
+                        if (wasBotTurnActive && !isBotActive) {
+                            findViewById<DartboardView>(R.id.dartboardView)?.clearStuckBotDartsForTakeout()
+                        }
+                        wasBotTurnActive = isBotActive
+
                         findViewById<View>(R.id.cardDart1).isEnabled = !isBotActive
                         findViewById<View>(R.id.cardDart2).isEnabled = !isBotActive
                         findViewById<View>(R.id.cardDart3).isEnabled = !isBotActive
@@ -720,7 +726,7 @@ class LiveMatchActivity : BaseActivity() {
 
         // Synchronisation von Hauptboard und Zoom-Views, um Treffer visuell konsistent darzustellen
         val hits = darts.filterNotNull().map { it.hitPoint }
-        findViewById<DartboardView>(R.id.dartboardView)?.setDarts(hits)
+        findViewById<DartboardView>(R.id.dartboardView)?.setDarts(hits, isBotTurn = viewModel.isBotTurnActive.value)
         findViewById<DartZoomView>(R.id.zoomDart1)?.setDartHit(darts.getOrNull(0)?.hitPoint)
         findViewById<DartZoomView>(R.id.zoomDart2)?.setDartHit(darts.getOrNull(1)?.hitPoint)
         findViewById<DartZoomView>(R.id.zoomDart3)?.setDartHit(darts.getOrNull(2)?.hitPoint)

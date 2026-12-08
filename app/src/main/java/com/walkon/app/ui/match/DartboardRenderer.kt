@@ -3,6 +3,7 @@ package com.walkon.app.ui.match
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RectF
 import androidx.core.content.ContextCompat
 import com.walkon.app.R
@@ -81,6 +82,31 @@ class DartboardRenderer(private val context: Context) {
         style = Paint.Style.FILL
     }
 
+    val paintDartFlightPrimary = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+    }
+
+    val paintDartFlightSecondary = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+    }
+
+    val paintDartShaft = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+    }
+
+    val paintDartBarrel = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+    }
+
+    val paintDartBarrelGrip = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.BUTT
+    }
+
+    val paintDartPoint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+    }
+
     init {
         refreshColors()
     }
@@ -97,9 +123,16 @@ class DartboardRenderer(private val context: Context) {
         paintGlowOuter.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_hit_glow else R.color.dartboard_hit_glow)
         paintGlowInner.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_hit_core else R.color.dartboard_hit_core)
         paintHitCenter.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_hit_center else R.color.dartboard_hit_center)
+        paintDartFlightPrimary.color = ContextCompat.getColor(context, R.color.dart_flight_primary)
+        paintDartFlightSecondary.color = ContextCompat.getColor(context, R.color.dart_flight_secondary)
+        paintDartShaft.color = ContextCompat.getColor(context, R.color.dart_shaft)
+        paintDartBarrel.color = ContextCompat.getColor(context, R.color.dart_barrel)
+        paintDartBarrelGrip.color = ContextCompat.getColor(context, R.color.dart_barrel_grip)
+        paintDartPoint.color = ContextCompat.getColor(context, R.color.dart_point)
     }
 
     private val rectArc = RectF()
+    private val dartPath = Path()
 
     fun drawBullOffBoard(
         canvas: Canvas,
@@ -260,6 +293,167 @@ class DartboardRenderer(private val context: Context) {
         canvas.drawCircle(px, py, rGlow, paintGlowOuter)
         canvas.drawCircle(px, py, rCore, paintGlowInner)
         canvas.drawCircle(px, py, rCenter, paintHitCenter)
+    }
+
+    /**
+     * Zeichnet einen stilisierten, perspektivisch verkürzten 2D-Dart (während des Flugs oder im Board steckend).
+     * Die Spitze landet exakt auf (targetPx, targetPy).
+     */
+    fun drawFlyingOrStuckDart(
+        canvas: Canvas,
+        targetPx: Float,
+        targetPy: Float,
+        boardRadius: Float,
+        flightProgress: Float,
+        wobbleAngleDeg: Float
+    ) {
+        val viewW = canvas.width.toFloat().takeIf { it > 0f } ?: (targetPx * 2f)
+        val viewH = canvas.height.toFloat().takeIf { it > 0f } ?: (targetPy * 2f)
+        val centerX = viewW * 0.5f
+
+        val isFlying = flightProgress < 1f
+        val p = flightProgress.coerceIn(0f, 1f)
+
+        val safeBoardRadius = boardRadius.coerceAtLeast(1f)
+        val dxRatio = ((targetPx - centerX) / safeBoardRadius).coerceIn(-1.2f, 1.2f)
+        val baseAngleDeg = -18f - dxRatio * 8f
+
+        val curX: Float
+        val curY: Float
+        val scale: Float
+        val angleDeg: Float
+
+        if (isFlying) {
+            val startX = centerX + safeBoardRadius * 0.22f + (targetPx - centerX) * 0.15f
+            val startY = viewH + safeBoardRadius * 0.55f
+            val arcHeight = safeBoardRadius * 0.30f
+            val arcOffset = -4f * p * (1f - p) * arcHeight
+
+            curX = startX + (targetPx - startX) * p
+            curY = startY + (targetPy - startY) * p + arcOffset
+            scale = 2.2f - 1.2f * p
+            angleDeg = baseAngleDeg * (0.5f + 0.5f * p)
+        } else {
+            curX = targetPx
+            curY = targetPy
+            scale = 1.0f
+            angleDeg = baseAngleDeg + wobbleAngleDeg
+        }
+
+        val dartLen = safeBoardRadius * 0.48f
+
+        canvas.save()
+        canvas.translate(curX, curY)
+        canvas.rotate(angleDeg)
+        canvas.scale(scale, scale)
+
+        // 1. 4-Flügel-Flight (hintere/obere Flügel zuerst, dann vordere/untere Flügel für 3D-Tiefe)
+        val yFlightBackFront = dartLen * 0.67f
+        val yFlightBackShoulder = dartLen * 0.77f
+        val yFlightBackTip = dartLen * 0.92f
+        val wFlightBack = dartLen * 0.145f
+
+        // Oberer/hinterer linker Flügel
+        dartPath.reset()
+        dartPath.moveTo(0f, yFlightBackFront)
+        dartPath.lineTo(-wFlightBack * 0.85f, yFlightBackShoulder)
+        dartPath.lineTo(-wFlightBack, yFlightBackTip)
+        dartPath.lineTo(0f, dartLen * 0.88f)
+        dartPath.close()
+        canvas.drawPath(dartPath, paintDartFlightSecondary)
+
+        // Oberer/hinterer rechter Flügel
+        dartPath.reset()
+        dartPath.moveTo(0f, yFlightBackFront)
+        dartPath.lineTo(wFlightBack * 0.85f, yFlightBackShoulder)
+        dartPath.lineTo(wFlightBack, yFlightBackTip)
+        dartPath.lineTo(0f, dartLen * 0.88f)
+        dartPath.close()
+        canvas.drawPath(dartPath, paintDartFlightSecondary)
+
+        // Vordere/untere Hauptflügel
+        val yFlightFront = dartLen * 0.71f
+        val yFlightShoulder = dartLen * 0.83f
+        val yFlightTip = dartLen * 1.00f
+        val wFlightFront = dartLen * 0.195f
+
+        // Vorderer linker Flügel
+        dartPath.reset()
+        dartPath.moveTo(0f, yFlightFront)
+        dartPath.lineTo(-wFlightFront * 0.78f, yFlightShoulder)
+        dartPath.lineTo(-wFlightFront, yFlightTip * 0.97f)
+        dartPath.lineTo(0f, yFlightTip * 0.93f)
+        dartPath.close()
+        canvas.drawPath(dartPath, paintDartFlightPrimary)
+
+        // Vorderer rechter Flügel
+        dartPath.reset()
+        dartPath.moveTo(0f, yFlightFront)
+        dartPath.lineTo(wFlightFront * 0.78f, yFlightShoulder)
+        dartPath.lineTo(wFlightFront, yFlightTip * 0.97f)
+        dartPath.lineTo(0f, yFlightTip * 0.93f)
+        dartPath.close()
+        canvas.drawPath(dartPath, paintDartFlightPrimary)
+
+        // Zentraler Flight-Rücken (4. Perspektiv-Grat)
+        val wFlightSpine = dartLen * 0.030f
+        dartPath.reset()
+        dartPath.moveTo(0f, yFlightFront)
+        dartPath.lineTo(-wFlightSpine, yFlightShoulder)
+        dartPath.lineTo(0f, yFlightTip)
+        dartPath.lineTo(wFlightSpine, yFlightShoulder)
+        dartPath.close()
+        canvas.drawPath(dartPath, paintDartFlightSecondary)
+
+        // 2. Schaft
+        val yBarrelEnd = dartLen * 0.50f
+        val yShaftEnd = dartLen * 0.85f
+        val wShaftTop = dartLen * 0.032f
+        val wShaftBot = dartLen * 0.018f
+        dartPath.reset()
+        dartPath.moveTo(-wShaftTop, yBarrelEnd)
+        dartPath.lineTo(-wShaftBot, yShaftEnd)
+        dartPath.lineTo(wShaftBot, yShaftEnd)
+        dartPath.lineTo(wShaftTop, yBarrelEnd)
+        dartPath.close()
+        canvas.drawPath(dartPath, paintDartShaft)
+
+        // 3. Barrel mit Grip-Ringen
+        val yBarrelStart = dartLen * 0.15f
+        val yBarrelMid1 = dartLen * 0.22f
+        val yBarrelMid2 = dartLen * 0.43f
+        val wBarrelFront = dartLen * 0.034f
+        val wBarrelBody = dartLen * 0.052f
+        val wBarrelRear = dartLen * 0.036f
+        dartPath.reset()
+        dartPath.moveTo(-wBarrelFront, yBarrelStart)
+        dartPath.lineTo(-wBarrelBody, yBarrelMid1)
+        dartPath.lineTo(-wBarrelBody, yBarrelMid2)
+        dartPath.lineTo(-wBarrelRear, yBarrelEnd)
+        dartPath.lineTo(wBarrelRear, yBarrelEnd)
+        dartPath.lineTo(wBarrelBody, yBarrelMid2)
+        dartPath.lineTo(wBarrelBody, yBarrelMid1)
+        dartPath.lineTo(wBarrelFront, yBarrelStart)
+        dartPath.close()
+        canvas.drawPath(dartPath, paintDartBarrel)
+
+        paintDartBarrelGrip.strokeWidth = (dartLen * 0.016f).coerceAtLeast(1.2f)
+        val gripCount = 5
+        for (g in 0 until gripCount) {
+            val gy = yBarrelMid1 + (yBarrelMid2 - yBarrelMid1) * (g + 0.5f) / gripCount
+            canvas.drawLine(-wBarrelBody * 0.92f, gy, wBarrelBody * 0.92f, gy, paintDartBarrelGrip)
+        }
+
+        // 4. Spitze (trifft exakt bei (0, 0) -> (targetPx, targetPy))
+        val wPoint = dartLen * 0.022f
+        dartPath.reset()
+        dartPath.moveTo(0f, 0f)
+        dartPath.lineTo(-wPoint, yBarrelStart)
+        dartPath.lineTo(wPoint, yBarrelStart)
+        dartPath.close()
+        canvas.drawPath(dartPath, paintDartPoint)
+
+        canvas.restore()
     }
 
     private fun Float.dpToPx(): Float = this * context.resources.displayMetrics.density
