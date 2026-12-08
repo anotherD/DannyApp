@@ -3,7 +3,7 @@
   "5": { "threeDarts": ["1", "D2"], "threeDartsAlt": ["3", "D1"], "twoDarts": ["1", "D2"] },
   "7": { "threeDarts": ["3", "D2"], "twoDarts": ["3", "D2"] },
   "9": { "threeDarts": ["1", "D4"], "twoDarts": ["1", "D4"] },
-  "11": { "threeDarts": ["3", "D4"], "twoDarts": ["4", "D4"] },
+  "11": { "threeDarts": ["3", "D4"], "twoDarts": ["3", "D4"] },
   "13": { "threeDarts": ["5", "D4"], "threeDartsAlt": ["1", "D6"], "twoDarts": ["5", "D4"] },
   "15": { "threeDarts": ["7", "D4"], "threeDartsAlt": ["3", "D6"], "twoDarts": ["7", "D4"] },
   "17": { "threeDarts": ["1", "D8"], "twoDarts": ["1", "D8"] },

@@ -40,10 +40,6 @@ object CheckoutTableLoader {
         if (remaining == 50 || (remaining in 2..40 && remaining % 2 == 0)) {
             return listOf(if (remaining == 50) "Bull" else "D${remaining / 2}")
         }
-        if (remaining in 2..40) {
-            if (dartsLeft < 2) return emptyList()
-            return listOf("1", "D${(remaining - 1) / 2}")
-        }
         val entry = getRoute(remaining) ?: return emptyList()
         return when (dartsLeft) {
             3 -> if (entry.threeDarts.size <= 3) entry.threeDarts else emptyList()
@@ -92,7 +88,8 @@ object CheckoutTableLoader {
             return token == "Bull" || (token.startsWith("D") && token.substring(1).toIntOrNull() in 1..20)
         }
 
-        for (remaining in 41..170) {
+        val targetScores = (3..39 step 2).toList() + (41..170).toList()
+        for (remaining in targetScores) {
             val key = remaining.toString()
             require(json.has(key)) { "checkout_routes.json fehlt der Key: $key" }
 

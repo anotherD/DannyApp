@@ -193,7 +193,8 @@ class BotCalibrationTest {
             return token == "Bull" || token.startsWith("D")
         }
 
-        for (remaining in 41..170) {
+        val allScores = (3..39 step 2).toList() + (41..170).toList()
+        for (remaining in allScores) {
             val entry = CheckoutTableLoader.getRoute(remaining)
             assertNotNull("Eintrag für Rest $remaining muss existieren", entry)
             entry!!

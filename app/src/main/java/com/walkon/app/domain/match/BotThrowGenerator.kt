@@ -190,7 +190,7 @@ object BotThrowGenerator {
                 if (currentRemaining == 0 && isDoubleOut) {
                     break
                 }
-            } else if (currentRemaining in 41..170) {
+            } else if (currentRemaining in 3..170) {
                 val target = determineSetupTarget(currentRemaining, dartsLeft)
                 val pressureFactor = PRESSURE_SCORING
                 val effectiveSigmaMm = baseSigmaMm * dailyFormFactor * pressureFactor
@@ -231,6 +231,7 @@ object BotThrowGenerator {
     }
 
     private fun determineSetupTarget(remaining: Int, dartsLeft: Int): TargetSpec {
+        if (remaining !in 2..170) return TargetSpec.TripleTarget(20)
         val entry = CheckoutTableLoader.getRoute(remaining) ?: return TargetSpec.TripleTarget(20)
         val token = if (dartsLeft == 2) {
             entry.twoDarts?.firstOrNull() ?: entry.threeDarts.first()
