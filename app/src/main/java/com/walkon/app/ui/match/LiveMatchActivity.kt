@@ -30,6 +30,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.MatchFormatType
+import com.walkon.app.domain.match.CheckoutTableLoader
 import com.walkon.app.domain.match.MatchPhase
 import com.walkon.app.domain.match.MatchState
 import com.walkon.app.ui.BaseActivity
@@ -656,19 +657,65 @@ class LiveMatchActivity : BaseActivity() {
 
         val cardElevationActive = resources.getDimension(R.dimen.action_button_elevation)
 
+        val matchState = viewModel.matchEngine.state.value
+        val isUserTurn = matchState.phase == MatchPhase.IN_PROGRESS && matchState.activePlayerId == USER_ID
+
+        var currentRemaining = matchState.activePlayerStats.remainingScore
+        var doubledIn = matchState.activePlayerStats.hasDoubledIn
+        var isBust = false
+        val firstEmptyIndex = darts.indexOfFirst { it == null }
+        if (matchState.matchDistance.format != MatchFormatType.SETS_DOUBLE_IN_OUT) {
+            doubledIn = true
+        }
+
+        val limitIndex = if (firstEmptyIndex == -1) 3 else firstEmptyIndex
+        for (i in 0 until limitIndex) {
+            val dart = darts[i] ?: continue
+            if (matchState.matchDistance.format == MatchFormatType.SETS_DOUBLE_IN_OUT && !doubledIn) {
+                if (dart.sector.startsWith("D") || dart.sector == "DB" || dart.sector == "Bull") {
+                    doubledIn = true
+                    currentRemaining -= dart.score
+                }
+            } else {
+                currentRemaining -= dart.score
+                if (currentRemaining < 0 || currentRemaining == 1 || (currentRemaining == 0 && !(dart.sector.startsWith("D") || dart.sector == "DB" || dart.sector == "Bull"))) {
+                    isBust = true
+                }
+            }
+        }
+
+        val suggestion = if (isUserTurn && doubledIn && !isBust && firstEmptyIndex in 0..2) {
+            CheckoutTableLoader.getCheckoutSuggestion(remaining = currentRemaining, dartsLeft = 3 - firstEmptyIndex)
+        } else {
+            emptyList()
+        }
+
         for (i in 0..2) {
             val (card, tvScore, tvSector) = cards[i]
             val dart = darts.getOrNull(i)
             val isActive = (activeIndex == i)
 
             if (dart == null) {
-                card.setBackgroundResource(R.drawable.bg_dart_card_anthracite)
-                tvScore.text = getString(R.string.live_match_dart_placeholder)
-                tvSector.text = ""
+                val suggestedToken = if (firstEmptyIndex in 0..2 && i >= firstEmptyIndex) {
+                    suggestion.getOrNull(i - firstEmptyIndex)
+                } else {
+                    null
+                }
+
+                card.setBackgroundResource(R.drawable.bg_dart_card_neutral)
+                if (suggestedToken != null) {
+                    tvScore.text = suggestedToken
+                    tvScore.setTextColor(ContextCompat.getColor(this, R.color.grau_text_gedaempft))
+                    tvSector.text = ""
+                } else {
+                    tvScore.text = getString(R.string.live_match_dart_empty)
+                    tvScore.setTextColor(ContextCompat.getColor(this, R.color.weiss))
+                    tvSector.text = ""
+                }
             } else {
                 card.setBackgroundResource(R.drawable.bg_dart_card_red)
                 tvScore.text = dart.score.toString()
-                val matchState = viewModel.matchEngine.state.value
+                tvScore.setTextColor(ContextCompat.getColor(this, R.color.weiss))
                 if (matchState.phase == MatchPhase.BULL_OFF && dart.score == 0) {
                     tvSector.text = getString(R.string.live_match_dart_miss)
                 } else {
@@ -694,7 +741,6 @@ class LiveMatchActivity : BaseActivity() {
         findViewById<DartZoomView>(R.id.zoomDart3)?.setDartHit(darts.getOrNull(2)?.hitPoint)
 
         val tvInputHint = findViewById<TextView>(R.id.tvInputDartHint)
-        val matchState = viewModel.matchEngine.state.value
         if (matchState.phase == MatchPhase.BULL_OFF) {
             tvInputHint.visibility = View.GONE
             tvInputHint.text = ""

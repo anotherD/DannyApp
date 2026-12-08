@@ -15,6 +15,8 @@ object CheckoutTableLoader {
 
     private var cachedRoutes: Map<Int, CheckoutRouteEntry>? = null
 
+    val BOGEY_SCORES = setOf(159, 162, 163, 165, 166, 168, 169)
+
     @Synchronized
     fun ensureLoaded(context: Context) {
         if (cachedRoutes != null) return
@@ -26,6 +28,29 @@ object CheckoutTableLoader {
     fun getRoute(remaining: Int): CheckoutRouteEntry? {
         val routesMap = cachedRoutes ?: loadRoutesForTest().also { cachedRoutes = it }
         return routesMap[remaining]
+    }
+
+    /**
+     * Liefert dynamische Checkout-Vorschläge basierend auf den Restpunkten und verbleibenden Darts der Aufnahme.
+     */
+    fun getCheckoutSuggestion(remaining: Int, dartsLeft: Int): List<String> {
+        if (dartsLeft !in 1..3 || remaining !in 2..170 || remaining in BOGEY_SCORES) {
+            return emptyList()
+        }
+        if (remaining == 50 || (remaining in 2..40 && remaining % 2 == 0)) {
+            return listOf(if (remaining == 50) "Bull" else "D${remaining / 2}")
+        }
+        if (remaining in 2..40) {
+            if (dartsLeft < 2) return emptyList()
+            return listOf("1", "D${(remaining - 1) / 2}")
+        }
+        val entry = getRoute(remaining) ?: return emptyList()
+        return when (dartsLeft) {
+            3 -> if (entry.threeDarts.size <= 3) entry.threeDarts else emptyList()
+            2 -> entry.twoDarts ?: emptyList()
+            1 -> emptyList()
+            else -> emptyList()
+        }
     }
 
     private fun loadRoutesForTest(): Map<Int, CheckoutRouteEntry> {
@@ -51,7 +76,7 @@ object CheckoutTableLoader {
     private fun parseAndValidate(jsonString: String): Map<Int, CheckoutRouteEntry> {
         val json = JSONObject(jsonString)
         val map = mutableMapOf<Int, CheckoutRouteEntry>()
-        val bogeyNumbers = setOf(159, 162, 163, 165, 166, 168, 169)
+        val bogeyNumbers = BOGEY_SCORES
 
         fun parseScore(token: String): Int {
             return when {
