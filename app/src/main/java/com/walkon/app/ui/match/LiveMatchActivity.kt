@@ -76,7 +76,6 @@ class LiveMatchActivity : BaseActivity() {
     private var previousScoliaState: ScoliaConnectionState? = null
     private var userIgnoredScoliaWarning = false
     private lateinit var scoliaSoundPlayer: ScoliaSoundPlayer
-    private var hasPlayedInitialReadyCheck = false
 
     override fun buildUpNavigationExtras(parentScreen: AppScreen, intent: Intent) {
         if (parentScreen == AppScreen.TOURNAMENT_DETAIL) {
@@ -263,8 +262,16 @@ class LiveMatchActivity : BaseActivity() {
 
                         if (previousScoliaState == null) {
                             when (state) {
-                                ScoliaConnectionState.DISCONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_not_connected)
-                                ScoliaConnectionState.CONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_no_game)
+                                ScoliaConnectionState.DISCONNECTED -> {
+                                    if (!userIgnoredScoliaWarning) {
+                                        showScoliaWarningDialog(R.string.scolia_warning_not_connected)
+                                    }
+                                }
+                                ScoliaConnectionState.CONNECTED -> {
+                                    if (!userIgnoredScoliaWarning) {
+                                        showScoliaWarningDialog(R.string.scolia_warning_no_game)
+                                    }
+                                }
                                 ScoliaConnectionState.IN_GAME -> {
                                     userIgnoredScoliaWarning = false
                                     scoliaSoundPlayer.playReady()
@@ -971,21 +978,7 @@ class LiveMatchActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (viewModel.matchEngine.state.value.phase != MatchPhase.MATCH_FINISHED) {
-            val currentState = appContainer.scoliaRepository.connectionState.value
-            if (currentState == ScoliaConnectionState.IN_GAME) {
-                if (hasPlayedInitialReadyCheck) {
-                    scoliaSoundPlayer.playReady()
-                }
-            } else if (!userIgnoredScoliaWarning) {
-                when (currentState) {
-                    ScoliaConnectionState.DISCONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_not_connected)
-                    ScoliaConnectionState.CONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_no_game)
-                    ScoliaConnectionState.IN_GAME -> Unit
-                }
-            }
-        }
-        hasPlayedInitialReadyCheck = true
+        previousScoliaState = null
         viewModel.onSettingsResumed()
         updateHeaderScores()
         findViewById<DartboardView>(R.id.dartboardView)?.invalidate()
