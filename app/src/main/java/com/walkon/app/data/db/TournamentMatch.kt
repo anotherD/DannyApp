@@ -50,7 +50,9 @@ data class TournamentMatch(
     @ColumnInfo(name = "created_at")
     val createdAt: Long = System.currentTimeMillis(),
     @ColumnInfo(name = "completed_at")
-    val completedAt: Long? = null
+    val completedAt: Long? = null,
+    @ColumnInfo(name = "callerName")
+    val callerName: String? = null
 ) {
     init {
         require(matchIndex >= 0) { "Match index cannot be negative, got $matchIndex" }
