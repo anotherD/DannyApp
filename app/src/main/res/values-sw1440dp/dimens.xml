@@ -168,11 +168,12 @@
     <dimen name="match_card_divider_size">21.71dp</dimen>
     <dimen name="match_card_badge_size">14.92dp</dimen>
     <dimen name="match_card_corner_radius">16.28dp</dimen>
-    <dimen name="match_badge_padding_v">1.36dp</dimen>
+    <dimen name="match_badge_padding_v">2.71dp</dimen>
     <dimen name="match_card_badge_pad_h">10.85dp</dimen>
     <dimen name="match_card_stroke_width">1.36dp</dimen>
     <dimen name="match_card_elevation">0dp</dimen>
     <dimen name="match_card_badge_top_inset">24.42dp</dimen>
+    <dimen name="match_card_margin_top">8.14dp</dimen>
 
     <!-- Grand Slam Gruppentabelle -->
     <dimen name="group_table_title_size">20.35dp</dimen>
