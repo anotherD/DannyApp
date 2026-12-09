@@ -793,7 +793,7 @@ private class MatchTabCardDrawable(
         val width = right - left
         val height = bottom - top
 
-        val actualTabHeight = tabHeightPx.coerceIn(0f, height * 0.45f)
+        val actualTabHeight = (tabHeightPx * 0.55f).coerceIn(0f, height * 0.35f)
         val maxTabWidth = (width - 2f * cornerRadiusPx - 2f * curveSpreadPx).coerceAtLeast(0f)
         val actualTabWidth = tabWidthPx.coerceIn(0f, maxTabWidth)
         val tabLeft = left + (width - actualTabWidth) / 2f
