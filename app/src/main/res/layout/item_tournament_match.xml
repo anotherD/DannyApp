@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:clipChildren="false"
     android:clipToPadding="false"
-    android:paddingTop="@dimen/tour_content_spacing_tiny"
+    android:paddingTop="@dimen/match_card_margin_top"
     android:paddingBottom="0dp">
 
     <!-- Board Header (for qualifier tournaments) -->
@@ -137,8 +137,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:paddingHorizontal="@dimen/match_card_badge_pad_h"
-        android:paddingTop="@dimen/tour_content_spacing_tiny"
-        android:paddingBottom="@dimen/tour_content_spacing_tiny"
+        android:paddingTop="@dimen/match_badge_padding_v"
+        android:paddingBottom="@dimen/match_badge_padding_v"
         android:textColor="@color/grau_text_gedaempft"
         android:textSize="@dimen/match_card_badge_size"
         app:layout_constraintEnd_toEndOf="@id/cardMatch"
