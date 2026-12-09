@@ -63,10 +63,6 @@ data class Country(
             return list.sortedBy { it.displayName }
         }
 
-        private fun getLocaleFromCode(code: String): Locale? {
-            val iso2 = getIso2FromCode(code)
-            return if (iso2.isNotEmpty()) Locale.Builder().setRegion(iso2).build() else null
-        }
 
         private fun getIso2FromCode(code: String): String {
             if (code.length == 2) return code.uppercase()

@@ -12,8 +12,6 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface PlayerDao {
 
-    @Query("SELECT * FROM players ORDER BY skill DESC, price_money DESC, name ASC")
-    fun getAllPlayers(): Flow<List<Player>>
 
     @Query("SELECT * FROM players ORDER BY skill DESC, price_money DESC, name ASC")
     suspend fun getAllPlayersList(): List<Player>
