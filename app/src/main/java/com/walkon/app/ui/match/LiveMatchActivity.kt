@@ -15,6 +15,7 @@ import android.widget.TextView
 import androidx.activity.viewModels
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.DecelerateInterpolator
+import androidx.annotation.StringRes
 import androidx.core.animation.doOnEnd
 import androidx.core.content.ContextCompat
 import androidx.core.view.doOnPreDraw
@@ -28,6 +29,7 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
+import com.walkon.app.data.ScoliaConnectionState
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.match.MatchPhase
@@ -69,6 +71,9 @@ class LiveMatchActivity : BaseActivity() {
     private lateinit var historyRightAdapter: LegHistoryAdapter
     private var isSyncingHistoryScroll = false
     private var previousHistoryRoundCount = 0
+
+    private var activeScoliaWarningDialog: androidx.appcompat.app.AlertDialog? = null
+    private var previousScoliaState: ScoliaConnectionState? = null
 
     override fun buildUpNavigationExtras(parentScreen: AppScreen, intent: Intent) {
         if (parentScreen == AppScreen.TOURNAMENT_DETAIL) {
@@ -246,8 +251,51 @@ class LiveMatchActivity : BaseActivity() {
                         }
                     }
                 }
+                launch {
+                    appContainer.scoliaRepository.connectionState.collect { state ->
+                        if (viewModel.matchEngine.state.value.phase == MatchPhase.MATCH_FINISHED) {
+                            return@collect
+                        }
+
+                        if (previousScoliaState == null) {
+                            when (state) {
+                                ScoliaConnectionState.DISCONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_not_connected)
+                                ScoliaConnectionState.CONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_no_game)
+                                ScoliaConnectionState.IN_GAME -> { /* kein Dialog nötig */ }
+                            }
+                        } else if (previousScoliaState != state) {
+                            if (state == ScoliaConnectionState.IN_GAME) {
+                                activeScoliaWarningDialog?.dismiss()
+                                activeScoliaWarningDialog = null
+                            } else if (previousScoliaState == ScoliaConnectionState.IN_GAME && state == ScoliaConnectionState.CONNECTED) {
+                                showScoliaWarningDialog(R.string.scolia_warning_game_ended)
+                            } else if (state == ScoliaConnectionState.DISCONNECTED) {
+                                showScoliaWarningDialog(R.string.scolia_warning_connection_lost)
+                            }
+                        }
+                        previousScoliaState = state
+                    }
+                }
             }
         }
+    }
+
+    private fun showScoliaWarningDialog(@StringRes messageResId: Int) {
+        activeScoliaWarningDialog?.dismiss()
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.scolia_warning_title)
+            .setMessage(messageResId)
+            .setPositiveButton(R.string.btn_open_scolia_browser) { _, _ ->
+                openScoliaBrowser()
+            }
+            .setNegativeButton(R.string.scolia_warning_ignore, null)
+            .setCancelable(false)
+            .create()
+
+        dialog.show()
+        DialogHelper.styleDialogButtons(dialog)
+        DialogHelper.configureDialogWindow(dialog)
+        activeScoliaWarningDialog = dialog
     }
 
     private data class AnimationParams(
