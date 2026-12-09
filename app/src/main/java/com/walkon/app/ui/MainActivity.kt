@@ -1,6 +1,7 @@
 package com.walkon.app.ui
 
 import android.animation.ObjectAnimator
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
@@ -51,6 +52,11 @@ class MainActivity : BaseActivity() {
         btnCareers.setOnClickListener {
             val intent = android.content.Intent(this, CareersActivity::class.java)
             startActivity(intent)
+        }
+
+        if (intent.getBooleanExtra(EXTRA_OPEN_SCOLIA_BROWSER, false)) {
+            showScoliaBrowserView(startLayout, webView)
+            intent.removeExtra(EXTRA_OPEN_SCOLIA_BROWSER)
         }
 
         // Back‑button handling
@@ -191,6 +197,17 @@ class MainActivity : BaseActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val startLayout: View = findViewById(R.id.startLayout)
+        val webView: WebView = findViewById(R.id.scoliaWebView)
+        if (intent.getBooleanExtra(EXTRA_OPEN_SCOLIA_BROWSER, false)) {
+            showScoliaBrowserView(startLayout, webView)
+            intent.removeExtra(EXTRA_OPEN_SCOLIA_BROWSER)
+        }
+    }
+
     /**
      * Shows the start menu view and resets the toolbar to its default state.
      */
@@ -203,6 +220,8 @@ class MainActivity : BaseActivity() {
     }
 
     companion object {
+        const val EXTRA_OPEN_SCOLIA_BROWSER = "extra_open_scolia_browser"
+
         private const val INITIAL_TITLE_SCALE = 0.42f
         private const val INITIAL_CARD_SCALE = 1.28f
         private const val INITIAL_TRANSLATION_Y = 20f

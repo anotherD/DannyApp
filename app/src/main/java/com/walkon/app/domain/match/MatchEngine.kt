@@ -734,7 +734,7 @@ class MatchEngine(
             if (!isOneDartCheckoutPossible(remainingBefore)) {
                 return false
             }
-            if (dart.isValidDoubleOut() || dart.hitX == null || dart.hitY == null) {
+            if (dart.hitX == null || dart.hitY == null) {
                 return true
             }
             val hitXMm = dart.hitX.toDouble() * BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM

@@ -316,12 +316,32 @@ abstract class BaseActivity : AppCompatActivity() {
             ScoliaConnectionState.CONNECTED -> R.string.scolia_status_connected
             ScoliaConnectionState.IN_GAME -> R.string.scolia_status_in_game
         }
+        val isMainActivityAndWebViewVisible = (this is MainActivity) && (findViewById<View>(R.id.scoliaWebView)?.visibility == View.VISIBLE)
+        if (isMainActivityAndWebViewVisible) {
+            DialogHelper.showMessageDialog(
+                context = this,
+                title = getString(R.string.scolia_status_title),
+                message = getString(messageResId),
+                positiveButtonText = getString(R.string.dialog_close)
+            )
+            return
+        }
         DialogHelper.showMessageDialog(
             context = this,
             title = getString(R.string.scolia_status_title),
             message = getString(messageResId),
-            positiveButtonText = getString(R.string.dialog_close)
+            positiveButtonText = getString(R.string.btn_open_scolia_browser),
+            negativeButtonText = getString(R.string.dialog_close),
+            onPositiveClick = { openScoliaBrowser() }
         )
+    }
+
+    private fun openScoliaBrowser() {
+        val intent = Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra(MainActivity.EXTRA_OPEN_SCOLIA_BROWSER, true)
+        }
+        startActivity(intent)
     }
 
     protected fun setupToolbar(
