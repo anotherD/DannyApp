@@ -93,7 +93,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:paddingBottom="@dimen/list_screen_padding"
+                android:paddingBottom="@dimen/tour_open_draw_info_padding_bottom"
                 android:text="@string/draw_after_round_info"
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="@dimen/tour_open_draw_info_size"

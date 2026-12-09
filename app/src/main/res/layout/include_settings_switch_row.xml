@@ -19,7 +19,7 @@
         android:id="@+id/btnSettingInfo"
         android:layout_width="@dimen/dialog_info_icon_size"
         android:layout_height="@dimen/dialog_info_icon_size"
-        android:layout_marginHorizontal="@dimen/info_dialog_spacing_medium"
+        android:layout_marginHorizontal="@dimen/settings_info_icon_margin"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:clickable="true"
         android:contentDescription="@string/cd_setting_info"
