@@ -61,8 +61,59 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     private val getOrderOfMeritUseCase = application.appContainer.getOrderOfMeritUseCase
     private val completeMatchUseCase = application.appContainer.completeMatchUseCase
     private val scoliaRepository = application.appContainer.scoliaRepository
+    private val callerVoiceEngine = application.appContainer.callerVoiceEngine
 
     val matchEngine = MatchEngine()
+    private var hasAnnouncedCurrentUserTurn: Boolean = false
+
+    /**
+     * Ermittelt die Spielernummer (1 oder 2) anhand der Spieler-ID.
+     *
+     * @param playerId Die ID des zu prüfenden Spielers.
+     * @return 1 wenn der Spieler Player 1 ist, sonst 2.
+     */
+    private fun getPlayerNumber(playerId: Long): Int {
+        return if (playerId == matchEngine.state.value.player1Stats.playerId) 1 else 2
+    }
+
+    /**
+     * Prüft den aktuellen Zustand der User-Aufnahme und löst bei feststehendem Score die Caller-Ansage aus.
+     *
+     * @param darts Das aktuelle Array der geworfenen Darts in der Aufnahme.
+     * @param isTakeoutFinished True, wenn die Aufnahme über Scolia TakeoutFinished beendet wurde.
+     */
+    private fun checkAndAnnounceUserScore(darts: Array<DartInputResult?>, isTakeoutFinished: Boolean = false) {
+        val state = matchEngine.state.value
+        if (state.phase != MatchPhase.IN_PROGRESS || state.activePlayerId != USER_ID) return
+
+        val validResults = darts.filterNotNull()
+        if (validResults.isEmpty()) return
+
+        val validDarts = validResults.map { it.toDartThrowInput() }
+        val evaluation = matchEngine.evaluateCurrentTurn(validDarts)
+
+        if (evaluation.isCheckout) return
+
+        val allThreeDartsSet = darts.all { it != null }
+        val isEarlyBust = evaluation.isBust
+        val isScoliaEarlyTakeout = isTakeoutFinished && validResults.size in 1..2
+
+        val isScoreFinalized = allThreeDartsSet || isEarlyBust || isScoliaEarlyTakeout
+
+        if (isScoreFinalized) {
+            if (!hasAnnouncedCurrentUserTurn) {
+                hasAnnouncedCurrentUserTurn = true
+                val startScore = state.activePlayerStats.remainingScore
+                val turnScore = if (evaluation.isBust) 0 else (startScore - evaluation.previewRemaining)
+                callerVoiceEngine.announceScore(turnScore)
+            } else if (!isTakeoutFinished) {
+                val startScore = state.activePlayerStats.remainingScore
+                val turnScore = if (evaluation.isBust) 0 else (startScore - evaluation.previewRemaining)
+                callerVoiceEngine.clearQueue()
+                callerVoiceEngine.announceScore(turnScore)
+            }
+        }
+    }
 
     private val _player1Ui = MutableStateFlow<PlayerUiInfo?>(null)
     val player1Ui: StateFlow<PlayerUiInfo?> = _player1Ui.asStateFlow()
@@ -144,9 +195,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                                 }
                                 handleBullOffPhase()
                             } else if (newState.phase == MatchPhase.IN_PROGRESS) {
+                                val starterId = matchEngine.state.value.legStarterId
                                 viewModelScope.launch {
                                     try {
-                                        val starterId = matchEngine.state.value.legStarterId
                                         val match = tournamentRepository.getMatchById(currentMatchId)
                                         tournamentRepository.updateMatch(match.copy(starterPlayerId = starterId))
                                     } catch (exception: Exception) {
@@ -154,6 +205,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                                     }
                                 }
 
+                                callerVoiceEngine.announceThrowFirst(getPlayerNumber(starterId))
                                 _isBullOffOverlayVisible.value = false
                                 _isBotTurnActive.value = false
                                 _activeDartInputIndex.value = null
@@ -188,10 +240,12 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                             darts[freeIndex] = result
                             _currentTurnDarts.value = darts
                             _activeDartInputIndex.value = null
+                            checkAndAnnounceUserScore(darts, isTakeoutFinished = false)
                         }
                     }
                     is ScoliaEvent.TakeoutFinished -> {
                         if (_currentTurnDarts.value.any { it != null } && _activeDartInputIndex.value == null) {
+                            checkAndAnnounceUserScore(_currentTurnDarts.value, isTakeoutFinished = true)
                             requestCompleteTurn()
                         }
                     }
@@ -347,6 +401,11 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 val match = tournamentRepository.getMatchById(matchId)
                 check(!match.isCompleted) { "Match $matchId ist bereits abgeschlossen" }
 
+                val resolvedCaller = callerVoiceEngine.initCallerForMatch(match.callerName)
+                if (match.callerName != resolvedCaller && resolvedCaller != null) {
+                    tournamentRepository.updateMatch(match.copy(callerName = resolvedCaller))
+                }
+
                 val tournament = tournamentRepository.getTournamentById(match.tournamentId)
                 val careerWithProfile = careerRepository.getCareerById(careerId)
 
@@ -391,6 +450,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 if (existingThrows.isEmpty()) {
                     if (match.starterPlayerId != null) {
                         matchEngine.startMatchWithStarter(match.player1Id, match.player2Id, match.starterPlayerId, matchDistance)
+                        callerVoiceEngine.announceThrowFirst(getPlayerNumber(match.starterPlayerId))
+                        callerVoiceEngine.announceYouRequire(matchEngine.state.value.activePlayerStats.remainingScore)
                         triggerBotTurnIfNeeded()
                     } else {
                         matchEngine.startMatch(match.player1Id, match.player2Id, higherRankedPlayerId, matchDistance)
@@ -692,9 +753,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                         handleBullOffPhase()
                     }
                 } else if (newState.phase == MatchPhase.IN_PROGRESS) {
+                    val starterId = matchEngine.state.value.legStarterId
                     viewModelScope.launch {
                         try {
-                            val starterId = matchEngine.state.value.legStarterId
                             val match = tournamentRepository.getMatchById(currentMatchId)
                             tournamentRepository.updateMatch(match.copy(starterPlayerId = starterId))
                         } catch (exception: Exception) {
@@ -702,6 +763,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                         }
                     }
 
+                    callerVoiceEngine.announceThrowFirst(getPlayerNumber(starterId))
                     _isBullOffOverlayVisible.value = false
                     _isBotTurnActive.value = false
                     _activeDartInputIndex.value = null
@@ -751,9 +813,35 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     private fun commitTurnAndPersist(dartInputs: List<DartThrowInput>, checkoutDarts: Int) {
+        hasAnnouncedCurrentUserTurn = false
+        val prevState = matchEngine.state.value
+        val prevSetNumber = prevState.currentSetNumber
+        val prevLegNumberInSet = prevState.currentLegNumber
+
         val committedRecords = matchEngine.commitTurn(dartInputs, checkoutDartsInTurn = checkoutDarts)
         _currentTurnDarts.value = arrayOfNulls(3)
         _activeDartInputIndex.value = null
+
+        val nextState = matchEngine.state.value
+        if (nextState.phase == MatchPhase.MATCH_FINISHED) {
+            callerVoiceEngine.announceGameShotMatch()
+        } else if (nextState.currentSetNumber > prevSetNumber) {
+            callerVoiceEngine.announceGameShotSet(prevSetNumber)
+            callerVoiceEngine.announceThrowFirst(getPlayerNumber(nextState.legStarterId))
+            if (!nextState.activePlayerStats.needsDoubleIn) {
+                callerVoiceEngine.announceYouRequire(nextState.activePlayerStats.remainingScore)
+            }
+        } else if (nextState.currentLegNumber > prevLegNumberInSet) {
+            callerVoiceEngine.announceGameShotLeg(prevLegNumberInSet)
+            callerVoiceEngine.announceThrowFirst(getPlayerNumber(nextState.legStarterId))
+            if (!nextState.activePlayerStats.needsDoubleIn) {
+                callerVoiceEngine.announceYouRequire(nextState.activePlayerStats.remainingScore)
+            }
+        } else {
+            if (!nextState.activePlayerStats.needsDoubleIn) {
+                callerVoiceEngine.announceYouRequire(nextState.activePlayerStats.remainingScore)
+            }
+        }
 
         viewModelScope.launch {
             try {
@@ -835,6 +923,13 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                     )
                     currentDarts[index] = result
                     _currentTurnDarts.value = currentDarts.copyOf()
+                }
+
+                val eval = matchEngine.evaluateCurrentTurn(plan.darts)
+                if (!eval.isCheckout) {
+                    val startScore = state.activePlayerStats.remainingScore
+                    val botTurnScore = if (eval.isBust) 0 else (startScore - eval.previewRemaining)
+                    callerVoiceEngine.announceScore(botTurnScore)
                 }
 
                 delay(settingsManager.botDelayTakeoutMs)
@@ -935,6 +1030,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         if (_isBotTurnActive.value || matchEngine.state.value.phase != MatchPhase.IN_PROGRESS) return
         require(targetTurnIndex > 0) { "Ungültiger targetTurnIndex: $targetTurnIndex" }
 
+        callerVoiceEngine.clearQueue()
+        hasAnnouncedCurrentUserTurn = false
         botTurnJob?.cancel()
         viewModelScope.launch {
             try {
@@ -1033,6 +1130,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
     override fun onCleared() {
         botTurnJob?.cancel()
+        callerVoiceEngine.clearQueue()
         super.onCleared()
     }
 }

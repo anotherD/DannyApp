@@ -2,6 +2,7 @@ package com.walkon.app
 
 import android.content.Context
 import android.util.Log
+import com.walkon.app.audio.CallerVoiceEngine
 import com.walkon.app.data.ScoliaRepository
 import com.walkon.app.data.SettingsManager
 import com.walkon.app.data.db.AppDatabase
@@ -72,6 +73,13 @@ class AppContainer(context: Context) {
      * Singleton instance of SharedPreferences settings manager.
      */
     val settingsManager: SettingsManager by lazy { SettingsManager(appContext) }
+
+    /**
+     * Singleton instance of caller voice engine.
+     */
+    val callerVoiceEngine: CallerVoiceEngine by lazy {
+        CallerVoiceEngine(appContext, settingsManager)
+    }
 
     /**
      * Singleton instance of player repository.
