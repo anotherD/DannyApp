@@ -101,4 +101,25 @@ class TournamentDetailUiHelperTargetMatchTest {
         val target = TournamentDetailUiHelper.resolveBracketTargetMatchIndex(rounds, 0, 0)
         assertEquals(expectedTarget0, target)
     }
+
+    @Test
+    fun `findLastUserMatchLocation returns correct location in latest round`() {
+        val r1 = listOf(
+            createMatchUi(TournamentRound.L32.name, 0, player1Id = USER_ID, player2Id = 10L)
+        )
+        val r2 = listOf(
+            createMatchUi(TournamentRound.L16.name, 0, player1Id = 20L, player2Id = 30L),
+            createMatchUi(TournamentRound.L16.name, 1, player1Id = USER_ID, player2Id = 40L)
+        )
+        val r3 = listOf(
+            createMatchUi(TournamentRound.QF.name, 0, player1Id = 50L, player2Id = 60L)
+        )
+        val rounds = listOf(r1, r2, r3)
+        val availableRounds = listOf(TournamentRound.L32.name, TournamentRound.L16.name, TournamentRound.QF.name)
+
+        val location = TournamentDetailUiHelper.findLastUserMatchLocation(availableRounds, rounds)
+        assertEquals(1, location?.roundIndex)
+        assertEquals(null, location?.groupIndex)
+        assertEquals(1, location?.matchIndexInList)
+    }
 }

@@ -14,6 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewpager2.widget.ViewPager2
 import com.walkon.app.R
+import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.model.TournamentAdvanceAction
@@ -639,10 +640,30 @@ class TournamentDetailActivity : BaseActivity() {
 
     private fun onFocusUserMatchClicked() {
         val state = viewModel.uiState.value
-        val roundIndex = when (state) {
+        val availableRounds = when (state) {
+            is TournamentDetailState.Active -> state.availableRounds
+            is TournamentDetailState.Review -> state.availableRounds
+            else -> return
+        }
+        val allRoundsMatches = when (state) {
+            is TournamentDetailState.Active -> state.allRoundsMatches
+            is TournamentDetailState.Review -> state.allRoundsMatches
+            else -> return
+        }
+        val availableGroups = when (state) {
+            is TournamentDetailState.Active -> state.availableGroups
+            is TournamentDetailState.Review -> state.availableGroups
+            else -> emptyList()
+        }
+        val selectedRoundIndex = when (state) {
             is TournamentDetailState.Active -> state.selectedRoundIndex
             is TournamentDetailState.Review -> state.selectedRoundIndex
             else -> return
+        }
+        val selectedGroupIndex = when (state) {
+            is TournamentDetailState.Active -> state.selectedGroupIndex
+            is TournamentDetailState.Review -> state.selectedGroupIndex
+            else -> 0
         }
         val matches = when (state) {
             is TournamentDetailState.Active -> state.matches
@@ -650,12 +671,72 @@ class TournamentDetailActivity : BaseActivity() {
             else -> emptyList()
         }
 
-        if (settingsManager.isBracketViewEnabled) {
-            bracketView.scrollToUserMatch(roundIndex)
+        val currentUserMatchIndex = matches.indexOfFirst { it.isUserMatch }
+        if (currentUserMatchIndex != -1) {
+            if (settingsManager.isBracketViewEnabled) {
+                bracketView.scrollToUserMatch(selectedRoundIndex)
+            } else {
+                roundPagerAdapter.scrollToMatchInRound(selectedRoundIndex, currentUserMatchIndex)
+            }
         } else {
-            val userMatchIndex = matches.indexOfFirst { matchUiModel -> matchUiModel.isUserMatch }
-            if (userMatchIndex == -1) return
-            roundPagerAdapter.scrollToMatchInRound(roundIndex, userMatchIndex)
+            val targetLocation = TournamentDetailUiHelper.findLastUserMatchLocation(availableRounds, allRoundsMatches, availableGroups) ?: return
+            if (settingsManager.isBracketViewEnabled) {
+                val event = currentEvent
+                if (event != null && event.isQualifier && selectedBoardFilterIndex >= 0) {
+                    val boardCount = TournamentDetailUiHelper.getQualifierBoardCountFromRounds(event, allRoundsMatches)
+                    val defaultBoard = TournamentDetailUiHelper.findDefaultBoardIndex(allRoundsMatches, boardCount)
+                    if (defaultBoard >= 0 && selectedBoardFilterIndex != defaultBoard) {
+                        selectedBoardFilterIndex = defaultBoard
+                        val availableRoundDisplayNames = when (state) {
+                            is TournamentDetailState.Active -> state.availableRoundDisplayNames
+                            is TournamentDetailState.Review -> state.availableRoundDisplayNames
+                            else -> emptyList()
+                        }
+                        val roundStatuses = when (state) {
+                            is TournamentDetailState.Active -> state.roundStatuses
+                            is TournamentDetailState.Review -> List(availableRoundDisplayNames.size) { RoundStatus.COMPLETED }
+                            else -> emptyList()
+                        }
+                        setupQualifierBoardFilterChips(event, allRoundsMatches, scrollBoardPills, chipGroupBoards) { filteredRounds ->
+                            bracketView.setRoundHeaders(availableRoundDisplayNames, roundStatuses)
+                            bracketView.setRounds(
+                                filteredRounds,
+                                targetLocation.roundIndex,
+                                when (state) {
+                                    is TournamentDetailState.Active -> state.grandSlamGroupStandings
+                                    is TournamentDetailState.Review -> state.grandSlamGroupStandings
+                                    else -> emptyMap()
+                                },
+                                when (state) {
+                                    is TournamentDetailState.Active -> state.prevRoundDisplayName
+                                    else -> ""
+                                },
+                                when (state) {
+                                    is TournamentDetailState.Active -> state.openEntrantsGroups
+                                    else -> emptyList()
+                                },
+                                when (state) {
+                                    is TournamentDetailState.Active -> state.isOpenDrawInfoVisible
+                                    else -> false
+                                },
+                                when (state) {
+                                    is TournamentDetailState.Active -> state.openDrawInfoMap
+                                    else -> emptyMap()
+                                }
+                            )
+                        }
+                    }
+                }
+                viewModel.selectRound(targetLocation.roundIndex)
+                bracketView.scrollToUserMatch(targetLocation.roundIndex)
+            } else {
+                if (targetLocation.groupIndex != null && targetLocation.groupIndex != selectedGroupIndex) {
+                    viewModel.selectGroup(targetLocation.groupIndex)
+                }
+                viewModel.selectRound(targetLocation.roundIndex)
+                roundPagerAdapter.scrollToMatchInRound(targetLocation.roundIndex, targetLocation.matchIndexInList)
+                viewPagerRounds.setCurrentItem(targetLocation.roundIndex, true)
+            }
         }
     }
 
@@ -680,11 +761,11 @@ class TournamentDetailActivity : BaseActivity() {
         when (state) {
             is TournamentDetailState.Active -> {
                 layoutFabContainer.visibility = View.VISIBLE
-                updateUserMatchFocusFab(state.matches)
+                updateUserMatchFocusFab(state.allRoundsMatches)
             }
             is TournamentDetailState.Review -> {
                 layoutFabContainer.visibility = View.VISIBLE
-                updateUserMatchFocusFab(state.matches)
+                updateUserMatchFocusFab(state.allRoundsMatches)
             }
             else -> {
                 layoutFabContainer.visibility = View.GONE
@@ -693,10 +774,10 @@ class TournamentDetailActivity : BaseActivity() {
         updateBracketFabIcon()
     }
 
-    private fun updateUserMatchFocusFab(matches: List<MatchUiModel>) {
-        val hasUserMatch = matches.any { it.isUserMatch }
-        fabFocusUserMatch.isEnabled = hasUserMatch
-        fabFocusUserMatch.alpha = if (hasUserMatch) 1.0f else 0.38f
+    private fun updateUserMatchFocusFab(allRoundsMatches: List<List<MatchUiModel>>) {
+        val hasAnyUserMatch = allRoundsMatches.flatten().any { it.isUserMatch || it.match.player1Id == USER_ID || it.match.player2Id == USER_ID }
+        fabFocusUserMatch.isEnabled = hasAnyUserMatch
+        fabFocusUserMatch.alpha = if (hasAnyUserMatch) 1.0f else 0.38f
     }
 
     companion object {

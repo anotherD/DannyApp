@@ -37,6 +37,7 @@ class TournamentRoundPagerAdapter(
 
     private var attachedRecyclerView: RecyclerView? = null
     private var styleVersion: Int = 0
+    private var pendingScrollTarget: Pair<Int, Int>? = null
 
     class RoundPageViewHolder(
         itemView: View,
@@ -155,6 +156,14 @@ class TournamentRoundPagerAdapter(
         holder.matchesAdapter.qualifierBoardCount = qualifierBoardCount
         holder.matchesAdapter.submitList(displayMatches)
 
+        val pending = pendingScrollTarget
+        if (pending != null && pending.first == roundIndex) {
+            pendingScrollTarget = null
+            holder.rvMatches.post {
+                TournamentDetailUiHelper.scrollToMatchCentered(holder.rvMatches, pending.second)
+            }
+        }
+
         if (holder.lastBoundStyleVersion != styleVersion) {
             holder.lastBoundStyleVersion = styleVersion
             holder.matchesAdapter.notifyItemRangeChanged(0, holder.matchesAdapter.itemCount)
@@ -197,8 +206,14 @@ class TournamentRoundPagerAdapter(
 
     fun scrollToMatchInRound(roundIndex: Int, position: Int) {
         val holder = attachedRecyclerView?.findViewHolderForAdapterPosition(roundIndex) as? RoundPageViewHolder
-            ?: return
-        TournamentDetailUiHelper.scrollToMatchCentered(holder.rvMatches, position)
+        if (holder != null) {
+            holder.rvMatches.post {
+                TournamentDetailUiHelper.scrollToMatchCentered(holder.rvMatches, position)
+            }
+            pendingScrollTarget = null
+        } else {
+            pendingScrollTarget = roundIndex to position
+        }
     }
 
     companion object {

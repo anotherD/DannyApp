@@ -78,6 +78,42 @@ object TournamentDetailUiHelper {
     }
 
     /**
+     * Data class representing the location of a user match within tournament rounds.
+     */
+    data class UserMatchLocation(
+        val roundIndex: Int,
+        val groupIndex: Int?,
+        val matchIndexInList: Int
+    )
+
+    /**
+     * Finds the last round and match location where the user participated.
+     */
+    fun findLastUserMatchLocation(
+        availableRounds: List<String>,
+        allRoundsMatches: List<List<MatchUiModel>>,
+        availableGroups: List<String> = emptyList()
+    ): UserMatchLocation? {
+        for (roundIndex in allRoundsMatches.indices.reversed()) {
+            val roundMatches = allRoundsMatches[roundIndex]
+            val userMatch = roundMatches.findLast { it.isUserMatch || it.match.player1Id == USER_ID || it.match.player2Id == USER_ID }
+            if (userMatch != null) {
+                if (availableRounds.getOrNull(roundIndex) == TournamentRound.GROUP.name && availableGroups.isNotEmpty()) {
+                    val groupName = userMatch.match.groupName
+                    val groupIndex = availableGroups.indexOf(groupName).takeIf { it >= 0 } ?: 0
+                    val groupMatches = roundMatches.filter { it.match.groupName == availableGroups[groupIndex] }
+                    val matchIndexInGroup = groupMatches.indexOfFirst { it.match.id == userMatch.match.id }.coerceAtLeast(0)
+                    return UserMatchLocation(roundIndex, groupIndex, matchIndexInGroup)
+                } else {
+                    val matchIndexInRound = roundMatches.indexOfFirst { it.match.id == userMatch.match.id }.coerceAtLeast(0)
+                    return UserMatchLocation(roundIndex, null, matchIndexInRound)
+                }
+            }
+        }
+        return null
+    }
+
+    /**
      * Returns the number of qualifier boards for the given tournament event.
      */
     fun getQualifierBoardCount(event: TournamentEvent): Int {
