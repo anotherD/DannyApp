@@ -38,7 +38,7 @@ class ScoliaRepository(context: Context) {
         repositoryScope.launch {
             while (true) {
                 delay(HEARTBEAT_CHECK_INTERVAL_MS)
-                if (_connectionState.value != ScoliaConnectionState.DISCONNECTED &&
+                if (_connectionState.value == ScoliaConnectionState.IN_GAME &&
                     System.currentTimeMillis() - lastHeartbeatAtMs.get() > HEARTBEAT_TIMEOUT_MS
                 ) {
                     _connectionState.value = ScoliaConnectionState.DISCONNECTED
@@ -120,7 +120,7 @@ class ScoliaRepository(context: Context) {
     val javaScriptInterface = ScoliaJavaScriptInterface()
 
     companion object {
-        private const val HEARTBEAT_TIMEOUT_MS = 20_000L
-        private const val HEARTBEAT_CHECK_INTERVAL_MS = 5_000L
+        private const val HEARTBEAT_TIMEOUT_MS = 15_000L
+        private const val HEARTBEAT_CHECK_INTERVAL_MS = 3_000L
     }
 }

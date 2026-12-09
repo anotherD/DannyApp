@@ -74,6 +74,7 @@ class LiveMatchActivity : BaseActivity() {
 
     private var activeScoliaWarningDialog: androidx.appcompat.app.AlertDialog? = null
     private var previousScoliaState: ScoliaConnectionState? = null
+    private var userIgnoredScoliaWarning = false
 
     override fun buildUpNavigationExtras(parentScreen: AppScreen, intent: Intent) {
         if (parentScreen == AppScreen.TOURNAMENT_DETAIL) {
@@ -261,10 +262,13 @@ class LiveMatchActivity : BaseActivity() {
                             when (state) {
                                 ScoliaConnectionState.DISCONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_not_connected)
                                 ScoliaConnectionState.CONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_no_game)
-                                ScoliaConnectionState.IN_GAME -> { /* kein Dialog nötig */ }
+                                ScoliaConnectionState.IN_GAME -> {
+                                    userIgnoredScoliaWarning = false
+                                }
                             }
                         } else if (previousScoliaState != state) {
                             if (state == ScoliaConnectionState.IN_GAME) {
+                                userIgnoredScoliaWarning = false
                                 activeScoliaWarningDialog?.dismiss()
                                 activeScoliaWarningDialog = null
                             } else if (previousScoliaState == ScoliaConnectionState.IN_GAME && state == ScoliaConnectionState.CONNECTED) {
@@ -272,6 +276,8 @@ class LiveMatchActivity : BaseActivity() {
                             } else if (state == ScoliaConnectionState.DISCONNECTED) {
                                 showScoliaWarningDialog(R.string.scolia_warning_connection_lost)
                             }
+                        } else if (state == ScoliaConnectionState.IN_GAME) {
+                            userIgnoredScoliaWarning = false
                         }
                         previousScoliaState = state
                     }
@@ -286,9 +292,14 @@ class LiveMatchActivity : BaseActivity() {
             .setTitle(R.string.scolia_warning_title)
             .setMessage(messageResId)
             .setPositiveButton(R.string.btn_open_scolia_browser) { _, _ ->
+                activeScoliaWarningDialog = null
+                userIgnoredScoliaWarning = false
                 openScoliaBrowser()
             }
-            .setNegativeButton(R.string.scolia_warning_ignore, null)
+            .setNegativeButton(R.string.scolia_warning_ignore) { _, _ ->
+                userIgnoredScoliaWarning = true
+                activeScoliaWarningDialog = null
+            }
             .setCancelable(false)
             .create()
 
@@ -954,6 +965,14 @@ class LiveMatchActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (!userIgnoredScoliaWarning && viewModel.matchEngine.state.value.phase != MatchPhase.MATCH_FINISHED) {
+            val currentState = appContainer.scoliaRepository.connectionState.value
+            when (currentState) {
+                ScoliaConnectionState.DISCONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_not_connected)
+                ScoliaConnectionState.CONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_no_game)
+                ScoliaConnectionState.IN_GAME -> { /* kein Dialog nötig */ }
+            }
+        }
         viewModel.onSettingsResumed()
         updateHeaderScores()
         findViewById<DartboardView>(R.id.dartboardView)?.invalidate()

@@ -168,11 +168,6 @@
                 app:layout_constraintBottom_toBottomOf="parent">
 
                 <Button
-                    android:id="@+id/btnOpenScolia"
-                    style="@style/Widget.WalkOn.Button.Start"
-                    android:text="@string/scolia_browser" />
-
-                <Button
                     android:id="@+id/btnCareers"
                     style="@style/Widget.WalkOn.Button.Start"
                     android:text="@string/careers" />

@@ -24,20 +24,18 @@ class MainActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val btnOpenScolia: Button = findViewById(R.id.btnOpenScolia)
         val btnCareers: Button = findViewById(R.id.btnCareers)
 
         // Start-Choreografie nur beim ersten Öffnen (nicht nach Bildschirm-Drehung) abspielen
         if (savedInstanceState == null) {
             setupWalkOnEntranceAnimation(
-                buttons = listOf(btnOpenScolia, btnCareers)
+                buttons = listOf(btnCareers)
             )
         }
 
         // Set up the toolbar for the start screen – no back button.
         setupNavigationToolbar(AppScreen.HOME, titleOverride = "", rootViewId = R.id.main)
 
-        btnOpenScolia.setOnClickListener { openScoliaBrowser() }
         btnCareers.setOnClickListener {
             val intent = Intent(this, CareersActivity::class.java)
             startActivity(intent)
