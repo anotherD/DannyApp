@@ -56,10 +56,13 @@ Nutzung des Scolia-Kamerasystems als reiner, lokaler **Hardware-Sensor zur Wurfe
 * `ScoliaLogger` schreibt alle empfangenen WebSocket-JSON-Pakete asynchron in `files/scolia_events.log` (in Android Studio einsehbar unter *Device File Explorer* → `data/data/com.walkon.app/files/scolia_events.log`).
 * `ScoliaEventParser` wandelt das JSON in typsichere `ScoliaEvent`-Objekte um (`ThrowDetected`, `PhaseChanged`, `TakeoutStarted`, `TakeoutFinished`, `GameEnded`, `Pong`) und filtert künstliche Auffüll-Würfe (`throwMode == "AddedByTheGameService"`) heraus.
 
-### 3. Domain-Mapping & Live-Match-Integration (`domain/match/ScoliaDomainMapper.kt`, `ui/match/LiveMatchViewModel.kt`, `ui/BaseActivity.kt`)
-* **Sektor-Vorrang (`ScoliaDomainMapper`):** Der von Scolia gelieferte `sector`-String hat für Punkte- und Sektor-Wertung immer absoluten Vorrang vor den Koordinaten (`"S5"` → `"5"`, `"D1"` → `"D1"`, `"T20"` → `"T20"`, `"DB"`/`"Bull"` → `"Bull"`, `"SB"`/`"25"` → `"25"`, `"None"`/`"0"`/Bounceout → `"MISS"`), damit leichte Draht-Abweichungen niemals zu abweichenden Punkteständen führen.
+### 3. Domain-Mapping, Checkout-Auswertung & UI-Integration
+* **Sektor-Vorrang (`domain/match/ScoliaDomainMapper.kt`):** Der von Scolia gelieferte `sector`-String hat für Punkte- und Sektor-Wertung immer absoluten Vorrang vor den Koordinaten (`"S5"` → `"5"`, `"D1"` → `"D1"`, `"T20"` → `"T20"`, `"DB"`/`"Bull"` → `"Bull"`, `"SB"`/`"25"` → `"25"`, `"None"`/`"0"`/Bounceout → `"MISS"`), damit leichte Draht-Abweichungen niemals zu abweichenden Punkteständen führen.
 * **Koordinaten-Normierung (nur für Visualisierung):** Millimeter-Koordinaten (`[-170..+170] mm`, mit `+Y` oben in Scolia) werden über `hitX = xMm / 170.0f` und `hitY = -yMm / 170.0f` (Vorzeichenumkehr für Android Canvas `-Y` oben) auf `DartHitPoint` abgebildet.
-* **Toolbar-Status-Anzeige (`BaseActivity` / `include_toolbar.xml`):** Zeigt den aktuellen `ScoliaConnectionState` farbkodiert in der Top-Toolbar (Grau = getrennt, Gelb = verbunden/bereit, Grün = Match aktiv) inklusive Status-Dialog beim Antippen.
+* **Automatische Checkout-Darts-Auswertung (`domain/match/MatchEngine.kt`):** Ermittelt beim Abschluss einer Aufnahme anhand vorberechneter `37,5 mm`-Kreise um Ziel-Doppel (`166,0 mm` / Bull `(0, 0)`) und äußere Single-Felder (`134,5 mm`), ob ein Wurf bei möglichem 1-Dart-Finish ein echter Checkout-Versuch oder ein Umstellen auf ein Doppel war (inkl. Berücksichtigung manueller Korrekturen). Details siehe [LIVE_MATCH_UND_ENGINE.md](LIVE_MATCH_UND_ENGINE.md#33-automatische-checkout-darts-auswertung--live-statistiken).
+* **Toolbar-Status-Anzeige & Browser-Zugriff (`ui/BaseActivity.kt`, `ui/MainActivity.kt`, `include_toolbar.xml`):**
+  * Zeigt den aktuellen `ScoliaConnectionState` farbkodiert in der Top-Toolbar (Grau = getrennt, Gelb = verbunden/bereit, Grün = Match aktiv).
+  * Ein Klick auf das Status-Icon öffnet den Status-Dialog mit dem Button **„Scolia Browser öffnen“**, der `MainActivity` samt aktiver `scoliaWebView` per `FLAG_ACTIVITY_CLEAR_TOP | FLAG_ACTIVITY_SINGLE_TOP` in den Vordergrund holt. *(Hinweis: Bei Rücksprung aus einem laufenden Live-Match wird dieses beendet, ist aber durch die laufende Room-Persistenz in `match_throws` jederzeit über „Match fortsetzen“ nahtlos wiederherstellbar.)*
 
 ---
 
@@ -74,8 +77,7 @@ Nutzung des Scolia-Kamerasystems als reiner, lokaler **Hardware-Sensor zur Wurfe
 
 ## 🚀 Geplante Ausbaustufen (TODOs)
 
-* **Automatische Checkout-Darts-Auswertung:** Da Scolias 9999er-Modus keine Checkout-Versuche auf Doppel meldet, soll eine eigene Domain-Logik anhand der geworfenen Sektoren und Koordinaten (Abstand zum Zieldoppel) automatisch ermitteln, wie viele Darts auf Doppel geworfen wurden.
-* **Scolia-Browser jederzeit erreichbar & Multi-Monitor-Betrieb:** Den Scolia-Browser über den Toolbar-Status-Dialog (oder eine eigene Steuer-Activity auf dem Smartphone-Display, während die Walk-On-App über `ExternalDisplayHelper` auf dem externen Monitor läuft) jederzeit ein- und ausblendbar machen, ohne die laufende WebView-Session zu unterbrechen.
+* **Multi-Monitor- & Overlay-Betrieb für den Scolia-Browser:** Option, die Scolia-WebView auf dem Smartphone-Display anzuzeigen, während die Walk-On-App über `ExternalDisplayHelper` auf dem externen Monitor läuft (ohne den Activity-Stack per `CLEAR_TOP` abzuräumen).
 * **JS-Automatisierung für Dauerbetrieb:** Automatisches Starten eines 9999er-Spiels (1–8 Spieler) nach Login sowie automatisches Rematch/Neustart bei `GAME_ENDED_STATISTICS` oder Reststand `< 200` per `evaluateJavascript(...)`.
 * **Erweiterte Board- & Kamera-Status-Infos:** Auswertung von `boardCurrentStateUpdate` (`Online`, `Calibrating`, `Throw`, `Takeout`) im Status-Dialog der Toolbar.
 

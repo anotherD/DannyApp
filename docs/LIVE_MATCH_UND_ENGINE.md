@@ -1,6 +1,6 @@
 # 🎯 Fachkonzept: Live-Match & Match-Engine (Walk-On App)
 
-Dieses Dokument definiert die Architektur, die Interaktionsabläufe und die Fachregeln für das **Live-Match**, die **manuelle Dart-Eingabe**, die **Match-Engine** sowie die spätere **Bot- und Scolia-Anbindung** in der **Walk-On App**.
+Dieses Dokument definiert die Architektur, die Interaktionsabläufe und die Fachregeln für das **Live-Match**, die **manuelle Dart-Eingabe**, die **Match-Engine** sowie die **Bot- und Scolia-Anbindung** in der **Walk-On App**.
 
 ---
 
@@ -14,7 +14,7 @@ Alle drei Eingabequellen eines Matches – **manuelle Dart-Eingabe**, **Bot-Simu
 [ Scolia WebSocket (Live-Sensor) ] ──┘
 ```
 
-* **Einzel-Dart-Tracking:** Jeder Dart wird einzeln mit Sektor (`"T20"`, `"D16"`, `"S5"`, `"25"`, `"Bull"`, `"MISS"`), Punktzahl und normierten Dartboard-Koordinaten `(x, y)` verarbeitet.
+* **Einzel-Dart-Tracking:** Jeder Dart wird einzeln mit Sektor (`"T20"`, `"D16"`, `"5"`, `"25"`, `"Bull"`, `"MISS"`), Punktzahl und normierten Dartboard-Koordinaten `(x, y)` verarbeitet.
 * **Korrekturfähigkeit:** Innerhalb einer laufenden 3-Dart-Aufnahme lassen sich bereits erfasste Darts jederzeit antippen und korrigieren, bevor die Aufnahme abgeschlossen wird (identisch für manuelle Eingabe und Scolia-Fehlwürfe).
 
 ---
@@ -26,7 +26,7 @@ Die drei Kacheln unterhalb des Dartboards steuern den Zustand der aktuellen 3-Da
 
 1. **Zustand „Offen / Noch nicht erfasst“:**
    * Dunkler/schwarzer Hintergrund (`@color/anthrazit_container`) mit rotem Rahmen (`@color/rot_haupt`).
-   * Zeigt keinen Punktwert bzw. einen Platzhalter (`-`).
+   * Zeigt keinen Punktwert bzw. einen Platzhalter (`-`) oder – bei aktivierten Checkout-Vorschlägen – den empfohlenen Zielsektor.
 2. **Zustand „Erfasst“:**
    * Roter Hintergrund (`bg_dart_card_red.xml`).
    * Zeigt die erzielten Punkte (z. B. `60`) und den getroffenen Sektor (z. B. `T20`).
@@ -60,8 +60,9 @@ Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboa
    * Nach Dart 2 (`index == 1`), wenn Dart 3 (`index == 2`) noch offen ist ➔ weiter zu Dart 3.
    * Nach Dart 3 (`index == 2`) oder wenn der direkte Nachfolger bereits erfasst war ➔ Eingabe-Overlay schließt sich automatisch.
 
-### 2.4 Abschluss der Aufnahme („Fertig“-Button)
-* Sobald **alle 3 Dart-Kacheln erfasst (rot)** sind oder durch Checkout/Bust ein **vorzeitiges Leg-Ende** eintritt, erscheint unterhalb der 3 Dart-Kacheln der primäre Spielfortschritts-Button **„Fertig“** (`@style/Widget.WalkOn.Button.AdvanceGame`).
+### 2.4 Abschluss der Aufnahme („Fertig“-Button & automatisches Scolia-Takeout)
+* **Manuelle Eingabe:** Sobald **alle 3 Dart-Kacheln erfasst (rot)** sind oder durch Checkout/Bust ein **vorzeitiges Leg-Ende** eintritt, erscheint unterhalb der 3 Dart-Kacheln der primäre Spielfortschritts-Button **„Fertig“** (`@style/Widget.WalkOn.Button.AdvanceGame`).
+* **Scolia-Sensor:** Sobald `ScoliaEvent.TakeoutFinished` eintrifft und mindestens ein Dart in der laufenden Aufnahme erfasst ist (und kein manuelles Touch-Overlay geöffnet ist), wird die Aufnahme automatisch abgeschlossen.
 
 ### 2.5 Korrektur vorheriger Aufnahmen im laufenden Leg (Rewind via Long-Click)
 * **Auslöser:** Ein langer Druck (Long-Click) auf eine bereits abgeschlossene eigene Aufnahme in der Leg-Wurf-Historie (gesperrt während eines laufenden Bot-Zugs) öffnet einen Bestätigungsdialog.
@@ -74,6 +75,7 @@ Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboa
 ### 3.1 PDC-Ausbullen (`MatchPhase.BULL_OFF`)
 * **Wer wirft zuerst?** Gemäß PDC-Regeln wirft der in der aktuellen **Order of Merit (`OOM`) höher platzierte Spieler** beim Ausbullen zuerst auf das Bull (bei gleichem/keinem Rang `player1Id`).
 * **Wertung:** Es zählen ausschließlich **`Bull` (`50`)** und **`25` (`25`)**. Jeder andere Treffer auf dem Eingabe-Board wird beim Ausbullen als **`MISS` (`0`)** gewertet.
+* **Scolia-Ausbullen:** Wirft der User beim Ausbullen über Scolia, setzt `ThrowDetected` den Treffer in die Vorschau und schließt das Eingabe-Overlay; `TakeoutFinished` (nach dem Herausziehen des Pfeils) bestätigt den Ausbull-Wurf in der `MatchEngine`.
 * **Visuelle Runden-Leiste & Bot-Timing:** Jede Ausbull-Runde zeigt oben unter den Spieler-Kacheln mittig die Treffer-Grafiken beider Spieler (Fragezeichen für ausstehenden Wurf, farbig hervorgehobenes Bull/25 bzw. ausgegrautes Miss; ältere Runden wandern bei Gleichstand animiert nach außen). Wirft die CPU, greifen die konfigurierten Verzögerungen (`botDelayFirstDartMs` vor dem Wurf und `botDelayTakeoutMs` vor dem Spieler-/Rundenwechsel); nach einem User-Wurf erfolgt kein künstlicher Takeout-Delay.
 * **Persistenz des Ausbull-Siegers:** Sobald das Ausbullen entschieden ist, wird `starterPlayerId` direkt am `TournamentMatch` in Room gespeichert (`MatchEngine.startMatchWithStarter`), sodass ein verlassenes Match ohne erneutes Ausbullen fortgesetzt wird.
 * **Gleichstand-Regel:** Werfen beide Spieler denselben Wert (`50 vs. 50`, `25 vs. 25` oder `0 vs. 0`), wird das Ausbullen in **umgekehrter Wurf-Reihenfolge** wiederholt, bis ein eindeutiger Sieger feststeht.
@@ -83,18 +85,21 @@ Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboa
 * **Double-In (`MatchFormatType.SETS_DOUBLE_IN_OUT`, World Grand Prix):** Zu Beginn jedes Legs werden geworfene Punkte erst gezählt, sobald ein Dart ein **Doppelfeld (`D1..D20`)** oder **Bullseye (`50`)** trifft (dieser Dart zählt bereits mit).
 * **Double-Out (alle Formate):** Ein Leg kann nur mit einem **Doppelfeld (`D1..D20`)** oder **Bullseye (`50`)** beendet werden (`25` zählt *nicht* als Double-Out).
 * **Bust-Regel:** Fällt der Reststand auf `< 0`, `== 1` oder `== 0` ohne gültiges Doppel, wird die gesamte Aufnahme als **BUST** gewertet (`0` Punkte, Reststand wird auf den Stand vor der Aufnahme zurückgesetzt, `3` geworfene Darts werden gezählt).
-* **Vorzeitiges Leg-Ende:** Tritt bereits mit dem **1. oder 2. Dart** ein Checkout oder Bust ein, schließt sich das Eingabe-Board sofort und der **„Fertig“**-Button erscheint ohne weitere Darts.
+* **Vorzeitiges Leg-Ende:** Tritt bereits mit dem **1. oder 2. Dart** ein Checkout oder Bust ein, schließt sich das Eingabe-Board sofort und der **„Fertig“**-Button erscheint (bzw. bei Scolia erfolgt der Abschluss automatisch bei `TakeoutFinished`).
 * **Legs, Sets & Two-Clear-Legs-Regel:** Gemäß `MatchDistance` (`bestOf`, `legsPerSet`, `twoClearLegsRule` mit max. 3 Verlängerungs-Legs bis Sudden Death).
 
-### 3.3 Checkout-Darts-Abfrage & Live-Statistiken
-* **Exakte 1-Dart-Checkout-Prüfung:** Für jeden geworfenen Dart prüft `MatchEngine.evaluateCurrentTurn`, ob unmittelbar **vor** diesem Dart überhaupt ein Checkout mit **1 Dart** möglich war (`remainingBeforeDart == 50` oder gerade Zahl `2..40`).
-* Nur wenn mindestens ein solcher Dart in der Aufnahme vorkam (`maxPossibleCheckoutDarts > 0`), fragt ein Dialog (`dialog_checkout_darts.xml`) nach der genauen Anzahl der Darts auf Doppel (`1..maxPossibleCheckoutDarts` bei Checkout, sonst `0..maxPossibleCheckoutDarts`). *(Wird in einer späteren Ausbaustufe durch automatische Ziel-Erkennung ersetzt.)*
+### 3.3 Automatische Checkout-Darts-Auswertung & Live-Statistiken
+* **Einheitliche geometrische Erkennung (`MatchEngine.isCheckoutAttemptDart`):** Sowohl für Scolia-Würfe als auch für manuelle Touch-Eingaben und Korrekturen ermittelt `MatchEngine.evaluateCurrentTurn` (`estimatedCheckoutDarts`) automatisch ohne Dialog, wie viele Darts einer Aufnahme auf ein Doppel bzw. Bullseye geworfen wurden (ausgewertet erst beim Abschluss der Aufnahme, sodass nachträgliche Korrekturen an den Dart-Kacheln immer exakt berücksichtigt werden):
+  1. **1-Dart-Finish-Voraussetzung:** Unmittelbar vor dem Dart muss ein 1-Dart-Checkout möglich gewesen sein (`remainingBefore == 50` oder gerade Zahl `2..40`, und `!needsDoubleIn`).
+  2. **Stufe 1 – Zielkreis des direkten Doppels (`37,5 mm` Radius / `75,0 mm` Durchmesser):** Liegt der Einschlagpunkt innerhalb eines Kreises mit Radius `37,5 mm` um das direkte Ziel-Doppel (`(0, 0)` bei `50` Rest bzw. `DOUBLE_CENTERS_MM[remainingBefore / 2]` bei `166,0 mm`), wird der Dart sofort als **Checkout-Versuch (`true`)** gewertet (so zählt z. B. ein Fehlwurf in die `2` direkt neben `D17` bei `34` Rest korrekt als Checkout-Versuch).
+  3. **Stufe 2 – Umstell-Kreise auf Doppel (`37,5 mm` Radius um äußere Single-Mitte `134,5 mm`):** Liegt der Dart nicht im Zielkreis des direkten Doppels, aber innerhalb eines `37,5 mm`-Kreises um den äußeren Single-Mittelpunkt eines Sektors `s` (`1..20`), der einen geraden Rest `remainingBefore - s` im Bereich `2..40` (ein echtes Doppel `D1..D20`) hinterlässt, wird der Dart als **Stellen (`false`)** und **nicht** als Checkout-Versuch gewertet.
+  4. **Fallback:** Alle übrigen Würfe bei möglichem 1-Dart-Finish (oder Würfe ohne Koordinaten) zählen als **Checkout-Versuch (`true`)**.
 * **Erfasste Live-Statistiken:** 3-Dart-Average, First-9-Average (erste 3 Aufnahmen pro Leg), aufnahmebasierte Scoring-Averages (`beginnScore > 170` und `> 100`, inkl. Bust-Aufnahmen mit 3 Darts / 0 Punkten), Checkout-Treffer/Versuche & Quote (`%`), exklusive Score-Klassen (`60–79`, `80–99`, `100–119`, `120–139`, `140–159`, `160–179`, `180`), High Finish, gewonnene/verlorene Sets & Legs sowie Best-/Worst-Leg-Darts für gewonnene Legs.
 * **Datenbank-Abschluss:** Sobald ein Spieler die benötigten Legs/Sets erreicht hat (`MatchPhase.MATCH_FINISHED`), wird das Match-Ergebnis samt Spielerstatistiken über `CompleteMatchUseCase.completeLiveMatch(...)` atomar gespeichert (Turnierbaum & Preisgeld werden automatisch fortgeschrieben).
 * **Persistenz in Room (`match_throws` & `match_player_stats`):**
-   - Jeder geworfene Dart eines Live-Matches wird unmittelbar nach Abschluss einer Aufnahme (`commitTurn`) mit Sektor, Punktzahl, normierten Board-Koordinaten `(hitX, hitY)`, Reststand vor/nach dem Wurf, Anwurf-Kennzeichnung (`isLegStarter`) sowie Bust-/Checkout-/Checkout-Versuchs-Markierung in `match_throws` gespeichert (`LiveMatchViewModel`).
-   - Bei Match-Ende (`finalizeMatch`) werden die aggregierten Spielerstatistiken atomar in `match_player_stats` gespeichert.
-   - Simulierte CPU-vs.-CPU-Matches (`CompleteMatchUseCase`) nutzen denselben geometrischen `BotThrowGenerator`, schreiben aber wegen der Datenmenge **keine** Einzelwürfe in `match_throws`, sondern speichern ausschließlich die aggregierten Match-Statistiken in `match_player_stats`.
+  * Jeder geworfene Dart eines Live-Matches wird unmittelbar nach Abschluss einer Aufnahme (`commitTurn`) mit Sektor, Punktzahl, normierten Board-Koordinaten `(hitX, hitY)`, Reststand vor/nach dem Wurf, Anwurf-Kennzeichnung (`isLegStarter`) sowie Bust-/Checkout-/Checkout-Versuchs-Markierung in `match_throws` gespeichert (`LiveMatchViewModel`).
+  * Bei Match-Ende (`finalizeMatch`) werden die aggregierten Spielerstatistiken atomar in `match_player_stats` gespeichert.
+  * Simulierte CPU-vs.-CPU-Matches (`CompleteMatchUseCase`) nutzen denselben geometrischen `BotThrowGenerator`, schreiben aber wegen der Datenmenge **keine** Einzelwürfe in `match_throws`, sondern speichern ausschließlich die aggregierten Match-Statistiken in `match_player_stats`.
 
 ---
 
@@ -102,11 +107,11 @@ Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboa
 
 * **2D-Wurf-Simulation (siehe [BOT_SIMULATION.md](BOT_SIMULATION.md)):** `BotThrowGenerator` (`domain/match/`) erzeugt über ein 2D-Millimeter-Streuungsmodell (inkl. Tagesform und situativen Druckfaktoren) realistische 3-Dart-Aufnahmen samt Board-Koordinaten `(hitX, hitY)` und `checkoutDartsInTurn` für Live-Matches und CPU-Turniersimulationen. `LiveMatchViewModel` steuert im Live-Match den zeitlichen Ablauf über die in `SettingsManager` konfigurierbaren Verzögerungen (`Erster Dart`, `Folgedarts`, `Herausziehen`) und sperrt währenddessen die manuelle Eingabe.
 * **CPU-Wurf-Animation & Takeout-Anzeige (Konfigurierbar in `SettingsManager`):**
-    * Bei aktivierter Einstellung *„CPU-Wurf Animation“* (`showCpuThrowAnimation`, Standard: `true`) fliegt bei Bot-Würfen (inkl. CPU-Ausbullen) ein perspektivischer 2D-Dart ins Anzeige-Dartboard, sofern die jeweilige Wurf-Verzögerung (`botDelayFirstDartMs` bzw. `botDelayNextDartMs`) mindestens `400 ms` beträgt (darunter wird die Animation übersprungen).
-    * Bei zusätzlich aktiver Option „CPU-Darts bleiben“ (keepCpuDartsInBoard, Standard: true) bleiben die getroffenen Bot-Darts ohne zusätzliche Treffermarkierung im Board stecken, bis die Pfeile herausgezogen werden (in den Zoom-Kacheln bleiben die Trefferpunkte sichtbar).
+  * Bei aktivierter Einstellung *„CPU-Wurf Animation“* (`showCpuThrowAnimation`, Standard: `true`) fliegt bei Bot-Würfen (inkl. CPU-Ausbullen) ein perspektivischer 2D-Dart ins Anzeige-Dartboard, sofern die jeweilige Wurf-Verzögerung (`botDelayFirstDartMs` bzw. `botDelayNextDartMs`) mindestens `400 ms` beträgt (darunter wird die Animation übersprungen).
+  * Bei zusätzlich aktiver Option *„CPU-Darts bleiben“* (`keepCpuDartsInBoard`, Standard: `true`) bleiben die getroffenen Bot-Darts ohne zusätzliche Treffermarkierung im Board stecken, bis die Pfeile herausgezogen werden (in den Zoom-Kacheln bleiben die Trefferpunkte sichtbar).
 
 ---
 
-## 🔜 5. Ausblick: Nächste Ausbaustufen (Noch zu spezifizieren)
+## 🎯 5. Stufe 4: Scolia Hardware-Integration
 
-* **Stufe 4 – Scolia Hardware-Integration (Offen):** Anbindung der `ScoliaEvent`-Streams (`ThrowDetected`, `TakeoutFinished`, `GameEnded`) an dieselbe `MatchEngine` inklusive manueller Korrekturmöglichkeit über die 3 Dart-Kacheln.
+* **Sensor-Anbindung (siehe [SCOLIA_ARCHITEKTUR_UND_KERNKONZEPT.md](SCOLIA_ARCHITEKTUR_UND_KERNKONZEPT.md)):** `LiveMatchViewModel` abonniert `scoliaRepository.scoliaEvents`, wandelt Treffer über `ScoliaDomainMapper` in `DartThrowInput` um (mit Vorrang des Sektor-Strings vor den Millimeter-Koordinaten), verarbeitet Ausbullen (`BULL_OFF`) und reguläre Aufnahmen (`IN_PROGRESS`), sperrt Scolia-Events während laufender Bot-Züge (`_isBotTurnActive`) und schließt die User-Aufnahme bei `ScoliaEvent.TakeoutFinished` automatisch ab.
