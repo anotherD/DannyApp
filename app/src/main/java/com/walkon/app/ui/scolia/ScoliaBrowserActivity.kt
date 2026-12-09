@@ -16,6 +16,7 @@ class ScoliaBrowserActivity : BaseActivity() {
     override val allowExternalDisplayRouting: Boolean = false
 
     private var returnActivityClassName: String? = null
+    private var returnExtras: Bundle? = null
     private lateinit var webViewManager: ScoliaWebViewManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,6 +24,7 @@ class ScoliaBrowserActivity : BaseActivity() {
         setContentView(R.layout.activity_scolia_browser)
 
         returnActivityClassName = intent.getStringExtra(EXTRA_RETURN_ACTIVITY_CLASS)
+        returnExtras = intent.getBundleExtra(EXTRA_RETURN_EXTRAS)
 
         val webView: WebView = findViewById(R.id.scoliaWebView)
 
@@ -59,6 +61,12 @@ class ScoliaBrowserActivity : BaseActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         returnActivityClassName = intent.getStringExtra(EXTRA_RETURN_ACTIVITY_CLASS)
+        returnExtras = intent.getBundleExtra(EXTRA_RETURN_EXTRAS)
+    }
+
+    override fun onDestroy() {
+        appContainer.scoliaRepository.setBrowserActive(false)
+        super.onDestroy()
     }
 
     override fun onToolbarNavigationClicked() {
@@ -75,13 +83,21 @@ class ScoliaBrowserActivity : BaseActivity() {
             returnActivityClassName?.let { Class.forName(it) }
         }.getOrNull() ?: MainActivity::class.java
 
+        if (com.walkon.app.ui.navigation.ExternalDisplayHelper.findExternalDisplay(this) == null) {
+            if (moveTaskToBack(true)) {
+                return
+            }
+        }
+
         val intent = Intent(this, targetClass).apply {
-            addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+            returnExtras?.let { putExtras(it) }
+            addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         }
         startActivity(intent)
     }
 
     companion object {
         const val EXTRA_RETURN_ACTIVITY_CLASS = "extra_return_activity_class"
+        const val EXTRA_RETURN_EXTRAS = "extra_return_extras"
     }
 }

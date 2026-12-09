@@ -23,6 +23,13 @@ class ScoliaRepository(context: Context) {
     private val _connectionState = MutableStateFlow(ScoliaConnectionState.DISCONNECTED)
     val connectionState: StateFlow<ScoliaConnectionState> = _connectionState.asStateFlow()
 
+    private val _isBrowserActive = MutableStateFlow(false)
+    val isBrowserActive: StateFlow<Boolean> = _isBrowserActive.asStateFlow()
+
+    fun setBrowserActive(active: Boolean) {
+        _isBrowserActive.value = active
+    }
+
     private val _scoliaEvents = MutableSharedFlow<ScoliaEvent>(
         extraBufferCapacity = 256,
         onBufferOverflow = BufferOverflow.SUSPEND,

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/dialog_padding">
+
+    <!-- Zeile 1: Browser -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/info_dialog_spacing_small"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/scolia_label_browser"
+            android:textSize="@dimen/dialog_message_text_size"
+            android:textColor="?attr/colorOnSurface" />
+
+        <TextView
+            android:id="@+id/tvScoliaBrowserStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/info_dialog_spacing_small"
+            android:textSize="@dimen/dialog_message_text_size"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Zeile 2: Login-Status -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/info_dialog_spacing_small"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/scolia_label_login"
+            android:textSize="@dimen/dialog_message_text_size"
+            android:textColor="?attr/colorOnSurface" />
+
+        <TextView
+            android:id="@+id/tvScoliaLoginStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/info_dialog_spacing_small"
+            android:textSize="@dimen/dialog_message_text_size"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Zeile 3: WebSocket-Verbindung -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/info_dialog_spacing_small"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/scolia_label_websocket"
+            android:textSize="@dimen/dialog_message_text_size"
+            android:textColor="?attr/colorOnSurface" />
+
+        <TextView
+            android:id="@+id/tvScoliaWebsocketStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/info_dialog_spacing_small"
+            android:textSize="@dimen/dialog_message_text_size"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/info_dialog_spacing_medium"
+        android:layout_marginBottom="@dimen/info_dialog_spacing_medium" />
+
+    <TextView
+        android:id="@+id/tvScoliaStatusDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/dialog_message_text_size"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+
+</LinearLayout>

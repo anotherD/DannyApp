@@ -21,6 +21,7 @@ class ScoliaWebViewManager(
 
     @SuppressLint("SetJavaScriptEnabled")
     fun setupWebView(urlToLoad: String = "https://game.scoliadarts.com/game") {
+        repository.setBrowserActive(true)
         // 1. JavaScript & Storage
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true

@@ -3,6 +3,7 @@
     <!-- System-Basis -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="status_green">#FF4CAF50</color>
 
     <!-- Rottöne (Primär & Akzente) -->
     <color name="rot_sehr_hell">#FFFFDAD6</color>
@@ -59,7 +60,9 @@
     <!-- Scolia Status Colors -->
     <color name="scolia_status_disconnected">@color/grau_text_mittel</color>
     <color name="scolia_status_connected">#FFFFB300</color>
-    <color name="scolia_status_in_game">#FF4CAF50</color>
+    <color name="scolia_status_in_game">@color/status_green</color>
+    <color name="scolia_status_text_active">@color/status_green</color>
+    <color name="scolia_status_text_inactive">@color/rot_hell</color>
 
     <!-- Skill Level Colors (1 to 10) -->
     <color name="skill_level_1">#FF4FC3F7</color>

@@ -12,9 +12,11 @@ import android.view.View
 import android.view.ViewTreeObserver
 import android.view.WindowManager
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -325,33 +327,64 @@ abstract class BaseActivity : AppCompatActivity() {
 
     private fun showScoliaStatusDialog() {
         val state = appContainer.scoliaRepository.connectionState.value
+        val isBrowserActive = appContainer.scoliaRepository.isBrowserActive.value
         val messageResId = when (state) {
             ScoliaConnectionState.DISCONNECTED -> R.string.scolia_status_disconnected
             ScoliaConnectionState.CONNECTED -> R.string.scolia_status_connected
             ScoliaConnectionState.IN_GAME -> R.string.scolia_status_in_game
         }
-        if (this is com.walkon.app.ui.scolia.ScoliaBrowserActivity) {
-            DialogHelper.showMessageDialog(
-                context = this,
-                title = getString(R.string.scolia_status_title),
-                message = getString(messageResId),
-                positiveButtonText = getString(R.string.dialog_close)
-            )
-            return
+
+        val dialogView = layoutInflater.inflate(R.layout.dialog_scolia_status, null)
+        val tvBrowserStatus = dialogView.findViewById<TextView>(R.id.tvScoliaBrowserStatus)
+        val tvLoginStatus = dialogView.findViewById<TextView>(R.id.tvScoliaLoginStatus)
+        val tvWebsocketStatus = dialogView.findViewById<TextView>(R.id.tvScoliaWebsocketStatus)
+        val tvDescription = dialogView.findViewById<TextView>(R.id.tvScoliaStatusDescription)
+
+        val activeColor = ContextCompat.getColor(this, R.color.scolia_status_text_active)
+        val inactiveColor = ContextCompat.getColor(this, R.color.scolia_status_text_inactive)
+
+        tvBrowserStatus.text = getString(if (isBrowserActive) R.string.scolia_value_active else R.string.scolia_value_inactive)
+        tvBrowserStatus.setTextColor(if (isBrowserActive) activeColor else inactiveColor)
+
+        val isLoggedIn = isBrowserActive || state != ScoliaConnectionState.DISCONNECTED
+        tvLoginStatus.text = getString(if (isLoggedIn) R.string.scolia_value_logged_in else R.string.scolia_value_logged_out)
+        tvLoginStatus.setTextColor(if (isLoggedIn) activeColor else inactiveColor)
+
+        val isWsConnected = state != ScoliaConnectionState.DISCONNECTED
+        tvWebsocketStatus.text = getString(if (isWsConnected) R.string.scolia_value_active else R.string.scolia_value_inactive)
+        tvWebsocketStatus.setTextColor(if (isWsConnected) activeColor else inactiveColor)
+
+        tvDescription.text = getString(messageResId)
+        tvDescription.setLineSpacing(0f, 1.2f)
+
+        val isScoliaBrowser = this is com.walkon.app.ui.scolia.ScoliaBrowserActivity
+        val builder = com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.scolia_status_title))
+            .setView(dialogView)
+            .setPositiveButton(
+                if (isScoliaBrowser) getString(R.string.dialog_close)
+                else getString(R.string.btn_open_scolia_browser)
+            ) { _, _ ->
+                if (!isScoliaBrowser) {
+                    openScoliaBrowser()
+                }
+            }
+
+        if (!isScoliaBrowser) {
+            builder.setNegativeButton(getString(R.string.dialog_close), null)
         }
-        DialogHelper.showMessageDialog(
-            context = this,
-            title = getString(R.string.scolia_status_title),
-            message = getString(messageResId),
-            positiveButtonText = getString(R.string.btn_open_scolia_browser),
-            negativeButtonText = getString(R.string.dialog_close),
-            onPositiveClick = { openScoliaBrowser() }
-        )
+
+        val dialog = builder.create()
+        dialog.show()
+
+        DialogHelper.styleDialogButtons(dialog)
+        DialogHelper.configureDialogWindow(dialog)
     }
 
     protected fun openScoliaBrowser() {
         val intent = Intent(this, com.walkon.app.ui.scolia.ScoliaBrowserActivity::class.java).apply {
             putExtra(com.walkon.app.ui.scolia.ScoliaBrowserActivity.EXTRA_RETURN_ACTIVITY_CLASS, this@BaseActivity::class.java.name)
+            putExtra(com.walkon.app.ui.scolia.ScoliaBrowserActivity.EXTRA_RETURN_EXTRAS, intent.extras)
         }
         val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this)
         if (externalDisplay != null) {

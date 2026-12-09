@@ -398,8 +398,15 @@
 
     <!-- Scolia Hardware-Status -->
     <string name="scolia_status_title">Scolia Hardware-Status</string>
-    <string name="scolia_status_disconnected">Status: Nicht verbunden\n\nWebSocket-Verbindung zur Scolia Web-App ist nicht aktiv. Öffne auf der Startseite den Scolia Browser und melde dich an.</string>
-    <string name="scolia_status_connected">Status: Verbunden (Bereit)\n\nWebSocket-Verbindung aktiv. Starte in der Scolia Web-App ein 9999-Punkte-Spiel (1–8 Spieler), um Würfe zu erfassen.</string>
-    <string name="scolia_status_in_game">Status: Match aktiv (Sensor empfängt)\n\nWebSocket verbunden und Wurf-/Takeout-Events werden in Echtzeit empfangen.</string>
+    <string name="scolia_label_browser">Browser:</string>
+    <string name="scolia_label_login">Login-Status:</string>
+    <string name="scolia_label_websocket">WebSocket-Verbindung:</string>
+    <string name="scolia_value_active">aktiv</string>
+    <string name="scolia_value_inactive">inaktiv</string>
+    <string name="scolia_value_logged_in">Eingeloggt</string>
+    <string name="scolia_value_logged_out">Nicht eingeloggt</string>
+    <string name="scolia_status_disconnected">WebSocket-Verbindung zur Scolia Web-App ist nicht aktiv. Öffne auf der Startseite den Scolia Browser und melde dich an.</string>
+    <string name="scolia_status_connected">WebSocket-Verbindung aktiv. Starte in der Scolia Web-App ein 9999-Punkte-Spiel (1–8 Spieler), um Würfe zu erfassen.</string>
+    <string name="scolia_status_in_game">WebSocket verbunden und Wurf-/Takeout-Events werden in Echtzeit empfangen.</string>
     <string name="cd_scolia_status">Scolia Verbindungsstatus</string>
 </resources>
