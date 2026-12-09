@@ -775,6 +775,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             val darts = _currentTurnDarts.value.copyOf()
             darts[currentIndex] = result
             _currentTurnDarts.value = darts
+            checkAndAnnounceUserScore(darts, isTakeoutFinished = false)
 
             val validDarts = darts.filterNotNull().map { it.toDartThrowInput() }
 
@@ -1118,6 +1119,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                     }
 
                     _currentTurnDarts.value = newDarts
+                    checkAndAnnounceUserScore(newDarts, isTakeoutFinished = false)
                     _activeDartInputIndex.value = null
                     _isBotTurnActive.value = false
                 }
