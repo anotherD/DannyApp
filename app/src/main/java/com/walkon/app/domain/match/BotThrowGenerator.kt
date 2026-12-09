@@ -161,7 +161,7 @@ object BotThrowGenerator {
                         break
                     }
                 }
-            } else if (currentRemaining == 50 || (currentRemaining in 2..40 && currentRemaining % 2 == 0)) {
+            } else if ((currentRemaining == 50 && dartsLeft == 1) || (currentRemaining in 2..40 && currentRemaining % 2 == 0)) {
                 checkoutDartsInTurn++
                 val pressureFactor = when {
                     isMatchDart -> PRESSURE_MATCH_DART

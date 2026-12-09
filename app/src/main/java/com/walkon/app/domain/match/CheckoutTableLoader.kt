@@ -39,8 +39,11 @@ object CheckoutTableLoader {
         if (dartsLeft !in 1..3 || remaining !in 2..170 || remaining in BOGEY_SCORES) {
             return emptyList()
         }
-        if (remaining == 50 || (remaining in 2..40 && remaining % 2 == 0)) {
-            return listOf(if (remaining == 50) "Bull" else "D${remaining / 2}")
+        if (remaining == 50 && dartsLeft == 1) {
+            return listOf("Bull")
+        }
+        if (remaining in 2..40 && remaining % 2 == 0) {
+            return listOf("D${remaining / 2}")
         }
         val entry = getRoute(remaining) ?: return emptyList()
         return when (dartsLeft) {

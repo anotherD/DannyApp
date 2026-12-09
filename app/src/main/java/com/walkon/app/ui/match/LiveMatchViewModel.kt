@@ -82,6 +82,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     private val _isBotTurnActive = MutableStateFlow(false)
     val isBotTurnActive: StateFlow<Boolean> = _isBotTurnActive.asStateFlow()
 
+    private val _activeDartInputIndex = MutableStateFlow<Int?>(null)
+    val activeDartInputIndex: StateFlow<Int?> = _activeDartInputIndex.asStateFlow()
+
     init {
         viewModelScope.launch {
             combine(_currentTurnDarts, matchEngine.state, _isBotTurnActive, _activeDartInputIndex) { _, _, _, _ ->
@@ -309,9 +312,6 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     fun onSettingsResumed() {
         updateCheckoutSuggestions()
     }
-
-    private val _activeDartInputIndex = MutableStateFlow<Int?>(null)
-    val activeDartInputIndex: StateFlow<Int?> = _activeDartInputIndex.asStateFlow()
 
     private val _bullOffRounds = MutableStateFlow<List<BullOffRoundUi>>(emptyList())
     val bullOffRounds: StateFlow<List<BullOffRoundUi>> = _bullOffRounds.asStateFlow()

@@ -9,7 +9,8 @@ class CheckoutTableLoaderTest {
     @Test
     fun testOneDartFinishes() {
         assertEquals(listOf("Bull"), CheckoutTableLoader.getCheckoutSuggestion(50, 1))
-        assertEquals(listOf("Bull"), CheckoutTableLoader.getCheckoutSuggestion(50, 3))
+        assertEquals(listOf("10", "D20"), CheckoutTableLoader.getCheckoutSuggestion(50, 3))
+        assertEquals(listOf("18", "D16"), CheckoutTableLoader.getCheckoutSuggestion(50, 2))
         assertEquals(listOf("D20"), CheckoutTableLoader.getCheckoutSuggestion(40, 1))
         assertEquals(listOf("D1"), CheckoutTableLoader.getCheckoutSuggestion(2, 1))
     }

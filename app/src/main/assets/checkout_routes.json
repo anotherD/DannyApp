@@ -27,7 +27,7 @@
   "47": { "threeDarts": ["7", "D20"], "threeDartsAlt": ["15", "D16"], "twoDarts": ["7", "D20"] },
   "48": { "threeDarts": ["16", "D16"], "threeDartsAlt": ["8", "D20"], "twoDarts": ["16", "D16"] },
   "49": { "threeDarts": ["9", "D20"], "threeDartsAlt": ["17", "D16"], "twoDarts": ["9", "D20"] },
-  "50": { "threeDarts": ["10", "D20"], "threeDartsAlt": ["18", "D16"], "twoDarts": ["Bull"] },
+  "50": { "threeDarts": ["10", "D20"], "threeDartsAlt": ["18", "D16"], "twoDarts": ["18", "D16"] },
   "51": { "threeDarts": ["11", "D20"], "threeDartsAlt": ["19", "D16"], "twoDarts": ["11", "D20"] },
   "52": { "threeDarts": ["12", "D20"], "threeDartsAlt": ["20", "D16"], "twoDarts": ["12", "D20"] },
   "53": { "threeDarts": ["13", "D20"], "twoDarts": ["13", "D20"] },
