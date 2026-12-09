@@ -194,6 +194,7 @@ class LiveMatchActivity : BaseActivity() {
                 launch {
                     viewModel.debugCheckoutCircles.collect { circles ->
                         findViewById<DartboardView>(R.id.dartboardView)?.setDebugCheckoutCircles(circles)
+                        findViewById<InputDartboardView>(R.id.inputDartboardView)?.setDebugCheckoutCircles(circles)
                     }
                 }
                 launch {

@@ -84,7 +84,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
     init {
         viewModelScope.launch {
-            combine(_currentTurnDarts, matchEngine.state, _isBotTurnActive) { _, _, _ ->
+            combine(_currentTurnDarts, matchEngine.state, _isBotTurnActive, _activeDartInputIndex) { _, _, _, _ ->
                 updateCheckoutSuggestions()
             }.collect {}
         }
@@ -209,12 +209,18 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         } else {
             val darts = _currentTurnDarts.value
             val firstEmptyIndex = darts.indexOfFirst { it == null }
+            val activeIndex = _activeDartInputIndex.value
+            val suggestionIndex = when {
+                activeIndex != null && activeIndex in 0..2 -> activeIndex
+                firstEmptyIndex in 0..2 -> firstEmptyIndex
+                else -> -1
+            }
 
-            if (firstEmptyIndex !in 0..2) {
+            if (suggestionIndex !in 0..2) {
                 _checkoutSuggestions.value = emptyList()
             } else {
-                val dartsBeforeEmpty = darts.take(firstEmptyIndex).filterNotNull().map { it.toDartThrowInput() }
-                _checkoutSuggestions.value = matchEngine.getCheckoutSuggestion(dartsBeforeEmpty)
+                val dartsBeforeTarget = darts.take(suggestionIndex).filterNotNull().map { it.toDartThrowInput() }
+                _checkoutSuggestions.value = matchEngine.getCheckoutSuggestion(dartsBeforeTarget)
             }
         }
 
@@ -225,17 +231,19 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
         val darts = _currentTurnDarts.value
         val firstEmptyIndex = darts.indexOfFirst { it == null }
-        if (firstEmptyIndex !in 0..2) {
-            _debugCheckoutCircles.value = emptyList()
-            return
+        val activeIndex = _activeDartInputIndex.value
+        val targetDartIndex = when {
+            activeIndex != null && activeIndex in 0..2 -> activeIndex
+            firstEmptyIndex in 0..2 -> firstEmptyIndex
+            else -> 2
         }
 
-        val dartsBeforeEmpty = darts.take(firstEmptyIndex).filterNotNull().map { it.toDartThrowInput() }
+        val dartsBeforeTarget = darts.take(targetDartIndex).filterNotNull().map { it.toDartThrowInput() }
 
         var remaining = matchState.activePlayerStats.remainingScore
         var needsDoubleIn = matchState.activePlayerStats.needsDoubleIn
 
-        for (dartInput in dartsBeforeEmpty) {
+        for (dartInput in dartsBeforeTarget) {
             val points = if (needsDoubleIn) {
                 if (dartInput.isValidDoubleIn()) {
                     needsDoubleIn = false
@@ -255,7 +263,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         }
 
         if (!needsDoubleIn && MatchEngine.isOneDartCheckoutPossible(remaining)) {
-            val normRadius = (MatchEngine.CHECKOUT_CIRCLE_RADIUS_MM / BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM).toFloat()
+            val targetNormRadius = (MatchEngine.TARGET_CHECKOUT_CIRCLE_RADIUS_MM / BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM).toFloat()
+            val setupNormRadius = (MatchEngine.SETUP_CIRCLE_RADIUS_MM / BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM).toFloat()
             val circles = mutableListOf<CheckoutDebugCircle>()
 
             val targetCenter = if (remaining == 50) {
@@ -267,7 +276,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 CheckoutDebugCircle(
                     normX = (targetCenter.first / BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM).toFloat(),
                     normY = (targetCenter.second / BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM).toFloat(),
-                    normRadius = normRadius,
+                    normRadius = targetNormRadius,
                     isTargetCheckout = true
                 )
             )
@@ -280,7 +289,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                         CheckoutDebugCircle(
                             normX = (center.first / BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM).toFloat(),
                             normY = (center.second / BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM).toFloat(),
-                            normRadius = normRadius,
+                            normRadius = setupNormRadius,
                             isTargetCheckout = false
                         )
                     )

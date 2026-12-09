@@ -694,8 +694,10 @@ class MatchEngine(
     }
 
     internal companion object {
-        internal const val CHECKOUT_CIRCLE_RADIUS_MM = 50.0
-        private const val CHECKOUT_CIRCLE_RADIUS_SQ_MM = CHECKOUT_CIRCLE_RADIUS_MM * CHECKOUT_CIRCLE_RADIUS_MM
+        internal const val TARGET_CHECKOUT_CIRCLE_RADIUS_MM = 80.0
+        internal const val SETUP_CIRCLE_RADIUS_MM = 50.0
+        private const val TARGET_CHECKOUT_CIRCLE_RADIUS_SQ_MM = TARGET_CHECKOUT_CIRCLE_RADIUS_MM * TARGET_CHECKOUT_CIRCLE_RADIUS_MM
+        private const val SETUP_CIRCLE_RADIUS_SQ_MM = SETUP_CIRCLE_RADIUS_MM * SETUP_CIRCLE_RADIUS_MM
         private val BOARD_SECTORS = intArrayOf(20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5)
 
         internal val OUTER_SINGLE_CENTERS_MM: Map<Int, Pair<Double, Double>> = BOARD_SECTORS.indices.associate { sectorIndex ->
@@ -724,10 +726,10 @@ class MatchEngine(
         internal fun isOneDartCheckoutPossible(remainingBeforeDart: Int): Boolean =
             remainingBeforeDart == 50 || (remainingBeforeDart in 2..40 && remainingBeforeDart % 2 == 0)
 
-        private fun isWithinCircleMm(xMm: Double, yMm: Double, center: Pair<Double, Double>): Boolean {
+        private fun isWithinCircleMm(xMm: Double, yMm: Double, center: Pair<Double, Double>, radiusSqMm: Double): Boolean {
             val dx = xMm - center.first
             val dy = yMm - center.second
-            return (dx * dx + dy * dy) <= CHECKOUT_CIRCLE_RADIUS_SQ_MM
+            return (dx * dx + dy * dy) <= radiusSqMm
         }
 
         private fun isCheckoutAttemptDart(remainingBefore: Int, dart: DartThrowInput): Boolean {
@@ -745,14 +747,14 @@ class MatchEngine(
             } else {
                 DOUBLE_CENTERS_MM.getValue(remainingBefore / 2)
             }
-            if (isWithinCircleMm(hitXMm, hitYMm, targetCenter)) {
+            if (isWithinCircleMm(hitXMm, hitYMm, targetCenter, TARGET_CHECKOUT_CIRCLE_RADIUS_SQ_MM)) {
                 return true
             }
 
             for (sectorNumber in 1..20) {
                 val remainingAfterSetup = remainingBefore - sectorNumber
                 if (remainingAfterSetup in 2..40 && remainingAfterSetup % 2 == 0) {
-                    if (isWithinCircleMm(hitXMm, hitYMm, OUTER_SINGLE_CENTERS_MM.getValue(sectorNumber))) {
+                    if (isWithinCircleMm(hitXMm, hitYMm, OUTER_SINGLE_CENTERS_MM.getValue(sectorNumber), SETUP_CIRCLE_RADIUS_SQ_MM)) {
                         return false
                     }
                 }

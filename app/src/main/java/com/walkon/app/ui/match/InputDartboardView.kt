@@ -2,6 +2,8 @@ package com.walkon.app.ui.match
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
@@ -48,6 +50,32 @@ class InputDartboardView @JvmOverloads constructor(
 
     private val renderer = DartboardRenderer(context)
     var onDartSelected: ((DartInputResult) -> Unit)? = null
+
+    private var debugCheckoutCircles: List<CheckoutDebugCircle> = emptyList()
+
+    fun setDebugCheckoutCircles(circles: List<CheckoutDebugCircle>) {
+        debugCheckoutCircles = circles
+        invalidate()
+    }
+
+    private val targetFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+        color = Color.parseColor("#334CAF50")
+    }
+    private val targetStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 1.5f.dpToPx()
+        color = Color.parseColor("#CC4CAF50")
+    }
+    private val setupFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+        color = Color.parseColor("#33FF9800")
+    }
+    private val setupStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 1.5f.dpToPx()
+        color = Color.parseColor("#CCFF9800")
+    }
 
     var isBullOffMode: Boolean = false
         set(value) {
@@ -102,6 +130,17 @@ class InputDartboardView @JvmOverloads constructor(
                 isZoomView = false,
                 dartHits = emptyList()
             )
+        }
+
+        // Debug-Kreise zeichnen
+        for (circle in debugCheckoutCircles) {
+            val circleCx = cx + circle.normX * rDouble
+            val circleCy = cy + circle.normY * rDouble
+            val radius = circle.normRadius * rDouble
+            val fillPaint = if (circle.isTargetCheckout) targetFillPaint else setupFillPaint
+            val strokePaint = if (circle.isTargetCheckout) targetStrokePaint else setupStrokePaint
+            canvas.drawCircle(circleCx, circleCy, radius, fillPaint)
+            canvas.drawCircle(circleCx, circleCy, radius, strokePaint)
         }
     }
 
