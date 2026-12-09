@@ -39,6 +39,8 @@
     <dimen name="toolbar_subtitle_size">15.49dp</dimen>
     <dimen name="toolbar_min_height">72.3dp</dimen>
     <dimen name="toolbar_breadcrumb_icon_size">18.07dp</dimen>
+    <dimen name="toolbar_scolia_status_size">25.82dp</dimen>
+    <dimen name="toolbar_scolia_status_margin_end">10.33dp</dimen>
     <!-- Nutzt außerdem: fading_edge_length -->
 
     <!-- ==================== Startseite [curve=medium] ==================== -->

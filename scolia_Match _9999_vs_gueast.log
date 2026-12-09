@@ -1,0 +1,3304 @@
+────[2026-12-08 22:17:42.544]
+{
+  "id": "2829c8db-759c-44ce-b862-3f714ab5f7a9",
+  "type": "API::COMMON::HELLO_CLIENT",
+  "payload": {
+    "canAutoJoin": false,
+    "websocketId": "5fa15be6-8bad-4b60-b469-56f82df84f8e"
+────[2026-12-08 22:17:43.034]
+{
+  "type": "connection_ack"
+}
+────[2026-12-08 22:17:45.594]
+{
+  "id": "c1fac5f1-e6ea-489e-8137-6ba5b5eba90d",
+  "type": "next",
+  "payload": {
+    "data": {
+      "gameCountUpdate": 72
+────[2026-12-08 22:20:16.877]
+{
+  "id": "f79ca3d1-60f4-4f7c-ab31-fa3b5165d13e",
+  "type": "API::COMMON::REFRESH_CLIENT_TOKEN",
+  "payload": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YThhMDNkNjMyZjAzZWJjZGFlMzJlYjkiLCJyb2xlIjoiVXNlciIsImlzR3Vlc3QiOmZhbHNlLCJwcm92aWRlciI6ImxvY2FsIiwiY2FuQXV0b0pvaW4iOm51bGwsImJvYXJkQ29kZSI6IlRLWUY2VyIsImlzQ2hhdFJlc3RyaWN0ZWQiOmZhbHNlLCJpYXQiOjE3OTY3Njg0MjAsImV4cCI6MTc5OTM2MDQyMH0.zTO08w3PnUtHx8waJ6G5SQkwwnTVmPc2E_hAjfr1Fd0"
+────[2026-12-08 22:20:16.964]
+{
+  "id": "a6cc3583-0e90-42ca-b888-1f32f46ba81f",
+  "type": "API::COMMON::PLAYER_JOINED",
+  "payload": {
+    "player": {
+      "_id": "6a8a03d632f03ebcdae32eb9",
+      "nickname": "Stellarvore",
+      "avatar": "https:\/\/storage.googleapis.com\/scolia-production\/uploads%2Favatars%2F6a8a03d632f03ebcdae32eb9%2Ff2f1b28a046dfe076d6e2429404c2d84b40fbf447e7a0df6ce735d1033406fbc.png",
+      "properties": {
+        "gamesCount": {
+          "x01": 16,
+          "atc": 4,
+          "bobs27": null,
+          "cricket": null,
+          "shanghai": null,
+          "halveIt": null
+        },
+        "average": 47.86703601108033,
+        "last100Average": 47.41,
+        "firstXAverage": 57.38709677419355,
+        "marksPerRound": null,
+        "checkout": {
+          "double": 14.388489208633093,
+          "master": null
+        },
+        "med": {
+          "atc": 27.914834518396717,
+          "bobs27": null,
+          "cricket": 27.914834518396713,
+          "shanghai": 27.914834518396713,
+          "weighted": 27.914834518396713
+        },
+        "hitRate": {
+          "atc": {
+            "single": 51.28205128205128,
+            "double": null,
+            "triple": null
+          },
+          "bobs27": null,
+          "cricket": null
+        }
+      }
+    },
+    "isGuest": false,
+    "sbcId": "68498bd64f47ddd6201ac918"
+────[2026-12-08 22:20:16.997]
+{
+  "id": "437537d4-be7c-41b5-b8b2-795d0c58bdd7",
+  "type": "API::COMMON::SBC_FOUND",
+  "payload": {
+    "isGameExist": false,
+    "availableBots": [
+      {
+        "_id": "5d108beee7a760004082c55c",
+        "properties": {
+          "sigmaX": 41.3,
+          "sigmaRatio": 1.4,
+          "firstXAverage": 35,
+          "checkout": 3,
+          "med": 62,
+          "hitRate": {
+            "atc": {
+              "_id": "61403f621127ec001b6294b2",
+              "single": 18,
+              "double": 3,
+              "triple": 2
+            },
+            "bobs27": 3
+          }
+        },
+        "level": 1,
+        "generation": 1,
+        "nickname": "Newbie",
+        "__v": 0
+      },
+      {
+        "_id": "5d108beee7a760004082c55d",
+        "properties": {
+          "sigmaX": 24.8,
+          "sigmaRatio": 1.4,
+          "firstXAverage": 45,
+          "checkout": 8,
+          "med": 37,
+          "hitRate": {
+            "atc": {
+              "_id": "61403f621127ec001b6294b4",
+              "single": 38,
+              "double": 8,
+              "triple": 6
+            },
+            "bobs27": 8
+          }
+        },
+        "level": 2,
+        "generation": 1,
+        "nickname": "Beginner",
+        "__v": 0
+      },
+      {
+        "_id": "5d108beee7a760004082c55e",
+        "properties": {
+          "sigmaX": 18.2,
+          "sigmaRatio": 1.4,
+          "firstXAverage": 55,
+          "checkout": 14,
+          "med": 26,
+          "hitRate": {
+            "atc": {
+              "_id": "61403f621127ec001b6294b6",
+              "single": 55,
+              "double": 14,
+              "triple": 10
+            },
+            "bobs27": 14
+          }
+        },
+        "level": 3,
+        "generation": 1,
+        "nickname": "Amateur",
+        "__v": 0
+      },
+      {
+        "_id": "5d108beee7a760004082c55f",
+        "properties": {
+          "sigmaX": 14.6,
+          "sigmaRatio": 1.4,
+          "firstXAverage": 65,
+          "checkout": 20,
+          "med": 22,
+          "hitRate": {
+            "atc": {
+              "_id": "61403f621127ec001b6294b8",
+              "single": 68,
+              "double": 20,
+              "triple": 15
+            },
+            "bobs27": 20
+          }
+        },
+        "level": 4,
+        "generation": 1,
+        "nickname": "Intermediate",
+        "__v": 0
+      },
+      {
+        "_id": "5d108beee7a760004082c560",
+        "properties": {
+          "sigmaX": 12,
+          "sigmaRatio": 1.4,
+          "firstXAverage": 75,
+          "checkout": 26,
+          "med": 18,
+          "hitRate": {
+            "atc": {
+              "_id": "61403f621127ec001b6294ba",
+              "single": 80,
+              "double": 26,
+              "triple": 21
+            },
+            "bobs27": 26
+          }
+        },
+        "level": 5,
+        "generation": 1,
+        "nickname": "Advanced",
+        "__v": 0
+      },
+      {
+        "_id": "5d108beee7a760004082c561",
+        "properties": {
+          "sigmaX": 10.1,
+          "sigmaRatio": 1.4,
+          "firstXAverage": 85,
+          "checkout": 32,
+          "med": 15,
+          "hitRate": {
+            "atc": {
+              "_id": "61403f621127ec001b6294bc",
+              "single": 88,
+              "double": 32,
+              "triple": 27
+            },
+            "bobs27": 32
+          }
+        },
+        "level": 6,
+        "generation": 1,
+        "nickname": "Professional",
+        "__v": 0
+      },
+      {
+        "_id": "5d108beee7a760004082c562",
+        "properties": {
+          "sigmaX": 8.4,
+          "sigmaRatio": 1.4,
+          "firstXAverage": 95,
+          "checkout": 39,
+          "med": 13,
+          "hitRate": {
+            "atc": {
+              "_id": "61403f621127ec001b6294be",
+              "single": 95,
+              "double": 39,
+              "triple": 34
+            },
+            "bobs27": 39
+          }
+        },
+        "level": 7,
+        "generation": 1,
+        "nickname": "Elite",
+        "__v": 0
+      },
+      {
+        "_id": "5d108beee7a760004082c563",
+        "properties": {
+          "sigmaX": 7,
+          "sigmaRatio": 1.4,
+          "firstXAverage": 105,
+          "checkout": 46,
+          "med": 10,
+          "hitRate": {
+            "atc": {
+              "_id": "61403f621127ec001b6294c0",
+              "single": 98,
+              "double": 46,
+              "triple": 43
+            },
+            "bobs27": 46
+          }
+        },
+        "level": 8,
+        "generation": 1,
+        "nickname": "Taylor",
+        "__v": 0
+      }
+    ],
+    "onlinePlayers": [
+      {
+        "_id": "6a8a03d632f03ebcdae32eb9",
+        "_socketId": "5fa15be6-8bad-4b60-b469-56f82df84f8e",
+        "nickname": "Stellarvore",
+        "avatar": "https:\/\/storage.googleapis.com\/scolia-production\/uploads%2Favatars%2F6a8a03d632f03ebcdae32eb9%2Ff2f1b28a046dfe076d6e2429404c2d84b40fbf447e7a0df6ce735d1033406fbc.png",
+        "properties": {
+          "gamesCount": {
+            "x01": 16,
+            "atc": 4,
+            "bobs27": null,
+            "cricket": null,
+            "shanghai": null,
+            "halveIt": null
+          },
+          "average": 47.86703601108033,
+          "last100Average": 47.41,
+          "firstXAverage": 57.38709677419355,
+          "marksPerRound": null,
+          "checkout": {
+            "double": 14.388489208633093,
+            "master": null
+          },
+          "med": {
+            "atc": 27.914834518396717,
+            "bobs27": null,
+            "cricket": 27.914834518396713,
+            "shanghai": 27.914834518396713,
+            "weighted": 27.914834518396713
+          },
+          "hitRate": {
+            "atc": {
+              "single": 51.28205128205128,
+              "double": null,
+              "triple": null
+            },
+            "bobs27": null,
+            "cricket": null
+          }
+        }
+      }
+    ],
+    "onlineGuestPlayers": [],
+    "board": {
+      "_id": "68498bd64f47ddd6201ac918",
+      "name": "Stellarvore Board",
+      "currentState": {
+        "state": "Online",
+        "isOnlineGame": null,
+        "isTournamentGame": null,
+        "isPrivateTournamentGame": false,
+        "phase": "Throw",
+        "boardCode": "TKYF6W",
+        "connectionCount": 1,
+        "lastOnlineDate": "2026-12-08T21:58:25.315Z",
+        "lastOfflineDate": null,
+        "gameData": {
+          "gameType": null,
+          "startDate": null,
+          "players": [],
+          "configuration": null
+        }
+      },
+      "addressData": {
+        "country": "Germany",
+        "countryAlpha2Code": "DE",
+        "locality": "Dortmund"
+      },
+      "limitedBoardProperties": null,
+      "ownerId": "6a8a03d632f03ebcdae32eb9",
+      "isBannedFromTournaments": false,
+      "bannedPeriod": {
+        "bannedFrom": null,
+        "bannedTo": null
+      },
+      "capabilities": {
+        "frontCamera": false,
+        "firmwareUpdateOverHttp": true,
+        "cameraArrangement": true,
+        "dynamicBoardView": true,
+        "streaming": true
+      },
+      "isFrontCameraStreaming": false
+    },
+    "availableFriends": []
+  },
+  "meta": {
+    "personalizedBotStatistics": {
+      "x01": {
+        "firstXAverage": 57.4,
+        "checkout": 16
+      },
+      "aroundTheClock": {
+        "med": 27.95,
+        "hitRate": {
+          "atc": {
+            "single": 51,
+            "double": 14,
+            "triple": 9
+          }
+        }
+      },
+      "cricket": {
+        "med": 27.95
+      },
+      "bullThrow": {
+        "sigmaX": 18.8,
+        "sigmaRatio": 1.4,
+        "firstXAverage": 52.72,
+        "med": 27.95,
+        "hitRate": {
+          "atc": {
+            "single": 51,
+            "double": 14,
+            "triple": 9
+          },
+          "bobs27": 14
+        },
+        "checkout": 14
+      }
+    },
+    "hasToWaitLobbyLeave": false
+────[2026-12-08 22:20:17.079]
+{
+  "id": "084bad62-b583-4b34-846a-47dbd8878c11",
+  "type": "API::COMMON::REFRESH_CLIENT_TOKEN",
+  "payload": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YThhMDNkNjMyZjAzZWJjZGFlMzJlYjkiLCJyb2xlIjoiVXNlciIsImlzR3Vlc3QiOmZhbHNlLCJwcm92aWRlciI6ImxvY2FsIiwiY2FuQXV0b0pvaW4iOm51bGwsImJvYXJkQ29kZSI6IlRLWUY2VyIsImlzQ2hhdFJlc3RyaWN0ZWQiOmZhbHNlLCJpYXQiOjE3OTY3Njg0MjAsImV4cCI6MTc5OTM2MDQyMH0.zTO08w3PnUtHx8waJ6G5SQkwwnTVmPc2E_hAjfr1Fd0"
+────[2026-12-08 22:20:17.099]
+{
+  "id": "0adf5899-c625-4187-a4f4-a1145779668e",
+  "type": "next",
+  "payload": {
+    "data": {
+      "userStateUpdate": {
+        "reason": "JoinedBoard",
+        "newState": null,
+        "__typename": "UserStateUpdate"
+      }
+────[2026-12-08 22:26:26.220]
+{
+  "id": "a5aef7b6-3f3c-40f0-892f-551fe962e921",
+  "type": "API::COMMON::SCORE_CORRECTION_STATE",
+  "payload": {
+    "isScoreCorrecting": false,
+    "isScoreCorrectingBanned": false,
+    "scoreCorrectingPlayer": null,
+    "scoreCorrectionDeadlineDate": null,
+    "scoreCorrectingGameMaster": null,
+    "scoreCorrectionDeclinedBy": null,
+    "scoreCorrectionApprovedBy": null,
+    "lastTriplets": [],
+    "newTriplets": [],
+    "scoreCorrectionPermission": "6a8a03d632f03ebcdae32eb9"
+────[2026-12-08 22:26:26.235]
+{
+  "id": "0adf5899-c625-4187-a4f4-a1145779668e",
+  "type": "next",
+  "payload": {
+    "data": {
+      "userStateUpdate": {
+        "reason": "OtherGameStarted",
+        "newState": {
+          "status": "InOtherGame",
+          "joinedAt": null,
+          "ladderId": null,
+          "opponent": null,
+          "__typename": "UserState"
+        },
+        "__typename": "UserStateUpdate"
+      }
+────[2026-12-08 22:26:26.249]
+{
+  "id": "0adf5899-c625-4187-a4f4-a1145779668e",
+  "type": "next",
+  "payload": {
+    "data": {
+      "userStateUpdate": {
+        "reason": "OtherUserStartedGame",
+        "newState": null,
+        "__typename": "UserStateUpdate"
+      }
+────[2026-12-08 22:26:26.283]
+{
+  "id": "5e4aca99-d8fc-448f-8b7d-cd849d4a0e4b",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "configuration": [
+        {
+          "scoreType": "RaceTo",
+          "sets": 1,
+          "legs": 3,
+          "gameOutType": "Double",
+          "gameInType": "Straight",
+          "isScoreCorrectionAllowed": true,
+          "startScore": 9999,
+          "competitors": [
+            {
+              "id": "6a8a03d632f03ebcdae32eb9",
+              "name": "Team 1",
+              "players": [
+                {
+                  "type": "User",
+                  "id": "6a8a03d632f03ebcdae32eb9"
+                }
+              ]
+            },
+            {
+              "id": "Spieler 2",
+              "name": "Team 2",
+              "players": [
+                {
+                  "type": "Guest",
+                  "id": "Spieler 2"
+                }
+              ]
+            }
+          ],
+          "playerNr": 2,
+          "playerNames": {
+            "player1": "6a8a03d632f03ebcdae32eb9",
+            "player2": "Spieler 2",
+            "player3": "",
+            "player4": "",
+            "player5": "",
+            "player6": "",
+            "player7": "",
+            "player8": ""
+          },
+          "playerTypes": {
+            "player1": "User",
+            "player2": "Guest"
+          },
+          "throwOrderType": "Given",
+          "isScoreCorrectionApprovable": false,
+          "gameType": "X01"
+        }
+      ],
+      "game": [
+        {
+          "id": "6b1884156e5d94bfa9b37d42",
+          "frontCamera": false,
+          "capabilities": {
+            "boards": {
+              "68498bd64f47ddd6201ac918": {
+                "dynamicBoardView": true,
+                "frontCamera": false
+              }
+            }
+          },
+          "busted": false,
+          "currentPlayerUserId": "6a8a03d632f03ebcdae32eb9",
+          "legStartingPlayerUserId": "6a8a03d632f03ebcdae32eb9",
+          "legStartingCompetitorId": "6a8a03d632f03ebcdae32eb9",
+          "currentCompetitorId": "6a8a03d632f03ebcdae32eb9",
+          "competitors": [
+            {
+              "id": "6a8a03d632f03ebcdae32eb9",
+              "name": "Team 1",
+              "players": [
+                {
+                  "nickname": "Stellarvore",
+                  "playerType": "User",
+                  "playerId": "6a8a03d632f03ebcdae32eb9",
+                  "originalBotId": null,
+                  "botEntity": null,
+                  "boardId": "68498bd64f47ddd6201ac918",
+                  "avatar": "https:\/\/storage.googleapis.com\/scolia-production\/uploads%2Favatars%2F6a8a03d632f03ebcdae32eb9%2Ff2f1b28a046dfe076d6e2429404c2d84b40fbf447e7a0df6ce735d1033406fbc.png",
+                  "nameToCall": "danny"
+                }
+              ],
+              "competitorId": "6a8a03d632f03ebcdae32eb9"
+            },
+            {
+              "id": "Spieler 2",
+              "name": "Team 2",
+              "players": [
+                {
+                  "nickname": "Spieler 2",
+                  "playerType": "Guest",
+                  "playerId": "Spieler 2",
+                  "originalBotId": null,
+                  "botEntity": null,
+                  "boardId": "68498bd64f47ddd6201ac918",
+                  "avatar": null,
+                  "nameToCall": null
+                }
+              ],
+              "competitorId": "Spieler 2"
+            }
+          ],
+          "competitorOrder": [
+            "6a8a03d632f03ebcdae32eb9",
+            "Spieler 2"
+          ],
+          "playerOrder": [
+            "6a8a03d632f03ebcdae32eb9",
+            "Spieler 2"
+          ],
+          "streamPlayerOrder": [
+            "6a8a03d632f03ebcdae32eb9",
+            "Spieler 2"
+          ],
+          "players": {
+            "6a8a03d632f03ebcdae32eb9": {
+              "id": "6a8a03d632f03ebcdae32eb9",
+              "originalBotId": null,
+              "nickname": "Stellarvore",
+              "boardId": "68498bd64f47ddd6201ac918",
+              "avatar": "https:\/\/storage.googleapis.com\/scolia-production\/uploads%2Favatars%2F6a8a03d632f03ebcdae32eb9%2Ff2f1b28a046dfe076d6e2429404c2d84b40fbf447e7a0df6ce735d1033406fbc.png",
+              "playerType": "User"
+            },
+            "Spieler 2": {
+              "id": "Spieler 2",
+              "originalBotId": null,
+              "nickname": "Spieler 2",
+              "boardId": "68498bd64f47ddd6201ac918",
+              "avatar": null,
+              "playerType": "Guest"
+            }
+          },
+          "remainingScores": {
+            "6a8a03d632f03ebcdae32eb9": 9999,
+            "Spieler 2": 9999
+          },
+          "scoresUpdatePerVisit": {
+            "6a8a03d632f03ebcdae32eb9": 9999,
+            "Spieler 2": 9999
+          },
+          "overlays": {
+            "busted": [],
+            "correcting": "",
+            "takeout": false
+          },
+          "setsWon": {
+            "6a8a03d632f03ebcdae32eb9": 0,
+            "Spieler 2": 0
+          },
+          "legsWon": {
+            "6a8a03d632f03ebcdae32eb9": 0,
+            "Spieler 2": 0
+          },
+          "recentScores": {
+            "6a8a03d632f03ebcdae32eb9": [
+              [
+                0
+              ]
+            ],
+            "Spieler 2": [
+              []
+            ]
+          },
+          "recentScoresUpdatePerVisit": [
+            [
+              0
+            ]
+          ],
+          "statistics": {
+            "6a8a03d632f03ebcdae32eb9": {
+              "180": 0,
+              "60+": 0,
+              "80+": 0,
+              "100+": 0,
+              "140+": 0,
+              "gameFirst9Avg": 0,
+              "gameRoundAvg": 0,
+              "legRoundAvg": 0,
+              "setFirst9Avg": 0,
+              "setRoundAvg": 0,
+              "scoring": 0,
+              "highestFinish": 0,
+              "checkoutPercentage": 0
+            },
+            "Spieler 2": {
+              "180": 0,
+              "60+": 0,
+              "80+": 0,
+              "100+": 0,
+              "140+": 0,
+              "gameFirst9Avg": 0,
+              "gameRoundAvg": 0,
+              "legRoundAvg": 0,
+              "setFirst9Avg": 0,
+              "setRoundAvg": 0,
+              "scoring": 0,
+              "highestFinish": 0,
+              "checkoutPercentage": 0
+            }
+          },
+          "lastTriplets": {
+            "6a8a03d632f03ebcdae32eb9": [],
+            "Spieler 2": []
+          },
+          "currentGamePhase": "WaitingForThrows",
+          "winners": {
+            "gameWinners": [],
+            "setWinners": []
+          },
+          "boardsInPracticeMode": [],
+          "meta": {
+            "isOnlineGame": false,
+            "isRankedGame": false,
+            "isTournamentGame": false,
+            "preparationTime": null
+          }
+        }
+      ],
+      "permissions": [
+        {
+          "68498bd64f47ddd6201ac918": [
+            "6a8a03d632f03ebcdae32eb9"
+          ]
+        }
+      ],
+      "scoreCorrectionState": [
+        {
+          "isScoreCorrecting": false,
+          "isScoreCorrectingBanned": false,
+          "scoreCorrectingPlayer": null,
+          "scoreCorrectingGameMaster": null,
+          "scoreCorrectionPermission": "6a8a03d632f03ebcdae32eb9",
+          "scoreCorrectionDeclinedBy": null,
+          "scoreCorrectionApprovedBy": null,
+          "scoreCorrectionDeadlineDate": null,
+          "scoreCorrectionDeadlineId": null,
+          "bullThrowSC": 0,
+          "lastTriplets": [],
+          "newTriplets": [],
+          "properties": {
+            "sector": null,
+            "throwIndex": null,
+            "isCancelled": false
+          }
+        }
+      ],
+      "sbcIdsConfirmedToStart": [
+        []
+      ],
+      "gameTimerValues": [
+        {}
+      ],
+      "isPrivateTournamentGame": [
+        false
+      ]
+────[2026-12-08 22:26:26.314]
+{
+  "id": "f5b7e931-e53d-4b37-993d-7d097ad394dd",
+  "type": "API::X01::GAME_STARTED",
+  "payload": {}
+}
+────[2026-12-08 22:26:26.335]
+{
+  "id": "6f341313-7aed-4e7f-aefb-9faca1e56a55",
+  "type": "API::GAME::GAME_CURRENT_STATE",
+  "payload": {
+    "state": {
+      "configuration": {
+        "scoreType": "RaceTo",
+        "sets": 1,
+        "legs": 3,
+        "gameOutType": "Double",
+        "gameInType": "Straight",
+        "isScoreCorrectionAllowed": true,
+        "startScore": 9999,
+        "competitors": [
+          {
+            "id": "6a8a03d632f03ebcdae32eb9",
+            "name": "Team 1",
+            "players": [
+              {
+                "type": "User",
+                "id": "6a8a03d632f03ebcdae32eb9"
+              }
+            ]
+          },
+          {
+            "id": "Spieler 2",
+            "name": "Team 2",
+            "players": [
+              {
+                "type": "Guest",
+                "id": "Spieler 2"
+              }
+            ]
+          }
+        ],
+        "playerNr": 2,
+        "playerNames": {
+          "player1": "6a8a03d632f03ebcdae32eb9",
+          "player2": "Spieler 2",
+          "player3": "",
+          "player4": "",
+          "player5": "",
+          "player6": "",
+          "player7": "",
+          "player8": ""
+        },
+        "playerTypes": {
+          "player1": "User",
+          "player2": "Guest"
+        },
+        "throwOrderType": "Given",
+        "isScoreCorrectionApprovable": false,
+        "gameType": "X01"
+      },
+      "game": {
+        "id": "6b1884156e5d94bfa9b37d42",
+        "frontCamera": false,
+        "capabilities": {
+          "boards": {
+            "68498bd64f47ddd6201ac918": {
+              "dynamicBoardView": true,
+              "frontCamera": false
+            }
+          }
+        },
+        "busted": false,
+        "currentPlayerUserId": "6a8a03d632f03ebcdae32eb9",
+        "legStartingPlayerUserId": "6a8a03d632f03ebcdae32eb9",
+        "legStartingCompetitorId": "6a8a03d632f03ebcdae32eb9",
+        "currentCompetitorId": "6a8a03d632f03ebcdae32eb9",
+        "competitors": [
+          {
+            "id": "6a8a03d632f03ebcdae32eb9",
+            "name": "Team 1",
+            "players": [
+              {
+                "nickname": "Stellarvore",
+                "playerType": "User",
+                "playerId": "6a8a03d632f03ebcdae32eb9",
+                "originalBotId": null,
+                "botEntity": null,
+                "boardId": "68498bd64f47ddd6201ac918",
+                "avatar": "https:\/\/storage.googleapis.com\/scolia-production\/uploads%2Favatars%2F6a8a03d632f03ebcdae32eb9%2Ff2f1b28a046dfe076d6e2429404c2d84b40fbf447e7a0df6ce735d1033406fbc.png",
+                "nameToCall": "danny"
+              }
+            ],
+            "competitorId": "6a8a03d632f03ebcdae32eb9"
+          },
+          {
+            "id": "Spieler 2",
+            "name": "Team 2",
+            "players": [
+              {
+                "nickname": "Spieler 2",
+                "playerType": "Guest",
+                "playerId": "Spieler 2",
+                "originalBotId": null,
+                "botEntity": null,
+                "boardId": "68498bd64f47ddd6201ac918",
+                "avatar": null,
+                "nameToCall": null
+              }
+            ],
+            "competitorId": "Spieler 2"
+          }
+        ],
+        "competitorOrder": [
+          "6a8a03d632f03ebcdae32eb9",
+          "Spieler 2"
+        ],
+        "playerOrder": [
+          "6a8a03d632f03ebcdae32eb9",
+          "Spieler 2"
+        ],
+        "streamPlayerOrder": [
+          "6a8a03d632f03ebcdae32eb9",
+          "Spieler 2"
+        ],
+        "players": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "id": "6a8a03d632f03ebcdae32eb9",
+            "originalBotId": null,
+            "nickname": "Stellarvore",
+            "boardId": "68498bd64f47ddd6201ac918",
+            "avatar": "https:\/\/storage.googleapis.com\/scolia-production\/uploads%2Favatars%2F6a8a03d632f03ebcdae32eb9%2Ff2f1b28a046dfe076d6e2429404c2d84b40fbf447e7a0df6ce735d1033406fbc.png",
+            "playerType": "User"
+          },
+          "Spieler 2": {
+            "id": "Spieler 2",
+            "originalBotId": null,
+            "nickname": "Spieler 2",
+            "boardId": "68498bd64f47ddd6201ac918",
+            "avatar": null,
+            "playerType": "Guest"
+          }
+        },
+        "remainingScores": {
+          "6a8a03d632f03ebcdae32eb9": 9999,
+          "Spieler 2": 9999
+        },
+        "scoresUpdatePerVisit": {
+          "6a8a03d632f03ebcdae32eb9": 9999,
+          "Spieler 2": 9999
+        },
+        "overlays": {
+          "busted": [],
+          "correcting": "",
+          "takeout": false
+        },
+        "setsWon": {
+          "6a8a03d632f03ebcdae32eb9": 0,
+          "Spieler 2": 0
+        },
+        "legsWon": {
+          "6a8a03d632f03ebcdae32eb9": 0,
+          "Spieler 2": 0
+        },
+        "recentScores": {
+          "6a8a03d632f03ebcdae32eb9": [
+            [
+              0
+            ]
+          ],
+          "Spieler 2": [
+            []
+          ]
+        },
+        "recentScoresUpdatePerVisit": [
+          [
+            0
+          ]
+        ],
+        "statistics": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "180": 0,
+            "60+": 0,
+            "80+": 0,
+            "100+": 0,
+            "140+": 0,
+            "gameFirst9Avg": 0,
+            "gameRoundAvg": 0,
+            "legRoundAvg": 0,
+            "setFirst9Avg": 0,
+            "setRoundAvg": 0,
+            "scoring": 0,
+            "highestFinish": 0,
+            "checkoutPercentage": 0
+          },
+          "Spieler 2": {
+            "180": 0,
+            "60+": 0,
+            "80+": 0,
+            "100+": 0,
+            "140+": 0,
+            "gameFirst9Avg": 0,
+            "gameRoundAvg": 0,
+            "legRoundAvg": 0,
+            "setFirst9Avg": 0,
+            "setRoundAvg": 0,
+            "scoring": 0,
+            "highestFinish": 0,
+            "checkoutPercentage": 0
+          }
+        },
+        "lastTriplets": {
+          "6a8a03d632f03ebcdae32eb9": [],
+          "Spieler 2": []
+        },
+        "currentGamePhase": "WaitingForThrows",
+        "winners": {
+          "gameWinners": [],
+          "setWinners": []
+        },
+        "boardsInPracticeMode": [],
+        "meta": {
+          "isOnlineGame": false,
+          "isRankedGame": false,
+          "isTournamentGame": false,
+          "preparationTime": null
+        }
+      },
+      "permissions": {
+        "68498bd64f47ddd6201ac918": [
+          "6a8a03d632f03ebcdae32eb9"
+        ]
+      },
+      "scoreCorrectionState": {
+        "isScoreCorrecting": false,
+        "isScoreCorrectingBanned": false,
+        "scoreCorrectingPlayer": null,
+        "scoreCorrectingGameMaster": null,
+        "scoreCorrectionPermission": "6a8a03d632f03ebcdae32eb9",
+        "scoreCorrectionDeclinedBy": null,
+        "scoreCorrectionApprovedBy": null,
+        "scoreCorrectionDeadlineDate": null,
+        "scoreCorrectionDeadlineId": null,
+        "bullThrowSC": 0,
+        "lastTriplets": [],
+        "newTriplets": [],
+        "properties": {
+          "sector": null,
+          "throwIndex": null,
+          "isCancelled": false
+        }
+      },
+      "sbcIdsConfirmedToStart": []
+────[2026-12-08 22:26:26.687]
+{
+  "id": "cd0c07f7-8578-4671-9d94-ae11f9e72807",
+  "type": "API::COMMON::PUBLISH",
+  "payload": {
+    "channel": "boardUpdates",
+    "subject": "68498bd64f47ddd6201ac918",
+    "data": {
+      "eventType": "boardCurrentStateUpdate",
+      "currentState": {
+        "boardCode": "TKYF6W",
+        "connectionCount": 1,
+        "isOnlineGame": false,
+        "isTournamentGame": false,
+        "state": "InGame",
+        "phase": "Throw",
+        "errorType": null,
+        "lastOnlineDate": "2026-12-08T21:58:25.315Z",
+        "lastOfflineDate": null,
+        "gameData": {
+          "online": false,
+          "tournament": false,
+          "gameType": "X01",
+          "startDate": "2026-12-08T22:26:29.973Z",
+          "players": [
+            {
+              "nickname": "Stellarvore",
+              "playerType": "User",
+              "playerId": "6a8a03d632f03ebcdae32eb9",
+              "originalBotId": null,
+              "botEntity": null,
+              "boardId": "68498bd64f47ddd6201ac918",
+              "avatar": "https:\/\/storage.googleapis.com\/scolia-production\/uploads%2Favatars%2F6a8a03d632f03ebcdae32eb9%2Ff2f1b28a046dfe076d6e2429404c2d84b40fbf447e7a0df6ce735d1033406fbc.png",
+              "nameToCall": "danny"
+            },
+            {
+              "nickname": "Spieler 2",
+              "playerType": "Guest",
+              "playerId": "Spieler 2",
+              "originalBotId": null,
+              "botEntity": null,
+              "boardId": "68498bd64f47ddd6201ac918",
+              "avatar": null,
+              "nameToCall": null
+            }
+          ],
+          "configuration": {
+            "scoreType": "RaceTo",
+            "sets": 1,
+            "legs": 3,
+            "gameOutType": "Double",
+            "gameInType": "Straight",
+            "isScoreCorrectionAllowed": true,
+            "startScore": 9999,
+            "competitors": [
+              {
+                "id": "6a8a03d632f03ebcdae32eb9",
+                "name": "Team 1",
+                "players": [
+                  {
+                    "type": "User",
+                    "id": "6a8a03d632f03ebcdae32eb9"
+                  }
+                ]
+              },
+              {
+                "id": "Spieler 2",
+                "name": "Team 2",
+                "players": [
+                  {
+                    "type": "Guest",
+                    "id": "Spieler 2"
+                  }
+                ]
+              }
+            ],
+            "playerNr": 2,
+            "playerNames": {
+              "player1": "6a8a03d632f03ebcdae32eb9",
+              "player2": "Spieler 2",
+              "player3": "",
+              "player4": "",
+              "player5": "",
+              "player6": "",
+              "player7": "",
+              "player8": ""
+            },
+            "playerTypes": {
+              "player1": "User",
+              "player2": "Guest"
+            },
+            "throwOrderType": "Given",
+            "isScoreCorrectionApprovable": false
+          },
+          "ranked": false
+        }
+      }
+    },
+    "invalidateQuery": false
+────[2026-12-08 22:26:58.433]
+{
+  "id": "9a9febea-a2b6-4d8a-8a38-0fd05c1bdf27",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "remainingScores": {
+          "6a8a03d632f03ebcdae32eb9": [
+            0,
+            9994
+          ]
+        },
+        "recentScores": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "0": {
+              "0": [
+                5
+              ],
+              "_t": "a",
+              "_0": [
+                0,
+                0,
+                0
+              ]
+            },
+            "_t": "a"
+          }
+        },
+        "statistics": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "gameFirst9Avg": [
+              0,
+              15
+            ],
+            "gameRoundAvg": [
+              0,
+              15
+            ],
+            "legRoundAvg": [
+              0,
+              15
+            ],
+            "setFirst9Avg": [
+              0,
+              15
+            ],
+            "setRoundAvg": [
+              0,
+              15
+            ],
+            "scoring": [
+              0,
+              15
+            ]
+          }
+        },
+        "lastTriplets": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "0": [
+              {
+                "angle": {
+                  "horizontal": -0.1306636629606251,
+                  "vertical": 3.348654893887322
+                },
+                "bounceout": false,
+                "coordinates": [
+                  -42,
+                  121
+                ],
+                "detectionTime": "2026-12-08T22:27:02.217Z",
+                "sector": "S5",
+                "sectorSuggestions": [],
+                "boardId": "68498bd64f47ddd6201ac918",
+                "score": 5,
+                "throwMode": "Automatic",
+                "remainingScore": 9994,
+                "deactivated": false,
+                "isSuccessfulHit": true
+              }
+            ],
+            "_t": "a"
+          }
+        }
+      }
+────[2026-12-08 22:27:01.708]
+{
+  "id": "858fb4f6-14c5-428c-9bcf-6b53946d2c80",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "remainingScores": {
+          "6a8a03d632f03ebcdae32eb9": [
+            0,
+            9991
+          ]
+        },
+        "recentScores": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "0": {
+              "0": [
+                8
+              ],
+              "_t": "a",
+              "_0": [
+                0,
+                0,
+                0
+              ]
+            },
+            "_t": "a"
+          }
+        },
+        "statistics": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "gameFirst9Avg": [
+              0,
+              12
+            ],
+            "gameRoundAvg": [
+              0,
+              12
+            ],
+            "legRoundAvg": [
+              0,
+              12
+            ],
+            "setFirst9Avg": [
+              0,
+              12
+            ],
+            "setRoundAvg": [
+              0,
+              12
+            ],
+            "scoring": [
+              0,
+              12
+            ]
+          }
+        },
+        "lastTriplets": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "1": [
+              {
+                "angle": {
+                  "horizontal": -0.9568570757342738,
+                  "vertical": -5.124382152488522
+                },
+                "bounceout": false,
+                "coordinates": [
+                  18,
+                  -142
+                ],
+                "detectionTime": "2026-12-08T22:27:05.480Z",
+                "sector": "S3",
+                "sectorSuggestions": [
+                  "S17"
+                ],
+                "boardId": "68498bd64f47ddd6201ac918",
+                "score": 3,
+                "throwMode": "Automatic",
+                "remainingScore": 9991,
+                "deactivated": false,
+                "isSuccessfulHit": true
+              }
+            ],
+            "_t": "a"
+          }
+        }
+      }
+────[2026-12-08 22:27:07.964]
+{
+  "id": "47e47a77-c863-428b-839b-512ed2d1f989",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "remainingScores": {
+          "6a8a03d632f03ebcdae32eb9": [
+            0,
+            9985
+          ]
+        },
+        "scoresUpdatePerVisit": {
+          "6a8a03d632f03ebcdae32eb9": [
+            0,
+            9985
+          ]
+        },
+        "recentScores": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "0": {
+              "0": [
+                14
+              ],
+              "_t": "a",
+              "_0": [
+                0,
+                0,
+                0
+              ]
+            },
+            "_t": "a"
+          }
+        },
+        "recentScoresUpdatePerVisit": {
+          "0": {
+            "0": [
+              14
+            ],
+            "_t": "a",
+            "_0": [
+              0,
+              0,
+              0
+            ]
+          },
+          "_t": "a"
+        },
+        "statistics": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "gameFirst9Avg": [
+              0,
+              14
+            ],
+            "gameRoundAvg": [
+              0,
+              14
+            ],
+            "legRoundAvg": [
+              0,
+              14
+            ],
+            "setFirst9Avg": [
+              0,
+              14
+            ],
+            "setRoundAvg": [
+              0,
+              14
+            ],
+            "scoring": [
+              0,
+              14
+            ]
+          }
+        },
+        "lastTriplets": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "2": [
+              {
+                "angle": {
+                  "horizontal": 2.4556708640075224,
+                  "vertical": -5.775067789625626
+                },
+                "bounceout": false,
+                "coordinates": [
+                  117,
+                  0
+                ],
+                "detectionTime": "2026-12-08T22:27:11.754Z",
+                "sector": "S6",
+                "sectorSuggestions": [],
+                "boardId": "68498bd64f47ddd6201ac918",
+                "score": 6,
+                "throwMode": "Automatic",
+                "remainingScore": 9985,
+                "deactivated": false,
+                "isSuccessfulHit": true
+              }
+            ],
+            "_t": "a"
+          }
+        },
+        "currentGamePhase": [
+          0,
+          "WaitingForTakeout"
+        ]
+      }
+────[2026-12-08 22:27:12.031]
+{
+  "id": "f6ddc920-9145-4a92-91de-cf0b1b4e811e",
+  "type": "API::COMMON::TAKEOUT_STARTED",
+  "payload": {}
+}
+────[2026-12-08 22:27:14.964]
+{
+  "id": "8e5aa685-4e9e-4d4b-98f2-ab12f728b0f0",
+  "type": "API::COMMON::SCORE_CORRECTION_STATE",
+  "payload": {
+    "isScoreCorrecting": false,
+    "isScoreCorrectingBanned": false,
+    "scoreCorrectingPlayer": null,
+    "scoreCorrectionDeadlineDate": null,
+    "scoreCorrectingGameMaster": null,
+    "scoreCorrectionDeclinedBy": null,
+    "scoreCorrectionApprovedBy": null,
+    "lastTriplets": [],
+    "newTriplets": [],
+    "scoreCorrectionPermission": "Spieler 2"
+────[2026-12-08 22:27:14.969]
+{
+  "id": "4b1879d8-17fb-4033-afbb-1df32555de13",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "currentPlayerUserId": [
+          0,
+          "Spieler 2"
+        ],
+        "currentCompetitorId": [
+          0,
+          "Spieler 2"
+        ],
+        "streamPlayerOrder": {
+          "_t": "a",
+          "_1": [
+            "",
+            0,
+            3
+          ]
+        },
+        "recentScores": {
+          "Spieler 2": {
+            "0": {
+              "0": [
+                0
+              ],
+              "_t": "a"
+            },
+            "_t": "a"
+          }
+        },
+        "recentScoresUpdatePerVisit": {
+          "0": {
+            "0": [
+              0
+            ],
+            "_t": "a",
+            "_0": [
+              0,
+              0,
+              0
+            ]
+          },
+          "_t": "a"
+        }
+      },
+      "scoreCorrectionState": {
+        "scoreCorrectionPermission": [
+          0,
+          "Spieler 2"
+        ]
+      }
+────[2026-12-08 22:27:15.037]
+{
+  "id": "fb304dc0-7979-4b6f-8d28-d2f2f0306f6f",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "currentGamePhase": [
+          0,
+          "WaitingForThrows"
+        ]
+      }
+────[2026-12-08 22:27:15.081]
+{
+  "id": "6729c33b-c05d-4ca1-ac12-332ce6c2c7ea",
+  "type": "API::COMMON::TAKEOUT_FINISHED",
+  "payload": {
+    "falseTakeout": false
+────[2026-12-08 22:28:33.153]
+{
+  "id": "7a9b1d5e-c0d5-4aee-811e-1139a543f664",
+  "type": "API::COMMON::CAMERA_IMAGES",
+  "payload": {
+    "boardId": "SGCK-6JU5-HDST",
+    "images": [
+      "data:image\/jpeg;base64,\/9j\/4AAQSkZJRgABA....4wMigR\/\/Z",
+      "data:image\/jpeg;base64,\/9j\/4AAQSkZJRgABA....196QH\/2Q==",
+      "data:image\/jpeg;base64,\/9j\/4AAQSkZJRgABA....\/WgAjvQB\/\/9k="
+    ]
+────[2026-12-08 22:28:33.447]
+{
+  "id": "2c1f0ad9-ae5d-449e-b1a9-647e3304ef79",
+  "type": "API::COMMON::WIFI_CONFIG",
+  "payload": {
+    "data": {
+      "connection": {
+        "id": "ScoliaWIFI",
+        "interface-name": "----",
+        "permissions": "",
+        "type": "wifi",
+        "uuid": "efad673e-9a51-3f00-8aa5-86f59c413595"
+      },
+      "ipv4": {
+        "dns-search": "",
+        "method": "auto"
+      },
+      "ipv6": {
+        "addr-gen-mode": "stable-privacy",
+        "dns-search": "",
+        "method": "auto"
+      },
+      "wifi": {
+        "hidden": true,
+        "mac-address-blacklist": "",
+        "mode": "infrastructure",
+        "ssid": "FRITZ!Box 7430 TC"
+      },
+      "wifi-security": {
+        "key-mgmt": "wpa-psk",
+        "psk": "63431599073003797685"
+      }
+────[2026-12-08 22:28:37.610]
+{
+  "id": "3593473c-8a5f-423f-bb04-5e3fc4e43fb7",
+  "type": "API::COMMON::WIFI_STATUS",
+  "payload": {
+    "data": {
+      "status": "connected"
+────[2026-12-08 22:29:46.147]
+{
+  "id": "ca54c142-b5c3-4a12-80d6-7caac01a78a2",
+  "type": "API::GAME::GAME_CURRENT_STATE",
+  "payload": {
+    "state": {
+      "configuration": {
+        "scoreType": "RaceTo",
+        "sets": 1,
+        "legs": 3,
+        "gameOutType": "Double",
+        "gameInType": "Straight",
+        "isScoreCorrectionAllowed": true,
+        "startScore": 9999,
+        "competitors": [
+          {
+            "id": "6a8a03d632f03ebcdae32eb9",
+            "name": "Team 1",
+            "players": [
+              {
+                "type": "User",
+                "id": "6a8a03d632f03ebcdae32eb9"
+              }
+            ]
+          },
+          {
+            "id": "Spieler 2",
+            "name": "Team 2",
+            "players": [
+              {
+                "type": "Guest",
+                "id": "Spieler 2"
+              }
+            ]
+          }
+        ],
+        "playerNr": 2,
+        "playerNames": {
+          "player1": "6a8a03d632f03ebcdae32eb9",
+          "player2": "Spieler 2",
+          "player3": "",
+          "player4": "",
+          "player5": "",
+          "player6": "",
+          "player7": "",
+          "player8": ""
+        },
+        "playerTypes": {
+          "player1": "User",
+          "player2": "Guest"
+        },
+        "throwOrderType": "Given",
+        "isScoreCorrectionApprovable": false,
+        "gameType": "X01"
+      },
+      "game": {
+        "id": "6b1884156e5d94bfa9b37d42",
+        "frontCamera": false,
+        "capabilities": {
+          "boards": {
+            "68498bd64f47ddd6201ac918": {
+              "dynamicBoardView": true,
+              "frontCamera": false
+            }
+          }
+        },
+        "busted": false,
+        "currentPlayerUserId": "Spieler 2",
+        "legStartingPlayerUserId": "6a8a03d632f03ebcdae32eb9",
+        "legStartingCompetitorId": "6a8a03d632f03ebcdae32eb9",
+        "currentCompetitorId": "Spieler 2",
+        "competitors": [
+          {
+            "id": "6a8a03d632f03ebcdae32eb9",
+            "name": "Team 1",
+            "players": [
+              {
+                "nickname": "Stellarvore",
+                "playerType": "User",
+                "playerId": "6a8a03d632f03ebcdae32eb9",
+                "originalBotId": null,
+                "botEntity": null,
+                "boardId": "68498bd64f47ddd6201ac918",
+                "avatar": "https:\/\/storage.googleapis.com\/scolia-production\/uploads%2Favatars%2F6a8a03d632f03ebcdae32eb9%2Ff2f1b28a046dfe076d6e2429404c2d84b40fbf447e7a0df6ce735d1033406fbc.png",
+                "nameToCall": "danny"
+              }
+            ],
+            "competitorId": "6a8a03d632f03ebcdae32eb9"
+          },
+          {
+            "id": "Spieler 2",
+            "name": "Team 2",
+            "players": [
+              {
+                "nickname": "Spieler 2",
+                "playerType": "Guest",
+                "playerId": "Spieler 2",
+                "originalBotId": null,
+                "botEntity": null,
+                "boardId": "68498bd64f47ddd6201ac918",
+                "avatar": null,
+                "nameToCall": null
+              }
+            ],
+            "competitorId": "Spieler 2"
+          }
+        ],
+        "competitorOrder": [
+          "6a8a03d632f03ebcdae32eb9",
+          "Spieler 2"
+        ],
+        "playerOrder": [
+          "6a8a03d632f03ebcdae32eb9",
+          "Spieler 2"
+        ],
+        "streamPlayerOrder": [
+          "Spieler 2",
+          "6a8a03d632f03ebcdae32eb9"
+        ],
+        "players": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "id": "6a8a03d632f03ebcdae32eb9",
+            "originalBotId": null,
+            "nickname": "Stellarvore",
+            "boardId": "68498bd64f47ddd6201ac918",
+            "avatar": "https:\/\/storage.googleapis.com\/scolia-production\/uploads%2Favatars%2F6a8a03d632f03ebcdae32eb9%2Ff2f1b28a046dfe076d6e2429404c2d84b40fbf447e7a0df6ce735d1033406fbc.png",
+            "playerType": "User"
+          },
+          "Spieler 2": {
+            "id": "Spieler 2",
+            "originalBotId": null,
+            "nickname": "Spieler 2",
+            "boardId": "68498bd64f47ddd6201ac918",
+            "avatar": null,
+            "playerType": "Guest"
+          }
+        },
+        "remainingScores": {
+          "6a8a03d632f03ebcdae32eb9": 9985,
+          "Spieler 2": 9999
+        },
+        "scoresUpdatePerVisit": {
+          "6a8a03d632f03ebcdae32eb9": 9985,
+          "Spieler 2": 9999
+        },
+        "overlays": {
+          "busted": [],
+          "correcting": "",
+          "takeout": false
+        },
+        "setsWon": {
+          "6a8a03d632f03ebcdae32eb9": 0,
+          "Spieler 2": 0
+        },
+        "legsWon": {
+          "6a8a03d632f03ebcdae32eb9": 0,
+          "Spieler 2": 0
+        },
+        "recentScores": {
+          "6a8a03d632f03ebcdae32eb9": [
+            [
+              14
+            ]
+          ],
+          "Spieler 2": [
+            [
+              0
+            ]
+          ]
+        },
+        "recentScoresUpdatePerVisit": [
+          [
+            0
+          ]
+        ],
+        "statistics": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "180": 0,
+            "60+": 0,
+            "80+": 0,
+            "100+": 0,
+            "140+": 0,
+            "gameFirst9Avg": 14,
+            "gameRoundAvg": 14,
+            "legRoundAvg": 14,
+            "setFirst9Avg": 14,
+            "setRoundAvg": 14,
+            "scoring": 14,
+            "highestFinish": 0,
+            "checkoutPercentage": 0
+          },
+          "Spieler 2": {
+            "180": 0,
+            "60+": 0,
+            "80+": 0,
+            "100+": 0,
+            "140+": 0,
+            "gameFirst9Avg": 0,
+            "gameRoundAvg": 0,
+            "legRoundAvg": 0,
+            "setFirst9Avg": 0,
+            "setRoundAvg": 0,
+            "scoring": 0,
+            "highestFinish": 0,
+            "checkoutPercentage": 0
+          }
+        },
+        "lastTriplets": {
+          "6a8a03d632f03ebcdae32eb9": [
+            {
+              "angle": {
+                "horizontal": -0.1306636629606251,
+                "vertical": 3.348654893887322
+              },
+              "bounceout": false,
+              "coordinates": [
+                -42,
+                121
+              ],
+              "detectionTime": "2026-12-08T22:27:02.217Z",
+              "sector": "S5",
+              "sectorSuggestions": [],
+              "boardId": "68498bd64f47ddd6201ac918",
+              "score": 5,
+              "throwMode": "Automatic",
+              "remainingScore": 9994,
+              "deactivated": false,
+              "isSuccessfulHit": true
+            },
+            {
+              "angle": {
+                "horizontal": -0.9568570757342738,
+                "vertical": -5.124382152488522
+              },
+              "bounceout": false,
+              "coordinates": [
+                18,
+                -142
+              ],
+              "detectionTime": "2026-12-08T22:27:05.480Z",
+              "sector": "S3",
+              "sectorSuggestions": [
+                "S17"
+              ],
+              "boardId": "68498bd64f47ddd6201ac918",
+              "score": 3,
+              "throwMode": "Automatic",
+              "remainingScore": 9991,
+              "deactivated": false,
+              "isSuccessfulHit": true
+            },
+            {
+              "angle": {
+                "horizontal": 2.4556708640075224,
+                "vertical": -5.775067789625626
+              },
+              "bounceout": false,
+              "coordinates": [
+                117,
+                0
+              ],
+              "detectionTime": "2026-12-08T22:27:11.754Z",
+              "sector": "S6",
+              "sectorSuggestions": [],
+              "boardId": "68498bd64f47ddd6201ac918",
+              "score": 6,
+              "throwMode": "Automatic",
+              "remainingScore": 9985,
+              "deactivated": false,
+              "isSuccessfulHit": true
+            }
+          ],
+          "Spieler 2": []
+        },
+        "currentGamePhase": "WaitingForThrows",
+        "winners": {
+          "gameWinners": [],
+          "setWinners": []
+        },
+        "boardsInPracticeMode": [],
+        "meta": {
+          "isOnlineGame": false,
+          "isRankedGame": false,
+          "isTournamentGame": false,
+          "preparationTime": null
+        }
+      },
+      "permissions": {
+        "68498bd64f47ddd6201ac918": [
+          "6a8a03d632f03ebcdae32eb9"
+        ]
+      },
+      "scoreCorrectionState": {
+        "isScoreCorrecting": false,
+        "isScoreCorrectingBanned": false,
+        "scoreCorrectingPlayer": null,
+        "scoreCorrectingGameMaster": null,
+        "scoreCorrectionPermission": "Spieler 2",
+        "scoreCorrectionDeclinedBy": null,
+        "scoreCorrectionApprovedBy": null,
+        "scoreCorrectionDeadlineDate": null,
+        "scoreCorrectionDeadlineId": null,
+        "bullThrowSC": 0,
+        "lastTriplets": [],
+        "newTriplets": [],
+        "properties": {
+          "sector": null,
+          "throwIndex": null,
+          "isCancelled": false
+        }
+      },
+      "sbcIdsConfirmedToStart": []
+────[2026-12-08 22:30:11.259]
+{
+  "id": "7da38a0c-bc7d-430a-90f0-50f1624f7750",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "remainingScores": {
+          "Spieler 2": [
+            0,
+            9988
+          ]
+        },
+        "recentScores": {
+          "Spieler 2": {
+            "0": {
+              "0": [
+                11
+              ],
+              "_t": "a",
+              "_0": [
+                0,
+                0,
+                0
+              ]
+            },
+            "_t": "a"
+          }
+        },
+        "statistics": {
+          "Spieler 2": {
+            "gameFirst9Avg": [
+              0,
+              33
+            ],
+            "gameRoundAvg": [
+              0,
+              33
+            ],
+            "legRoundAvg": [
+              0,
+              33
+            ],
+            "setFirst9Avg": [
+              0,
+              33
+            ],
+            "setRoundAvg": [
+              0,
+              33
+            ],
+            "scoring": [
+              0,
+              33
+            ]
+          }
+        },
+        "lastTriplets": {
+          "Spieler 2": {
+            "0": [
+              {
+                "angle": {
+                  "horizontal": -4.497890325378819,
+                  "vertical": -1.2588777871439907
+                },
+                "bounceout": false,
+                "coordinates": [
+                  -126,
+                  -16
+                ],
+                "detectionTime": "2026-12-08T22:30:15.052Z",
+                "sector": "S11",
+                "sectorSuggestions": [
+                  "S8"
+                ],
+                "boardId": "68498bd64f47ddd6201ac918",
+                "score": 11,
+                "throwMode": "Automatic",
+                "remainingScore": 9988,
+                "deactivated": false,
+                "isSuccessfulHit": true
+              }
+            ],
+            "_t": "a"
+          }
+        }
+      }
+────[2026-12-08 22:30:24.385]
+{
+  "id": "e12aadae-45ea-4c0a-8f40-53d3d375274b",
+  "type": "API::COMMON::TAKEOUT_STARTED",
+  "payload": {}
+}
+────[2026-12-08 22:30:24.993]
+{
+  "id": "b67405da-f421-40e5-92ea-d0e967bed03e",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "statistics": {
+          "Spieler 2": {
+            "gameFirst9Avg": [
+              0,
+              16.5
+            ],
+            "gameRoundAvg": [
+              0,
+              16.5
+            ],
+            "legRoundAvg": [
+              0,
+              16.5
+            ],
+            "setFirst9Avg": [
+              0,
+              16.5
+            ],
+            "setRoundAvg": [
+              0,
+              16.5
+            ],
+            "scoring": [
+              0,
+              16.5
+            ]
+          }
+        },
+        "lastTriplets": {
+          "Spieler 2": {
+            "1": [
+              {
+                "angle": {
+                  "vertical": 0,
+                  "horizontal": 0
+                },
+                "bounceout": false,
+                "coordinates": [],
+                "detectionTime": "2026-12-08T22:30:28.751Z",
+                "sector": "None",
+                "sectorSuggestions": [],
+                "throwIndex": 1,
+                "boardId": "68498bd64f47ddd6201ac918",
+                "score": 0,
+                "throwMode": "AddedByTheGameService",
+                "remainingScore": 9988,
+                "deactivated": false,
+                "isSuccessfulHit": true
+              }
+            ],
+            "_t": "a"
+          }
+        },
+        "currentGamePhase": [
+          0,
+          "ProcessingTakeout"
+        ]
+      }
+────[2026-12-08 22:30:25.035]
+{
+  "id": "48c29b22-584d-4ac0-ba08-ce509b190e25",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "scoresUpdatePerVisit": {
+          "Spieler 2": [
+            0,
+            9988
+          ]
+        },
+        "recentScoresUpdatePerVisit": {
+          "0": {
+            "0": [
+              11
+            ],
+            "_t": "a",
+            "_0": [
+              0,
+              0,
+              0
+            ]
+          },
+          "_t": "a"
+        },
+        "statistics": {
+          "Spieler 2": {
+            "gameFirst9Avg": [
+              0,
+              11
+            ],
+            "gameRoundAvg": [
+              0,
+              11
+            ],
+            "legRoundAvg": [
+              0,
+              11
+            ],
+            "setFirst9Avg": [
+              0,
+              11
+            ],
+            "setRoundAvg": [
+              0,
+              11
+            ],
+            "scoring": [
+              0,
+              11
+            ]
+          }
+        },
+        "lastTriplets": {
+          "Spieler 2": {
+            "2": [
+              {
+                "angle": {
+                  "vertical": 0,
+                  "horizontal": 0
+                },
+                "bounceout": false,
+                "coordinates": [],
+                "detectionTime": "2026-12-08T22:30:28.752Z",
+                "sector": "None",
+                "sectorSuggestions": [],
+                "throwIndex": 1,
+                "boardId": "68498bd64f47ddd6201ac918",
+                "score": 0,
+                "throwMode": "AddedByTheGameService",
+                "remainingScore": 9988,
+                "deactivated": false,
+                "isSuccessfulHit": true
+              }
+            ],
+            "_t": "a"
+          }
+        },
+        "currentGamePhase": [
+          0,
+          "WaitingForTakeout"
+        ]
+      }
+────[2026-12-08 22:30:25.081]
+{
+  "id": "c0f2b6ef-3835-4e31-b4c3-37f5214a5954",
+  "type": "API::COMMON::SCORE_CORRECTION_STATE",
+  "payload": {
+    "isScoreCorrecting": false,
+    "isScoreCorrectingBanned": false,
+    "scoreCorrectingPlayer": null,
+    "scoreCorrectionDeadlineDate": null,
+    "scoreCorrectingGameMaster": null,
+    "scoreCorrectionDeclinedBy": null,
+    "scoreCorrectionApprovedBy": null,
+    "lastTriplets": [],
+    "newTriplets": [],
+    "scoreCorrectionPermission": "6a8a03d632f03ebcdae32eb9"
+────[2026-12-08 22:30:25.087]
+{
+  "id": "1b671600-b2f9-4bfe-b6cf-088a8bd86cf5",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "currentPlayerUserId": [
+          0,
+          "6a8a03d632f03ebcdae32eb9"
+        ],
+        "currentCompetitorId": [
+          0,
+          "6a8a03d632f03ebcdae32eb9"
+        ],
+        "streamPlayerOrder": {
+          "_t": "a",
+          "_1": [
+            "",
+            0,
+            3
+          ]
+        },
+        "recentScores": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "0": {
+              "1": [
+                0
+              ],
+              "_t": "a"
+            },
+            "_t": "a"
+          }
+        },
+        "recentScoresUpdatePerVisit": {
+          "0": {
+            "0": [
+              14
+            ],
+            "1": [
+              0
+            ],
+            "_t": "a",
+            "_0": [
+              0,
+              0,
+              0
+            ]
+          },
+          "_t": "a"
+        },
+        "lastTriplets": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "_t": "a",
+            "_0": [
+              0,
+              0,
+              0
+            ],
+            "_1": [
+              0,
+              0,
+              0
+            ],
+            "_2": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "scoreCorrectionState": {
+        "scoreCorrectionPermission": [
+          0,
+          "6a8a03d632f03ebcdae32eb9"
+        ]
+      }
+────[2026-12-08 22:30:25.168]
+{
+  "id": "f24f5ce2-b91a-4a32-bd47-6241cb170c03",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "currentGamePhase": [
+          0,
+          "WaitingForThrows"
+        ]
+      }
+────[2026-12-08 22:30:25.200]
+{
+  "id": "2967db20-b6df-496f-8ad2-70438eafd2a3",
+  "type": "API::COMMON::TAKEOUT_FINISHED",
+  "payload": {
+    "falseTakeout": false
+────[2026-12-08 22:31:05.575]
+{
+  "id": "0c2b2062-90ec-4747-a9e8-4e1b2ce1753a",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "remainingScores": {
+          "6a8a03d632f03ebcdae32eb9": [
+            0,
+            9965
+          ]
+        },
+        "recentScores": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "0": {
+              "1": [
+                20
+              ],
+              "_t": "a",
+              "_1": [
+                0,
+                0,
+                0
+              ]
+            },
+            "_t": "a"
+          }
+        },
+        "statistics": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "gameFirst9Avg": [
+              0,
+              25.5
+            ],
+            "gameRoundAvg": [
+              0,
+              25.5
+            ],
+            "legRoundAvg": [
+              0,
+              25.5
+            ],
+            "setFirst9Avg": [
+              0,
+              25.5
+            ],
+            "setRoundAvg": [
+              0,
+              25.5
+            ],
+            "scoring": [
+              0,
+              25.5
+            ]
+          }
+        },
+        "lastTriplets": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "0": [
+              {
+                "angle": {
+                  "horizontal": 1.7208862838990817,
+                  "vertical": 4.060765487738103
+                },
+                "bounceout": false,
+                "coordinates": [
+                  0,
+                  110
+                ],
+                "detectionTime": "2026-12-08T22:31:09.368Z",
+                "sector": "S20",
+                "sectorSuggestions": [
+                  "T20"
+                ],
+                "boardId": "68498bd64f47ddd6201ac918",
+                "score": 20,
+                "throwMode": "Automatic",
+                "remainingScore": 9965,
+                "deactivated": false,
+                "isSuccessfulHit": true
+              }
+            ],
+            "_t": "a"
+          }
+        }
+      }
+────[2026-12-08 22:31:07.727]
+{
+  "id": "d9398d34-e019-4e02-b2b6-c53709fdaf0e",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "remainingScores": {
+          "6a8a03d632f03ebcdae32eb9": [
+            0,
+            9963
+          ]
+        },
+        "recentScores": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "0": {
+              "1": [
+                22
+              ],
+              "_t": "a",
+              "_1": [
+                0,
+                0,
+                0
+              ]
+            },
+            "_t": "a"
+          }
+        },
+        "statistics": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "gameFirst9Avg": [
+              0,
+              21.6
+            ],
+            "gameRoundAvg": [
+              0,
+              21.6
+            ],
+            "legRoundAvg": [
+              0,
+              21.6
+            ],
+            "setFirst9Avg": [
+              0,
+              21.6
+            ],
+            "setRoundAvg": [
+              0,
+              21.6
+            ],
+            "scoring": [
+              0,
+              21.6
+            ]
+          }
+        },
+        "lastTriplets": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "1": [
+              {
+                "angle": {
+                  "horizontal": 0.45319819330117833,
+                  "vertical": 4.783755932303721
+                },
+                "bounceout": false,
+                "coordinates": [
+                  44,
+                  158
+                ],
+                "detectionTime": "2026-12-08T22:31:11.525Z",
+                "sector": "D1",
+                "sectorSuggestions": [
+                  "S1",
+                  "None"
+                ],
+                "boardId": "68498bd64f47ddd6201ac918",
+                "score": 2,
+                "throwMode": "Automatic",
+                "remainingScore": 9963,
+                "deactivated": false,
+                "isSuccessfulHit": true
+              }
+            ],
+            "_t": "a"
+          }
+        }
+      }
+────[2026-12-08 22:31:09.661]
+{
+  "id": "ff8c17b2-05d8-4c7c-9aba-d6a23da6173a",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "remainingScores": {
+          "6a8a03d632f03ebcdae32eb9": [
+            0,
+            9943
+          ]
+        },
+        "scoresUpdatePerVisit": {
+          "6a8a03d632f03ebcdae32eb9": [
+            0,
+            9943
+          ]
+        },
+        "recentScores": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "0": {
+              "1": [
+                42
+              ],
+              "_t": "a",
+              "_1": [
+                0,
+                0,
+                0
+              ]
+            },
+            "_t": "a"
+          }
+        },
+        "recentScoresUpdatePerVisit": {
+          "0": {
+            "1": [
+              42
+            ],
+            "_t": "a",
+            "_1": [
+              0,
+              0,
+              0
+            ]
+          },
+          "_t": "a"
+        },
+        "statistics": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "gameFirst9Avg": [
+              0,
+              28
+            ],
+            "gameRoundAvg": [
+              0,
+              28
+            ],
+            "legRoundAvg": [
+              0,
+              28
+            ],
+            "setFirst9Avg": [
+              0,
+              28
+            ],
+            "setRoundAvg": [
+              0,
+              28
+            ],
+            "scoring": [
+              0,
+              28
+            ]
+          }
+        },
+        "lastTriplets": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "2": [
+              {
+                "angle": {
+                  "horizontal": -6.801745938598878,
+                  "vertical": -1.5210097680240149
+                },
+                "bounceout": false,
+                "coordinates": [
+                  16,
+                  143
+                ],
+                "detectionTime": "2026-12-08T22:31:13.457Z",
+                "sector": "S20",
+                "sectorSuggestions": [
+                  "S1"
+                ],
+                "boardId": "68498bd64f47ddd6201ac918",
+                "score": 20,
+                "throwMode": "Automatic",
+                "remainingScore": 9943,
+                "deactivated": false,
+                "isSuccessfulHit": true
+              }
+            ],
+            "_t": "a"
+          }
+        },
+        "currentGamePhase": [
+          0,
+          "WaitingForTakeout"
+        ]
+      }
+────[2026-12-08 22:31:11.720]
+{
+  "id": "3e1e1736-30bb-45aa-8ef4-ebec0cb4af3c",
+  "type": "API::COMMON::TAKEOUT_STARTED",
+  "payload": {}
+}
+────[2026-12-08 22:31:13.352]
+{
+  "id": "a7253fe1-3d57-4134-bd44-a9d1ab312954",
+  "type": "API::COMMON::SCORE_CORRECTION_STATE",
+  "payload": {
+    "isScoreCorrecting": false,
+    "isScoreCorrectingBanned": false,
+    "scoreCorrectingPlayer": null,
+    "scoreCorrectionDeadlineDate": null,
+    "scoreCorrectingGameMaster": null,
+    "scoreCorrectionDeclinedBy": null,
+    "scoreCorrectionApprovedBy": null,
+    "lastTriplets": [],
+    "newTriplets": [],
+    "scoreCorrectionPermission": "Spieler 2"
+────[2026-12-08 22:31:13.362]
+{
+  "id": "75e7f156-af5e-4df5-b61b-bf0218f414fe",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "currentPlayerUserId": [
+          0,
+          "Spieler 2"
+        ],
+        "currentCompetitorId": [
+          0,
+          "Spieler 2"
+        ],
+        "streamPlayerOrder": {
+          "_t": "a",
+          "_1": [
+            "",
+            0,
+            3
+          ]
+        },
+        "recentScores": {
+          "Spieler 2": {
+            "0": {
+              "1": [
+                0
+              ],
+              "_t": "a"
+            },
+            "_t": "a"
+          }
+        },
+        "recentScoresUpdatePerVisit": {
+          "0": {
+            "0": [
+              11
+            ],
+            "1": [
+              0
+            ],
+            "_t": "a",
+            "_0": [
+              0,
+              0,
+              0
+            ],
+            "_1": [
+              0,
+              0,
+              0
+            ]
+          },
+          "_t": "a"
+        },
+        "lastTriplets": {
+          "Spieler 2": {
+            "_t": "a",
+            "_0": [
+              0,
+              0,
+              0
+            ],
+            "_1": [
+              0,
+              0,
+              0
+            ],
+            "_2": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "scoreCorrectionState": {
+        "scoreCorrectionPermission": [
+          0,
+          "Spieler 2"
+        ]
+      }
+────[2026-12-08 22:31:13.432]
+{
+  "id": "64bcdb20-bc1b-4402-a5cb-1daee814abd4",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "currentGamePhase": [
+          0,
+          "WaitingForThrows"
+        ]
+      }
+────[2026-12-08 22:31:13.464]
+{
+  "id": "8076d3d4-bece-4d2d-807b-7a170b3f2a34",
+  "type": "API::COMMON::TAKEOUT_FINISHED",
+  "payload": {
+    "falseTakeout": false
+────[2026-12-08 22:31:21.237]
+{
+  "id": "b8ba7fa9-94de-4102-b59f-c984c7b2dcb3",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "remainingScores": {
+          "Spieler 2": [
+            0,
+            9978
+          ]
+        },
+        "recentScores": {
+          "Spieler 2": {
+            "0": {
+              "1": [
+                10
+              ],
+              "_t": "a",
+              "_1": [
+                0,
+                0,
+                0
+              ]
+            },
+            "_t": "a"
+          }
+        },
+        "statistics": {
+          "Spieler 2": {
+            "gameFirst9Avg": [
+              0,
+              15.75
+            ],
+            "gameRoundAvg": [
+              0,
+              15.75
+            ],
+            "legRoundAvg": [
+              0,
+              15.75
+            ],
+            "setFirst9Avg": [
+              0,
+              15.75
+            ],
+            "setRoundAvg": [
+              0,
+              15.75
+            ],
+            "scoring": [
+              0,
+              15.75
+            ]
+          }
+        },
+        "lastTriplets": {
+          "Spieler 2": {
+            "0": [
+              {
+                "angle": {
+                  "horizontal": 2.9555320546460653,
+                  "vertical": -2.4686221829739328
+                },
+                "bounceout": false,
+                "coordinates": [
+                  113,
+                  -32
+                ],
+                "detectionTime": "2026-12-08T22:31:25.035Z",
+                "sector": "S10",
+                "sectorSuggestions": [],
+                "boardId": "68498bd64f47ddd6201ac918",
+                "score": 10,
+                "throwMode": "Automatic",
+                "remainingScore": 9978,
+                "deactivated": false,
+                "isSuccessfulHit": true
+              }
+            ],
+            "_t": "a"
+          }
+        }
+      }
+────[2026-12-08 22:31:46.200]
+{
+  "id": "296c735c-9977-4387-9d99-49764294a04f",
+  "type": "API::GAME::GAME_CURRENT_STATE",
+  "payload": {
+    "state": {
+      "configuration": {
+        "scoreType": "RaceTo",
+        "sets": 1,
+        "legs": 3,
+        "gameOutType": "Double",
+        "gameInType": "Straight",
+        "isScoreCorrectionAllowed": true,
+        "startScore": 9999,
+        "competitors": [
+          {
+            "id": "6a8a03d632f03ebcdae32eb9",
+            "name": "Team 1",
+            "players": [
+              {
+                "type": "User",
+                "id": "6a8a03d632f03ebcdae32eb9"
+              }
+            ]
+          },
+          {
+            "id": "Spieler 2",
+            "name": "Team 2",
+            "players": [
+              {
+                "type": "Guest",
+                "id": "Spieler 2"
+              }
+            ]
+          }
+        ],
+        "playerNr": 2,
+        "playerNames": {
+          "player1": "6a8a03d632f03ebcdae32eb9",
+          "player2": "Spieler 2",
+          "player3": "",
+          "player4": "",
+          "player5": "",
+          "player6": "",
+          "player7": "",
+          "player8": ""
+        },
+        "playerTypes": {
+          "player1": "User",
+          "player2": "Guest"
+        },
+        "throwOrderType": "Given",
+        "isScoreCorrectionApprovable": false,
+        "gameType": "X01"
+      },
+      "game": {
+        "id": "6b1884156e5d94bfa9b37d42",
+        "frontCamera": false,
+        "capabilities": {
+          "boards": {
+            "68498bd64f47ddd6201ac918": {
+              "dynamicBoardView": true,
+              "frontCamera": false
+            }
+          }
+        },
+        "busted": false,
+        "currentPlayerUserId": "Spieler 2",
+        "legStartingPlayerUserId": "6a8a03d632f03ebcdae32eb9",
+        "legStartingCompetitorId": "6a8a03d632f03ebcdae32eb9",
+        "currentCompetitorId": "Spieler 2",
+        "competitors": [
+          {
+            "id": "6a8a03d632f03ebcdae32eb9",
+            "name": "Team 1",
+            "players": [
+              {
+                "nickname": "Stellarvore",
+                "playerType": "User",
+                "playerId": "6a8a03d632f03ebcdae32eb9",
+                "originalBotId": null,
+                "botEntity": null,
+                "boardId": "68498bd64f47ddd6201ac918",
+                "avatar": "https:\/\/storage.googleapis.com\/scolia-production\/uploads%2Favatars%2F6a8a03d632f03ebcdae32eb9%2Ff2f1b28a046dfe076d6e2429404c2d84b40fbf447e7a0df6ce735d1033406fbc.png",
+                "nameToCall": "danny"
+              }
+            ],
+            "competitorId": "6a8a03d632f03ebcdae32eb9"
+          },
+          {
+            "id": "Spieler 2",
+            "name": "Team 2",
+            "players": [
+              {
+                "nickname": "Spieler 2",
+                "playerType": "Guest",
+                "playerId": "Spieler 2",
+                "originalBotId": null,
+                "botEntity": null,
+                "boardId": "68498bd64f47ddd6201ac918",
+                "avatar": null,
+                "nameToCall": null
+              }
+            ],
+            "competitorId": "Spieler 2"
+          }
+        ],
+        "competitorOrder": [
+          "6a8a03d632f03ebcdae32eb9",
+          "Spieler 2"
+        ],
+        "playerOrder": [
+          "6a8a03d632f03ebcdae32eb9",
+          "Spieler 2"
+        ],
+        "streamPlayerOrder": [
+          "Spieler 2",
+          "6a8a03d632f03ebcdae32eb9"
+        ],
+        "players": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "id": "6a8a03d632f03ebcdae32eb9",
+            "originalBotId": null,
+            "nickname": "Stellarvore",
+            "boardId": "68498bd64f47ddd6201ac918",
+            "avatar": "https:\/\/storage.googleapis.com\/scolia-production\/uploads%2Favatars%2F6a8a03d632f03ebcdae32eb9%2Ff2f1b28a046dfe076d6e2429404c2d84b40fbf447e7a0df6ce735d1033406fbc.png",
+            "playerType": "User"
+          },
+          "Spieler 2": {
+            "id": "Spieler 2",
+            "originalBotId": null,
+            "nickname": "Spieler 2",
+            "boardId": "68498bd64f47ddd6201ac918",
+            "avatar": null,
+            "playerType": "Guest"
+          }
+        },
+        "remainingScores": {
+          "6a8a03d632f03ebcdae32eb9": 9943,
+          "Spieler 2": 9978
+        },
+        "scoresUpdatePerVisit": {
+          "6a8a03d632f03ebcdae32eb9": 9943,
+          "Spieler 2": 9988
+        },
+        "overlays": {
+          "busted": [],
+          "correcting": "",
+          "takeout": false
+        },
+        "setsWon": {
+          "6a8a03d632f03ebcdae32eb9": 0,
+          "Spieler 2": 0
+        },
+        "legsWon": {
+          "6a8a03d632f03ebcdae32eb9": 0,
+          "Spieler 2": 0
+        },
+        "recentScores": {
+          "6a8a03d632f03ebcdae32eb9": [
+            [
+              14,
+              42
+            ]
+          ],
+          "Spieler 2": [
+            [
+              11,
+              10
+            ]
+          ]
+        },
+        "recentScoresUpdatePerVisit": [
+          [
+            11,
+            0
+          ]
+        ],
+        "statistics": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "180": 0,
+            "60+": 0,
+            "80+": 0,
+            "100+": 0,
+            "140+": 0,
+            "gameFirst9Avg": 28,
+            "gameRoundAvg": 28,
+            "legRoundAvg": 28,
+            "setFirst9Avg": 28,
+            "setRoundAvg": 28,
+            "scoring": 28,
+            "highestFinish": 0,
+            "checkoutPercentage": 0
+          },
+          "Spieler 2": {
+            "180": 0,
+            "60+": 0,
+            "80+": 0,
+            "100+": 0,
+            "140+": 0,
+            "gameFirst9Avg": 15.75,
+            "gameRoundAvg": 15.75,
+            "legRoundAvg": 15.75,
+            "setFirst9Avg": 15.75,
+            "setRoundAvg": 15.75,
+            "scoring": 15.75,
+            "highestFinish": 0,
+            "checkoutPercentage": 0
+          }
+        },
+        "lastTriplets": {
+          "6a8a03d632f03ebcdae32eb9": [
+            {
+              "angle": {
+                "horizontal": 1.7208862838990817,
+                "vertical": 4.060765487738103
+              },
+              "bounceout": false,
+              "coordinates": [
+                0,
+                110
+              ],
+              "detectionTime": "2026-12-08T22:31:09.368Z",
+              "sector": "S20",
+              "sectorSuggestions": [
+                "T20"
+              ],
+              "boardId": "68498bd64f47ddd6201ac918",
+              "score": 20,
+              "throwMode": "Automatic",
+              "remainingScore": 9965,
+              "deactivated": false,
+              "isSuccessfulHit": true
+            },
+            {
+              "angle": {
+                "horizontal": 0.45319819330117833,
+                "vertical": 4.783755932303721
+              },
+              "bounceout": false,
+              "coordinates": [
+                44,
+                158
+              ],
+              "detectionTime": "2026-12-08T22:31:11.525Z",
+              "sector": "D1",
+              "sectorSuggestions": [
+                "S1",
+                "None"
+              ],
+              "boardId": "68498bd64f47ddd6201ac918",
+              "score": 2,
+              "throwMode": "Automatic",
+              "remainingScore": 9963,
+              "deactivated": false,
+              "isSuccessfulHit": true
+            },
+            {
+              "angle": {
+                "horizontal": -6.801745938598878,
+                "vertical": -1.5210097680240149
+              },
+              "bounceout": false,
+              "coordinates": [
+                16,
+                143
+              ],
+              "detectionTime": "2026-12-08T22:31:13.457Z",
+              "sector": "S20",
+              "sectorSuggestions": [
+                "S1"
+              ],
+              "boardId": "68498bd64f47ddd6201ac918",
+              "score": 20,
+              "throwMode": "Automatic",
+              "remainingScore": 9943,
+              "deactivated": false,
+              "isSuccessfulHit": true
+            }
+          ],
+          "Spieler 2": [
+            {
+              "angle": {
+                "horizontal": 2.9555320546460653,
+                "vertical": -2.4686221829739328
+              },
+              "bounceout": false,
+              "coordinates": [
+                113,
+                -32
+              ],
+              "detectionTime": "2026-12-08T22:31:25.035Z",
+              "sector": "S10",
+              "sectorSuggestions": [],
+              "boardId": "68498bd64f47ddd6201ac918",
+              "score": 10,
+              "throwMode": "Automatic",
+              "remainingScore": 9978,
+              "deactivated": false,
+              "isSuccessfulHit": true
+            }
+          ]
+        },
+        "currentGamePhase": "WaitingForThrows",
+        "winners": {
+          "gameWinners": [],
+          "setWinners": []
+        },
+        "boardsInPracticeMode": [],
+        "meta": {
+          "isOnlineGame": false,
+          "isRankedGame": false,
+          "isTournamentGame": false,
+          "preparationTime": null
+        }
+      },
+      "permissions": {
+        "68498bd64f47ddd6201ac918": [
+          "6a8a03d632f03ebcdae32eb9"
+        ]
+      },
+      "scoreCorrectionState": {
+        "isScoreCorrecting": false,
+        "isScoreCorrectingBanned": false,
+        "scoreCorrectingPlayer": null,
+        "scoreCorrectingGameMaster": null,
+        "scoreCorrectionPermission": "Spieler 2",
+        "scoreCorrectionDeclinedBy": null,
+        "scoreCorrectionApprovedBy": null,
+        "scoreCorrectionDeadlineDate": null,
+        "scoreCorrectionDeadlineId": null,
+        "bullThrowSC": 0,
+        "lastTriplets": [],
+        "newTriplets": [],
+        "properties": {
+          "sector": null,
+          "throwIndex": null,
+          "isCancelled": false
+        }
+      },
+      "sbcIdsConfirmedToStart": []
+────[2026-12-08 22:31:55.423]
+{
+  "id": "2f4095ab-3769-4015-bc2f-721678e63ce9",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "remainingScores": {
+          "Spieler 2": [
+            0,
+            9972
+          ]
+        },
+        "recentScores": {
+          "Spieler 2": {
+            "0": {
+              "1": [
+                16
+              ],
+              "_t": "a",
+              "_1": [
+                0,
+                0,
+                0
+              ]
+            },
+            "_t": "a"
+          }
+        },
+        "statistics": {
+          "Spieler 2": {
+            "gameFirst9Avg": [
+              0,
+              16.200000000000003
+            ],
+            "gameRoundAvg": [
+              0,
+              16.200000000000003
+            ],
+            "legRoundAvg": [
+              0,
+              16.200000000000003
+            ],
+            "setFirst9Avg": [
+              0,
+              16.200000000000003
+            ],
+            "setRoundAvg": [
+              0,
+              16.200000000000003
+            ],
+            "scoring": [
+              0,
+              16.200000000000003
+            ]
+          }
+        },
+        "lastTriplets": {
+          "Spieler 2": {
+            "1": [
+              {
+                "angle": {
+                  "horizontal": 0.10007451487159814,
+                  "vertical": 2.6872157645315116
+                },
+                "bounceout": false,
+                "coordinates": [
+                  130,
+                  -5
+                ],
+                "detectionTime": "2026-12-08T22:31:59.222Z",
+                "sector": "S6",
+                "sectorSuggestions": [],
+                "boardId": "68498bd64f47ddd6201ac918",
+                "score": 6,
+                "throwMode": "Automatic",
+                "remainingScore": 9972,
+                "deactivated": false,
+                "isSuccessfulHit": true
+              }
+            ],
+            "_t": "a"
+          }
+        }
+      }
+────[2026-12-08 22:31:57.083]
+{
+  "id": "f92fb041-94b0-4d6d-a1d7-04f780c90242",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "remainingScores": {
+          "Spieler 2": [
+            0,
+            9970
+          ]
+        },
+        "scoresUpdatePerVisit": {
+          "Spieler 2": [
+            0,
+            9970
+          ]
+        },
+        "recentScores": {
+          "Spieler 2": {
+            "0": {
+              "1": [
+                18
+              ],
+              "_t": "a",
+              "_1": [
+                0,
+                0,
+                0
+              ]
+            },
+            "_t": "a"
+          }
+        },
+        "recentScoresUpdatePerVisit": {
+          "0": {
+            "1": [
+              18
+            ],
+            "_t": "a",
+            "_1": [
+              0,
+              0,
+              0
+            ]
+          },
+          "_t": "a"
+        },
+        "statistics": {
+          "Spieler 2": {
+            "gameFirst9Avg": [
+              0,
+              14.5
+            ],
+            "gameRoundAvg": [
+              0,
+              14.5
+            ],
+            "legRoundAvg": [
+              0,
+              14.5
+            ],
+            "setFirst9Avg": [
+              0,
+              14.5
+            ],
+            "setRoundAvg": [
+              0,
+              14.5
+            ],
+            "scoring": [
+              0,
+              14.5
+            ]
+          }
+        },
+        "lastTriplets": {
+          "Spieler 2": {
+            "2": [
+              {
+                "angle": {
+                  "horizontal": -4.717476632215952,
+                  "vertical": -0.6883819837259364
+                },
+                "bounceout": false,
+                "coordinates": [
+                  89,
+                  -114
+                ],
+                "detectionTime": "2026-12-08T22:32:00.883Z",
+                "sector": "S2",
+                "sectorSuggestions": [],
+                "boardId": "68498bd64f47ddd6201ac918",
+                "score": 2,
+                "throwMode": "Automatic",
+                "remainingScore": 9970,
+                "deactivated": false,
+                "isSuccessfulHit": true
+              }
+            ],
+            "_t": "a"
+          }
+        },
+        "currentGamePhase": [
+          0,
+          "WaitingForTakeout"
+        ]
+      }
+────[2026-12-08 22:32:00.033]
+{
+  "id": "f2065a45-e229-4c7e-ace6-09f5026c1376",
+  "type": "API::COMMON::TAKEOUT_STARTED",
+  "payload": {}
+}
+────[2026-12-08 22:32:01.370]
+{
+  "id": "4f52cad3-e5d6-475e-8261-16005010a6d0",
+  "type": "API::COMMON::SCORE_CORRECTION_STATE",
+  "payload": {
+    "isScoreCorrecting": false,
+    "isScoreCorrectingBanned": false,
+    "scoreCorrectingPlayer": null,
+    "scoreCorrectionDeadlineDate": null,
+    "scoreCorrectingGameMaster": null,
+    "scoreCorrectionDeclinedBy": null,
+    "scoreCorrectionApprovedBy": null,
+    "lastTriplets": [],
+    "newTriplets": [],
+    "scoreCorrectionPermission": "6a8a03d632f03ebcdae32eb9"
+────[2026-12-08 22:32:01.378]
+{
+  "id": "d89c1f11-8151-4caa-b068-8bb93a75e10a",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "currentPlayerUserId": [
+          0,
+          "6a8a03d632f03ebcdae32eb9"
+        ],
+        "currentCompetitorId": [
+          0,
+          "6a8a03d632f03ebcdae32eb9"
+        ],
+        "streamPlayerOrder": {
+          "_t": "a",
+          "_1": [
+            "",
+            0,
+            3
+          ]
+        },
+        "recentScores": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "0": {
+              "2": [
+                0
+              ],
+              "_t": "a"
+            },
+            "_t": "a"
+          }
+        },
+        "recentScoresUpdatePerVisit": {
+          "0": {
+            "0": [
+              14
+            ],
+            "1": [
+              42
+            ],
+            "2": [
+              0
+            ],
+            "_t": "a",
+            "_0": [
+              0,
+              0,
+              0
+            ],
+            "_1": [
+              0,
+              0,
+              0
+            ]
+          },
+          "_t": "a"
+        },
+        "lastTriplets": {
+          "6a8a03d632f03ebcdae32eb9": {
+            "_t": "a",
+            "_0": [
+              0,
+              0,
+              0
+            ],
+            "_1": [
+              0,
+              0,
+              0
+            ],
+            "_2": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "scoreCorrectionState": {
+        "scoreCorrectionPermission": [
+          0,
+          "6a8a03d632f03ebcdae32eb9"
+        ]
+      }
+────[2026-12-08 22:32:01.444]
+{
+  "id": "65cd1cd7-eeab-4566-91ee-bb19d539d326",
+  "type": "API::GAME::GAME_STATE_CHANGED",
+  "payload": {
+    "state": {
+      "game": {
+        "currentGamePhase": [
+          0,
+          "WaitingForThrows"
+        ]
+      }
+────[2026-12-08 22:32:01.474]
+{
+  "id": "f0a98964-3f0c-4f55-9f36-65456d43447e",
+  "type": "API::COMMON::TAKEOUT_FINISHED",
+  "payload": {
+    "falseTakeout": false
+
