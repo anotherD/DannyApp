@@ -75,6 +75,8 @@ class LiveMatchActivity : BaseActivity() {
     private var activeScoliaWarningDialog: androidx.appcompat.app.AlertDialog? = null
     private var previousScoliaState: ScoliaConnectionState? = null
     private var userIgnoredScoliaWarning = false
+    private lateinit var scoliaSoundPlayer: ScoliaSoundPlayer
+    private var hasPlayedInitialReadyCheck = false
 
     override fun buildUpNavigationExtras(parentScreen: AppScreen, intent: Intent) {
         if (parentScreen == AppScreen.TOURNAMENT_DETAIL) {
@@ -105,6 +107,7 @@ class LiveMatchActivity : BaseActivity() {
             toolbar?.translationY = -toolbar!!.height.toFloat()
         }
 
+        scoliaSoundPlayer = ScoliaSoundPlayer(this)
         setupHistoryRecyclerViews()
         setupInputListeners()
         observeViewModel()
@@ -264,6 +267,7 @@ class LiveMatchActivity : BaseActivity() {
                                 ScoliaConnectionState.CONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_no_game)
                                 ScoliaConnectionState.IN_GAME -> {
                                     userIgnoredScoliaWarning = false
+                                    scoliaSoundPlayer.playReady()
                                 }
                             }
                         } else if (previousScoliaState != state) {
@@ -271,6 +275,7 @@ class LiveMatchActivity : BaseActivity() {
                                 userIgnoredScoliaWarning = false
                                 activeScoliaWarningDialog?.dismiss()
                                 activeScoliaWarningDialog = null
+                                scoliaSoundPlayer.playReady()
                             } else if (previousScoliaState == ScoliaConnectionState.IN_GAME && state == ScoliaConnectionState.CONNECTED) {
                                 showScoliaWarningDialog(R.string.scolia_warning_game_ended)
                             } else if (state == ScoliaConnectionState.DISCONNECTED) {
@@ -287,6 +292,7 @@ class LiveMatchActivity : BaseActivity() {
     }
 
     private fun showScoliaWarningDialog(@StringRes messageResId: Int) {
+        scoliaSoundPlayer.playWarning()
         activeScoliaWarningDialog?.dismiss()
         val dialog = MaterialAlertDialogBuilder(this)
             .setTitle(R.string.scolia_warning_title)
@@ -965,14 +971,21 @@ class LiveMatchActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (!userIgnoredScoliaWarning && viewModel.matchEngine.state.value.phase != MatchPhase.MATCH_FINISHED) {
+        if (viewModel.matchEngine.state.value.phase != MatchPhase.MATCH_FINISHED) {
             val currentState = appContainer.scoliaRepository.connectionState.value
-            when (currentState) {
-                ScoliaConnectionState.DISCONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_not_connected)
-                ScoliaConnectionState.CONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_no_game)
-                ScoliaConnectionState.IN_GAME -> { /* kein Dialog nötig */ }
+            if (currentState == ScoliaConnectionState.IN_GAME) {
+                if (hasPlayedInitialReadyCheck) {
+                    scoliaSoundPlayer.playReady()
+                }
+            } else if (!userIgnoredScoliaWarning) {
+                when (currentState) {
+                    ScoliaConnectionState.DISCONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_not_connected)
+                    ScoliaConnectionState.CONNECTED -> showScoliaWarningDialog(R.string.scolia_warning_no_game)
+                    ScoliaConnectionState.IN_GAME -> Unit
+                }
             }
         }
+        hasPlayedInitialReadyCheck = true
         viewModel.onSettingsResumed()
         updateHeaderScores()
         findViewById<DartboardView>(R.id.dartboardView)?.invalidate()
@@ -982,6 +995,7 @@ class LiveMatchActivity : BaseActivity() {
     }
 
     override fun onDestroy() {
+        scoliaSoundPlayer.release()
         overlayZoomAnimator?.cancel()
         turnArrowAnimator?.cancel()
         hideToolbarRunnable?.let { handler.removeCallbacks(it) }
