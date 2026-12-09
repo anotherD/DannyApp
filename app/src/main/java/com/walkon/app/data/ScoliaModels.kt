@@ -19,6 +19,7 @@ data class DartThrow(
 sealed class ScoliaEvent {
     data class ThrowDetected(val dartThrow: DartThrow) : ScoliaEvent()
     data class PhaseChanged(val phase: String) : ScoliaEvent()
+    data class GameStarted(val rawJson: String) : ScoliaEvent()
     data class TakeoutStarted(val rawJson: String) : ScoliaEvent()
     data class TakeoutFinished(val rawJson: String) : ScoliaEvent()
     data class GameEnded(val rawJson: String) : ScoliaEvent()

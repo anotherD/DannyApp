@@ -337,7 +337,7 @@ abstract class BaseActivity : AppCompatActivity() {
         val dialogView = layoutInflater.inflate(R.layout.dialog_scolia_status, null)
         val tvBrowserStatus = dialogView.findViewById<TextView>(R.id.tvScoliaBrowserStatus)
         val tvLoginStatus = dialogView.findViewById<TextView>(R.id.tvScoliaLoginStatus)
-        val tvWebsocketStatus = dialogView.findViewById<TextView>(R.id.tvScoliaWebsocketStatus)
+        val tvGameStatus = dialogView.findViewById<TextView>(R.id.tvScoliaGameStatus)
         val tvDescription = dialogView.findViewById<TextView>(R.id.tvScoliaStatusDescription)
 
         val activeColor = ContextCompat.getColor(this, R.color.scolia_status_text_active)
@@ -350,9 +350,9 @@ abstract class BaseActivity : AppCompatActivity() {
         tvLoginStatus.text = getString(if (isLoggedIn) R.string.scolia_value_logged_in else R.string.scolia_value_logged_out)
         tvLoginStatus.setTextColor(if (isLoggedIn) activeColor else inactiveColor)
 
-        val isWsConnected = state != ScoliaConnectionState.DISCONNECTED
-        tvWebsocketStatus.text = getString(if (isWsConnected) R.string.scolia_value_active else R.string.scolia_value_inactive)
-        tvWebsocketStatus.setTextColor(if (isWsConnected) activeColor else inactiveColor)
+        val isGameRunning = (state == ScoliaConnectionState.IN_GAME)
+        tvGameStatus.text = getString(if (isGameRunning) R.string.scolia_value_game_active else R.string.scolia_value_game_inactive)
+        tvGameStatus.setTextColor(if (isGameRunning) activeColor else inactiveColor)
 
         tvDescription.text = getString(messageResId)
         tvDescription.setLineSpacing(0f, 1.2f)

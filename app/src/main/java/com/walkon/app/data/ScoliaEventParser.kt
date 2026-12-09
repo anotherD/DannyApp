@@ -15,6 +15,9 @@ class ScoliaEventParser {
                 (type == "API::GAME::GAME_STATE_CHANGED" || type == "API::GAME::GAME_CURRENT_STATE") -> {
                     parseGameStateChanged(json)
                 }
+                type == "API::X01::GAME_STARTED" -> {
+                    ScoliaEvent.GameStarted(jsonString)
+                }
                 type == "API::COMMON::TAKEOUT_STARTED" -> {
                     ScoliaEvent.TakeoutStarted(jsonString)
                 }

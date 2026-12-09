@@ -36,6 +36,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             is ScoliaEvent.PhaseChanged -> {
                 Log.i(TAG, "🔄 SPIELPHASE: ${event.phase}")
             }
+            is ScoliaEvent.GameStarted -> {
+                Log.i(TAG, "🎮 SPIEL GESTARTET")
+            }
             is ScoliaEvent.TakeoutStarted -> {
                 Log.d(TAG, "🖐️ Darts herausziehen gestartet")
             }

@@ -74,22 +74,16 @@ class ScoliaLogger(context: Context) {
     }
 
     private fun writeLogEntry(rawJson: String) {
-        val sanitizedJson = if (!ENABLE_VERBOSE_RAW_LOG) {
-            BASE64_IMAGE_REGEX.replace(rawJson, BASE64_IMAGE_REPLACEMENT)
-        } else {
-            rawJson
-        }
-
         val timestamp = LocalDateTime.now().format(timeFormatter)
         val formattedJson = try {
-            val trimmed = sanitizedJson.trim()
+            val trimmed = rawJson.trim()
             when {
                 trimmed.startsWith("{") -> JSONObject(trimmed).toString(2)
                 trimmed.startsWith("[") -> JSONArray(trimmed).toString(2)
-                else -> sanitizedJson
+                else -> rawJson
             }
         } catch (_: Exception) {
-            sanitizedJson
+            rawJson
         }
 
         val logEntry = "────────────────────────────────────────────────────────────────\n" +
@@ -111,7 +105,7 @@ class ScoliaLogger(context: Context) {
         private const val TAG = "ScoliaLogger"
         const val ENABLE_VERBOSE_RAW_LOG = false
 
-        private val NOISE_TYPES = setOf("API::COMMON::PONG", "ka", "ping", "pong")
+        private val NOISE_TYPES = setOf("API::COMMON::PONG", "API::COMMON::CAMERA_IMAGES", "ka", "ping", "pong")
         private const val TYPE_NEXT = "next"
         private const val TYPE_PUBLISH = "API::COMMON::PUBLISH"
         private const val KEY_TYPE = "type"
@@ -120,8 +114,5 @@ class ScoliaLogger(context: Context) {
         private const val KEY_EVENT_TYPE = "eventType"
         private const val KEY_LOBBY_COUNTS = "lobbyCountsUpdate"
         private const val EVENT_BOARD_CURRENT_STATE = "boardCurrentStateUpdate"
-
-        private val BASE64_IMAGE_REGEX = Regex(""""(image|frame|snapshot|cameraImage)"\s*:\s*"[^"]{200,}"""")
-        private const val BASE64_IMAGE_REPLACEMENT = """"$1": "[BASE64_IMAGE_OMITTED]""""
     }
 }

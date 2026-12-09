@@ -51,7 +51,7 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Zeile 3: WebSocket-Verbindung -->
+    <!-- Zeile 3: Spiel-Status -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -61,12 +61,12 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/scolia_label_websocket"
+            android:text="@string/scolia_label_game"
             android:textSize="@dimen/dialog_message_text_size"
             android:textColor="?attr/colorOnSurface" />
 
         <TextView
-            android:id="@+id/tvScoliaWebsocketStatus"
+            android:id="@+id/tvScoliaGameStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/info_dialog_spacing_small"
