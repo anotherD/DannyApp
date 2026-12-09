@@ -43,7 +43,6 @@ data class BullOffRoundUi(
 )
 
 sealed interface LiveMatchUiEvent {
-    data class ShowCheckoutDartsDialog(val maxDarts: Int, val isCheckout: Boolean) : LiveMatchUiEvent
     data class ShowMatchFinishedDialog(
         val winnerName: String,
         val p1Score: Int,
@@ -651,18 +650,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         val dartInputs = validResults.map { it.toDartThrowInput() }
 
         val evaluation = matchEngine.evaluateCurrentTurn(dartInputs)
-        if (evaluation.maxPossibleCheckoutDarts > 0) {
-            viewModelScope.launch {
-                _uiEvent.emit(
-                    LiveMatchUiEvent.ShowCheckoutDartsDialog(
-                        maxDarts = evaluation.maxPossibleCheckoutDarts,
-                        isCheckout = evaluation.isCheckout
-                    )
-                )
-            }
-        } else {
-            confirmTurnWithCheckoutDarts(checkoutDarts = 0)
-        }
+        confirmTurnWithCheckoutDarts(checkoutDarts = evaluation.estimatedCheckoutDarts)
     }
 
     fun confirmTurnWithCheckoutDarts(checkoutDarts: Int) {

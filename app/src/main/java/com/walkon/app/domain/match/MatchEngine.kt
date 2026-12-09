@@ -283,6 +283,7 @@ class MatchEngine(
         var needsDoubleIn = activeStats.needsDoubleIn
 
         var maxPossibleCheckoutDarts = 0
+        var estimatedCheckoutDarts = 0
 
         for (i in darts.indices) {
             val dart = darts[i]
@@ -290,6 +291,9 @@ class MatchEngine(
 
             if (!needsDoubleIn && isOneDartCheckoutPossible(remaining)) {
                 maxPossibleCheckoutDarts++
+                if (!isLikelySetupShotOn50(remainingBefore = remaining, dart = dart)) {
+                    estimatedCheckoutDarts++
+                }
             }
 
             val points = if (needsDoubleIn) {
@@ -313,7 +317,8 @@ class MatchEngine(
                     isBust = true,
                     previewRemaining = startScore,
                     dartsUsed = dartsUsed,
-                    maxPossibleCheckoutDarts = maxPossibleCheckoutDarts
+                    maxPossibleCheckoutDarts = maxPossibleCheckoutDarts,
+                    estimatedCheckoutDarts = estimatedCheckoutDarts
                 )
             }
 
@@ -325,7 +330,8 @@ class MatchEngine(
                     isBust = false,
                     previewRemaining = 0,
                     dartsUsed = dartsUsed,
-                    maxPossibleCheckoutDarts = maxPossibleCheckoutDarts
+                    maxPossibleCheckoutDarts = maxPossibleCheckoutDarts,
+                    estimatedCheckoutDarts = estimatedCheckoutDarts
                 )
             }
         }
@@ -336,7 +342,8 @@ class MatchEngine(
             isBust = false,
             previewRemaining = remaining,
             dartsUsed = darts.size,
-            maxPossibleCheckoutDarts = maxPossibleCheckoutDarts
+            maxPossibleCheckoutDarts = maxPossibleCheckoutDarts,
+            estimatedCheckoutDarts = estimatedCheckoutDarts
         )
     }
 
@@ -687,6 +694,10 @@ class MatchEngine(
     }
 
     private companion object {
+        private const val INNER_SINGLE_MAX_RADIUS_NORM = (BotThrowGenerator.RADIUS_TRIPLE_INNER_MM / BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM).toFloat()
+        private val SETUP_SECTORS_ON_50 = setOf(18, 14, 10)
+        private val BOARD_SECTORS = intArrayOf(20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5)
+
         private data class TurnKey(
             val setNumber: Int,
             val legNumber: Int,
@@ -696,6 +707,20 @@ class MatchEngine(
 
         private fun isOneDartCheckoutPossible(remainingBeforeDart: Int): Boolean =
             remainingBeforeDart == 50 || (remainingBeforeDart in 2..40 && remainingBeforeDart % 2 == 0)
+
+        private fun isLikelySetupShotOn50(remainingBefore: Int, dart: DartThrowInput): Boolean {
+            if (remainingBefore != 50 || dart.isBullseye || dart.hitX == null || dart.hitY == null) {
+                return false
+            }
+            val radiusNorm = kotlin.math.hypot(dart.hitX, dart.hitY)
+            if (radiusNorm <= INNER_SINGLE_MAX_RADIUS_NORM) {
+                return false
+            }
+            val angleDeg = Math.toDegrees(kotlin.math.atan2(dart.hitY.toDouble(), dart.hitX.toDouble()))
+            val shiftedDeg = ((angleDeg + 90.0 + 9.0) % 360.0 + 360.0) % 360.0
+            val sectorNumber = BOARD_SECTORS[(shiftedDeg / 18.0).toInt() % 20]
+            return sectorNumber in SETUP_SECTORS_ON_50
+        }
 
         private fun createInitialPlaceholderState(): MatchState {
             return MatchState(

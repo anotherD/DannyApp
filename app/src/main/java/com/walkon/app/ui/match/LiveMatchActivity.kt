@@ -235,7 +235,6 @@ class LiveMatchActivity : BaseActivity() {
                 launch {
                     viewModel.uiEvent.collect { event ->
                         when (event) {
-                            is LiveMatchUiEvent.ShowCheckoutDartsDialog -> showCheckoutDartsDialog(event)
                             is LiveMatchUiEvent.ShowMatchFinishedDialog -> showMatchFinishedDialog(event)
                             is LiveMatchUiEvent.ShowMessage -> showMessage(event.text)
                         }
@@ -738,59 +737,6 @@ class LiveMatchActivity : BaseActivity() {
                 tvInputHint.text = ""
             }
         }
-    }
-
-    private fun showCheckoutDartsDialog(event: LiveMatchUiEvent.ShowCheckoutDartsDialog) {
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_checkout_darts, null)
-        val chipGroup = dialogView.findViewById<ChipGroup>(R.id.chipGroupCheckoutDarts)
-
-        val minDarts = if (event.isCheckout) 1 else 0
-        val maxDarts = event.maxDarts
-        var selectedCheckoutDarts = minDarts
-
-        val chipMap = mutableMapOf<Int, Pair<Chip, Int>>()
-
-        for (count in minDarts..maxDarts) {
-            val chip = LayoutInflater.from(this).inflate(R.layout.item_control_chip, chipGroup, false) as Chip
-            val chipId = View.generateViewId()
-            chip.id = chipId
-            chip.text = if (count == 1) {
-                getString(R.string.live_match_checkout_darts_option_single)
-            } else {
-                getString(R.string.live_match_checkout_darts_option, count)
-            }
-            chip.isCheckable = true
-            val isSelected = (count == minDarts)
-            chip.isChecked = isSelected
-            UIHelper.styleSelectionChip(chip, isSelected)
-            chipGroup.addView(chip)
-            chipMap[chipId] = Pair(chip, count)
-        }
-
-        chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
-            val checkedId = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
-            chipMap.forEach { (id, pair) ->
-                val (chip, count) = pair
-                val isSelected = (id == checkedId)
-                if (isSelected) {
-                    selectedCheckoutDarts = count
-                }
-                UIHelper.styleSelectionChip(chip, isSelected)
-            }
-        }
-
-        val dialog = MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_WalkOn_MaterialAlertDialog)
-            .setTitle(R.string.live_match_checkout_darts_title)
-            .setView(dialogView)
-            .setPositiveButton(R.string.dialog_ok) { _, _ ->
-                viewModel.confirmTurnWithCheckoutDarts(selectedCheckoutDarts)
-            }
-            .setCancelable(false)
-            .create()
-
-        dialog.show()
-        DialogHelper.styleDialogButtons(dialog)
-        DialogHelper.configureDialogWindow(dialog)
     }
 
     private fun showMatchFinishedDialog(event: LiveMatchUiEvent.ShowMatchFinishedDialog) {

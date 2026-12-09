@@ -170,7 +170,8 @@ data class TurnEvaluation(
     val isBust: Boolean,
     val previewRemaining: Int,
     val dartsUsed: Int,
-    val maxPossibleCheckoutDarts: Int
+    val maxPossibleCheckoutDarts: Int,
+    val estimatedCheckoutDarts: Int
 )
 
 /**
