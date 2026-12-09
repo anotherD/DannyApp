@@ -172,7 +172,7 @@
     <dimen name="match_card_badge_pad_h">8.52dp</dimen>
     <dimen name="match_card_stroke_width">1.07dp</dimen>
     <dimen name="match_card_elevation">0dp</dimen>
-    <dimen name="match_card_badge_top_inset">23.44dp</dimen>
+    <dimen name="match_card_badge_top_inset">29.83dp</dimen>
 
     <!-- Grand Slam Gruppentabelle -->
     <dimen name="group_table_title_size">15.98dp</dimen>
