@@ -150,6 +150,9 @@
     <dimen name="tour_hero_icon_size">31.24dp</dimen>
     <dimen name="tour_hero_stroke_width">1.95dp</dimen>
     <dimen name="tour_hero_elevation">5.21dp</dimen>
+    <dimen name="tour_hero_spacing_tiny">3.9dp</dimen>
+    <dimen name="tour_hero_spacing_small">7.81dp</dimen>
+    <dimen name="tour_hero_spacing_medium">13.02dp</dimen>
 
     <!-- ==================== Turnieransicht -> Matches [curve=ultra_flat] ==================== -->
     <dimen name="tour_matches_max_width">515.41dp</dimen> <!-- [curve=medium] --> <!-- Hiermit den Rand der Match-Karten & Gruppentabelle skalieren -->
@@ -174,6 +177,10 @@
     <dimen name="match_card_elevation">0dp</dimen>
     <dimen name="match_card_badge_top_inset">19.68dp</dimen>
     <dimen name="match_card_margin_top">6.56dp</dimen>
+    <dimen name="match_card_name_margin_h">6.56dp</dimen>
+    <dimen name="match_board_header_margin_top">6.56dp</dimen>
+    <dimen name="match_board_header_margin_bottom">3.28dp</dimen>
+    <dimen name="tour_open_draw_info_padding_bottom">17.49dp</dimen>
 
     <!-- Grand Slam Gruppentabelle -->
     <dimen name="group_table_title_size">16.4dp</dimen>
@@ -276,6 +283,7 @@
     <dimen name="settings_item_text_size">19.6dp</dimen>
     <dimen name="settings_slider_label_margin_bottom">2.45dp</dimen> <!-- [curve=sqrt] -->
     <dimen name="settings_divider_margin_v">14.7dp</dimen>
+    <dimen name="settings_info_icon_margin">12.25dp</dimen>
 
     <dimen name="player_content_max_width">485dp</dimen> <!-- [curve=sqrt] --> <!-- Hiermit den rand skalieren, damit werden allerdings die kacheln breiter/schmaler-->
     <dimen name="players_sort_padding_top">9.8dp</dimen>
