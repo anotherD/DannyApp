@@ -15,7 +15,7 @@ Dieses Dokument fasst die technischen Erkenntnisse zum WebSocket-Protokoll der S
 
 ## 2. Relevante WebSocket-Events (Scolia Web-App)
 
-Die Web-App kommuniziert über JSON-Nachrichten mit dem Feld `type`. Für die Walk-On App sind folgende Event-Typen relevant (vollständige Beispiel-Payloads siehe [scolia_match_501_guest_analysis.md](scolia_match_501_guest_analysis.md)):
+Die Web-App kommuniziert über JSON-Nachrichten mit dem Feld `type`. Für die Walk-On App sind folgende Event-Typen relevant:
 
 | Event-Typ (`type`) | Bedeutung | Verwendung in Walk-On |
 | :--- | :--- | :--- |

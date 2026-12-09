@@ -20,7 +20,6 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - 🏛️ **[System-Architektur & Datenmodell](docs/ARCHITEKTUR.md)**: MVVM-Struktur, Room DB Schema.
 - 🎯 **[Scolia Architektur & Kernkonzept](docs/SCOLIA_ARCHITEKTUR_UND_KERNKONZEPT.md)**: Hardware-Sensor-Prinzip, WebSocket Proxy, WebView-Debugging & Logging.
 - 🔬 **[Scolia Integration & Research](docs/SCOLIA_INTEGRATION_RESEARCH.md)**: Technische API-Analyse und WebSocket-Protokolle.
-- 📊 **[Scolia Match 501 Guest Analysis](docs/scolia_match_501_guest_analysis.md)**: Detaillierte Auswertung von Test-Matches und Event-Mustern.
 - 🎯 **[Saisons & Tourcards](docs/SAISON_LOGIK.md)**: Turnierlogik und Saisonsystem.
 - 📅 **[Saisonkalender, Turniere & Preisgeld](docs/SAISON_KALENDER_UND_TURNIERE.md)**: Detailliertes Fachkonzept der Pro Tour und Major-Turniere, K.o.- & Gruppen-Systeme, Setzlisten-Logik, Use-Case-Architektur und PDC-Preisgeldsonderregeln.
 - 📱 **[Turnier-UI, Simulation & Ranglisten-Ansicht](docs/TURNIER_UI_UND_FLOW.md)**: Benutzeroberfläche, Interaktions-Flow, Test-Modi und Order of Merit Ansicht.
@@ -47,7 +46,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
     - [x] Spielsteuerung & Match-Engine (PDC-Ausbullen, Wurf-Verarbeitung, Bot-Wurf-Engine mit konfigurierbarer Verzögerung, Persistenz in Room).
     - [x] Dynamische Checkout-Vorschläge im Live-Match (in den Einstellungen konfigurierbar).
     - [x] Scolia-Basis-Anbindung im Live-Match (Ausbullen, Würfe, Takeout-Abschluss, Toolbar-Verbindungsstatus & Browser-Zugriff).
-    - [x] Automatische Checkout-Darts-Auswertung (geometrische `37,5 mm`-Kreis-Erkennung für Ziel-Doppel und Umstellen auf Doppel für Scolia- & Touch-Würfe inkl. Korrekturen).
+    - [x] Automatische Checkout-Darts-Auswertung (geometrische Kreis-Erkennung mit `80,0 mm`-Zielkreis und `50,0 mm`-Umstellkreisen für Scolia- & Touch-Würfe inkl. Korrekturen).
     - [ ] Multi-Monitor-Betrieb für Scolia-Browser (Scolia-WebView auf Smartphone-Display anzeigen, während Walk-On-App über `ExternalDisplayHelper` auf externem Monitor läuft, ohne den Activity-Stack per `CLEAR_TOP` zu schließen).
     - [ ] Scolia-JS-Automatisierung (9999er-Spiel mit 1–8 Spielern starten, automatisches Rematch bei Spielende / Reststand `< 200`, Reconnect & erweiterte Board-Status-Meldungen im Status-Dialog).
     - [ ] Caller / SoundPool-Engine im Live-Match.

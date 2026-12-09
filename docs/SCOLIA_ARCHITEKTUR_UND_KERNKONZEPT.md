@@ -59,7 +59,7 @@ Nutzung des Scolia-Kamerasystems als reiner, lokaler **Hardware-Sensor zur Wurfe
 ### 3. Domain-Mapping, Checkout-Auswertung & UI-Integration
 * **Sektor-Vorrang (`domain/match/ScoliaDomainMapper.kt`):** Der von Scolia gelieferte `sector`-String hat für Punkte- und Sektor-Wertung immer absoluten Vorrang vor den Koordinaten (`"S5"` → `"5"`, `"D1"` → `"D1"`, `"T20"` → `"T20"`, `"DB"`/`"Bull"` → `"Bull"`, `"SB"`/`"25"` → `"25"`, `"None"`/`"0"`/Bounceout → `"MISS"`), damit leichte Draht-Abweichungen niemals zu abweichenden Punkteständen führen.
 * **Koordinaten-Normierung (nur für Visualisierung):** Millimeter-Koordinaten (`[-170..+170] mm`, mit `+Y` oben in Scolia) werden über `hitX = xMm / 170.0f` und `hitY = -yMm / 170.0f` (Vorzeichenumkehr für Android Canvas `-Y` oben) auf `DartHitPoint` abgebildet.
-* **Automatische Checkout-Darts-Auswertung (`domain/match/MatchEngine.kt`):** Ermittelt beim Abschluss einer Aufnahme anhand vorberechneter `37,5 mm`-Kreise um Ziel-Doppel (`166,0 mm` / Bull `(0, 0)`) und äußere Single-Felder (`134,5 mm`), ob ein Wurf bei möglichem 1-Dart-Finish ein echter Checkout-Versuch oder ein Umstellen auf ein Doppel war (inkl. Berücksichtigung manueller Korrekturen). Details siehe [LIVE_MATCH_UND_ENGINE.md](LIVE_MATCH_UND_ENGINE.md#33-automatische-checkout-darts-auswertung--live-statistiken).
+* **Automatische Checkout-Darts-Auswertung (`domain/match/MatchEngine.kt`):** Ermittelt beim Abschluss einer Aufnahme anhand vorberechneter Ziel-Kreise (`80,0 mm` Radius um Ziel-Doppel `166,0 mm` bzw. Bull `(0, 0)`) und Umstell-Kreise (`50,0 mm` Radius um äußere Single-Felder `134,5 mm`), ob ein Wurf bei möglichem 1-Dart-Finish ein echter Checkout-Versuch oder ein Umstellen auf ein Doppel war (inkl. Berücksichtigung manueller Korrekturen). Details siehe [LIVE_MATCH_UND_ENGINE.md](LIVE_MATCH_UND_ENGINE.md#33-automatische-checkout-darts-auswertung--live-statistiken).
 * **Toolbar-Status-Anzeige & Browser-Zugriff (`ui/BaseActivity.kt`, `ui/MainActivity.kt`, `include_toolbar.xml`):**
   * Zeigt den aktuellen `ScoliaConnectionState` farbkodiert in der Top-Toolbar (Grau = getrennt, Gelb = verbunden/bereit, Grün = Match aktiv).
   * Ein Klick auf das Status-Icon öffnet den Status-Dialog mit dem Button **„Scolia Browser öffnen“**, der `MainActivity` samt aktiver `scoliaWebView` per `FLAG_ACTIVITY_CLEAR_TOP | FLAG_ACTIVITY_SINGLE_TOP` in den Vordergrund holt. *(Hinweis: Bei Rücksprung aus einem laufenden Live-Match wird dieses beendet, ist aber durch die laufende Room-Persistenz in `match_throws` jederzeit über „Match fortsetzen“ nahtlos wiederherstellbar.)*
@@ -86,5 +86,4 @@ Nutzung des Scolia-Kamerasystems als reiner, lokaler **Hardware-Sensor zur Wurfe
 ## 📚 Weiterführende Dokumentation
 
 * [🔬 Scolia WebSocket-Protokoll & Event-Referenz](SCOLIA_INTEGRATION_RESEARCH.md)
-* [📊 Scolia Match 501 Guest Analysis](scolia_match_501_guest_analysis.md)
 * [🎯 Live-Match & Match-Engine](LIVE_MATCH_UND_ENGINE.md)

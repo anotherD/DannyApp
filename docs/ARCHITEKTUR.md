@@ -145,4 +145,3 @@ Wenn du `initial_placements.csv` in den Assets bearbeitest:
 * [🤖 Geometrische Bot-Simulation & Kalibrierung](BOT_SIMULATION.md)
 * [🎯 Scolia Architektur & Kernkonzept](SCOLIA_ARCHITEKTUR_UND_KERNKONZEPT.md)
 * [🔬 Scolia Integration & Research](SCOLIA_INTEGRATION_RESEARCH.md)
-* [📊 Scolia Match 501 Guest Analysis](scolia_match_501_guest_analysis.md)
