@@ -36,14 +36,6 @@ class ScoliaRepository(context: Context) {
     )
     val scoliaEvents: SharedFlow<ScoliaEvent> = _scoliaEvents.asSharedFlow()
 
-    fun updateConnectionState(state: ScoliaConnectionState) {
-        val oldState = _connectionState.value
-        if (oldState != state) {
-            _connectionState.value = state
-            scoliaLogger.logInfo("Status: $oldState -> $state (Grund: updateConnectionState)")
-        }
-    }
-
     private fun updateConnectionStateWithReason(newState: ScoliaConnectionState, reason: String) {
         val oldState = _connectionState.value
         if (oldState != newState) {
@@ -52,14 +44,11 @@ class ScoliaRepository(context: Context) {
         }
     }
 
-    fun getLogFilePath(): String = scoliaLogger.getLogFilePath()
-
     private fun updateConnectionStateFromEvent(event: ScoliaEvent) {
         when (event) {
             is ScoliaEvent.ThrowDetected -> {
                 val (sector, score, x, y, _, remainingScore) = event.dartThrow
                 scoliaLogger.logInfo("🎯 WURF ERKANNT: Sektor=$sector | Score=$score | Rest=${remainingScore ?: "-"} | Coords=[$x, $y]")
-                scoliaLogger.logInfo("THROW: ${event.dartThrow.sector} (${event.dartThrow.score}) coords=[${event.dartThrow.xCoordinate}, ${event.dartThrow.yCoordinate}]")
             }
             is ScoliaEvent.PhaseChanged -> {
                 scoliaLogger.logInfo("🔄 SPIELPHASE: ${event.phase}")
