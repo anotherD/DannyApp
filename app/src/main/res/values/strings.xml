@@ -363,10 +363,6 @@
     <string name="live_match_input_dart_hint">Dart %1$d / 3  (%2$s)</string>
 
     <!-- Live Match Bull-Off & Dialogs -->
-    <string name="live_match_checkout_darts_title">Darts auf Doppel</string>
-    <string name="live_match_checkout_darts_message">Wie viele Darts wurden in dieser Aufnahme auf ein Doppelfeld geworfen?</string>
-    <string name="live_match_checkout_darts_option">%d Darts</string>
-    <string name="live_match_checkout_darts_option_single">1 Dart</string>
     <string name="live_match_finished_title">Match beendet</string>
     <string name="live_match_finished_message">Sieger: %1$s (%2$d : %3$d)\n3-Dart-Average: %4$.2f vs. %5$.2f</string>
     <string name="live_match_bust">BUST</string>
