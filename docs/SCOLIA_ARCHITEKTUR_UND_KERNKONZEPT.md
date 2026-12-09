@@ -51,33 +51,38 @@ Nutzung des Scolia-Kamerasystems als reiner, lokaler **Hardware-Sensor zur Wurfe
 * **WebView-Konfiguration:** JavaScript & DOM Storage aktiv, Desktop-Chrome User-Agent, Cookie-Persistenz für den einmaligen Scolia-Login sowie AdBlocker für `posthog.com`.
 * **WebView-Debugging:** `WebView.setWebContentsDebuggingEnabled(true)` ist ausschließlich in Debug-Builds (`FLAG_DEBUGGABLE`) aktiv (`chrome://inspect`).
 
-### 2. Event-Verarbeitung, Status & Logging (`data/ScoliaRepository.kt`, `ScoliaEventParser.kt`, `ScoliaLogger.kt`, `ScoliaModels.kt`)
-* `ScoliaRepository` wird zentral im `AppContainer` instanziiert und verwaltet sowohl den Event-Stream (`SharedFlow<ScoliaEvent>`, Puffergröße 256, `SUSPEND`) als auch den Verbindungsstatus (`StateFlow<ScoliaConnectionState>`: `DISCONNECTED`, `CONNECTED`, `IN_GAME`).
-* `ScoliaLogger` schreibt alle empfangenen WebSocket-JSON-Pakete asynchron in `files/scolia_events.log` (in Android Studio einsehbar unter *Device File Explorer* → `data/data/com.walkon.app/files/scolia_events.log`).
-* `ScoliaEventParser` wandelt das JSON in typsichere `ScoliaEvent`-Objekte um (`ThrowDetected`, `PhaseChanged`, `TakeoutStarted`, `TakeoutFinished`, `GameEnded`, `Pong`) und filtert künstliche Auffüll-Würfe (`throwMode == "AddedByTheGameService"`) heraus.
+### 2. Event-Verarbeitung, Status, Watchdog & Logging (`data/ScoliaRepository.kt`, `ScoliaEventParser.kt`, `ScoliaLogger.kt`, `ScoliaModels.kt`)
+* `ScoliaRepository` wird zentral im `AppContainer` instanziiert und verwaltet sowohl den Event-Stream (`SharedFlow<ScoliaEvent>`, Puffergröße 256, `SUSPEND`) als auch den Browser-Aktiv-Status (`isBrowserActive`) und den Verbindungsstatus (`StateFlow<ScoliaConnectionState>`: `DISCONNECTED`, `CONNECTED`, `IN_GAME`).
+* **Heartbeat-Watchdog (`15 s` im Zustand `IN_GAME`):** Überwacht während eines aktiven Spiels (`IN_GAME`), ob spätestens alle 15 Sekunden ein Lebenszeichen (`PONG`, `ka` oder Spiel-Event) eintrifft; bei Timeout fällt der Status automatisch auf `DISCONNECTED` zurück.
+* `ScoliaLogger` schreibt relevante WebSocket-JSON-Pakete asynchron in `files/scolia_events.log` (`ENABLE_VERBOSE_RAW_LOG = false` filtert `PONG`, `CAMERA_IMAGES`, `ka` und `lobbyCountsUpdate` heraus).
+* `ScoliaEventParser` wandelt das JSON in typsichere `ScoliaEvent`-Objekte um (`ThrowDetected`, `GameStarted`, `PhaseChanged`, `TakeoutStarted`, `TakeoutFinished`, `GameEnded`, `Pong`) und filtert künstliche Auffüll-Würfe (`throwMode == "AddedByTheGameService"`) heraus.
 
 ### 3. Domain-Mapping, Checkout-Auswertung & UI-Integration
 * **Sektor-Vorrang (`domain/match/ScoliaDomainMapper.kt`):** Der von Scolia gelieferte `sector`-String hat für Punkte- und Sektor-Wertung immer absoluten Vorrang vor den Koordinaten (`"S5"` → `"5"`, `"D1"` → `"D1"`, `"T20"` → `"T20"`, `"DB"`/`"Bull"` → `"Bull"`, `"SB"`/`"25"` → `"25"`, `"None"`/`"0"`/Bounceout → `"MISS"`), damit leichte Draht-Abweichungen niemals zu abweichenden Punkteständen führen.
 * **Koordinaten-Normierung (nur für Visualisierung):** Millimeter-Koordinaten (`[-170..+170] mm`, mit `+Y` oben in Scolia) werden über `hitX = xMm / 170.0f` und `hitY = -yMm / 170.0f` (Vorzeichenumkehr für Android Canvas `-Y` oben) auf `DartHitPoint` abgebildet.
 * **Automatische Checkout-Darts-Auswertung (`domain/match/MatchEngine.kt`):** Ermittelt beim Abschluss einer Aufnahme anhand vorberechneter Ziel-Kreise (`80,0 mm` Radius um Ziel-Doppel `166,0 mm` bzw. Bull `(0, 0)`) und Umstell-Kreise (`50,0 mm` Radius um äußere Single-Felder `134,5 mm`), ob ein Wurf bei möglichem 1-Dart-Finish ein echter Checkout-Versuch oder ein Umstellen auf ein Doppel war (inkl. Berücksichtigung manueller Korrekturen). Details siehe [LIVE_MATCH_UND_ENGINE.md](LIVE_MATCH_UND_ENGINE.md#33-automatische-checkout-darts-auswertung--live-statistiken).
-* **Toolbar-Status-Anzeige & Browser-Zugriff (`ui/BaseActivity.kt`, `ui/MainActivity.kt`, `include_toolbar.xml`):**
-  * Zeigt den aktuellen `ScoliaConnectionState` farbkodiert in der Top-Toolbar (Grau = getrennt, Gelb = verbunden/bereit, Grün = Match aktiv).
-  * Ein Klick auf das Status-Icon öffnet den Status-Dialog mit dem Button **„Scolia Browser öffnen“**, der `MainActivity` samt aktiver `scoliaWebView` per `FLAG_ACTIVITY_CLEAR_TOP | FLAG_ACTIVITY_SINGLE_TOP` in den Vordergrund holt. *(Hinweis: Bei Rücksprung aus einem laufenden Live-Match wird dieses beendet, ist aber durch die laufende Room-Persistenz in `match_throws` jederzeit über „Match fortsetzen“ nahtlos wiederherstellbar.)*
+* **Eigenständiger Scolia-Browser (`ui/scolia/ScoliaBrowserActivity.kt`):**
+  * Läuft als eigener Task (`launchMode="singleTask"`, `taskAffinity="com.walkon.app.scolia"`) und deaktiviert das automatische External-Display-Routing (`allowExternalDisplayRouting = false`), sodass der Browser bei angeschlossenem externem Monitor auf dem Smartphone-Display bleibt, während die Walk-On-App auf dem großen Monitor läuft.
+  * Über das Walk-On-Launcher-Icon in der Toolbar kehrt der User direkt zur laufenden Walk-On-Activity zurück (`moveTaskToBack(true)` bzw. `REORDER_TO_FRONT` inkl. `EXTRA_RETURN_EXTRAS`), während `WebView` und WebSocket-Session im Hintergrund weiterlaufen.
+* **Toolbar-Status-Dialog & Live-Match-Warnung (`ui/BaseActivity.kt`, `ui/match/LiveMatchActivity.kt`, `dialog_scolia_status.xml`):**
+  * Das Scolia-Logo in der Top-Toolbar visualisiert die drei Verbindungszustände (Graustufen = getrennt, gedämpft = verbunden/Lobby, voll grün = Spiel läuft).
+  * Ein Klick auf das Logo öffnet den dreizeiligen Status-Dialog (**Browser**, **Login-Status**, **Spiel-Status** in Grün/Rot) samt Button **„Scolia Browser öffnen“**.
+  * Im `LiveMatchActivity` warnt ein nicht-abbrechbarer **ACHTUNG-Dialog** beim Start (`onCreate` / `onResume`) sowie bei jedem Verbindungs- oder Spielabbruch während des Matches, solange `connectionState != IN_GAME` ist.
 
 ---
 
 ## ✅ Verifizierte Erkenntnisse aus Board-Tests
 
 1. **Koordinatensystem:** Scolia liefert Millimeter-Koordinaten bezogen auf `(0, 0)` (äußerer Double-Draht = `170.0 mm`) mit `+X` rechts und `+Y` oben (z. B. `S5` oben links `[-42, 121]`, `S3` unten `[18, -142]`, `S6` rechts `[140, 0]`, `S11` links `[-126, -16]`).
-2. **Vorzeitiges Takeout nach 1 oder 2 Darts (Bust / Checkout):** Zieht der Spieler nach 1 oder 2 Darts die Pfeile heraus, sendet Scolia `TAKEOUT_FINISHED` und füllt die restlichen Slots intern mit `"sector": "None"`, `"throwMode": "AddedByTheGameService"` auf. Durch das Herausfiltern von `AddedByTheGameService` im Parser beginnt Scolia danach nahtlos mit der nächsten Aufnahme.
-3. **8-Spieler-9999-Modus:** Im 9999-Punkte-Modus lassen sich bis zu 8 Spieler (z. B. User + lokale Gäste) einstellen, was ~4.000 Darts ohne Spielneustart ermöglicht.
-4. **Hintergrund-Aktivität:** Auch wenn innerhalb der Scolia-Web-App aus der Match-Ansicht zurücknavigiert wird, läuft die WebSocket-Verbindung im Hintergrund weiter und liefert Wurf- und Takeout-Events.
+2. **Kein Wurf-Stream in der Lobby:** In der Scolia-Lobby (ohne gestartetes Spiel) sendet der WebSocket keine Board-Treffer; ein laufendes Spiel (z. B. **9999-Punkte-Spiel mit 1–8 Spielern**) ist zwingend erforderlich.
+3. **Vorzeitiges Takeout nach 1 oder 2 Darts (Bust / Checkout):** Zieht der Spieler nach 1 oder 2 Darts die Pfeile heraus, sendet Scolia `TAKEOUT_FINISHED` und füllt die restlichen Slots intern mit `"sector": "None"`, `"throwMode": "AddedByTheGameService"` auf. Durch das Herausfiltern von `AddedByTheGameService` im Parser beginnt Scolia danach nahtlos mit der nächsten Aufnahme.
+4. **8-Spieler-9999-Modus:** Im 9999-Punkte-Modus lassen sich bis zu 8 Spieler (z. B. User + lokale Gäste) einstellen, was ~4.000 Darts ohne Spielneustart ermöglicht.
+5. **Hintergrund-Aktivität:** Auch wenn innerhalb der Scolia-Web-App aus der Match-Ansicht zurücknavigiert wird, läuft die WebSocket-Verbindung im Hintergrund weiter und liefert Wurf- und Takeout-Events.
 
 ---
 
 ## 🚀 Geplante Ausbaustufen (TODOs)
 
-* **Multi-Monitor- & Overlay-Betrieb für den Scolia-Browser:** Option, die Scolia-WebView auf dem Smartphone-Display anzuzeigen, während die Walk-On-App über `ExternalDisplayHelper` auf dem externen Monitor läuft (ohne den Activity-Stack per `CLEAR_TOP` abzuräumen).
 * **JS-Automatisierung für Dauerbetrieb:** Automatisches Starten eines 9999er-Spiels (1–8 Spieler) nach Login sowie automatisches Rematch/Neustart bei `GAME_ENDED_STATISTICS` oder Reststand `< 200` per `evaluateJavascript(...)`.
 * **Erweiterte Board- & Kamera-Status-Infos:** Auswertung von `boardCurrentStateUpdate` (`Online`, `Calibrating`, `Throw`, `Takeout`) im Status-Dialog der Toolbar.
 

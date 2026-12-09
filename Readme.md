@@ -45,10 +45,9 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
     - [x] User-Match Live-Ansicht (Scoreboard, Restpunkte, Legs/Sets gemäß `MatchDistance` & Double-In/Out, manuelle Eingabe über Touch-Dartboard).
     - [x] Spielsteuerung & Match-Engine (PDC-Ausbullen, Wurf-Verarbeitung, Bot-Wurf-Engine mit konfigurierbarer Verzögerung, Persistenz in Room).
     - [x] Dynamische Checkout-Vorschläge im Live-Match (in den Einstellungen konfigurierbar).
-    - [x] Scolia-Basis-Anbindung im Live-Match (Ausbullen, Würfe, Takeout-Abschluss, Toolbar-Verbindungsstatus & Browser-Zugriff).
+    - [x] Scolia-Integration im Live-Match & Multi-Monitor-Betrieb (`ScoliaBrowserActivity` mit Toolbar-Umschalter, dreizeiliger Status-Dialog mit Scolia-Logo, `15s` `IN_GAME`-Watchdog und `ACHTUNG`-Dialog bei fehlender/abgebrochener Session).
     - [x] Automatische Checkout-Darts-Auswertung (geometrische Kreis-Erkennung mit `80,0 mm`-Zielkreis und `50,0 mm`-Umstellkreisen für Scolia- & Touch-Würfe inkl. Korrekturen).
-    - [ ] Multi-Monitor-Betrieb für Scolia-Browser (Scolia-WebView auf Smartphone-Display anzeigen, während Walk-On-App über `ExternalDisplayHelper` auf externem Monitor läuft, ohne den Activity-Stack per `CLEAR_TOP` zu schließen).
-    - [ ] Scolia-JS-Automatisierung (9999er-Spiel mit 1–8 Spielern starten, automatisches Rematch bei Spielende / Reststand `< 200`, Reconnect & erweiterte Board-Status-Meldungen im Status-Dialog).
+    - [ ] Scolia-JS-Automatisierung (9999er-Spiel mit 1–8 Spielern starten, automatisches Rematch bei Spielende / Reststand `< 200` & erweiterte Board-Status-Meldungen im Status-Dialog).
     - [ ] Caller / SoundPool-Engine im Live-Match.
 - [ ] **Saison-Abschluss & Folgesaisons (Basis):**
     - [x] Berechnung der Tourcards für Saison N+1 anhand der 2-Jahres-Order-of-Merit (Top 64 behalten Card, 2. Jahr verfällt).
