@@ -114,4 +114,15 @@ Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboa
 
 ## 🎯 5. Stufe 4: Scolia Hardware-Integration
 
-* **Sensor-Anbindung (siehe [SCOLIA_ARCHITEKTUR_UND_KERNKONZEPT.md](SCOLIA_ARCHITEKTUR_UND_KERNKONZEPT.md)):** `LiveMatchViewModel` abonniert `scoliaRepository.scoliaEvents`, wandelt Treffer über `ScoliaDomainMapper` in `DartThrowInput` um (mit Vorrang des Sektor-Strings vor den Millimeter-Koordinaten), verarbeitet Ausbullen (`BULL_OFF`) und reguläre Aufnahmen (`IN_PROGRESS`), sperrt Scolia-Events während laufender Bot-Züge (`_isBotTurnActive`) und schließt die User-Aufnahme bei `ScoliaEvent.TakeoutFinished` automatisch ab.
+* **Sensor-Anbindung (siehe [SCOLIA_ARCHITEKTUR_UND_KERNKONZEPT.md](SCOLIA_ARCHITEKTUR_UND_KERNKONZEPT.md)):** `LiveMatchViewModel` abonniert `scoliaRepository.scoliaEvents`, wandelt Treffer über `ScoliaDomainMapper` in `DartThrowInput` um (mit Vorrang des Sektor-Strings vor den Millimeter-Koordinaten), verarbeitet Ausbullen (`BULL_OFF`) und reguläre Aufnahmen (`IN_PROGRESS`), sperrt Scolia-Events während laufender Bot-Züge (`_isBotTurnActive`) und schließt die User-Aufnahme bei `ScoliaEvent.TakeoutFinished` automatisch ab. Der Scolia-Browser selbst wird dauerhaft stummgeschaltet (`ScoliaWebViewManager`), damit eigene Caller-Ansagen nicht überlagert werden.
+
+---
+
+## 🔊 6. Stufe 5: Caller-Sprachansagen (`CallerVoiceEngine`)
+
+* **Dynamische Caller-Auswahl & Persistenz:** `CallerVoiceEngine` (`audio/`) scannt alle Unterordner unter `assets/caller/<CallerName>/`, wählt vor dem Match zufällig einen Caller aus und speichert diesen am `TournamentMatch.callerName`, sodass unterbrochene Matches mit derselben Stimme fortgesetzt werden (über `SettingsManager.callerVoiceEnabled` ein-/ausschaltbar, Standard: aktiv).
+* **Sequenzielle Wiedergabe & Ansage-Regeln:** Eine FIFO-Warteschlange spielt alle WAV-Ansagen strikt nacheinander ohne Überlappung ab (fehlende Dateien werden still übersprungen):
+  * **Anwurf-Ansage (`tf_player1.wav` / `tf_player2.wav`):** Zu Beginn von Leg 1 (nach Ausbullen) sowie zu Beginn jedes weiteren Legs/Sets.
+  * **Punkte-Ansage (`announce/<score>.wav` & zufällige `180v1..3.wav`):** Mit `0,2 s` Verzögerung, sobald alle 3 Darts stecken, ein Bust vorliegt oder ein Dart korrigiert wurde (entfällt bei Checkout).
+  * **Checkout-Anforderung (`you_require/<rest>.wav`):** Bei Zugwechsel auf ein gültiges Finish (`2..170` ohne Bogey-Zahlen).
+  * **Leg-, Satz- & Match-Gewinn (`game_shot/gl_*.wav`, `gls_*.wav`, `gsm.wav`):** Exklusiv für die höchste erreichte Stufe (Match vor Satz vor Leg; Leg-Zählung startet pro Satz neu), gefolgt von `0,5 s` Pause vor der nächsten Anwurf-Ansage.

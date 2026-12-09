@@ -47,6 +47,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
     - [x] Dynamische Checkout-Vorschläge im Live-Match (in den Einstellungen konfigurierbar).
     - [x] Scolia-Integration im Live-Match & Multi-Monitor-Betrieb (`ScoliaBrowserActivity` mit Toolbar-Umschalter, dreizeiliger Status-Dialog mit Scolia-Logo, `15s` `IN_GAME`-Watchdog und `ACHTUNG`-Dialog bei fehlender/abgebrochener Session).
     - [x] Automatische Checkout-Darts-Auswertung (geometrische Kreis-Erkennung mit `80,0 mm`-Zielkreis und `50,0 mm`-Umstellkreisen für Scolia- & Touch-Würfe inkl. Korrekturen).
+    - [x] Caller-Engine im Live-Match (`CallerVoiceEngine` mit sequenzieller Warteschlange, dynamischen Asset-Callern, Match-Persistenz & Scolia-Stummschaltung).
     - [ ] Scolia-JS-Automatisierung (9999er-Spiel mit 1–8 Spielern starten, automatisches Rematch bei Spielende / Reststand `< 200` & erweiterte Board-Status-Meldungen im Status-Dialog).
     - [ ] Caller / SoundPool-Engine im Live-Match.
 - [ ] **Saison-Abschluss & Folgesaisons (Basis):**
