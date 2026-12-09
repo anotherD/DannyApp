@@ -27,6 +27,13 @@ class ScoliaWebViewManager(
     @SuppressLint("SetJavaScriptEnabled")
     fun setupWebView(urlToLoad: String = "https://game.scoliadarts.com/game") {
         repository.setBrowserActive(true)
+        try {
+            val setAudioMutedMethod = webView.javaClass.getMethod("setAudioMuted", Boolean::class.javaPrimitiveType)
+            setAudioMutedMethod.invoke(webView, true)
+        } catch (e: Exception) {
+            Log.w(TAG, "setAudioMuted konnte nicht aufgerufen werden: ${e.message}")
+        }
+
         // 1. JavaScript & Storage
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
@@ -149,6 +156,65 @@ class ScoliaWebViewManager(
     private fun injectScoliaHook() {
         val jsCode = """
             (function() {
+                try {
+                    const muteAllMedia = function() {
+                        const mediaEls = document.querySelectorAll('audio, video');
+                        mediaEls.forEach(function(el) {
+                            el.muted = true;
+                            el.volume = 0;
+                        });
+                    };
+                    muteAllMedia();
+
+                    if (window.HTMLMediaElement && !window.HTMLMediaElement.__isMutedHooked) {
+                        window.HTMLMediaElement.__isMutedHooked = true;
+                        const origPlay = HTMLMediaElement.prototype.play;
+                        HTMLMediaElement.prototype.play = function() {
+                            this.muted = true;
+                            this.volume = 0;
+                            return origPlay.apply(this, arguments);
+                        };
+                    }
+
+                    if (window.Audio && !window.Audio.__isMutedHooked) {
+                        window.Audio.__isMutedHooked = true;
+                        const origAudioPlay = Audio.prototype.play;
+                        Audio.prototype.play = function() {
+                            this.muted = true;
+                            this.volume = 0;
+                            return origAudioPlay.apply(this, arguments);
+                        };
+                    }
+
+                    const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtxClass && !AudioCtxClass.__isMutedHooked) {
+                        AudioCtxClass.__isMutedHooked = true;
+                        if (AudioCtxClass.prototype.createGain) {
+                            const origCreateGain = AudioCtxClass.prototype.createGain;
+                            AudioCtxClass.prototype.createGain = function() {
+                                const gainNode = origCreateGain.apply(this, arguments);
+                                if (gainNode && gainNode.gain) {
+                                    try { gainNode.gain.setValueAtTime(0, 0); } catch(e) {}
+                                    gainNode.gain.value = 0;
+                                }
+                                return gainNode;
+                            };
+                        }
+                    }
+
+                    if (window.MutationObserver && !window.__scoliaMediaObserver) {
+                        window.__scoliaMediaObserver = new MutationObserver(function() {
+                            muteAllMedia();
+                        });
+                        if (document.body || document.documentElement) {
+                            window.__scoliaMediaObserver.observe(document.body || document.documentElement, {
+                                childList: true,
+                                subtree: true
+                            });
+                        }
+                    }
+                } catch(e) {}
+
                 window.__scoliaSockets = window.__scoliaSockets || [];
                 
                 if (window.WebSocket && window.WebSocket.__isHooked) return;

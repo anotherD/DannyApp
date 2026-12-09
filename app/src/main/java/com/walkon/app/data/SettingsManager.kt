@@ -53,6 +53,10 @@ class SettingsManager(context: Context) {
         get() = prefs.getBoolean(KEY_SHOW_NEXT_MATCH_CARD, false)
         set(value) { prefs.edit { putBoolean(KEY_SHOW_NEXT_MATCH_CARD, value) } }
 
+    var callerVoiceEnabled: Boolean
+        get() = prefs.getBoolean(KEY_CALLER_VOICE_ENABLED, true)
+        set(value) { prefs.edit { putBoolean(KEY_CALLER_VOICE_ENABLED, value) } }
+
     var botDelayFirstDartMs: Long
         get() = prefs.getLong(KEY_BOT_DELAY_FIRST_DART_MS, 3000L)
         set(value) { prefs.edit { putLong(KEY_BOT_DELAY_FIRST_DART_MS, value) } }
@@ -78,6 +82,7 @@ class SettingsManager(context: Context) {
         private const val KEY_LIVE_SCORES = "key_live_scores"
         private const val KEY_SHOW_CHECKOUT_SUGGESTIONS = "key_show_checkout_suggestions"
         private const val KEY_SHOW_NEXT_MATCH_CARD = "key_show_next_match_card"
+        private const val KEY_CALLER_VOICE_ENABLED = "key_caller_voice_enabled"
         private const val KEY_BOT_DELAY_FIRST_DART_MS = "key_bot_delay_first_dart_ms"
         private const val KEY_BOT_DELAY_NEXT_DART_MS = "key_bot_delay_next_dart_ms"
         private const val KEY_BOT_DELAY_TAKEOUT_MS = "key_bot_delay_takeout_ms"

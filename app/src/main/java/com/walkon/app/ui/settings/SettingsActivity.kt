@@ -49,6 +49,7 @@ class SettingsActivity : BaseActivity() {
         bindSwitchRow(R.id.rowLiveScores, R.string.settings_live_scores, R.string.settings_info_live_scores, settingsManager.liveScores) { settingsManager.liveScores = it }
         bindSwitchRow(R.id.rowShowCheckoutSuggestions, R.string.settings_show_checkout_suggestions, R.string.settings_info_show_checkout_suggestions, settingsManager.showCheckoutSuggestions) { settingsManager.showCheckoutSuggestions = it }
         bindSwitchRow(R.id.rowShowNextMatch, R.string.settings_show_next_match, R.string.settings_info_show_next_match, settingsManager.showNextMatchCard) { settingsManager.showNextMatchCard = it }
+        bindSwitchRow(R.id.rowCallerVoice, R.string.settings_caller_voice, R.string.settings_info_caller_voice, settingsManager.callerVoiceEnabled) { settingsManager.callerVoiceEnabled = it }
         bindSwitchRow(R.id.rowModernMatchCard, R.string.settings_modern_match_card, R.string.settings_info_modern_match_card, settingsManager.useModernMatchCardStyle) { settingsManager.useModernMatchCardStyle = it }
         bindSwitchRow(R.id.rowAlternativeDartboardColors, R.string.settings_alternative_dartboard_colors, R.string.settings_info_alternative_dartboard_colors, settingsManager.useAlternativeDartboardColors) { settingsManager.useAlternativeDartboardColors = it }
 

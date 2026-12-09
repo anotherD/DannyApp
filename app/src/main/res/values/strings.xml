@@ -377,6 +377,8 @@
 
     <!-- Settings Info Dialogs -->
     <string name="cd_setting_info">Info zur Einstellung</string>
+    <string name="settings_caller_voice">Caller-Stimme</string>
+    <string name="settings_info_caller_voice">Spielt im Live-Match authentische Caller-Ansagen (Punktestand nach der Aufnahme, Checkout-Anforderungen, Leg-/Satz-/Match-Gewinn sowie Spielerwechsel) ab.</string>
     <string name="settings_show_checkout_suggestions">Checkout-Vorschläge</string>
     <string name="settings_info_show_checkout_suggestions">Zeigt im Live-Match bei deinem Zug automatisch empfohlene Checkout-Wege in den noch offenen Dart-Kacheln an, sobald ein Finish möglich ist.</string>
     <string name="settings_info_auto_simulate_cpu">Simuliert offene CPU-Matches der aktuellen Runde automatisch, sobald ein Turnier gestartet oder eine neue Runde erreicht wird – bis dein eigenes Match an der Reihe ist.</string>

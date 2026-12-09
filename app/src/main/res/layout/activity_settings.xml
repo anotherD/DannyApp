@@ -87,6 +87,15 @@
                         android:id="@+id/rowShowNextMatch"
                         layout="@layout/include_settings_switch_row" />
 
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/settings_divider_margin_v" />
+
+                    <include
+                        android:id="@+id/rowCallerVoice"
+                        layout="@layout/include_settings_switch_row" />
+
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
