@@ -112,8 +112,7 @@ class AppContainer(context: Context) {
             database.seasonDao(),
             database.tourCardDao(),
             database.playerDao(),
-            tournamentRepository,
-            appContext
+            tournamentRepository
         )
     }
 

@@ -49,7 +49,6 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
     - [x] Automatische Checkout-Darts-Auswertung (geometrische Kreis-Erkennung mit `80,0 mm`-Zielkreis und `50,0 mm`-Umstellkreisen für Scolia- & Touch-Würfe inkl. Korrekturen).
     - [x] Caller-Engine im Live-Match (`CallerVoiceEngine` mit sequenzieller Warteschlange, dynamischen Asset-Callern, Match-Persistenz & Scolia-Stummschaltung).
     - [ ] Scolia-JS-Automatisierung (9999er-Spiel mit 1–8 Spielern starten, automatisches Rematch bei Spielende / Reststand `< 200` & erweiterte Board-Status-Meldungen im Status-Dialog).
-    - [ ] Caller / SoundPool-Engine im Live-Match.
 - [ ] **Saison-Abschluss & Folgesaisons (Basis):**
     - [x] Berechnung der Tourcards für Saison N+1 anhand der 2-Jahres-Order-of-Merit (Top 64 behalten Card, 2. Jahr verfällt).
     - [x] Rudimentäre Q-School-Simulation (User gewinnt garantiert bei Card-Verlust; freie CPU-Plätze nach Spielstärke mit Zufallsauswahl bei Gleichstand) sowie Saison-Zusammenfassung und Level-Anpassung beim Saisonwechsel.
@@ -71,7 +70,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
     - [ ] Im Turnier-Rückblick (abgeschlossene Turniere) optional alle eigenen Spiele dieses Turniers gesammelt anzeigen.
 - [ ] **UI-Polish, Navigation & Branding:**
     - [ ] Finaler App-Name, eigenes Launcher-Icon und überarbeitete, moderne Startseite (`MainActivity`).
-    - [ ] Match-Nummer-Badge als echte integrierte Ausbeulung der Match-Kachel gestalten (statt darübergelagertem Badge).
+    - [x] Match-Nummer-Badge als echte integrierte Ausbeulung der Match-Kachel gestalten (statt darübergelagertem Badge).
     - [x] Eindeutige Match-Nummerierung einführen (mit Runden-Präfix wie `#L64-1` inkl. Platzhalter-Verweisen).
     - [x] Horizontales Ausfaden (`fadingEdge`) an den Bildschirmrändern links/rechts für horizontal scrollbare Elemente (Runden-Pills, Board-Pills, Gruppen-Pills, Ranglisten-Pills).
     - [x] Einheitliches Chip-Auswahl-Verhalten angleichen: Runden-Chips (aktuell Rahmen = Auswahl, Hintergrund = Status) und Ranglisten-Chips (Hintergrund = Auswahl) auf einen konsistenten Android-Standard bringen.

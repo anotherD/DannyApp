@@ -1,7 +1,5 @@
 package com.walkon.app.data.db
 
-import android.content.Context
-import com.walkon.app.domain.config.TournamentConfigLoader
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.model.OrderOfMeritEntry
 import com.walkon.app.domain.usecase.GenerateSeasonCalendarUseCase
@@ -16,25 +14,8 @@ class SeasonRepository(
     private val seasonDao: SeasonDao,
     private val tourCardDao: TourCardDao,
     private val playerDao: PlayerDao,
-    private val tournamentRepository: TournamentRepository,
-    private val context: Context? = null
+    private val tournamentRepository: TournamentRepository
 ) {
-
-    constructor(context: Context) : this(
-        AppDatabase.getDatabase(context.applicationContext).seasonDao(),
-        AppDatabase.getDatabase(context.applicationContext).tourCardDao(),
-        AppDatabase.getDatabase(context.applicationContext).playerDao(),
-        TournamentRepository(
-            AppDatabase.getDatabase(context.applicationContext).tournamentDao(),
-            AppDatabase.getDatabase(context.applicationContext).tournamentMatchDao(),
-            AppDatabase.getDatabase(context.applicationContext).tournamentParticipantDao(),
-            AppDatabase.getDatabase(context.applicationContext),
-            AppDatabase.getDatabase(context.applicationContext).matchStatsDao()
-        ),
-        context
-    ) {
-        TournamentConfigLoader.loadFromAssets(context)
-    }
 
     constructor(
         seasonDao: SeasonDao,
