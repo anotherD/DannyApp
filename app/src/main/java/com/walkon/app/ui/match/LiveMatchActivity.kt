@@ -192,6 +192,11 @@ class LiveMatchActivity : BaseActivity() {
                     }
                 }
                 launch {
+                    viewModel.debugCheckoutCircles.collect { circles ->
+                        findViewById<DartboardView>(R.id.dartboardView)?.setDebugCheckoutCircles(circles)
+                    }
+                }
+                launch {
                     viewModel.isBullOffOverlayVisible.collect { isBullOffVisible ->
                         val inputDartboardView = findViewById<InputDartboardView>(R.id.inputDartboardView)
                         inputDartboardView.isBullOffMode = isBullOffVisible
@@ -900,7 +905,7 @@ class LiveMatchActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        viewModel.refreshCheckoutSuggestions()
+        viewModel.onSettingsResumed()
         updateHeaderScores()
         findViewById<DartboardView>(R.id.dartboardView)?.invalidate()
         findViewById<DartZoomView>(R.id.zoomDart1)?.invalidate()

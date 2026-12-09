@@ -6,6 +6,8 @@ import android.animation.AnimatorSet
 import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
 import android.view.animation.DecelerateInterpolator
@@ -25,6 +27,13 @@ data class DartHitPoint(
     val x: Float,
     val y: Float,
     val isMiss: Boolean = false
+)
+
+data class CheckoutDebugCircle(
+    val normX: Float,
+    val normY: Float,
+    val normRadius: Float,
+    val isTargetCheckout: Boolean
 )
 
 /**
@@ -48,6 +57,32 @@ class DartboardView @JvmOverloads constructor(
     private val visibleHitPoints = mutableListOf<DartHitPoint>()
     private val stuckBotDarts = mutableListOf<DartHitPoint>()
     private val renderer = DartboardRenderer(context)
+
+    private var debugCheckoutCircles: List<CheckoutDebugCircle> = emptyList()
+
+    fun setDebugCheckoutCircles(circles: List<CheckoutDebugCircle>) {
+        debugCheckoutCircles = circles
+        invalidate()
+    }
+
+    private val targetFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+        color = Color.parseColor("#334CAF50")
+    }
+    private val targetStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 1.5f.dpToPx()
+        color = Color.parseColor("#CC4CAF50")
+    }
+    private val setupFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+        color = Color.parseColor("#33FF9800")
+    }
+    private val setupStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 1.5f.dpToPx()
+        color = Color.parseColor("#CCFF9800")
+    }
 
     private var animatingDart: DartHitPoint? = null
     private var animatingFlightProgress: Float = 0f
@@ -233,6 +268,17 @@ class DartboardView @JvmOverloads constructor(
             isZoomView = false,
             dartHits = if (hideMainBoardHitMarkers) emptyList() else visibleHitPoints
         )
+
+        // Debug-Kreise zeichnen (nach Sektoren/Drähten und vor Dart-Pins)
+        for (circle in debugCheckoutCircles) {
+            val cx = mainBoardCx + circle.normX * mainBoardDoubleRadius
+            val cy = mainBoardCy + circle.normY * mainBoardDoubleRadius
+            val radius = circle.normRadius * mainBoardDoubleRadius
+            val fillPaint = if (circle.isTargetCheckout) targetFillPaint else setupFillPaint
+            val strokePaint = if (circle.isTargetCheckout) targetStrokePaint else setupStrokePaint
+            canvas.drawCircle(cx, cy, radius, fillPaint)
+            canvas.drawCircle(cx, cy, radius, strokePaint)
+        }
 
         // Steckende Bot-Darts zeichnen
         for (stuckDart in stuckBotDarts) {

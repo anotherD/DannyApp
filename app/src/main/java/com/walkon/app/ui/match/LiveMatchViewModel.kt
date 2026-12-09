@@ -76,9 +76,15 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     private val _checkoutSuggestions = MutableStateFlow<List<String>>(emptyList())
     val checkoutSuggestions: StateFlow<List<String>> = _checkoutSuggestions.asStateFlow()
 
+    private val _debugCheckoutCircles = MutableStateFlow<List<CheckoutDebugCircle>>(emptyList())
+    val debugCheckoutCircles: StateFlow<List<CheckoutDebugCircle>> = _debugCheckoutCircles.asStateFlow()
+
+    private val _isBotTurnActive = MutableStateFlow(false)
+    val isBotTurnActive: StateFlow<Boolean> = _isBotTurnActive.asStateFlow()
+
     init {
         viewModelScope.launch {
-            combine(_currentTurnDarts, matchEngine.state) { _, _ ->
+            combine(_currentTurnDarts, matchEngine.state, _isBotTurnActive) { _, _, _ ->
                 updateCheckoutSuggestions()
             }.collect {}
         }
@@ -200,22 +206,98 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
         if (!isUserTurn || !settingsManager.showCheckoutSuggestions) {
             _checkoutSuggestions.value = emptyList()
+        } else {
+            val darts = _currentTurnDarts.value
+            val firstEmptyIndex = darts.indexOfFirst { it == null }
+
+            if (firstEmptyIndex !in 0..2) {
+                _checkoutSuggestions.value = emptyList()
+            } else {
+                val dartsBeforeEmpty = darts.take(firstEmptyIndex).filterNotNull().map { it.toDartThrowInput() }
+                _checkoutSuggestions.value = matchEngine.getCheckoutSuggestion(dartsBeforeEmpty)
+            }
+        }
+
+        if (!settingsManager.debugMode || matchState.phase != MatchPhase.IN_PROGRESS || matchState.activePlayerId != USER_ID || _isBotTurnActive.value) {
+            _debugCheckoutCircles.value = emptyList()
             return
         }
 
         val darts = _currentTurnDarts.value
         val firstEmptyIndex = darts.indexOfFirst { it == null }
-
         if (firstEmptyIndex !in 0..2) {
-            _checkoutSuggestions.value = emptyList()
+            _debugCheckoutCircles.value = emptyList()
             return
         }
 
         val dartsBeforeEmpty = darts.take(firstEmptyIndex).filterNotNull().map { it.toDartThrowInput() }
-        _checkoutSuggestions.value = matchEngine.getCheckoutSuggestion(dartsBeforeEmpty)
+
+        var remaining = matchState.activePlayerStats.remainingScore
+        var needsDoubleIn = matchState.activePlayerStats.needsDoubleIn
+
+        for (dartInput in dartsBeforeEmpty) {
+            val points = if (needsDoubleIn) {
+                if (dartInput.isValidDoubleIn()) {
+                    needsDoubleIn = false
+                    dartInput.score
+                } else {
+                    0
+                }
+            } else {
+                dartInput.score
+            }
+            remaining -= points
+            val isBust = remaining < 0 || remaining == 1 || (remaining == 0 && !dartInput.isValidDoubleOut())
+            if (isBust) {
+                _debugCheckoutCircles.value = emptyList()
+                return
+            }
+        }
+
+        if (!needsDoubleIn && MatchEngine.isOneDartCheckoutPossible(remaining)) {
+            val normRadius = (MatchEngine.CHECKOUT_CIRCLE_RADIUS_MM / BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM).toFloat()
+            val circles = mutableListOf<CheckoutDebugCircle>()
+
+            val targetCenter = if (remaining == 50) {
+                Pair(0.0, 0.0)
+            } else {
+                MatchEngine.DOUBLE_CENTERS_MM.getValue(remaining / 2)
+            }
+            circles.add(
+                CheckoutDebugCircle(
+                    normX = (targetCenter.first / BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM).toFloat(),
+                    normY = (targetCenter.second / BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM).toFloat(),
+                    normRadius = normRadius,
+                    isTargetCheckout = true
+                )
+            )
+
+            for (sectorNumber in 1..20) {
+                val after = remaining - sectorNumber
+                if (after in 2..40 && after % 2 == 0) {
+                    val center = MatchEngine.OUTER_SINGLE_CENTERS_MM.getValue(sectorNumber)
+                    circles.add(
+                        CheckoutDebugCircle(
+                            normX = (center.first / BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM).toFloat(),
+                            normY = (center.second / BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM).toFloat(),
+                            normRadius = normRadius,
+                            isTargetCheckout = false
+                        )
+                    )
+                }
+            }
+
+            _debugCheckoutCircles.value = circles
+        } else {
+            _debugCheckoutCircles.value = emptyList()
+        }
     }
 
     fun refreshCheckoutSuggestions() {
+        updateCheckoutSuggestions()
+    }
+
+    fun onSettingsResumed() {
         updateCheckoutSuggestions()
     }
 
@@ -227,9 +309,6 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
     private val _isBullOffOverlayVisible = MutableStateFlow(false)
     val isBullOffOverlayVisible: StateFlow<Boolean> = _isBullOffOverlayVisible.asStateFlow()
-
-    private val _isBotTurnActive = MutableStateFlow(false)
-    val isBotTurnActive: StateFlow<Boolean> = _isBotTurnActive.asStateFlow()
 
     private val _uiEvent = MutableSharedFlow<LiveMatchUiEvent>(extraBufferCapacity = 1)
     val uiEvent: SharedFlow<LiveMatchUiEvent> = _uiEvent.asSharedFlow()

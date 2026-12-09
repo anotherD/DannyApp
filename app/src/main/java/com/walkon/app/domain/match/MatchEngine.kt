@@ -693,12 +693,12 @@ class MatchEngine(
         return committedRecords
     }
 
-    private companion object {
-        private const val CHECKOUT_CIRCLE_RADIUS_MM = 37.5
+    internal companion object {
+        internal const val CHECKOUT_CIRCLE_RADIUS_MM = 50.0
         private const val CHECKOUT_CIRCLE_RADIUS_SQ_MM = CHECKOUT_CIRCLE_RADIUS_MM * CHECKOUT_CIRCLE_RADIUS_MM
         private val BOARD_SECTORS = intArrayOf(20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5)
 
-        private val OUTER_SINGLE_CENTERS_MM: Map<Int, Pair<Double, Double>> = BOARD_SECTORS.indices.associate { sectorIndex ->
+        internal val OUTER_SINGLE_CENTERS_MM: Map<Int, Pair<Double, Double>> = BOARD_SECTORS.indices.associate { sectorIndex ->
             val sectorNumber = BOARD_SECTORS[sectorIndex]
             val angleRad = Math.toRadians(-90.0 + sectorIndex * 18.0)
             val x = BotThrowGenerator.RADIUS_OUTER_SINGLE_CENTER_MM * kotlin.math.cos(angleRad)
@@ -706,7 +706,7 @@ class MatchEngine(
             sectorNumber to Pair(x, y)
         }
 
-        private val DOUBLE_CENTERS_MM: Map<Int, Pair<Double, Double>> = BOARD_SECTORS.indices.associate { sectorIndex ->
+        internal val DOUBLE_CENTERS_MM: Map<Int, Pair<Double, Double>> = BOARD_SECTORS.indices.associate { sectorIndex ->
             val sectorNumber = BOARD_SECTORS[sectorIndex]
             val angleRad = Math.toRadians(-90.0 + sectorIndex * 18.0)
             val x = BotThrowGenerator.RADIUS_DOUBLE_CENTER_MM * kotlin.math.cos(angleRad)
@@ -721,7 +721,7 @@ class MatchEngine(
             val turnIndex: Int
         )
 
-        private fun isOneDartCheckoutPossible(remainingBeforeDart: Int): Boolean =
+        internal fun isOneDartCheckoutPossible(remainingBeforeDart: Int): Boolean =
             remainingBeforeDart == 50 || (remainingBeforeDart in 2..40 && remainingBeforeDart % 2 == 0)
 
         private fun isWithinCircleMm(xMm: Double, yMm: Double, center: Pair<Double, Double>): Boolean {
