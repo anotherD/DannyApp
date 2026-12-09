@@ -407,7 +407,7 @@ object UIHelper {
             val tabHeightPx = (matchIndexBadge.height.takeIf { it > 0 } ?: defaultTabHeight).toFloat()
             val tabWidthPx = (matchIndexBadge.width.takeIf { it > 0 } ?: defaultTabWidth).toFloat()
             val cornerRadiusPx = context.resources.getDimension(R.dimen.match_card_corner_radius)
-            val curveSpreadPx = 10f * context.resources.displayMetrics.density
+            val curveSpreadPx = 18f * context.resources.displayMetrics.density
 
             val existingDrawable = card.background as? MatchTabCardDrawable
             val drawable = if (existingDrawable != null) {
@@ -793,44 +793,49 @@ private class MatchTabCardDrawable(
         val width = right - left
         val height = bottom - top
 
-        path.reset()
-
-        val actualTabWidth = tabWidthPx.coerceAtMost(width - 2f * cornerRadiusPx).coerceAtLeast(0f)
-        val actualTabHeight = tabHeightPx.coerceAtMost(height - cornerRadiusPx).coerceAtLeast(0f)
+        val actualTabHeight = tabHeightPx.coerceIn(0f, height * 0.45f)
+        val maxTabWidth = (width - 2f * cornerRadiusPx - 2f * curveSpreadPx).coerceAtLeast(0f)
+        val actualTabWidth = tabWidthPx.coerceIn(0f, maxTabWidth)
         val tabLeft = left + (width - actualTabWidth) / 2f
         val tabRight = tabLeft + actualTabWidth
 
-        val cr = cornerRadiusPx.coerceAtMost((height - actualTabHeight) / 2f).coerceAtMost(width / 2f).coerceAtLeast(0f)
-        val tabR = (4f * (bounds.width() / 100f).coerceAtLeast(1f)).coerceAtMost(actualTabWidth / 2f).coerceAtMost(actualTabHeight).coerceAtLeast(0f)
-        val spread = curveSpreadPx.coerceAtMost((tabLeft - left - cr)).coerceAtMost((right - tabRight - cr)).coerceAtLeast(0f)
+        val bodyTop = top + actualTabHeight
+        val bodyHeight = (bottom - bodyTop).coerceAtLeast(0f)
+        val cr = cornerRadiusPx.coerceAtMost(bodyHeight / 2f).coerceAtMost(width / 2f).coerceAtLeast(0f)
+        val spread = curveSpreadPx.coerceAtMost((tabLeft - left - cr).coerceAtLeast(0f))
+        val tabTopR = (actualTabHeight * 0.42f).coerceAtMost(actualTabWidth / 2f).coerceAtLeast(0f)
 
-        path.moveTo(left + cr, top + actualTabHeight)
-        path.lineTo(tabLeft - spread, top + actualTabHeight)
+        path.reset()
+        // Start oben links an der Hauptkachel (nach der oberen linken Rundung)
+        path.moveTo(left + cr, bodyTop)
+        // Waagerecht bis zum Beginn der linken S-Kurve
+        path.lineTo(tabLeft - spread, bodyTop)
+        // Weiche S-Kurve nach oben zur Tab-Oberkante
         path.cubicTo(
-            tabLeft - spread * 0.5f, top + actualTabHeight,
-            tabLeft - spread * 0.5f, top + tabR,
-            tabLeft, top + tabR
+            tabLeft - spread * 0.35f, bodyTop,
+            tabLeft - spread * 0.35f, top,
+            tabLeft + tabTopR, top
         )
-        if (tabR > 0f) {
-            path.arcTo(tabLeft, top, tabLeft + 2 * tabR, top + 2 * tabR, 180f, 90f, false)
-        }
-        path.lineTo(tabRight - tabR, top)
-        if (tabR > 0f) {
-            path.arcTo(tabRight - 2 * tabR, top, tabRight, top + 2 * tabR, 270f, 90f, false)
-        }
+        // Waagerechte Tab-Oberkante
+        path.lineTo(tabRight - tabTopR, top)
+        // Weiche S-Kurve nach unten zur Hauptkachel-Oberkante
         path.cubicTo(
-            tabRight + spread * 0.5f, top,
-            tabRight + spread * 0.5f, top + actualTabHeight,
-            tabRight + spread, top + actualTabHeight
+            tabRight + spread * 0.35f, top,
+            tabRight + spread * 0.35f, bodyTop,
+            tabRight + spread, bodyTop
         )
-        path.lineTo(right - cr, top + actualTabHeight)
-        path.arcTo(right - 2 * cr, top + actualTabHeight, right, top + actualTabHeight + 2 * cr, 270f, 90f, false)
+        // Weiter nach rechts oben
+        path.lineTo(right - cr, bodyTop)
+        path.arcTo(right - 2f * cr, bodyTop, right, bodyTop + 2f * cr, 270f, 90f, false)
+        // Rechte Seite & unten rechts
         path.lineTo(right, bottom - cr)
-        path.arcTo(right - 2 * cr, bottom - 2 * cr, right, bottom, 0f, 90f, false)
+        path.arcTo(right - 2f * cr, bottom - 2f * cr, right, bottom, 0f, 90f, false)
+        // Unten & unten links
         path.lineTo(left + cr, bottom)
-        path.arcTo(left, bottom - 2 * cr, left + 2 * cr, bottom, 90f, 90f, false)
-        path.lineTo(left, top + actualTabHeight + cr)
-        path.arcTo(left, top + actualTabHeight, left + 2 * cr, top + actualTabHeight + 2 * cr, 180f, 90f, false)
+        path.arcTo(left, bottom - 2f * cr, left + 2f * cr, bottom, 90f, 90f, false)
+        // Linke Seite & oben links
+        path.lineTo(left, bodyTop + cr)
+        path.arcTo(left, bodyTop, left + 2f * cr, bodyTop + 2f * cr, 180f, 90f, false)
         path.close()
 
         canvas.drawPath(path, fillPaint)
