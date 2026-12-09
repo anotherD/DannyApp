@@ -1,5 +1,7 @@
 package com.walkon.app.ui
 
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.app.ActivityOptions
 import android.content.Intent
 import android.content.pm.ActivityInfo
@@ -13,7 +15,6 @@ import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -40,6 +41,10 @@ abstract class BaseActivity : AppCompatActivity() {
     protected var toolbar: MaterialToolbar? = null
 
     protected var currentScreen: AppScreen? = null
+
+    private val grayscaleColorFilter by lazy {
+        ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
+    }
 
     private var displayManager: DisplayManager? = null
     private var isMovingDisplay = false
@@ -300,13 +305,20 @@ abstract class BaseActivity : AppCompatActivity() {
         val ivStatus = toolbar?.findViewById<ImageView>(R.id.ivToolbarScoliaStatus)
             ?: findViewById<ImageView>(R.id.ivToolbarScoliaStatus) ?: return
 
-        val colorRes = when (state) {
-            ScoliaConnectionState.DISCONNECTED -> R.color.scolia_status_disconnected
-            ScoliaConnectionState.CONNECTED -> R.color.scolia_status_connected
-            ScoliaConnectionState.IN_GAME -> R.color.scolia_status_in_game
+        when (state) {
+            ScoliaConnectionState.DISCONNECTED -> {
+                ivStatus.colorFilter = grayscaleColorFilter
+                ivStatus.alpha = SCOLIA_ALPHA_DISCONNECTED
+            }
+            ScoliaConnectionState.CONNECTED -> {
+                ivStatus.clearColorFilter()
+                ivStatus.alpha = SCOLIA_ALPHA_CONNECTED
+            }
+            ScoliaConnectionState.IN_GAME -> {
+                ivStatus.clearColorFilter()
+                ivStatus.alpha = SCOLIA_ALPHA_IN_GAME
+            }
         }
-        val color = ContextCompat.getColor(this, colorRes)
-        ivStatus.setColorFilter(color)
     }
 
     private fun showScoliaStatusDialog() {
@@ -422,5 +434,11 @@ abstract class BaseActivity : AppCompatActivity() {
         } else {
             onBackPressedDispatcher.onBackPressed()
         }
+    }
+
+    companion object {
+        private const val SCOLIA_ALPHA_DISCONNECTED = 0.45f
+        private const val SCOLIA_ALPHA_CONNECTED = 0.70f
+        private const val SCOLIA_ALPHA_IN_GAME = 1.0f
     }
 }

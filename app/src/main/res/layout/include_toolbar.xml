@@ -20,6 +20,6 @@
         android:layout_gravity="end|center_vertical"
         android:layout_marginEnd="@dimen/toolbar_scolia_status_margin_end"
         android:contentDescription="@string/cd_scolia_status"
-        android:src="@drawable/ic_dart_throw" />
+        android:src="@drawable/ic_scolia" />
 
 </com.google.android.material.appbar.MaterialToolbar>
