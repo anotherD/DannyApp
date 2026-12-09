@@ -33,7 +33,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 ## 🛠️ Aktueller Status & Kern-TODOs (MVP)
 
 ### ✅ Bereits umgesetzt
-- [x] **Scolia Hardware-Sensor:** WebView mit WebSocket-Proxy, Tracking-Blocker, JSON-Parser & Event-Logger (`scolia_events.log`).
+- [x] **Scolia Hardware-Sensor (Basis & Live-Match):** WebView mit WebSocket-Proxy (`open`/`close`/`onmessage`), Tracking-Blocker, JSON-Parser (inkl. Filterung von `AddedByTheGameService`), Event-Logger (`scolia_events.log`), Domain-Mapper (`ScoliaDomainMapper`), Toolbar-Statusanzeige (`BaseActivity`) und Live-Match-Anbindung (`LiveMatchViewModel` für Ausbullen, Würfe & `TakeoutFinished`).
 - [x] **Stammdaten & Profile:** User-Profile anlegen/bearbeiten/löschen, CSV-Spielerimport (`darts_rankings.csv`), Spieler-Übersicht.
 - [x] **Karriere & Saison-Basis:** Karrieren anlegen, 128er-Tourcard-Vergabe für Saison 1 (`USER_ID = -1L`), Room DB.
 - [x] **Turnier-Engine & Kalender (2027):** Zentrale JSON-Konfiguration (`season_calendar_2027.json`) für alle Saisonturniere (PC, ET, Majors & TCH-Qualifier), Auslosung, Runden-Progression, Preisgeld-Ausnahmen & 4 dynamische Orders of Merit.
@@ -46,8 +46,11 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
     - [x] User-Match Live-Ansicht (Scoreboard, Restpunkte, Legs/Sets gemäß `MatchDistance` & Double-In/Out, manuelle Eingabe über Touch-Dartboard).
     - [x] Spielsteuerung & Match-Engine (PDC-Ausbullen, Wurf-Verarbeitung, Bot-Wurf-Engine mit konfigurierbarer Verzögerung, Persistenz in Room).
     - [x] Dynamische Checkout-Vorschläge im Live-Match (in den Einstellungen konfigurierbar).
+    - [x] Scolia-Basis-Anbindung im Live-Match (Ausbullen, Würfe, Takeout-Abschluss, Toolbar-Verbindungsstatus).
+    - [ ] Scolia-Browser jederzeit über Toolbar-Status-Dialog (oder eigenen Smartphone-Screen bei Multi-Monitor-Betrieb) ein-/ausblendbar machen, ohne laufende WebView-Session zu unterbrechen.
+    - [ ] Automatische Checkout-Darts-Auswertung für Scolia-Würfe (anhand von Reststand, geworfenen Sektoren und Koordinaten-Abstand zum Zieldoppel statt manuellem Dialog).
+    - [ ] Scolia-JS-Automatisierung (9999er-Spiel mit 1–8 Spielern starten, automatisches Rematch bei Spielende / Reststand `< 200`, Reconnect & erweiterte Board-Status-Meldungen).
     - [ ] Caller / SoundPool-Engine im Live-Match.
-    - [ ] Scolia-Steuerung (Match starten, beenden, neustarten, Reconnect & Fehlerbehandlung).
 - [ ] **Saison-Abschluss & Folgesaisons (Basis):**
     - [x] Berechnung der Tourcards für Saison N+1 anhand der 2-Jahres-Order-of-Merit (Top 64 behalten Card, 2. Jahr verfällt).
     - [x] Rudimentäre Q-School-Simulation (User gewinnt garantiert bei Card-Verlust; freie CPU-Plätze nach Spielstärke mit Zufallsauswahl bei Gleichstand) sowie Saison-Zusammenfassung und Level-Anpassung beim Saisonwechsel.
