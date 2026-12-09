@@ -41,6 +41,7 @@
     <dimen name="toolbar_breadcrumb_icon_size">22.14dp</dimen>
     <dimen name="toolbar_scolia_status_size">31.62dp</dimen>
     <dimen name="toolbar_scolia_status_margin_end">12.65dp</dimen>
+    <dimen name="toolbar_walkon_icon_size">37.95dp</dimen>
     <!-- Nutzt außerdem: fading_edge_length -->
 
     <!-- ==================== Startseite [curve=medium] ==================== -->
