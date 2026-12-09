@@ -346,7 +346,7 @@ abstract class BaseActivity : AppCompatActivity() {
         tvBrowserStatus.text = getString(if (isBrowserActive) R.string.scolia_value_active else R.string.scolia_value_inactive)
         tvBrowserStatus.setTextColor(if (isBrowserActive) activeColor else inactiveColor)
 
-        val isLoggedIn = isBrowserActive || state != ScoliaConnectionState.DISCONNECTED
+        val isLoggedIn = state != ScoliaConnectionState.DISCONNECTED
         tvLoginStatus.text = getString(if (isLoggedIn) R.string.scolia_value_logged_in else R.string.scolia_value_logged_out)
         tvLoginStatus.setTextColor(if (isLoggedIn) activeColor else inactiveColor)
 
