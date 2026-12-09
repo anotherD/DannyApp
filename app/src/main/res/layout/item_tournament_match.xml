@@ -36,10 +36,9 @@
         android:id="@+id/cardMatch"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/tour_content_spacing_small"
+        android:layout_marginTop="0dp"
         style="@style/Widget.WalkOn.Card.Match"
         app:cardElevation="@dimen/match_card_elevation"
-        app:strokeWidth="@dimen/match_card_stroke_width"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -49,7 +48,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingHorizontal="@dimen/match_card_padding_h"
-            android:paddingVertical="@dimen/match_card_padding_v">
+            android:paddingTop="@dimen/match_card_badge_top_inset"
+            android:paddingBottom="@dimen/match_card_padding_v">
 
             <!-- Player 1 -->
             <TextView
@@ -136,13 +136,10 @@
         android:id="@+id/tvMatchRoundIndex"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_match_index_badge"
-        android:elevation="@dimen/tour_round_index_elevation"
         android:paddingHorizontal="@dimen/match_card_badge_pad_h"
         android:paddingVertical="@dimen/match_badge_padding_v"
         android:textColor="@color/grau_text_gedaempft"
         android:textSize="@dimen/match_card_badge_size"
-        app:layout_constraintBottom_toTopOf="@id/cardMatch"
         app:layout_constraintEnd_toEndOf="@id/cardMatch"
         app:layout_constraintStart_toStartOf="@id/cardMatch"
         app:layout_constraintTop_toTopOf="@id/cardMatch"

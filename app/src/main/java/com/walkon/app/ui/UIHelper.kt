@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.view.inputmethod.InputMethodManager
 import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Path
 import android.graphics.ColorFilter
 import android.graphics.LinearGradient
 import android.graphics.Paint
@@ -395,16 +397,59 @@ object UIHelper {
         card.strokeColor = cardStrokeColor
 
         if (matchIndexBadge != null) {
-            val background = matchIndexBadge.background
-            if (background is GradientDrawable) {
-                background.mutate()
-                val badgeFillColor = ContextCompat.getColor(
-                    context,
-                    if (useModern) R.color.surface_et_tint else R.color.anthrazit_flaeche
-                )
-                background.setColor(badgeFillColor)
-                background.setStroke(badgeStrokeWidth, badgeStrokeColor)
+            matchIndexBadge.background = null
+            card.strokeWidth = 0
+            card.cardElevation = 0f
+            card.setCardBackgroundColor(Color.TRANSPARENT)
+
+            val defaultTabHeight = context.resources.getDimensionPixelSize(R.dimen.match_card_badge_top_inset)
+            val defaultTabWidth = (80 * context.resources.displayMetrics.density).toInt()
+            val tabHeightPx = (matchIndexBadge.height.takeIf { it > 0 } ?: defaultTabHeight).toFloat()
+            val tabWidthPx = (matchIndexBadge.width.takeIf { it > 0 } ?: defaultTabWidth).toFloat()
+            val cornerRadiusPx = context.resources.getDimension(R.dimen.match_card_corner_radius)
+            val curveSpreadPx = 10f * context.resources.displayMetrics.density
+
+            val existingDrawable = card.background as? MatchTabCardDrawable
+            val drawable = if (existingDrawable != null) {
+                existingDrawable.fillColor = cardBg
+                existingDrawable.strokeColor = cardStrokeColor
+                existingDrawable.strokeWidthPx = badgeStrokeWidth.toFloat()
+                existingDrawable.cornerRadiusPx = cornerRadiusPx
+                existingDrawable.tabWidthPx = tabWidthPx
+                existingDrawable.tabHeightPx = tabHeightPx
+                existingDrawable.curveSpreadPx = curveSpreadPx
+                existingDrawable
+            } else {
+                MatchTabCardDrawable(
+                    fillColor = cardBg,
+                    strokeColor = cardStrokeColor,
+                    strokeWidthPx = badgeStrokeWidth.toFloat(),
+                    cornerRadiusPx = cornerRadiusPx,
+                    tabWidthPx = tabWidthPx,
+                    tabHeightPx = tabHeightPx,
+                    curveSpreadPx = curveSpreadPx
+                ).also { card.background = it }
             }
+
+            val oldBadgeListener = matchIndexBadge.tag as? View.OnLayoutChangeListener
+            if (oldBadgeListener != null) {
+                matchIndexBadge.removeOnLayoutChangeListener(oldBadgeListener)
+            }
+
+            val badgeLayoutListener = View.OnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->
+                val w = v.width
+                val h = v.height
+                if (w > 0 && h > 0) {
+                    drawable.tabWidthPx = w.toFloat()
+                    drawable.tabHeightPx = h.toFloat()
+                    card.invalidate()
+                }
+            }
+            matchIndexBadge.addOnLayoutChangeListener(badgeLayoutListener)
+            matchIndexBadge.tag = badgeLayoutListener
+        } else {
+            card.setCardBackgroundColor(cardBg)
+            card.strokeColor = cardStrokeColor
         }
 
         if (item.isCompleted) {
@@ -710,4 +755,100 @@ object UIHelper {
             }
         }
     }
+}
+
+private class MatchTabCardDrawable(
+    var fillColor: Int,
+    var strokeColor: Int,
+    var strokeWidthPx: Float,
+    var cornerRadiusPx: Float,
+    var tabWidthPx: Float,
+    var tabHeightPx: Float,
+    var curveSpreadPx: Float
+) : Drawable() {
+    private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+    }
+    private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeJoin = Paint.Join.ROUND
+        strokeCap = Paint.Cap.ROUND
+    }
+    private val path = Path()
+
+    override fun draw(canvas: Canvas) {
+        val bounds = bounds
+        if (bounds.isEmpty) return
+
+        fillPaint.color = fillColor
+        strokePaint.color = strokeColor
+        strokePaint.strokeWidth = strokeWidthPx
+
+        val halfStroke = strokeWidthPx / 2f
+        val left = bounds.left.toFloat() + halfStroke
+        val top = bounds.top.toFloat() + halfStroke
+        val right = bounds.right.toFloat() - halfStroke
+        val bottom = bounds.bottom.toFloat() - halfStroke
+
+        val width = right - left
+        val height = bottom - top
+
+        path.reset()
+
+        val actualTabWidth = tabWidthPx.coerceAtMost(width - 2f * cornerRadiusPx).coerceAtLeast(0f)
+        val actualTabHeight = tabHeightPx.coerceAtMost(height - cornerRadiusPx).coerceAtLeast(0f)
+        val tabLeft = left + (width - actualTabWidth) / 2f
+        val tabRight = tabLeft + actualTabWidth
+
+        val cr = cornerRadiusPx.coerceAtMost((height - actualTabHeight) / 2f).coerceAtMost(width / 2f).coerceAtLeast(0f)
+        val tabR = (4f * (bounds.width() / 100f).coerceAtLeast(1f)).coerceAtMost(actualTabWidth / 2f).coerceAtMost(actualTabHeight).coerceAtLeast(0f)
+        val spread = curveSpreadPx.coerceAtMost((tabLeft - left - cr)).coerceAtMost((right - tabRight - cr)).coerceAtLeast(0f)
+
+        path.moveTo(left + cr, top + actualTabHeight)
+        path.lineTo(tabLeft - spread, top + actualTabHeight)
+        path.cubicTo(
+            tabLeft - spread * 0.5f, top + actualTabHeight,
+            tabLeft - spread * 0.5f, top + tabR,
+            tabLeft, top + tabR
+        )
+        if (tabR > 0f) {
+            path.arcTo(tabLeft, top, tabLeft + 2 * tabR, top + 2 * tabR, 180f, 90f, false)
+        }
+        path.lineTo(tabRight - tabR, top)
+        if (tabR > 0f) {
+            path.arcTo(tabRight - 2 * tabR, top, tabRight, top + 2 * tabR, 270f, 90f, false)
+        }
+        path.cubicTo(
+            tabRight + spread * 0.5f, top,
+            tabRight + spread * 0.5f, top + actualTabHeight,
+            tabRight + spread, top + actualTabHeight
+        )
+        path.lineTo(right - cr, top + actualTabHeight)
+        path.arcTo(right - 2 * cr, top + actualTabHeight, right, top + actualTabHeight + 2 * cr, 270f, 90f, false)
+        path.lineTo(right, bottom - cr)
+        path.arcTo(right - 2 * cr, bottom - 2 * cr, right, bottom, 0f, 90f, false)
+        path.lineTo(left + cr, bottom)
+        path.arcTo(left, bottom - 2 * cr, left + 2 * cr, bottom, 90f, 90f, false)
+        path.lineTo(left, top + actualTabHeight + cr)
+        path.arcTo(left, top + actualTabHeight, left + 2 * cr, top + actualTabHeight + 2 * cr, 180f, 90f, false)
+        path.close()
+
+        canvas.drawPath(path, fillPaint)
+        if (strokeWidthPx > 0f) {
+            canvas.drawPath(path, strokePaint)
+        }
+    }
+
+    override fun setAlpha(alpha: Int) {
+        fillPaint.alpha = alpha
+        strokePaint.alpha = alpha
+    }
+
+    override fun setColorFilter(colorFilter: ColorFilter?) {
+        fillPaint.colorFilter = colorFilter
+        strokePaint.colorFilter = colorFilter
+    }
+
+    @Suppress("DEPRECATION")
+    override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 }
