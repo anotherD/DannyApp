@@ -291,7 +291,7 @@ class MatchEngine(
 
             if (!needsDoubleIn && isOneDartCheckoutPossible(remaining)) {
                 maxPossibleCheckoutDarts++
-                if (!isLikelySetupShotOn50(remainingBefore = remaining, dart = dart)) {
+                if (isCheckoutAttemptDart(remainingBefore = remaining, dart = dart)) {
                     estimatedCheckoutDarts++
                 }
             }
@@ -694,9 +694,25 @@ class MatchEngine(
     }
 
     private companion object {
-        private const val INNER_SINGLE_MAX_RADIUS_NORM = (BotThrowGenerator.RADIUS_TRIPLE_INNER_MM / BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM).toFloat()
-        private val SETUP_SECTORS_ON_50 = setOf(18, 14, 10)
+        private const val CHECKOUT_CIRCLE_RADIUS_MM = 37.5
+        private const val CHECKOUT_CIRCLE_RADIUS_SQ_MM = CHECKOUT_CIRCLE_RADIUS_MM * CHECKOUT_CIRCLE_RADIUS_MM
         private val BOARD_SECTORS = intArrayOf(20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5)
+
+        private val OUTER_SINGLE_CENTERS_MM: Map<Int, Pair<Double, Double>> = BOARD_SECTORS.indices.associate { sectorIndex ->
+            val sectorNumber = BOARD_SECTORS[sectorIndex]
+            val angleRad = Math.toRadians(-90.0 + sectorIndex * 18.0)
+            val x = BotThrowGenerator.RADIUS_OUTER_SINGLE_CENTER_MM * kotlin.math.cos(angleRad)
+            val y = BotThrowGenerator.RADIUS_OUTER_SINGLE_CENTER_MM * kotlin.math.sin(angleRad)
+            sectorNumber to Pair(x, y)
+        }
+
+        private val DOUBLE_CENTERS_MM: Map<Int, Pair<Double, Double>> = BOARD_SECTORS.indices.associate { sectorIndex ->
+            val sectorNumber = BOARD_SECTORS[sectorIndex]
+            val angleRad = Math.toRadians(-90.0 + sectorIndex * 18.0)
+            val x = BotThrowGenerator.RADIUS_DOUBLE_CENTER_MM * kotlin.math.cos(angleRad)
+            val y = BotThrowGenerator.RADIUS_DOUBLE_CENTER_MM * kotlin.math.sin(angleRad)
+            sectorNumber to Pair(x, y)
+        }
 
         private data class TurnKey(
             val setNumber: Int,
@@ -708,18 +724,41 @@ class MatchEngine(
         private fun isOneDartCheckoutPossible(remainingBeforeDart: Int): Boolean =
             remainingBeforeDart == 50 || (remainingBeforeDart in 2..40 && remainingBeforeDart % 2 == 0)
 
-        private fun isLikelySetupShotOn50(remainingBefore: Int, dart: DartThrowInput): Boolean {
-            if (remainingBefore != 50 || dart.isBullseye || dart.hitX == null || dart.hitY == null) {
+        private fun isWithinCircleMm(xMm: Double, yMm: Double, center: Pair<Double, Double>): Boolean {
+            val dx = xMm - center.first
+            val dy = yMm - center.second
+            return (dx * dx + dy * dy) <= CHECKOUT_CIRCLE_RADIUS_SQ_MM
+        }
+
+        private fun isCheckoutAttemptDart(remainingBefore: Int, dart: DartThrowInput): Boolean {
+            if (!isOneDartCheckoutPossible(remainingBefore)) {
                 return false
             }
-            val radiusNorm = kotlin.math.hypot(dart.hitX, dart.hitY)
-            if (radiusNorm <= INNER_SINGLE_MAX_RADIUS_NORM) {
-                return false
+            if (dart.isValidDoubleOut() || dart.hitX == null || dart.hitY == null) {
+                return true
             }
-            val angleDeg = Math.toDegrees(kotlin.math.atan2(dart.hitY.toDouble(), dart.hitX.toDouble()))
-            val shiftedDeg = ((angleDeg + 90.0 + 9.0) % 360.0 + 360.0) % 360.0
-            val sectorNumber = BOARD_SECTORS[(shiftedDeg / 18.0).toInt() % 20]
-            return sectorNumber in SETUP_SECTORS_ON_50
+            val hitXMm = dart.hitX.toDouble() * BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM
+            val hitYMm = dart.hitY.toDouble() * BotThrowGenerator.RADIUS_DOUBLE_OUTER_MM
+
+            val targetCenter = if (remainingBefore == 50) {
+                Pair(0.0, 0.0)
+            } else {
+                DOUBLE_CENTERS_MM.getValue(remainingBefore / 2)
+            }
+            if (isWithinCircleMm(hitXMm, hitYMm, targetCenter)) {
+                return true
+            }
+
+            for (sectorNumber in 1..20) {
+                val remainingAfterSetup = remainingBefore - sectorNumber
+                if (remainingAfterSetup in 2..40 && remainingAfterSetup % 2 == 0) {
+                    if (isWithinCircleMm(hitXMm, hitYMm, OUTER_SINGLE_CENTERS_MM.getValue(sectorNumber))) {
+                        return false
+                    }
+                }
+            }
+
+            return true
         }
 
         private fun createInitialPlaceholderState(): MatchState {
