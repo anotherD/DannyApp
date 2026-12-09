@@ -6,7 +6,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.BufferOverflow
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -14,7 +13,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import java.util.concurrent.atomic.AtomicLong
 
 class ScoliaRepository(context: Context) {
 
@@ -22,30 +20,11 @@ class ScoliaRepository(context: Context) {
     private val scoliaLogger = ScoliaLogger(context)
     private val scoliaEventParser = ScoliaEventParser()
 
-    private val lastHeartbeatAtMs = AtomicLong(0L)
-
     private val _connectionState = MutableStateFlow(ScoliaConnectionState.DISCONNECTED)
     val connectionState: StateFlow<ScoliaConnectionState> = _connectionState.asStateFlow()
 
     private val _isBrowserActive = MutableStateFlow(false)
     val isBrowserActive: StateFlow<Boolean> = _isBrowserActive.asStateFlow()
-
-    init {
-        startHeartbeatWatchdog()
-    }
-
-    private fun startHeartbeatWatchdog() {
-        repositoryScope.launch {
-            while (true) {
-                delay(HEARTBEAT_CHECK_INTERVAL_MS)
-                if (_connectionState.value == ScoliaConnectionState.IN_GAME &&
-                    System.currentTimeMillis() - lastHeartbeatAtMs.get() > HEARTBEAT_TIMEOUT_MS
-                ) {
-                    _connectionState.value = ScoliaConnectionState.DISCONNECTED
-                }
-            }
-        }
-    }
 
     fun setBrowserActive(active: Boolean) {
         _isBrowserActive.value = active
@@ -58,31 +37,52 @@ class ScoliaRepository(context: Context) {
     val scoliaEvents: SharedFlow<ScoliaEvent> = _scoliaEvents.asSharedFlow()
 
     fun updateConnectionState(state: ScoliaConnectionState) {
-        _connectionState.value = state
+        val oldState = _connectionState.value
+        if (oldState != state) {
+            _connectionState.value = state
+            android.util.Log.i(LOG_TAG, "Status: $oldState -> $state (Grund: updateConnectionState)")
+        }
+    }
+
+    private fun updateConnectionStateWithReason(newState: ScoliaConnectionState, reason: String) {
+        val oldState = _connectionState.value
+        if (oldState != newState) {
+            _connectionState.value = newState
+            android.util.Log.i(LOG_TAG, "Status: $oldState -> $newState (Grund: $reason)")
+        }
     }
 
     fun getLogFilePath(): String = scoliaLogger.getLogFilePath()
 
     private fun updateConnectionStateFromEvent(event: ScoliaEvent) {
-        when (event) {
+        val targetState = when (event) {
             is ScoliaEvent.ThrowDetected,
             is ScoliaEvent.GameStarted,
             is ScoliaEvent.TakeoutStarted,
             is ScoliaEvent.TakeoutFinished -> {
-                _connectionState.value = ScoliaConnectionState.IN_GAME
+                android.util.Log.i(LOG_TAG, "Event empfangen: ${event.javaClass.simpleName}")
+                ScoliaConnectionState.IN_GAME
             }
             is ScoliaEvent.GameEnded -> {
-                _connectionState.value = ScoliaConnectionState.CONNECTED
+                android.util.Log.i(LOG_TAG, "Event empfangen: ${event.javaClass.simpleName}")
+                ScoliaConnectionState.CONNECTED
             }
             is ScoliaEvent.Pong,
             is ScoliaEvent.PhaseChanged -> {
+                android.util.Log.i(LOG_TAG, "Event empfangen: ${event.javaClass.simpleName}")
                 if (_connectionState.value == ScoliaConnectionState.DISCONNECTED) {
-                    _connectionState.value = ScoliaConnectionState.CONNECTED
+                    ScoliaConnectionState.CONNECTED
+                } else {
+                    null
                 }
             }
             else -> {
-                // Keine Zustandsänderung bei sonstigen Events
+                android.util.Log.i(LOG_TAG, "Event empfangen: ${event.javaClass.simpleName}")
+                null
             }
+        }
+        if (targetState != null) {
+            updateConnectionStateWithReason(targetState, "Event: ${event.javaClass.simpleName}")
         }
     }
 
@@ -90,8 +90,6 @@ class ScoliaRepository(context: Context) {
         @Suppress("unused")
         @JavascriptInterface
         fun onScoliaMessage(jsonData: String) {
-            lastHeartbeatAtMs.set(System.currentTimeMillis())
-
             // 1. Ungefiltert in Datei loggen
             scoliaLogger.log(jsonData)
 
@@ -107,12 +105,11 @@ class ScoliaRepository(context: Context) {
         @JavascriptInterface
         fun onWebSocketStateChanged(isOpen: Boolean) {
             if (isOpen) {
-                lastHeartbeatAtMs.set(System.currentTimeMillis())
                 if (_connectionState.value == ScoliaConnectionState.DISCONNECTED) {
-                    _connectionState.value = ScoliaConnectionState.CONNECTED
+                    updateConnectionStateWithReason(ScoliaConnectionState.CONNECTED, "WebSocket opened")
                 }
             } else {
-                _connectionState.value = ScoliaConnectionState.DISCONNECTED
+                updateConnectionStateWithReason(ScoliaConnectionState.DISCONNECTED, "WebSocket closed")
             }
         }
     }
@@ -120,7 +117,6 @@ class ScoliaRepository(context: Context) {
     val javaScriptInterface = ScoliaJavaScriptInterface()
 
     companion object {
-        private const val HEARTBEAT_TIMEOUT_MS = 15_000L
-        private const val HEARTBEAT_CHECK_INTERVAL_MS = 3_000L
+        private const val LOG_TAG = "WalkOnScolia"
     }
 }

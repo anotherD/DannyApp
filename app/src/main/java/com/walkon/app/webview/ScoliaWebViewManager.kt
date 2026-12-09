@@ -13,6 +13,11 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.walkon.app.data.ScoliaRepository
 import java.io.ByteArrayInputStream
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class ScoliaWebViewManager(
     private val webView: WebView,
@@ -74,6 +79,18 @@ class ScoliaWebViewManager(
                 super.onPageFinished(view, url)
                 Log.d(TAG, "Webseite geladen: $url")
                 injectScoliaHook()
+                startLocalHealthCheck()
+            }
+
+            override fun onRenderProcessGone(
+                view: WebView?,
+                detail: android.webkit.RenderProcessGoneDetail?
+            ): Boolean {
+                val didCrash = detail?.didCrash() ?: true
+                Log.e(WalkOnScoliaTag, "WebView Render Process Gone! didCrash: $didCrash")
+                repository.javaScriptInterface.onWebSocketStateChanged(false)
+                repository.setBrowserActive(false)
+                return true
             }
         }
 
@@ -81,9 +98,54 @@ class ScoliaWebViewManager(
         webView.loadUrl(urlToLoad)
     }
 
+    private var healthCheckJob: kotlinx.coroutines.Job? = null
+    private val healthCheckScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main + kotlinx.coroutines.SupervisorJob())
+
+    fun startLocalHealthCheck() {
+        stopLocalHealthCheck()
+        healthCheckJob = healthCheckScope.launch {
+            while (true) {
+                kotlinx.coroutines.delay(HEALTH_CHECK_INTERVAL_MS)
+                try {
+                    val js = "(function() { try { return window.__scoliaSockets && window.__scoliaSockets.some(function(s) { return s.readyState === 1; }); } catch(e) { return false; } })();"
+                    
+                    var replied = false
+                    webView.evaluateJavascript(js) { result ->
+                        replied = true
+                        val isActive = result?.trim()?.lowercase() == "true"
+                        if (!isActive) {
+                            Log.w(WalkOnScoliaTag, "Lokaler Healthcheck: Keine aktiven Sockets gefunden (Ergebnis: $result)")
+                            repository.javaScriptInterface.onWebSocketStateChanged(false)
+                        }
+                    }
+
+                    // Warten auf Antwort mit Timeout
+                    val timeoutStart = System.currentTimeMillis()
+                    while (!replied && System.currentTimeMillis() - timeoutStart < HEALTH_CHECK_REPLY_TIMEOUT_MS) {
+                        kotlinx.coroutines.delay(100L)
+                    }
+
+                    if (!replied) {
+                        Log.w(WalkOnScoliaTag, "Lokaler Healthcheck: Timeout beim Warten auf JS-Antwort")
+                        repository.javaScriptInterface.onWebSocketStateChanged(false)
+                    }
+                } catch (e: Exception) {
+                    Log.e(WalkOnScoliaTag, "Fehler im lokalen Healthcheck", e)
+                }
+            }
+        }
+    }
+
+    fun stopLocalHealthCheck() {
+        healthCheckJob?.cancel()
+        healthCheckJob = null
+    }
+
     private fun injectScoliaHook() {
         val jsCode = """
             (function() {
+                window.__scoliaSockets = window.__scoliaSockets || [];
+                
                 if (window.WebSocket && window.WebSocket.__isHooked) return;
                 
                 const OriginalWebSocket = window.WebSocket;
@@ -92,6 +154,15 @@ class ScoliaWebViewManager(
                 const WebSocketProxy = new Proxy(OriginalWebSocket, {
                     construct(target, args) {
                         const ws = new target(...args);
+                        
+                        window.__scoliaSockets.push(ws);
+                        
+                        function removeSocket() {
+                            const idx = window.__scoliaSockets.indexOf(ws);
+                            if (idx !== -1) {
+                                window.__scoliaSockets.splice(idx, 1);
+                            }
+                        }
                         
                         function handleMessage(event) {
                             if (event.__scoliaProcessed) return;
@@ -114,6 +185,7 @@ class ScoliaWebViewManager(
                         });
 
                         ws.addEventListener('close', function() {
+                            removeSocket();
                             try {
                                 if (window.AndroidApp && window.AndroidApp.onWebSocketStateChanged) {
                                     window.AndroidApp.onWebSocketStateChanged(false);
@@ -122,6 +194,7 @@ class ScoliaWebViewManager(
                         });
 
                         ws.addEventListener('error', function() {
+                            removeSocket();
                             try {
                                 if (window.AndroidApp && window.AndroidApp.onWebSocketStateChanged) {
                                     window.AndroidApp.onWebSocketStateChanged(false);
@@ -165,5 +238,8 @@ class ScoliaWebViewManager(
 
     companion object {
         private const val TAG = "ScoliaWebViewManager"
+        private const val WalkOnScoliaTag = "WalkOnScolia"
+        private const val HEALTH_CHECK_INTERVAL_MS = 10_000L
+        private const val HEALTH_CHECK_REPLY_TIMEOUT_MS = 3_000L
     }
 }
