@@ -1,0 +1,87 @@
+package com.walkon.app.ui.scolia
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import android.webkit.WebView
+import android.widget.ImageView
+import androidx.activity.OnBackPressedCallback
+import com.walkon.app.R
+import com.walkon.app.ui.BaseActivity
+import com.walkon.app.ui.MainActivity
+import com.walkon.app.webview.ScoliaWebViewManager
+
+class ScoliaBrowserActivity : BaseActivity() {
+
+    override val allowExternalDisplayRouting: Boolean = false
+
+    private var returnActivityClassName: String? = null
+    private lateinit var webViewManager: ScoliaWebViewManager
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_scolia_browser)
+
+        returnActivityClassName = intent.getStringExtra(EXTRA_RETURN_ACTIVITY_CLASS)
+
+        val webView: WebView = findViewById(R.id.scoliaWebView)
+
+        setupToolbar(
+            titleText = getString(R.string.scolia_browser),
+            showBack = true,
+            rootViewId = R.id.scoliaBrowserMain,
+            menuResId = 0
+        )
+
+        val ivReturn = toolbar?.findViewById<ImageView>(R.id.ivToolbarReturnToWalkOn)
+            ?: findViewById<ImageView>(R.id.ivToolbarReturnToWalkOn)
+        ivReturn?.visibility = View.VISIBLE
+        ivReturn?.setOnClickListener {
+            returnToWalkOnApp()
+        }
+
+        webViewManager = ScoliaWebViewManager(webView, appContainer.scoliaRepository)
+        webViewManager.setupWebView()
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                val currentWebView: WebView? = findViewById(R.id.scoliaWebView)
+                if (currentWebView != null && currentWebView.canGoBack()) {
+                    currentWebView.goBack()
+                } else {
+                    returnToWalkOnApp()
+                }
+            }
+        })
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        returnActivityClassName = intent.getStringExtra(EXTRA_RETURN_ACTIVITY_CLASS)
+    }
+
+    override fun onToolbarNavigationClicked() {
+        val currentWebView: WebView? = findViewById(R.id.scoliaWebView)
+        if (currentWebView != null && currentWebView.canGoBack()) {
+            currentWebView.goBack()
+        } else {
+            returnToWalkOnApp()
+        }
+    }
+
+    private fun returnToWalkOnApp() {
+        val targetClass = runCatching {
+            returnActivityClassName?.let { Class.forName(it) }
+        }.getOrNull() ?: MainActivity::class.java
+
+        val intent = Intent(this, targetClass).apply {
+            addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+        }
+        startActivity(intent)
+    }
+
+    companion object {
+        const val EXTRA_RETURN_ACTIVITY_CLASS = "extra_return_activity_class"
+    }
+}

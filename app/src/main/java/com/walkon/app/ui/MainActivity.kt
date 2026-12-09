@@ -7,34 +7,23 @@ import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
-import android.webkit.WebView
 import android.widget.Button
-import androidx.activity.OnBackPressedCallback
-import androidx.activity.viewModels
 import androidx.core.animation.doOnEnd
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.core.view.isVisible
 import com.walkon.app.R
 import com.walkon.app.ui.career.CareersActivity
 import com.walkon.app.ui.navigation.AppScreen
-import com.walkon.app.webview.ScoliaWebViewManager
 
 /**
- * Main activity handling navigation between the start menu and the Scolia browser view.
+ * Main activity handling navigation from the start menu.
  */
 class MainActivity : BaseActivity() {
-
-    private val viewModel: MainViewModel by viewModels()
-    private lateinit var webViewManager: ScoliaWebViewManager
-    private var isWebViewInitialized = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val startLayout: View = findViewById(R.id.startLayout)
-        val webView: WebView = findViewById(R.id.scoliaWebView)
         val btnOpenScolia: Button = findViewById(R.id.btnOpenScolia)
         val btnCareers: Button = findViewById(R.id.btnCareers)
 
@@ -48,36 +37,11 @@ class MainActivity : BaseActivity() {
         // Set up the toolbar for the start screen – no back button.
         setupNavigationToolbar(AppScreen.HOME, titleOverride = "", rootViewId = R.id.main)
 
-        btnOpenScolia.setOnClickListener { showScoliaBrowserView(startLayout, webView) }
+        btnOpenScolia.setOnClickListener { openScoliaBrowser() }
         btnCareers.setOnClickListener {
-            val intent = android.content.Intent(this, CareersActivity::class.java)
+            val intent = Intent(this, CareersActivity::class.java)
             startActivity(intent)
         }
-
-        if (intent.getBooleanExtra(EXTRA_OPEN_SCOLIA_BROWSER, false)) {
-            showScoliaBrowserView(startLayout, webView)
-            intent.removeExtra(EXTRA_OPEN_SCOLIA_BROWSER)
-        }
-
-        // Back‑button handling
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                when {
-                    webView.isVisible && webView.canGoBack() -> {
-                        webView.goBack()
-                    }
-                    webView.isVisible -> {
-                        showStartMenuView(startLayout, webView)
-                    }
-                    else -> {
-                        // Temporarily disable the callback so the system back navigation works.
-                        isEnabled = false
-                        onBackPressedDispatcher.onBackPressed()
-                        isEnabled = true
-                    }
-                }
-            }
-        })
     }
 
     /**
@@ -180,48 +144,7 @@ class MainActivity : BaseActivity() {
         }
     }
 
-    /**
-     * Shows the Scolia browser view and configures the toolbar.
-     */
-    private fun showScoliaBrowserView(startLayout: View, webView: WebView) {
-        startLayout.visibility = View.GONE
-        webView.visibility = View.VISIBLE
-        toolbar?.title = getString(R.string.scolia_browser)
-        toolbar?.setNavigationIcon(R.drawable.ic_arrow_back)
-        toolbar?.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
-
-        if (!isWebViewInitialized) {
-            webViewManager = ScoliaWebViewManager(webView, viewModel.scoliaRepository)
-            webViewManager.setupWebView()
-            isWebViewInitialized = true
-        }
-    }
-
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        setIntent(intent)
-        val startLayout: View = findViewById(R.id.startLayout)
-        val webView: WebView = findViewById(R.id.scoliaWebView)
-        if (intent.getBooleanExtra(EXTRA_OPEN_SCOLIA_BROWSER, false)) {
-            showScoliaBrowserView(startLayout, webView)
-            intent.removeExtra(EXTRA_OPEN_SCOLIA_BROWSER)
-        }
-    }
-
-    /**
-     * Shows the start menu view and resets the toolbar to its default state.
-     */
-    private fun showStartMenuView(startLayout: View, webView: WebView) {
-        webView.visibility = View.GONE
-        startLayout.visibility = View.VISIBLE
-        toolbar?.title = ""
-        toolbar?.navigationIcon = null
-        toolbar?.setNavigationOnClickListener(null)
-    }
-
     companion object {
-        const val EXTRA_OPEN_SCOLIA_BROWSER = "extra_open_scolia_browser"
-
         private const val INITIAL_TITLE_SCALE = 0.42f
         private const val INITIAL_CARD_SCALE = 1.28f
         private const val INITIAL_TRANSLATION_Y = 20f

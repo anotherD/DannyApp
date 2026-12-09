@@ -38,6 +38,8 @@ import kotlinx.coroutines.launch
 
 abstract class BaseActivity : AppCompatActivity() {
 
+    protected open val allowExternalDisplayRouting: Boolean = true
+
     protected var toolbar: MaterialToolbar? = null
 
     protected var currentScreen: AppScreen? = null
@@ -69,7 +71,7 @@ abstract class BaseActivity : AppCompatActivity() {
         }
 
         private fun checkAndMoveToExternalDisplay() {
-            if (isMovingDisplay) return
+            if (isMovingDisplay || !allowExternalDisplayRouting) return
             if (!ExternalDisplayHelper.isOnExternalDisplay(this@BaseActivity)) {
                 val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this@BaseActivity)
                 if (externalDisplay != null) {
@@ -180,7 +182,7 @@ abstract class BaseActivity : AppCompatActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this)
-        if (externalDisplay != null && !ExternalDisplayHelper.isOnExternalDisplay(this)) {
+        if (allowExternalDisplayRouting && externalDisplay != null && !ExternalDisplayHelper.isOnExternalDisplay(this)) {
             if (ExternalDisplayHelper.hasActiveExternalActivity()) {
                 finish()
                 return
@@ -328,8 +330,7 @@ abstract class BaseActivity : AppCompatActivity() {
             ScoliaConnectionState.CONNECTED -> R.string.scolia_status_connected
             ScoliaConnectionState.IN_GAME -> R.string.scolia_status_in_game
         }
-        val isMainActivityAndWebViewVisible = (this is MainActivity) && (findViewById<View>(R.id.scoliaWebView)?.visibility == View.VISIBLE)
-        if (isMainActivityAndWebViewVisible) {
+        if (this is com.walkon.app.ui.scolia.ScoliaBrowserActivity) {
             DialogHelper.showMessageDialog(
                 context = this,
                 title = getString(R.string.scolia_status_title),
@@ -348,12 +349,19 @@ abstract class BaseActivity : AppCompatActivity() {
         )
     }
 
-    private fun openScoliaBrowser() {
-        val intent = Intent(this, MainActivity::class.java).apply {
-            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            putExtra(MainActivity.EXTRA_OPEN_SCOLIA_BROWSER, true)
+    protected fun openScoliaBrowser() {
+        val intent = Intent(this, com.walkon.app.ui.scolia.ScoliaBrowserActivity::class.java).apply {
+            putExtra(com.walkon.app.ui.scolia.ScoliaBrowserActivity.EXTRA_RETURN_ACTIVITY_CLASS, this@BaseActivity::class.java.name)
         }
-        startActivity(intent)
+        val externalDisplay = ExternalDisplayHelper.findExternalDisplay(this)
+        if (externalDisplay != null) {
+            val options = ActivityOptions.makeBasic().apply {
+                launchDisplayId = Display.DEFAULT_DISPLAY
+            }.toBundle()
+            startActivity(intent, options)
+        } else {
+            startActivity(intent)
+        }
     }
 
     protected fun setupToolbar(

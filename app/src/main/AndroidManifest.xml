@@ -85,6 +85,13 @@
             android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
 
+        <activity
+            android:name=".ui.scolia.ScoliaBrowserActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.walkon.app.scolia"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
     </application>
 
 </manifest>

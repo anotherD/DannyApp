@@ -14,6 +14,16 @@
     tools:ignore="Overdraw">
 
     <ImageView
+        android:id="@+id/ivToolbarReturnToWalkOn"
+        android:layout_width="@dimen/toolbar_walkon_icon_size"
+        android:layout_height="@dimen/toolbar_walkon_icon_size"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="@dimen/toolbar_scolia_status_margin_end"
+        android:contentDescription="@string/cd_return_to_walkon"
+        android:src="@mipmap/ic_launcher_round"
+        android:visibility="gone" />
+
+    <ImageView
         android:id="@+id/ivToolbarScoliaStatus"
         android:layout_width="@dimen/toolbar_scolia_status_size"
         android:layout_height="@dimen/toolbar_scolia_status_size"
