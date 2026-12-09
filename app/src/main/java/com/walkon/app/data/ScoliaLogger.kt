@@ -18,62 +18,43 @@ import java.util.Locale
 
 class ScoliaLogger(context: Context) {
 
-    private val logFile: File = File(context.filesDir, "scolia_events.log")
+    private val logFile: File = File(context.filesDir, "walkon_scolia.log")
     private val timeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS", Locale.getDefault())
 
     private val logChannel = Channel<String>(Channel.UNLIMITED)
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
     init {
-        Log.i(TAG, "📁 Scolia Event-Logdatei bereit unter: ${logFile.absolutePath}")
+        Log.i(LOGCAT_TAG, "📁 Scolia Event-Logdatei bereit unter: ${logFile.absolutePath}")
         startLogWriter()
     }
 
     private fun startLogWriter() {
         scope.launch {
-            for (rawJson in logChannel) {
-                writeLogEntry(rawJson)
+            for (line in logChannel) {
+                writeLogEntry(line)
             }
         }
     }
 
-    fun log(rawJson: String) {
-        if (!ENABLE_VERBOSE_RAW_LOG && !shouldLogMessage(rawJson)) {
+    fun logInfo(message: String) {
+        Log.i(LOGCAT_TAG, message)
+        logChannel.trySend("[$timeFormatterGlobal] INFO: $message")
+    }
+
+    fun logWarn(message: String) {
+        Log.w(LOGCAT_TAG, message)
+        logChannel.trySend("[$timeFormatterGlobal] WARN: $message")
+    }
+
+    fun logRawPayload(rawJson: String) {
+        if (!DEBUG_RAW_PAYLOADS) {
             return
         }
-        logChannel.trySend(rawJson)
-    }
-
-    private fun shouldLogMessage(rawJson: String): Boolean {
-        val json = try {
-            JSONObject(rawJson.trim())
-        } catch (_: Exception) {
-            return true
+        if (isNoiseMessage(rawJson)) {
+            return
         }
 
-        val type = json.optString(KEY_TYPE, "")
-        if (type in NOISE_TYPES) {
-            return false
-        }
-
-        val payload = json.optJSONObject(KEY_PAYLOAD)
-        val payloadData = payload?.optJSONObject(KEY_DATA)
-
-        if (type == TYPE_NEXT && payloadData?.has(KEY_LOBBY_COUNTS) == true) {
-            return false
-        }
-
-        if (type == TYPE_PUBLISH) {
-            val eventType = payloadData?.optString(KEY_EVENT_TYPE, "") ?: ""
-            if (eventType != EVENT_BOARD_CURRENT_STATE) {
-                return false
-            }
-        }
-
-        return true
-    }
-
-    private fun writeLogEntry(rawJson: String) {
         val timestamp = LocalDateTime.now().format(timeFormatter)
         val formattedJson = try {
             val trimmed = rawJson.trim()
@@ -87,23 +68,90 @@ class ScoliaLogger(context: Context) {
         }
 
         val logEntry = "────────────────────────────────────────────────────────────────\n" +
-                "[$timestamp]\n" +
+                "[$timestamp] RAW PAYLOAD\n" +
                 "$formattedJson\n\n"
 
+        logChannel.trySend(logEntry)
+    }
+
+    private val timeFormatterGlobal: String
+        get() = LocalDateTime.now().format(timeFormatter)
+
+    private fun isNoiseMessage(rawJson: String): Boolean {
+        val json = try {
+            JSONObject(rawJson.trim())
+        } catch (_: Exception) {
+            return false
+        }
+
+        val type = json.optString(KEY_TYPE, "")
+        if (type in NOISE_TYPES) {
+            return true
+        }
+
+        val payload = json.optJSONObject(KEY_PAYLOAD)
+        val payloadData = payload?.optJSONObject(KEY_DATA)
+
+        if (type == TYPE_NEXT && payloadData?.has(KEY_LOBBY_COUNTS) == true) {
+            return true
+        }
+
+        if (type == TYPE_PUBLISH) {
+            val eventType = payloadData?.optString(KEY_EVENT_TYPE, "") ?: ""
+            if (eventType != EVENT_BOARD_CURRENT_STATE) {
+                return true
+            }
+        }
+
+        return false
+    }
+
+    private fun writeLogEntry(line: String) {
         try {
+            if (logFile.exists() && logFile.length() > MAX_LOG_FILE_BYTES) {
+                try {
+                    val content = logFile.readText()
+                    if (content.length > 2) {
+                        val truncated = content.substring(content.length / 2)
+                        logFile.writeText(truncated)
+                    }
+                } catch (e: Exception) {
+                    Log.e(LOGCAT_TAG, "Fehler beim Kürzen des Ringpuffers", e)
+                }
+            }
+
+            val entryWithNewline = if (line.endsWith("\n")) line else "$line\n"
             FileWriter(logFile, true).use { writer ->
-                writer.write(logEntry)
+                writer.write(entryWithNewline)
             }
         } catch (e: IOException) {
-            Log.e(TAG, "Fehler beim Schreiben in die Logdatei", e)
+            Log.e(LOGCAT_TAG, "Fehler beim Schreiben in die Logdatei", e)
+        }
+    }
+
+    fun readRecentLogs(maxChars: Int = 12_000): String {
+        if (!logFile.exists() || logFile.length() == 0L) {
+            return ""
+        }
+        return try {
+            val content = logFile.readText()
+            if (content.length <= maxChars) {
+                content
+            } else {
+                content.substring(content.length - maxChars)
+            }
+        } catch (e: Exception) {
+            Log.e(LOGCAT_TAG, "Fehler beim Lesen der Logdatei", e)
+            ""
         }
     }
 
     fun getLogFilePath(): String = logFile.absolutePath
 
     companion object {
-        private const val TAG = "ScoliaLogger"
-        const val ENABLE_VERBOSE_RAW_LOG = false
+        private const val LOGCAT_TAG = "WalkOnScolia"
+        const val DEBUG_RAW_PAYLOADS = false
+        private const val MAX_LOG_FILE_BYTES = 250 * 1024L
 
         private val NOISE_TYPES = setOf("API::COMMON::PONG", "API::COMMON::CAMERA_IMAGES", "ka", "ping", "pong")
         private const val TYPE_NEXT = "next"

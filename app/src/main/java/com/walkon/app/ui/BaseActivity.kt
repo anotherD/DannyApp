@@ -361,6 +361,9 @@ abstract class BaseActivity : AppCompatActivity() {
         val builder = com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
             .setTitle(getString(R.string.scolia_status_title))
             .setView(dialogView)
+            .setNeutralButton(R.string.btn_show_scolia_log) { _, _ ->
+                showScoliaLogDialog()
+            }
             .setPositiveButton(
                 if (isScoliaBrowser) getString(R.string.dialog_close)
                 else getString(R.string.btn_open_scolia_browser)
@@ -379,6 +382,18 @@ abstract class BaseActivity : AppCompatActivity() {
 
         DialogHelper.styleDialogButtons(dialog)
         DialogHelper.configureDialogWindow(dialog)
+    }
+
+    private fun showScoliaLogDialog() {
+        val logText = appContainer.scoliaRepository.getRecentLogs().ifBlank {
+            getString(R.string.scolia_log_empty)
+        }
+        DialogHelper.showMessageDialog(
+            context = this,
+            title = getString(R.string.scolia_log_dialog_title),
+            message = logText,
+            positiveButtonText = getString(R.string.dialog_close)
+        )
     }
 
     protected fun openScoliaBrowser() {

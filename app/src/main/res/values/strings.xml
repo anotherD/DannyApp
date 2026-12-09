@@ -4,6 +4,9 @@
     <string name="app_subtitle">Living Room Darts Career</string>
     <string name="scolia_browser">Scolia Browser</string>
     <string name="btn_open_scolia_browser">Scolia Browser öffnen</string>
+    <string name="btn_show_scolia_log">Log anzeigen</string>
+    <string name="scolia_log_dialog_title">Scolia Diagnose-Log</string>
+    <string name="scolia_log_empty">Noch keine Scolia-Log-Einträge vorhanden.</string>
     <string name="cd_return_to_walkon">Zurück zur Walk-On App</string>
     <string name="loading">Lade…</string>
     <string name="careers">Karrieren</string>

@@ -88,6 +88,7 @@ class ScoliaWebViewManager(
             ): Boolean {
                 val didCrash = detail?.didCrash() ?: true
                 Log.e(WalkOnScoliaTag, "WebView Render Process Gone! didCrash: $didCrash")
+                repository.logDiagnosticWarning("WebView Render Process Gone! didCrash: $didCrash")
                 repository.javaScriptInterface.onWebSocketStateChanged(false)
                 repository.setBrowserActive(false)
                 return true
@@ -114,7 +115,9 @@ class ScoliaWebViewManager(
                         replied = true
                         val isActive = result?.trim()?.lowercase() == "true"
                         if (!isActive) {
-                            Log.w(WalkOnScoliaTag, "Lokaler Healthcheck: Keine aktiven Sockets gefunden (Ergebnis: $result)")
+                            val msg = "Lokaler Healthcheck: Keine aktiven Sockets gefunden (Ergebnis: $result)"
+                            Log.w(WalkOnScoliaTag, msg)
+                            repository.logDiagnosticWarning(msg)
                             repository.javaScriptInterface.onWebSocketStateChanged(false)
                         }
                     }
@@ -126,7 +129,9 @@ class ScoliaWebViewManager(
                     }
 
                     if (!replied) {
-                        Log.w(WalkOnScoliaTag, "Lokaler Healthcheck: Timeout beim Warten auf JS-Antwort")
+                        val msg = "Lokaler Healthcheck: Timeout beim Warten auf JS-Antwort"
+                        Log.w(WalkOnScoliaTag, msg)
+                        repository.logDiagnosticWarning(msg)
                         repository.javaScriptInterface.onWebSocketStateChanged(false)
                     }
                 } catch (e: Exception) {

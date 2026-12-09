@@ -40,7 +40,7 @@ class ScoliaRepository(context: Context) {
         val oldState = _connectionState.value
         if (oldState != state) {
             _connectionState.value = state
-            android.util.Log.i(LOG_TAG, "Status: $oldState -> $state (Grund: updateConnectionState)")
+            scoliaLogger.logInfo("Status: $oldState -> $state (Grund: updateConnectionState)")
         }
     }
 
@@ -48,28 +48,59 @@ class ScoliaRepository(context: Context) {
         val oldState = _connectionState.value
         if (oldState != newState) {
             _connectionState.value = newState
-            android.util.Log.i(LOG_TAG, "Status: $oldState -> $newState (Grund: $reason)")
+            scoliaLogger.logInfo("Status: $oldState -> $newState (Grund: $reason)")
         }
     }
 
     fun getLogFilePath(): String = scoliaLogger.getLogFilePath()
 
     private fun updateConnectionStateFromEvent(event: ScoliaEvent) {
+        when (event) {
+            is ScoliaEvent.ThrowDetected -> {
+                val (sector, score, x, y, _, remainingScore) = event.dartThrow
+                scoliaLogger.logInfo("🎯 WURF ERKANNT: Sektor=$sector | Score=$score | Rest=${remainingScore ?: "-"} | Coords=[$x, $y]")
+                scoliaLogger.logInfo("THROW: ${event.dartThrow.sector} (${event.dartThrow.score}) coords=[${event.dartThrow.xCoordinate}, ${event.dartThrow.yCoordinate}]")
+            }
+            is ScoliaEvent.PhaseChanged -> {
+                scoliaLogger.logInfo("🔄 SPIELPHASE: ${event.phase}")
+            }
+            is ScoliaEvent.GameStarted -> {
+                scoliaLogger.logInfo("🎮 SPIEL GESTARTET")
+            }
+            is ScoliaEvent.TakeoutStarted -> {
+                scoliaLogger.logInfo("🖐️ Darts herausziehen gestartet")
+            }
+            is ScoliaEvent.TakeoutFinished -> {
+                scoliaLogger.logInfo("✅ Darts herausziehen beendet (Board ist frei)")
+            }
+            is ScoliaEvent.GameEnded -> {
+                scoliaLogger.logInfo("🏁 SPIEL BEENDET (Match/Leg Statistik empfangen)")
+            }
+            is ScoliaEvent.Pong -> {
+                // Heartbeat
+            }
+            is ScoliaEvent.GenericEvent -> {
+                if (event.type !in NOISE_EVENT_TYPES) {
+                    scoliaLogger.logInfo("UNKNOWN_EVENT: type=${event.type}")
+                }
+            }
+            is ScoliaEvent.Unknown -> {
+                scoliaLogger.logInfo("📦 Unbekanntes Event empfangen")
+            }
+        }
+
         val targetState = when (event) {
             is ScoliaEvent.ThrowDetected,
             is ScoliaEvent.GameStarted,
             is ScoliaEvent.TakeoutStarted,
             is ScoliaEvent.TakeoutFinished -> {
-                android.util.Log.i(LOG_TAG, "Event empfangen: ${event.javaClass.simpleName}")
                 ScoliaConnectionState.IN_GAME
             }
             is ScoliaEvent.GameEnded -> {
-                android.util.Log.i(LOG_TAG, "Event empfangen: ${event.javaClass.simpleName}")
                 ScoliaConnectionState.CONNECTED
             }
             is ScoliaEvent.Pong,
             is ScoliaEvent.PhaseChanged -> {
-                android.util.Log.i(LOG_TAG, "Event empfangen: ${event.javaClass.simpleName}")
                 if (_connectionState.value == ScoliaConnectionState.DISCONNECTED) {
                     ScoliaConnectionState.CONNECTED
                 } else {
@@ -77,7 +108,6 @@ class ScoliaRepository(context: Context) {
                 }
             }
             else -> {
-                android.util.Log.i(LOG_TAG, "Event empfangen: ${event.javaClass.simpleName}")
                 null
             }
         }
@@ -86,12 +116,20 @@ class ScoliaRepository(context: Context) {
         }
     }
 
+    fun logDiagnosticWarning(message: String) {
+        scoliaLogger.logWarn(message)
+    }
+
+    fun getRecentLogs(): String {
+        return scoliaLogger.readRecentLogs()
+    }
+
     inner class ScoliaJavaScriptInterface {
         @Suppress("unused")
         @JavascriptInterface
         fun onScoliaMessage(jsonData: String) {
-            // 1. Ungefiltert in Datei loggen
-            scoliaLogger.log(jsonData)
+            // 1. Raw Payload logging
+            scoliaLogger.logRawPayload(jsonData)
 
             // 2. Parst und emittiert das Event asynchron auf dem Dispatchers.Default Background-Thread
             repositoryScope.launch {
@@ -117,6 +155,6 @@ class ScoliaRepository(context: Context) {
     val javaScriptInterface = ScoliaJavaScriptInterface()
 
     companion object {
-        private const val LOG_TAG = "WalkOnScolia"
+        private val NOISE_EVENT_TYPES = setOf("API::COMMON::PUBLISH", "next", "ka")
     }
 }

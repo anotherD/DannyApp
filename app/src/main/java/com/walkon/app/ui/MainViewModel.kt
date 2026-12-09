@@ -15,13 +15,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val scoliaEvents: SharedFlow<ScoliaEvent> = scoliaRepository.scoliaEvents
 
     init {
-        Log.i(TAG, "📁 Scolia Event-Logdatei: ${scoliaRepository.getLogFilePath()}")
-
-        viewModelScope.launch {
-            scoliaEvents.collect { event ->
-                handleScoliaEvent(event)
-            }
-        }
+        // Logging erfolgt zentral im ScoliaRepository
     }
 
     private fun handleScoliaEvent(event: ScoliaEvent) {
