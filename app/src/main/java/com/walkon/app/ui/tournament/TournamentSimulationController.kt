@@ -114,8 +114,14 @@ class TournamentSimulationController(
     fun applyAutoProgressWithOverlay(careerId: Long, tournamentId: Long, onRoundAdvanced: (() -> Unit)? = null) {
         if (activeActionJob?.isActive == true || _simulationOverlayState.value != null) return
         activeActionJob = scope.launch {
-            _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false)
             try {
+                val state = appContainer.advanceTournamentRoundUseCase.evaluateTournamentState(tournamentId)
+                val shouldShowOverlay = (appContainer.settingsManager.autoSimulateCpu && state?.hasOpenCpuMatchesInActiveRound == true) ||
+                        (appContainer.settingsManager.autoAdvanceRound && state?.canAdvanceRound == true)
+                if (shouldShowOverlay) {
+                    _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false)
+                }
+
                 val tickerCallback = createTickerCallback(careerId)
                 val roundAdvanced = appContainer.tournamentProgressionUseCase.applyAutoProgress(tournamentId, tickerCallback)
                 if (roundAdvanced) {
