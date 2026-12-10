@@ -84,7 +84,7 @@ Wenn du `initial_placements.csv` in den Assets bearbeitest:
   * Ermittelt über `evaluateTournamentState(...)` als *Single Source of Truth* den Rundenstatus: Die **aktive Runde wird direkt vom Turnier selbst gelesen** (`tournament.currentRound`).
   * Alle Runden vor der aktiven Runde gelten als abgeschlossen, alle danach als ausstehend – einheitlich für alle Turnierarten inkl. Qualifier, ohne gesonderte Sonderbehandlung.
   * Die Preisgelder jeder abgeschlossenen Runde werden **sofort** beim Rundenwechsel verbucht; nach dem Finale wird das Sieger-Preisgeld eingetragen, das Turnier als abgeschlossen markiert und die aktive Runde am Turnier gelöscht (`currentRound = null`).
-  * Bei Qualifiern (`QUALIFIER_ET` = 10, `QUALIFIER_GRAND_SLAM` = 8, `QUALIFIER_WM` = 2) wird das Turnier nach Abschluss des Qualifikationsfinales ohne Preisgeldbuchung beendet.
+  * Bei Qualifiern (`QUALIFIER_ET` = 10, `QUALIFIER_GRAND_SLAM` = 8, `QUALIFIER_WM` = 2) wird das Turnier nach Abschluss des Qualifikationsfinales ohne Preisgeldbuchung (`£0`) beendet; die erreichten Runden (`QUAL_R1` bis `WINNER`) werden dennoch für alle Teilnehmer in `tournament_participants` protokolliert.
   * Das Weiterschalten erfolgt entweder manuell nach Abschluss aller Matches einer Runde oder bei aktivem Schnellfortschritt automatisch.
 
 ---

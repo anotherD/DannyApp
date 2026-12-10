@@ -89,7 +89,7 @@ Jeder Simulations-Button hängt an genau einer Einstellung in `SettingsManager`:
 
 * **Auswahl & Wischgeste:** 4 Filter-Pillen für *Order of Merit (OOM)*, *Pro Tour (PT OOM)*, *Players Championship (PC OOM)* und *European Tour (ET OOM)* sowie horizontales Durchwischen (`ViewPager2`) zwischen allen 4 Ranglisten. Die aktive Pille wird mit einem weißen `2dp`-Rahmen markiert und automatisch mittig zentriert.
 * **Darstellung:** Liste mit Rang, Landesflagge, Spielername und Preisgeld. Die Zeile des Users ist farblich hervorgehoben.
-* **Spieler-Detail-Dialog (`OomPlayerDetailDialog`):** Ein Klick auf eine Spielerkachel öffnet einen Info-Dialog mit den gewerteten Turnierergebnissen des Spielers für die aktuell ausgewählte Rangliste (`GetOrderOfMeritUseCase.getPlayerBreakdown`), chronologisch absteigend gruppiert nach Saison (`Saison <X>`).
+* **Spieler-Detail-Dialog (`OomPlayerDetailDialog`):** Ein Klick auf eine Spielerkachel öffnet einen Info-Dialog mit den gewerteten Turnierergebnissen des Spielers für die aktuell ausgewählte Rangliste (`GetOrderOfMeritUseCase.getPlayerBreakdown`), chronologisch absteigend gruppiert nach Saison (`Saison <X>`). Zwei optionale Filter-Chips (*„Qualifier“* und *„Kein Preisgeld“*, standardmäßig deaktiviert) erlauben das Einblenden von £0- und Qualifikationsergebnissen.
 * **Sticky-User-Karte:** Scrollt der User aus dem sichtbaren Bereich heraus, erscheint oben bzw. unten direkt in der jeweiligen Rangliste eine schwebende Karte mit seiner aktuellen Platzierung. Ein Klick darauf scrollt direkt zur eigenen Position.
 
 ---
