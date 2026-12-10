@@ -13,6 +13,7 @@ import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
+import com.walkon.app.domain.model.Country
 import com.walkon.app.domain.model.TournamentAdvanceAction
 import com.walkon.app.domain.usecase.TournamentPhaseState
 import com.walkon.app.ui.UIHelper
@@ -22,18 +23,26 @@ import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.model.TournamentUiModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-data class SimulationProgress(val current: Int, val total: Int, val tournamentName: String)
+data class SimulationOverlayState(
+    val isDebugFastSim: Boolean,
+    val current: Int = 1,
+    val total: Int = 1,
+    val tournamentName: String = "",
+    val latestMatchTicker: String? = null
+)
 
 sealed interface TournamentCalendarState {
     object Loading : TournamentCalendarState
-    data class Success(val seasonId: Long, val tournaments: List<TournamentUiModel>, val simulationProgress: SimulationProgress? = null) : TournamentCalendarState
+    data class Success(val seasonId: Long, val tournaments: List<TournamentUiModel>, val overlayState: SimulationOverlayState? = null) : TournamentCalendarState
     data class Error(val message: String) : TournamentCalendarState
 }
 
@@ -56,7 +65,8 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
     private var activeActionJob: Job? = null
     private var currentCareerId: Long = 0L
 
-    private val _simulationProgress = MutableStateFlow<SimulationProgress?>(null)
+    private val _simulationOverlayState = MutableStateFlow<SimulationOverlayState?>(null)
+    val simulationOverlayState: StateFlow<SimulationOverlayState?> = _simulationOverlayState.asStateFlow()
 
     private val _uiState = MutableStateFlow<TournamentCalendarState>(TournamentCalendarState.Loading)
     val uiState: StateFlow<TournamentCalendarState> = _uiState.asStateFlow()
@@ -86,11 +96,15 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
                     tournamentRepository.getTournamentsForSeason(season.id),
                     tournamentRepository.getMatchesFlowForSeason(season.id),
                     tournamentRepository.getPlacementsFlowForSeasons(listOf(season.id)),
-                    _simulationProgress
-                ) { tournaments, matches, placements, simulationProgress ->
-                    val uiModels = buildTournamentUiModels(tournaments, matches, placements, allPlayers, careerWithProfile)
-                    TournamentCalendarState.Success(season.id, uiModels, simulationProgress)
-                }.collect { state ->
+                    _simulationOverlayState
+                ) { tournaments, matches, placements, overlayState ->
+                    if (overlayState != null) {
+                        null
+                    } else {
+                        val uiModels = buildTournamentUiModels(tournaments, matches, placements, allPlayers, careerWithProfile)
+                        TournamentCalendarState.Success(season.id, uiModels, overlayState)
+                    }
+                }.filterNotNull().collect { state ->
                     _uiState.value = state
                 }
             } catch (e: Exception) {
@@ -227,10 +241,19 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
     fun startTournamentAndProgress(tournamentId: Long) {
         if (activeActionJob?.isActive == true) return
         activeActionJob = viewModelScope.launch {
+            _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false)
             try {
-                tournamentProgressionUseCase.startTournament(tournamentId)
+                val allPlayers = playerRepository.getAllPlayersList().associateBy { it.id }
+                val careerWithProfile = careerRepository.getCareerById(currentCareerId)
+                tournamentProgressionUseCase.startTournament(tournamentId) { match ->
+                    val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
+                    _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
+                    delay(60L)
+                }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Turnier starten", e)
+            } finally {
+                _simulationOverlayState.value = null
             }
         }
     }
@@ -254,16 +277,30 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
     fun simulateCpuMatches(tournamentId: Long) {
         if (activeActionJob?.isActive == true) return
         activeActionJob = viewModelScope.launch {
-            _simulationProgress.value = SimulationProgress(1, 1, "")
+            _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false)
             try {
+                val allPlayers = playerRepository.getAllPlayersList().associateBy { it.id }
+                val careerWithProfile = careerRepository.getCareerById(currentCareerId)
                 tournamentProgressionUseCase.runExclusive {
-                    completeMatchUseCase.simulateAllOpenCpuMatches(tournamentId, stopAtUserMatch = true)
-                    tournamentProgressionUseCase.applyAutoProgress(tournamentId)
+                    completeMatchUseCase.simulateAllOpenCpuMatches(
+                        tournamentId = tournamentId,
+                        stopAtUserMatch = true,
+                        onMatchSimulated = { match ->
+                            val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
+                            _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
+                            delay(60L)
+                        }
+                    )
+                    tournamentProgressionUseCase.applyAutoProgress(tournamentId) { match ->
+                        val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
+                        _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
+                        delay(60L)
+                    }
                 }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Match simulieren", e)
             } finally {
-                _simulationProgress.value = null
+                _simulationOverlayState.value = null
             }
         }
     }
@@ -274,16 +311,22 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
     fun advanceRound(tournamentId: Long) {
         if (activeActionJob?.isActive == true) return
         activeActionJob = viewModelScope.launch {
-            _simulationProgress.value = SimulationProgress(1, 1, "")
+            _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false)
             try {
+                val allPlayers = playerRepository.getAllPlayersList().associateBy { it.id }
+                val careerWithProfile = careerRepository.getCareerById(currentCareerId)
                 tournamentProgressionUseCase.runExclusive {
                     advanceTournamentRoundUseCase(tournamentId)
-                    tournamentProgressionUseCase.applyAutoProgress(tournamentId)
+                    tournamentProgressionUseCase.applyAutoProgress(tournamentId) { match ->
+                        val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
+                        _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
+                        delay(60L)
+                    }
                 }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Rundenwechsel", e)
             } finally {
-                _simulationProgress.value = null
+                _simulationOverlayState.value = null
             }
         }
     }
@@ -292,17 +335,17 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
      * Simuliert alle Turniere einer Saison bis einschließlich zum angegebenen Zielturnier.
      */
     fun simulateUpToTournament(targetTournamentId: Long) {
-        if (_simulationProgress.value != null) return
+        if (_simulationOverlayState.value != null) return
         viewModelScope.launch {
-            _simulationProgress.value = SimulationProgress(1, 1, "")
+            _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = true, current = 1, total = 1, tournamentName = "")
             try {
                 tournamentProgressionUseCase.simulateSeasonUpToTournament(targetTournamentId) { current, total, name ->
-                    _simulationProgress.value = SimulationProgress(current, total, name)
+                    _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = true, current = current, total = total, tournamentName = name)
                 }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Saison simulieren", e)
             } finally {
-                _simulationProgress.value = null
+                _simulationOverlayState.value = null
             }
         }
     }
@@ -313,17 +356,33 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
     fun setUserMatchWinner(tournamentId: Long, matchId: Long, userWins: Boolean) {
         if (activeActionJob?.isActive == true) return
         activeActionJob = viewModelScope.launch {
-            _simulationProgress.value = SimulationProgress(1, 1, "")
+            _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false)
             try {
+                val allPlayers = playerRepository.getAllPlayersList().associateBy { it.id }
+                val careerWithProfile = careerRepository.getCareerById(currentCareerId)
                 tournamentProgressionUseCase.runExclusive {
                     completeMatchUseCase.completeWithPresetWinner(matchId, userWins)
-                    tournamentProgressionUseCase.applyAutoProgress(tournamentId)
+                    tournamentProgressionUseCase.applyAutoProgress(tournamentId) { match ->
+                        val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
+                        _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
+                        delay(60L)
+                    }
                 }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Match speichern", e)
             } finally {
-                _simulationProgress.value = null
+                _simulationOverlayState.value = null
             }
         }
+    }
+
+    private fun formatMatchTicker(match: TournamentMatch, allPlayers: Map<Long, Player>, careerWithProfile: CareerWithProfile): String {
+        val p1Info = UIHelper.resolvePlayerUiInfo(match.player1Id, allPlayers[match.player1Id], careerWithProfile)
+        val p2Info = UIHelper.resolvePlayerUiInfo(match.player2Id, allPlayers[match.player2Id], careerWithProfile)
+        val p1Flag = Country.getFlagEmoji(p1Info.countryCode ?: Country.DEFAULT_CODE)
+        val p2Flag = Country.getFlagEmoji(p2Info.countryCode ?: Country.DEFAULT_CODE)
+        val p1Name = UIHelper.abbreviateName(p1Info.name)
+        val p2Name = UIHelper.abbreviateName(p2Info.name)
+        return "$p1Flag $p1Name  ${match.player1Score} : ${match.player2Score}  $p2Name $p2Flag"
     }
 }

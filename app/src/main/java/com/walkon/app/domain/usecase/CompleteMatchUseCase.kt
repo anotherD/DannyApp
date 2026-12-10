@@ -12,12 +12,14 @@ import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.enums.SkillLevel
 import com.walkon.app.domain.enums.TournamentEvent
+import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.match.BotThrowGenerator
 import com.walkon.app.domain.match.MatchEngine
 import com.walkon.app.domain.match.MatchPhase
 import com.walkon.app.domain.match.MatchState
 import com.walkon.app.domain.match.PlayerMatchStats
 import com.walkon.app.domain.model.MatchDistance
+import com.walkon.app.domain.strategy.TournamentRuleStrategyRegistry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.random.Random
@@ -255,20 +257,54 @@ class CompleteMatchUseCase(
      *
      * @param tournamentId The ID of the tournament.
      * @param stopAtUserMatch If `true`, stops simulation upon encountering the first open playable user match.
+     * @param onMatchSimulated Optional callback invoked after each simulated match.
      * @return List of all tournament matches after simulating CPU matches in the active round.
      */
     suspend fun simulateAllOpenCpuMatches(
         tournamentId: Long,
-        stopAtUserMatch: Boolean = false
+        stopAtUserMatch: Boolean = false,
+        onMatchSimulated: (suspend (TournamentMatch) -> Unit)? = null
     ): List<TournamentMatch> = withContext(Dispatchers.IO) {
         tournamentRepository.runInTransaction {
-            val matches = tournamentRepository.getMatchesListForTournament(tournamentId)
-            val activeRoundKey = advanceTournamentRoundUseCase.evaluateTournamentState(tournamentId)?.activeRoundKey
-                ?: return@runInTransaction matches
+            val tournament = tournamentRepository.getTournamentById(tournamentId)
+            val preset = getCareerMatchDistancePreset(tournament.seasonId)
+            val career = getCareerForSeason(tournament.seasonId)
+            val event = TournamentEvent.valueOf(tournament.type)
+            val allMatches = tournamentRepository.getMatchesListForTournament(tournamentId).toMutableList()
+            val playersMap = playerRepository.getAllPlayersList().associateBy { it.id }
+            val participantsMap = tournamentRepository.getParticipantsForTournament(tournamentId).associateBy { it.playerId }.toMutableMap()
+            val activeRoundKey = advanceTournamentRoundUseCase.evaluateTournamentState(tournamentId)?.activeRoundKey ?: return@runInTransaction allMatches
 
-            val activeRoundMatches = matches
+            val totalQualifierRounds = if (event.isQualifier) QualificationHelper.getRoundSequenceKeys(event, allMatches).size else null
+            val matchDistance = event.getMatchDistanceByRoundKey(activeRoundKey, preset, totalQualifierRounds)
+
+            val roundKeySequence = QualificationHelper.getRoundSequenceKeys(event, allMatches)
+            val currentIdx = roundKeySequence.indexOf(activeRoundKey)
+            val nextRoundKey = if (currentIdx in 0 until roundKeySequence.lastIndex) roundKeySequence[currentIdx + 1] else null
+            val isOpenDrawEvent = event == TournamentEvent.UK_OPEN || event == TournamentEvent.EUROPEAN_OPEN
+            val isGroupMatch = activeRoundKey == TournamentRound.GROUP.name
+            val isFinalMatch = activeRoundKey == TournamentRound.F.name || activeRoundKey == TournamentRound.QUAL_FINAL.name
+
+            val strategy = TournamentRuleStrategyRegistry.getStrategy(event)
+            val reachedRound = if (isFinalMatch) {
+                TournamentRound.WINNER.name
+            } else if (currentIdx >= 0 && currentIdx < roundKeySequence.lastIndex) {
+                roundKeySequence[currentIdx + 1]
+            } else {
+                null
+            }
+            val prizeMoney = if (!isGroupMatch && strategy.awardsPrizeMoney && reachedRound != null) {
+                event.getRankingPrizeMoney(TournamentRound.valueOf(reachedRound))
+            } else {
+                0.0
+            }
+
+            val activeRoundMatches = allMatches
                 .filter { it.round == activeRoundKey }
                 .sortedBy { it.matchIndex }
+
+            val statsToInsert = mutableListOf<MatchPlayerStatsEntity>()
+            var matchesSimulatedCount = 0
 
             for (match in activeRoundMatches) {
                 if (!match.isCompleted) {
@@ -279,11 +315,103 @@ class CompleteMatchUseCase(
                         break
                     }
                     if (match.player1Id > 0L && match.player2Id > 0L) {
-                        simulateMatch(match)
+                        val player1 = requireNotNull(playersMap[match.player1Id]) { "Player ${match.player1Id} nicht gefunden" }
+                        val player2 = requireNotNull(playersMap[match.player2Id]) { "Player ${match.player2Id} nicht gefunden" }
+                        val skill1 = SkillLevel.fromValue(player1.skill).value
+                        val skill2 = SkillLevel.fromValue(player2.skill).value
+
+                        val form1 = BotThrowGenerator.rollDailyFormFactor(random)
+                        val form2 = BotThrowGenerator.rollDailyFormFactor(random)
+                        val starterId = if (random.nextBoolean()) match.player1Id else match.player2Id
+
+                        val finalState = simulateMatchWithEngine(
+                            match = match,
+                            matchDistance = matchDistance,
+                            careerLevel = career.level,
+                            skill1 = skill1,
+                            skill2 = skill2,
+                            form1 = form1,
+                            form2 = form2,
+                            starterId = starterId,
+                            random = random
+                        )
+
+                        val winnerId = checkNotNull(finalState.winnerId)
+                        val isLegFormat = matchDistance.format == MatchFormatType.LEGS
+                        val player1Score = if (isLegFormat) finalState.player1Stats.legsWon else finalState.player1Stats.setsWon
+                        val player2Score = if (isLegFormat) finalState.player2Stats.legsWon else finalState.player2Stats.setsWon
+
+                        val updatedMatch = match.copy(
+                            player1Score = player1Score,
+                            player2Score = player2Score,
+                            winnerId = winnerId,
+                            isCompleted = true,
+                            completedAt = System.currentTimeMillis()
+                        )
+
+                        val matchIdxInList = allMatches.indexOfFirst { it.id == match.id }
+                        check(matchIdxInList >= 0) { "Match ${match.id} nicht in allMatches gefunden" }
+                        allMatches[matchIdxInList] = updatedMatch
+
+                        if (!isOpenDrawEvent && !isGroupMatch && !isFinalMatch) {
+                            val (targetMatchIndex, isPlayer1Slot) = AdvanceTournamentRoundUseCase.resolveNextRoundSlot(event, activeRoundKey, match.matchIndex)
+                            checkNotNull(nextRoundKey) { "Keine Folgerunde für Match ${match.id} (Runde $activeRoundKey in $event)" }
+                            val targetMatchIdxInList = allMatches.indexOfFirst { it.round == nextRoundKey && it.matchIndex == targetMatchIndex }
+                            check(targetMatchIdxInList >= 0) {
+                                "Ziel-Match mit Index $targetMatchIndex in Folgerunde $nextRoundKey für Match ${match.id} (${match.round}, Index ${match.matchIndex}) nicht gefunden"
+                            }
+                            val targetMatch = allMatches[targetMatchIdxInList]
+                            allMatches[targetMatchIdxInList] = if (isPlayer1Slot) {
+                                targetMatch.copy(player1Id = winnerId)
+                            } else {
+                                targetMatch.copy(player2Id = winnerId)
+                            }
+                        } else if (event == TournamentEvent.GRAND_SLAM_OF_DARTS && activeRoundKey == TournamentRound.GROUP.name && match.matchIndex in 0..15) {
+                            val groupIdx = match.matchIndex
+                            val groupLetter = ('A' + groupIdx).toString()
+                            val loserId = if (match.player1Id == winnerId) match.player2Id else match.player1Id
+                            val day2Idx = allMatches.indexOfFirst { it.round == TournamentRound.GROUP.name && it.groupName == groupLetter && it.matchIndex == 16 + groupIdx }
+                            val day3Idx = allMatches.indexOfFirst { it.round == TournamentRound.GROUP.name && it.groupName == groupLetter && it.matchIndex == 32 + groupIdx }
+                            if (day2Idx >= 0) {
+                                allMatches[day2Idx] = allMatches[day2Idx].copy(player2Id = loserId)
+                            }
+                            if (day3Idx >= 0) {
+                                allMatches[day3Idx] = allMatches[day3Idx].copy(player2Id = winnerId)
+                            }
+                        }
+
+                        if (!isGroupMatch) {
+                            val currentReachedRound = checkNotNull(reachedRound) { "Keine Folgerunde für $activeRoundKey in $event gefunden" }
+                            val existingParticipant = requireNotNull(participantsMap[winnerId]) {
+                                "Teilnehmer (playerId=$winnerId) in Turnier $tournamentId nicht gefunden"
+                            }
+                            participantsMap[winnerId] = existingParticipant.copy(
+                                reachedRound = currentReachedRound,
+                                prizeMoney = prizeMoney
+                            )
+                        }
+
+                        val p1Entity = mapToEntity(updatedMatch.id, finalState.player1Stats, finalState.player2Stats)
+                        val p2Entity = mapToEntity(updatedMatch.id, finalState.player2Stats, finalState.player1Stats)
+                        statsToInsert.add(p1Entity)
+                        statsToInsert.add(p2Entity)
+
+                        matchesSimulatedCount++
+
+                        onMatchSimulated?.invoke(updatedMatch)
                     }
                 }
             }
-            tournamentRepository.getMatchesListForTournament(tournamentId)
+
+            if (matchesSimulatedCount > 0) {
+                tournamentRepository.insertMatches(allMatches)
+                tournamentRepository.saveMatchPlayerStats(statsToInsert)
+                if (participantsMap.isNotEmpty()) {
+                    tournamentRepository.insertParticipants(participantsMap.values.toList())
+                }
+            }
+
+            allMatches
         }
     }
 

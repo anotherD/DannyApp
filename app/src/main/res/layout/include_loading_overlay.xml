@@ -21,10 +21,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ProgressBar
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:indeterminate="true" />
+        <ImageView
+            android:id="@+id/ivOverlayPulseIcon"
+            android:layout_width="@dimen/loading_overlay_icon_size"
+            android:layout_height="@dimen/loading_overlay_icon_size"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_launcher_foreground" />
 
         <TextView
             android:id="@+id/tvOverlayMessage"
@@ -36,5 +38,16 @@
             android:textSize="@dimen/loading_overlay_text_size"
             android:textStyle="bold"
             tools:text="Simuliere…" />
+
+        <TextView
+            android:id="@+id/tvOverlayTicker"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/loading_overlay_ticker_margin_top"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/grau_text_gedaempft"
+            android:textSize="@dimen/loading_overlay_ticker_size"
+            android:visibility="gone" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

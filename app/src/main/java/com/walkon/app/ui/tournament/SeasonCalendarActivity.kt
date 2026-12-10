@@ -139,6 +139,31 @@ class SeasonCalendarActivity : BaseActivity() {
                     }
                 }
                 launch {
+                    calendarViewModel.simulationOverlayState.collect { overlayState ->
+                        val simulating = overlayState != null
+                        simulationBackPressedCallback.isEnabled = simulating
+                        val message = if (simulating) {
+                            if (overlayState?.isDebugFastSim == true) {
+                                if (overlayState?.tournamentName?.isNotBlank() == true) {
+                                    getString(
+                                        R.string.simulating_season_progress_format,
+                                        overlayState.current,
+                                        overlayState.total,
+                                        overlayState.tournamentName
+                                    )
+                                } else {
+                                    getString(R.string.simulating_tournament)
+                                }
+                            } else {
+                                getString(R.string.simulating_cpu_matches)
+                            }
+                        } else null
+                        val tickerText = if (simulating && overlayState?.isDebugFastSim != true) overlayState?.latestMatchTicker else null
+                        UIHelper.bindLoadingOverlay(layoutCareerSimulatingOverlay, simulating, message, tickerText)
+                        adapter.simulatingTournamentId = if (overlayState != null) -1L else null
+                    }
+                }
+                launch {
                     calendarViewModel.uiState.collect { state ->
                         when (state) {
                             is TournamentCalendarState.Loading -> {
@@ -148,25 +173,7 @@ class SeasonCalendarActivity : BaseActivity() {
                                 fabFocusCurrentTournament.visibility = View.GONE
                             }
                             is TournamentCalendarState.Success -> {
-                                val progress = state.simulationProgress
-                                val simulating = progress != null
-                                layoutCareerSimulatingOverlay.visibility = if (simulating) View.VISIBLE else View.GONE
-                                simulationBackPressedCallback.isEnabled = simulating
-                                if (progress != null) {
-                                    if (progress.tournamentName.isNotBlank()) {
-                                        tvCareerSimulationProgress.text = getString(
-                                            R.string.simulating_season_progress_format,
-                                            progress.current,
-                                            progress.total,
-                                            progress.tournamentName
-                                        )
-                                    } else {
-                                        tvCareerSimulationProgress.text = getString(R.string.simulating_tournament)
-                                    }
-                                }
-
                                 allTournaments = state.tournaments
-                                adapter.simulatingTournamentId = if (state.simulationProgress != null) -1L else null
                                 applyFiltersAndSubmit(scrollToTargetOnFirstLoad = true)
                             }
                             is TournamentCalendarState.Error -> {

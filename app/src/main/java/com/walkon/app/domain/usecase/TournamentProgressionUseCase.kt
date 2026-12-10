@@ -1,6 +1,7 @@
 package com.walkon.app.domain.usecase
 
 import com.walkon.app.data.SettingsManager
+import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.data.db.USER_ID
 import kotlinx.coroutines.Dispatchers
@@ -53,14 +54,18 @@ class TournamentProgressionUseCase(
      * und wendet anschließend den automatischen Fortschritt an.
      *
      * @param tournamentId Die ID des zu startenden Turniers.
+     * @param onMatchSimulated Optionaler Callback für Live-Ticker-Updates bei jeder Match-Simulation.
      */
-    suspend fun startTournament(tournamentId: Long) = withContext(Dispatchers.IO) {
+    suspend fun startTournament(
+        tournamentId: Long,
+        onMatchSimulated: (suspend (TournamentMatch) -> Unit)? = null
+    ) = withContext(Dispatchers.IO) {
         withLockReentrant {
             val existingMatches = tournamentRepository.getMatchesListForTournament(tournamentId)
             if (existingMatches.isEmpty()) {
                 requireNotNull(generateBracketUseCase) { "GenerateBracketUseCase fehlt" }.invoke(tournamentId)
             }
-            applyAutoProgressInternal(tournamentId)
+            applyAutoProgressInternal(tournamentId, onMatchSimulated)
         }
     }
 
@@ -69,15 +74,22 @@ class TournamentProgressionUseCase(
      * basierend auf den Einstellungen in SettingsManager.
      *
      * @param tournamentId Die ID des Turniers.
+     * @param onMatchSimulated Optionaler Callback für Live-Ticker-Updates bei jeder Match-Simulation.
      * @return `true` wenn mindestens einmal die Runde vorgerückt wurde, ansonsten `false`.
      */
-    suspend fun applyAutoProgress(tournamentId: Long): Boolean = withContext(Dispatchers.IO) {
+    suspend fun applyAutoProgress(
+        tournamentId: Long,
+        onMatchSimulated: (suspend (TournamentMatch) -> Unit)? = null
+    ): Boolean = withContext(Dispatchers.IO) {
         withLockReentrant {
-            applyAutoProgressInternal(tournamentId)
+            applyAutoProgressInternal(tournamentId, onMatchSimulated)
         }
     }
 
-    private suspend fun applyAutoProgressInternal(tournamentId: Long): Boolean {
+    private suspend fun applyAutoProgressInternal(
+        tournamentId: Long,
+        onMatchSimulated: (suspend (TournamentMatch) -> Unit)? = null
+    ): Boolean {
         var loopCount = 0
         var roundAdvanced = false
         val maxLoopCount = 200
@@ -92,7 +104,11 @@ class TournamentProgressionUseCase(
             }
 
             if (settingsManager.autoSimulateCpu && state.hasOpenCpuMatchesInActiveRound) {
-                completeMatchUseCase.simulateAllOpenCpuMatches(tournamentId, stopAtUserMatch = true)
+                completeMatchUseCase.simulateAllOpenCpuMatches(
+                    tournamentId = tournamentId,
+                    stopAtUserMatch = true,
+                    onMatchSimulated = onMatchSimulated
+                )
                 continue
             }
 

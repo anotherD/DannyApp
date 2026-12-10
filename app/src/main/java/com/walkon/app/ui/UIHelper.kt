@@ -1,5 +1,9 @@
 package com.walkon.app.ui
 
+import android.animation.AnimatorSet
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
+import android.view.animation.AccelerateDecelerateInterpolator
 import android.content.Context
 import android.content.res.ColorStateList
 import android.view.inputmethod.InputMethodManager
@@ -732,6 +736,58 @@ object UIHelper {
     /**
      * Scrollt eine View innerhalb eines HorizontalScrollView mittig in den sichtbaren Bereich.
      */
+    /**
+     * Zentrale Bindung fuer das inkludierte Lade-Overlay aus `include_loading_overlay.xml`.
+     */
+    fun bindLoadingOverlay(
+        overlayView: View,
+        isVisible: Boolean,
+        message: String? = null,
+        tickerText: String? = null
+    ) {
+        overlayView.visibility = if (isVisible) View.VISIBLE else View.GONE
+
+        if (message != null) {
+            overlayView.findViewById<TextView>(R.id.tvOverlayMessage)?.text = message
+        }
+
+        val tickerView = overlayView.findViewById<TextView>(R.id.tvOverlayTicker)
+        if (!tickerText.isNullOrBlank()) {
+            tickerView?.text = tickerText
+            tickerView?.visibility = View.VISIBLE
+        } else {
+            tickerView?.visibility = View.GONE
+        }
+
+        val pulseIcon = overlayView.findViewById<View>(R.id.ivOverlayPulseIcon) ?: return
+        if (isVisible) {
+            if (pulseIcon.tag !is AnimatorSet) {
+                val scaleXAnimator = ObjectAnimator.ofFloat(pulseIcon, View.SCALE_X, 0.92f, 1.08f).apply {
+                    duration = 650L
+                    repeatMode = ValueAnimator.REVERSE
+                    repeatCount = ValueAnimator.INFINITE
+                    interpolator = AccelerateDecelerateInterpolator()
+                }
+                val scaleYAnimator = ObjectAnimator.ofFloat(pulseIcon, View.SCALE_Y, 0.92f, 1.08f).apply {
+                    duration = 650L
+                    repeatMode = ValueAnimator.REVERSE
+                    repeatCount = ValueAnimator.INFINITE
+                    interpolator = AccelerateDecelerateInterpolator()
+                }
+                val pulseAnimator = AnimatorSet().apply {
+                    playTogether(scaleXAnimator, scaleYAnimator)
+                }
+                pulseIcon.tag = pulseAnimator
+                pulseAnimator.start()
+            }
+        } else {
+            (pulseIcon.tag as? AnimatorSet)?.cancel()
+            pulseIcon.tag = null
+            pulseIcon.scaleX = 1.0f
+            pulseIcon.scaleY = 1.0f
+        }
+    }
+
     fun centerViewInHorizontalScroll(scrollView: HorizontalScrollView, targetView: View) {
         targetView.post {
             val scrollX = targetView.left - (scrollView.width - targetView.width) / 2

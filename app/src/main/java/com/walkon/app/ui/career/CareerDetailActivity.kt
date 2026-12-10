@@ -172,25 +172,37 @@ class CareerDetailActivity : BaseActivity() {
                     }
                 }
                 launch {
-                    calendarViewModel.uiState.collect { state ->
-                        if (state is TournamentCalendarState.Success) {
-                            val progress = state.simulationProgress
-                            val simulating = progress != null
-                            layoutCareerSimulatingOverlay.visibility = if (simulating) View.VISIBLE else View.GONE
-                            simulationBackPressedCallback.isEnabled = simulating
-                            if (progress != null) {
-                                if (progress.tournamentName.isNotBlank()) {
-                                    tvCareerSimulationProgress.text = getString(
+                    calendarViewModel.simulationOverlayState.collect { overlayState ->
+                        val simulating = overlayState != null
+                        simulationBackPressedCallback.isEnabled = simulating
+                        val message = if (simulating) {
+                            if (overlayState?.isDebugFastSim == true) {
+                                if (overlayState?.tournamentName?.isNotBlank() == true) {
+                                    getString(
                                         R.string.simulating_season_progress_format,
-                                        progress.current,
-                                        progress.total,
-                                        progress.tournamentName
+                                        overlayState.current,
+                                        overlayState.total,
+                                        overlayState.tournamentName
                                     )
                                 } else {
-                                    tvCareerSimulationProgress.text = getString(R.string.simulating_tournament)
+                                    getString(R.string.simulating_tournament)
                                 }
+                            } else {
+                                getString(R.string.simulating_cpu_matches)
                             }
-
+                        } else null
+                        val tickerText = if (simulating && overlayState?.isDebugFastSim != true) overlayState?.latestMatchTicker else null
+                        UIHelper.bindLoadingOverlay(layoutCareerSimulatingOverlay, simulating, message, tickerText)
+                        boundSimulatingTournamentId = if (simulating && boundTournamentModel != null) boundTournamentModel?.tournament?.id else null
+                        if (boundTournamentModel != null) {
+                            bindActiveTournament(containerActiveTournament, boundTournamentModel!!, boundSimulatingTournamentId)
+                        }
+                        btnEndSeason.visibility = if (simulating) View.GONE else View.VISIBLE
+                    }
+                }
+                launch {
+                    calendarViewModel.uiState.collect { state ->
+                        if (state is TournamentCalendarState.Success) {
                             val targetModel = state.tournaments.find { it.status == TournamentStatus.ACTIVE }
                                 ?: state.tournaments.find { it.isNextPlanned }
                                 ?: state.tournaments.firstOrNull { !it.tournament.isCompleted }
@@ -200,7 +212,7 @@ class CareerDetailActivity : BaseActivity() {
                                 btnEndSeason.visibility = View.GONE
                                 containerActiveTournament.visibility = View.VISIBLE
                                 boundTournamentModel = targetModel
-                                boundSimulatingTournamentId = if (simulating) targetModel.tournament.id else null
+                                boundSimulatingTournamentId = if (calendarViewModel.simulationOverlayState.value != null) targetModel.tournament.id else null
                                 bindActiveTournament(containerActiveTournament, targetModel, boundSimulatingTournamentId)
                             } else {
                                 boundTournamentModel = null
@@ -208,7 +220,7 @@ class CareerDetailActivity : BaseActivity() {
                                 containerActiveTournament.removeAllViews()
                                 containerActiveTournament.visibility = View.GONE
                                 tvNoActiveTournament.visibility = View.VISIBLE
-                                btnEndSeason.visibility = if (simulating) View.GONE else View.VISIBLE
+                                btnEndSeason.visibility = if (calendarViewModel.simulationOverlayState.value != null) View.GONE else View.VISIBLE
                             }
                         }
                     }
