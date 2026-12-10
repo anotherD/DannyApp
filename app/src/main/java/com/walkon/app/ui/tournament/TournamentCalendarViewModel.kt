@@ -274,6 +274,7 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
     fun advanceRound(tournamentId: Long) {
         if (activeActionJob?.isActive == true) return
         activeActionJob = viewModelScope.launch {
+            _simulationProgress.value = SimulationProgress(1, 1, "")
             try {
                 tournamentProgressionUseCase.runExclusive {
                     advanceTournamentRoundUseCase(tournamentId)
@@ -281,6 +282,8 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
                 }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Rundenwechsel", e)
+            } finally {
+                _simulationProgress.value = null
             }
         }
     }
@@ -310,6 +313,7 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
     fun setUserMatchWinner(tournamentId: Long, matchId: Long, userWins: Boolean) {
         if (activeActionJob?.isActive == true) return
         activeActionJob = viewModelScope.launch {
+            _simulationProgress.value = SimulationProgress(1, 1, "")
             try {
                 tournamentProgressionUseCase.runExclusive {
                     completeMatchUseCase.completeWithPresetWinner(matchId, userWins)
@@ -317,6 +321,8 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
                 }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Match speichern", e)
+            } finally {
+                _simulationProgress.value = null
             }
         }
     }

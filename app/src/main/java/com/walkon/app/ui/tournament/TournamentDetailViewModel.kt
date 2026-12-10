@@ -723,6 +723,7 @@ class TournamentDetailViewModel(
     fun advanceRound() {
         if (activeActionJob?.isActive == true) return
         activeActionJob = viewModelScope.launch {
+            _isSimulatingBatch.value = true
             try {
                 tournamentProgressionUseCase.runExclusive {
                     hasUserSelectedRound = false
@@ -731,6 +732,8 @@ class TournamentDetailViewModel(
                 }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Rundenwechsel", e)
+            } finally {
+                _isSimulatingBatch.value = false
             }
         }
     }
@@ -741,6 +744,7 @@ class TournamentDetailViewModel(
     fun setUserMatchWinner(matchId: Long, userWins: Boolean) {
         if (activeActionJob?.isActive == true) return
         activeActionJob = viewModelScope.launch {
+            _isSimulatingBatch.value = true
             try {
                 tournamentProgressionUseCase.runExclusive {
                     completeMatchUseCase.completeWithPresetWinner(matchId, userWins)
@@ -748,6 +752,8 @@ class TournamentDetailViewModel(
                 }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Match speichern", e)
+            } finally {
+                _isSimulatingBatch.value = false
             }
         }
     }
