@@ -422,4 +422,8 @@
     <string name="scolia_warning_game_ended">Das Spiel in der Scolia Web-App wurde beendet oder unterbrochen. Bitte starte ein neues 9999-Punkte-Spiel, damit weitere Würfe erfasst werden.</string>
     <string name="scolia_warning_connection_lost">Die Verbindung zur Scolia Web-App ist abgebrochen (Heartbeat-Timeout oder WebSocket getrennt). Bitte prüfe den Scolia Browser.</string>
     <string name="scolia_warning_ignore">Ignorieren</string>
+
+    <!-- Order of Merit Player Detail Dialog -->
+    <string name="oom_player_detail_subtitle">Turnierergebnisse %1$s</string>
+    <string name="oom_player_detail_empty">Keine gewerteten Turnierergebnisse in dieser Rangliste vorhanden.</string>
 </resources>

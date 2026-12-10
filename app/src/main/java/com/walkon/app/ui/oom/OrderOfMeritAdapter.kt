@@ -13,7 +13,9 @@ import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.google.android.material.card.MaterialCardView
 
-class OrderOfMeritAdapter : ListAdapter<OrderOfMeritEntry, OrderOfMeritAdapter.OomViewHolder>(OomDiffCallback) {
+class OrderOfMeritAdapter(
+    private val onItemClick: (OrderOfMeritEntry) -> Unit
+) : ListAdapter<OrderOfMeritEntry, OrderOfMeritAdapter.OomViewHolder>(OomDiffCallback) {
 
     class OomViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val card: MaterialCardView = view.findViewById(R.id.cardOomItem)
@@ -43,6 +45,8 @@ class OrderOfMeritAdapter : ListAdapter<OrderOfMeritEntry, OrderOfMeritAdapter.O
         )
 
         holder.tvPrizeMoney.text = context.getString(R.string.prize_money_format, entry.prizeMoney)
+
+        holder.card.setOnClickListener { onItemClick(entry) }
 
         if (entry.isUser) {
             holder.card.setCardBackgroundColor(context.getColor(R.color.rot_container_dunkel))

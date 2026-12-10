@@ -59,7 +59,14 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
 
         val layoutManager = LinearLayoutManager(requireContext())
         rvOom.layoutManager = layoutManager
-        adapter = OrderOfMeritAdapter()
+        adapter = OrderOfMeritAdapter { entry ->
+            viewLifecycleOwner.lifecycleScope.launch {
+                val breakdown = viewModel.loadPlayerBreakdown(entry.playerId, oomType)
+                if (breakdown != null && isAdded) {
+                    OomPlayerDetailDialog.show(requireContext(), breakdown)
+                }
+            }
+        }
         rvOom.adapter = adapter
         UIHelper.attachVerticalEdgeFade(rvOom)
 

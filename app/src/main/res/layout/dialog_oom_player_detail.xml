@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/dialog_padding">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/info_dialog_padding_h"
+        android:paddingBottom="@dimen/info_dialog_spacing_medium">
+
+        <TextView
+            android:id="@+id/tvOomDetailPlayerName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="@dimen/dialog_title_size"
+            android:textStyle="bold"
+            tools:text="Luke Humphries" />
+
+        <TextView
+            android:id="@+id/tvOomDetailSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/info_dialog_spacing_tiny"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="@dimen/info_dialog_sub_size"
+            tools:text="Turnierergebnisse Order of Merit" />
+
+    </LinearLayout>
+
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/info_dialog_padding_h" />
+
+    <ScrollView
+        android:id="@+id/scrollOomPlayerDetail"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/info_dialog_table_height"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/layoutOomDetailContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/info_dialog_padding_h"
+            android:paddingVertical="@dimen/info_dialog_padding_v">
+
+            <TextView
+                android:id="@+id/tvOomDetailEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/oom_player_detail_empty"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/info_dialog_body_size"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>
