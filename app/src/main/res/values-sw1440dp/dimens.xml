@@ -234,7 +234,7 @@
     <!-- Nutzt außerdem: screen_margin_h, fading_edge_length, list_bottom_padding_fab, Sektion Filter- & Auswahl-Chips -->
 
     <!-- ==================== Ranglisten [curve=ultra_flat] ==================== -->
-    <dimen name="oom_list_padding_v">18.99dp</dimen>
+    <dimen name="oom_list_padding_v">10.85dp</dimen>
     <dimen name="oom_content_max_width">537.22dp</dimen>
     <dimen name="oom_row_padding_h">21.71dp</dimen>
     <dimen name="oom_row_padding_v">13.57dp</dimen>
