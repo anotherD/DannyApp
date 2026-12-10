@@ -36,8 +36,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - [x] **Stammdaten & Profile:** User-Profile anlegen/bearbeiten/löschen, CSV-Spielerimport (`darts_rankings.csv`), Spieler-Übersicht.
 - [x] **Karriere & Saison-Basis:** Karrieren anlegen, 128er-Tourcard-Vergabe für Saison 1 (`USER_ID = -1L`), Room DB.
 - [x] **Turnier-Engine & Kalender (2027):** Zentrale JSON-Konfiguration (`season_calendar_2027.json`) für alle Saisonturniere (PC, ET, Majors & TCH-Qualifier), Auslosung, Runden-Progression, Preisgeld-Ausnahmen & 4 dynamische Orders of Merit.
-- [x] **Turnier- & Ranglisten-UI:** Saisonkalender, Ranglisten-Ansicht mit 4 dynamischen Ranglisten, Turnieransicht (Vorschau, Aktiv, Rückblick) inkl. Test-Modi.
-
+- [x] **Turnier- & Ranglisten-UI:** Saisonkalender, Ranglisten-Ansicht mit 4 dynamischen Ranglisten (inkl. Spieler-Detail-Dialog mit gewerteten Turnierergebnissen pro Rangliste), Turnieransicht (Vorschau, Aktiv, Rückblick) inkl. Test-Modi.
 ### 🚧 Nächste Schritte (Kern-Funktionen)
 - [ ] **Code-Refactoring & Turnierbaum-Stabilisierung:**
     - [ ] Turnier-UI und Turnierbaum-Ansicht (`TournamentBracketView`) nach Code-Bereinigung vollständig stabilisieren und Darstellungs-/Ausrichtungs-Bugs beheben.
