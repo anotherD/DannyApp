@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.walkon.app.R
 import com.walkon.app.domain.enums.OrderOfMeritType
+import com.walkon.app.domain.model.OrderOfMeritEntry
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.google.android.material.card.MaterialCardView
@@ -35,6 +36,9 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
     private lateinit var tvStickyPrizeMoneyBottom: TextView
 
     private var oomType: OrderOfMeritType = OrderOfMeritType.OOM
+
+    private var lastBoundStickyTopEntry: OrderOfMeritEntry? = null
+    private var lastBoundStickyBottomEntry: OrderOfMeritEntry? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -116,19 +120,22 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
 
         when {
             userIndex < firstVisible -> {
-                val rankText = getString(R.string.rank_format, userEntry.rank)
-                val moneyText = getString(R.string.prize_money_format, userEntry.prizeMoney)
+                if (lastBoundStickyTopEntry != userEntry) {
+                    val rankText = getString(R.string.rank_format, userEntry.rank)
+                    val moneyText = getString(R.string.prize_money_format, userEntry.prizeMoney)
 
-                tvStickyRankTop.text = rankText
-                UIHelper.bindSmartPlayerName(
-                    tvStickyPlayerNameTop,
-                    PlayerUiInfo(
-                        id = userEntry.playerId,
-                        name = userEntry.name,
-                        countryCode = userEntry.countryCode
+                    tvStickyRankTop.text = rankText
+                    UIHelper.bindSmartPlayerName(
+                        tvStickyPlayerNameTop,
+                        PlayerUiInfo(
+                            id = userEntry.playerId,
+                            name = userEntry.name,
+                            countryCode = userEntry.countryCode
+                        )
                     )
-                )
-                tvStickyPrizeMoneyTop.text = moneyText
+                    tvStickyPrizeMoneyTop.text = moneyText
+                    lastBoundStickyTopEntry = userEntry
+                }
 
                 cardStickyUserTop.visibility = View.VISIBLE
                 cardStickyUserTop.setOnClickListener {
@@ -138,19 +145,22 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
                 cardStickyUserBottom.visibility = View.INVISIBLE
             }
             userIndex > lastVisible -> {
-                val rankText = getString(R.string.rank_format, userEntry.rank)
-                val moneyText = getString(R.string.prize_money_format, userEntry.prizeMoney)
+                if (lastBoundStickyBottomEntry != userEntry) {
+                    val rankText = getString(R.string.rank_format, userEntry.rank)
+                    val moneyText = getString(R.string.prize_money_format, userEntry.prizeMoney)
 
-                tvStickyRankBottom.text = rankText
-                UIHelper.bindSmartPlayerName(
-                    tvStickyPlayerNameBottom,
-                    PlayerUiInfo(
-                        id = userEntry.playerId,
-                        name = userEntry.name,
-                        countryCode = userEntry.countryCode
+                    tvStickyRankBottom.text = rankText
+                    UIHelper.bindSmartPlayerName(
+                        tvStickyPlayerNameBottom,
+                        PlayerUiInfo(
+                            id = userEntry.playerId,
+                            name = userEntry.name,
+                            countryCode = userEntry.countryCode
+                        )
                     )
-                )
-                tvStickyPrizeMoneyBottom.text = moneyText
+                    tvStickyPrizeMoneyBottom.text = moneyText
+                    lastBoundStickyBottomEntry = userEntry
+                }
 
                 cardStickyUserBottom.visibility = View.VISIBLE
                 cardStickyUserBottom.setOnClickListener {
@@ -189,6 +199,8 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
                         tvEmptyOom.visibility = TextView.GONE
                         rvOom.visibility = RecyclerView.VISIBLE
                     }
+                    lastBoundStickyTopEntry = null
+                    lastBoundStickyBottomEntry = null
                     adapter.submitList(entries) {
                         if (isAdded) {
                             rvOom.post { updateStickyCard() }
