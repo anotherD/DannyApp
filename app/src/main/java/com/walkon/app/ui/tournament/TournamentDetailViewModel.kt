@@ -147,6 +147,7 @@ class TournamentDetailViewModel(
     val simulationOverlayState: StateFlow<SimulationOverlayState?> = _simulationOverlayState.asStateFlow()
 
     companion object {
+        private const val MATCH_TICKER_DELAY_MS = 220L
         private const val KEY_TOURNAMENT_ID = "state_tournament_id"
         private const val KEY_CAREER_ID = "state_career_id"
         private const val KEY_SELECTED_ROUND_INDEX = "state_selected_round_index"
@@ -654,7 +655,7 @@ class TournamentDetailViewModel(
                 tournamentProgressionUseCase.startTournament(currentTournamentId) { match ->
                     val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
                     _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                    delay(60L)
+                    delay(MATCH_TICKER_DELAY_MS)
                 }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Turnier starten", e)
@@ -696,7 +697,7 @@ class TournamentDetailViewModel(
                         onMatchSimulated = { match ->
                             val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
                             _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                            delay(60L)
+                            delay(MATCH_TICKER_DELAY_MS)
                         }
                     )
                 }
@@ -752,7 +753,7 @@ class TournamentDetailViewModel(
                     tournamentProgressionUseCase.applyAutoProgress(currentTournamentId) { match ->
                         val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
                         _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                        delay(60L)
+                        delay(MATCH_TICKER_DELAY_MS)
                     }
                 }
             } catch (e: Exception) {
@@ -778,7 +779,7 @@ class TournamentDetailViewModel(
                     tournamentProgressionUseCase.applyAutoProgress(currentTournamentId) { match ->
                         val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
                         _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                        delay(60L)
+                        delay(MATCH_TICKER_DELAY_MS)
                     }
                 }
             } catch (e: Exception) {
@@ -803,7 +804,7 @@ class TournamentDetailViewModel(
                     val roundAdvanced = tournamentProgressionUseCase.applyAutoProgress(currentTournamentId) { match ->
                         val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
                         _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                        delay(60L)
+                        delay(MATCH_TICKER_DELAY_MS)
                     }
                     if (roundAdvanced) {
                         hasUserSelectedRound = false

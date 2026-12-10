@@ -265,7 +265,8 @@ class CompleteMatchUseCase(
         stopAtUserMatch: Boolean = false,
         onMatchSimulated: (suspend (TournamentMatch) -> Unit)? = null
     ): List<TournamentMatch> = withContext(Dispatchers.IO) {
-        tournamentRepository.runInTransaction {
+        val simulatedMatches = mutableListOf<TournamentMatch>()
+        val result = tournamentRepository.runInTransaction {
             val tournament = tournamentRepository.getTournamentById(tournamentId)
             val preset = getCareerMatchDistancePreset(tournament.seasonId)
             val career = getCareerForSeason(tournament.seasonId)
@@ -397,8 +398,7 @@ class CompleteMatchUseCase(
                         statsToInsert.add(p2Entity)
 
                         matchesSimulatedCount++
-
-                        onMatchSimulated?.invoke(updatedMatch)
+                        simulatedMatches.add(updatedMatch)
                     }
                 }
             }
@@ -413,6 +413,8 @@ class CompleteMatchUseCase(
 
             allMatches
         }
+        onMatchSimulated?.let { callback -> simulatedMatches.forEach { callback(it) } }
+        result
     }
 
     private fun simulateMatchWithEngine(

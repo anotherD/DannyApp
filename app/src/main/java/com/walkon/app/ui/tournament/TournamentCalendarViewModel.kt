@@ -71,6 +71,10 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
     private val _uiState = MutableStateFlow<TournamentCalendarState>(TournamentCalendarState.Loading)
     val uiState: StateFlow<TournamentCalendarState> = _uiState.asStateFlow()
 
+    companion object {
+        private const val MATCH_TICKER_DELAY_MS = 220L
+    }
+
     /**
      * Lädt alle Turniere der aktuellen Saison einer Karriere und beobachtet deren Status.
      */
@@ -248,7 +252,7 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
                 tournamentProgressionUseCase.startTournament(tournamentId) { match ->
                     val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
                     _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                    delay(60L)
+                    delay(MATCH_TICKER_DELAY_MS)
                 }
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Turnier starten", e)
@@ -288,13 +292,13 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
                         onMatchSimulated = { match ->
                             val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
                             _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                            delay(60L)
+                            delay(MATCH_TICKER_DELAY_MS)
                         }
                     )
                     tournamentProgressionUseCase.applyAutoProgress(tournamentId) { match ->
                         val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
                         _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                        delay(60L)
+                        delay(MATCH_TICKER_DELAY_MS)
                     }
                 }
             } catch (e: Exception) {
@@ -320,7 +324,7 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
                     tournamentProgressionUseCase.applyAutoProgress(tournamentId) { match ->
                         val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
                         _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                        delay(60L)
+                        delay(MATCH_TICKER_DELAY_MS)
                     }
                 }
             } catch (e: Exception) {
@@ -365,7 +369,7 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
                     tournamentProgressionUseCase.applyAutoProgress(tournamentId) { match ->
                         val ticker = formatMatchTicker(match, allPlayers, careerWithProfile)
                         _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                        delay(60L)
+                        delay(MATCH_TICKER_DELAY_MS)
                     }
                 }
             } catch (e: Exception) {
