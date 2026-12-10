@@ -58,7 +58,7 @@ class TournamentProgressionUseCase(
      */
     suspend fun startTournament(
         tournamentId: Long,
-        onMatchSimulated: (suspend (TournamentMatch) -> Unit)? = null
+        onMatchSimulated: (suspend (TournamentMatch, Int) -> Unit)? = null
     ) = withContext(Dispatchers.IO) {
         withLockReentrant {
             val existingMatches = tournamentRepository.getMatchesListForTournament(tournamentId)
@@ -79,7 +79,7 @@ class TournamentProgressionUseCase(
      */
     suspend fun applyAutoProgress(
         tournamentId: Long,
-        onMatchSimulated: (suspend (TournamentMatch) -> Unit)? = null
+        onMatchSimulated: (suspend (TournamentMatch, Int) -> Unit)? = null
     ): Boolean = withContext(Dispatchers.IO) {
         withLockReentrant {
             applyAutoProgressInternal(tournamentId, onMatchSimulated)
@@ -88,7 +88,7 @@ class TournamentProgressionUseCase(
 
     private suspend fun applyAutoProgressInternal(
         tournamentId: Long,
-        onMatchSimulated: (suspend (TournamentMatch) -> Unit)? = null
+        onMatchSimulated: (suspend (TournamentMatch, Int) -> Unit)? = null
     ): Boolean {
         var loopCount = 0
         var roundAdvanced = false

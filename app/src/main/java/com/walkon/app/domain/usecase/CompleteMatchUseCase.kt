@@ -257,13 +257,14 @@ class CompleteMatchUseCase(
      *
      * @param tournamentId The ID of the tournament.
      * @param stopAtUserMatch If `true`, stops simulation upon encountering the first open playable user match.
-     * @param onMatchSimulated Optional callback invoked after each simulated match.
+     * @param onMatchSimulated Optional callback invoked after each simulated match has been
+     * committed, together with the total number of simulated matches.
      * @return List of all tournament matches after simulating CPU matches in the active round.
      */
     suspend fun simulateAllOpenCpuMatches(
         tournamentId: Long,
         stopAtUserMatch: Boolean = false,
-        onMatchSimulated: (suspend (TournamentMatch) -> Unit)? = null
+        onMatchSimulated: (suspend (TournamentMatch, Int) -> Unit)? = null
     ): List<TournamentMatch> = withContext(Dispatchers.IO) {
         val simulatedMatches = mutableListOf<TournamentMatch>()
         val result = tournamentRepository.runInTransaction {
@@ -413,7 +414,10 @@ class CompleteMatchUseCase(
 
             allMatches
         }
-        onMatchSimulated?.let { callback -> simulatedMatches.forEach { callback(it) } }
+        onMatchSimulated?.let { callback ->
+            val totalCount = simulatedMatches.size
+            simulatedMatches.forEach { callback(it, totalCount) }
+        }
         result
     }
 

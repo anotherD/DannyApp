@@ -246,24 +246,7 @@ class TournamentDetailActivity : BaseActivity() {
                     viewModel.simulationOverlayState.collect { overlayState ->
                         val simulating = overlayState != null
                         onBackPressedCallback.isEnabled = simulating
-                        val message = if (simulating) {
-                            if (overlayState?.isDebugFastSim == true) {
-                                if (overlayState?.tournamentName?.isNotBlank() == true) {
-                                    getString(
-                                        R.string.simulating_season_progress_format,
-                                        overlayState.current,
-                                        overlayState.total,
-                                        overlayState.tournamentName
-                                    )
-                                } else {
-                                    getString(R.string.simulating_tournament)
-                                }
-                            } else {
-                                getString(R.string.simulating_cpu_matches)
-                            }
-                        } else null
-                        val tickerText = if (simulating && overlayState?.isDebugFastSim != true) overlayState?.latestMatchTicker else null
-                        UIHelper.bindLoadingOverlay(layoutSimulatingOverlay, simulating, message, tickerText)
+                        UIHelper.bindSimulationOverlay(layoutSimulatingOverlay, overlayState)
                         if (simulating) {
                             layoutFabContainer.visibility = View.GONE
                         } else {

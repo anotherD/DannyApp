@@ -39,6 +39,7 @@ import com.walkon.app.R
 import com.walkon.app.appContainer
 import com.walkon.app.data.db.CareerWithProfile
 import com.walkon.app.data.db.Player
+import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.data.db.PLACEHOLDER_OPEN_DRAW_ID
 import com.walkon.app.domain.enums.SkillLevel
@@ -46,6 +47,7 @@ import com.walkon.app.domain.model.Country
 import com.walkon.app.ui.enums.RoundStatus
 import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PlayerUiInfo
+import com.walkon.app.ui.tournament.SimulationOverlayState
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
 import com.google.android.material.snackbar.Snackbar
@@ -215,6 +217,61 @@ object UIHelper {
             "${Country.getFlagEmoji(countryCode)} $text"
         } else {
             "$text ${Country.getFlagEmoji(countryCode)}"
+        }
+    }
+
+    /**
+     * Hängt eine Flagge an den Builder an: Emoji-Flagge oder – bei Nordirland –
+     * das Custom-Drawable als vertikal zentrierten ImageSpan (analog zu [formatFlagAndText]).
+     */
+    private fun SpannableStringBuilder.appendTickerFlag(context: Context, countryCode: String?) {
+        val code = countryCode ?: Country.DEFAULT_CODE
+        if (Country.hasCustomFlag(code)) {
+            val drawable = ContextCompat.getDrawable(context, R.drawable.ic_flag_nir)?.mutate()
+            if (drawable != null) {
+                val heightPx = (context.resources.getDimension(R.dimen.loading_overlay_ticker_size) * 1.17f)
+                    .toInt()
+                    .coerceAtLeast(1)
+                val widthPx = if (drawable.intrinsicWidth > 0 && drawable.intrinsicHeight > 0) {
+                    (heightPx * drawable.intrinsicWidth.toFloat() / drawable.intrinsicHeight.toFloat()).toInt()
+                } else {
+                    (heightPx * 1.5f).toInt()
+                }
+                drawable.setBounds(0, 0, widthPx.coerceAtLeast(1), heightPx)
+                val start = length
+                append('\uFFFC')
+                setSpan(
+                    VerticalCenteredImageSpan(drawable),
+                    start,
+                    start + 1,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                return
+            }
+        }
+        append(Country.getFlagEmoji(code))
+    }
+
+    /**
+     * Baut den Live-Ticker-Text eines simulierten Matches: Flagge + gekürzter Name,
+     * Ergebnis (`"  p1Score : p2Score  "`) und gekürzter Name + Flagge des Gegners.
+     * Nordirland wird wie in [formatFlagAndText] über ein Drawable dargestellt.
+     */
+    fun formatMatchTicker(
+        context: Context,
+        match: TournamentMatch,
+        allPlayers: Map<Long, Player>,
+        careerWithProfile: CareerWithProfile
+    ): CharSequence {
+        val p1Info = resolvePlayerUiInfo(match.player1Id, allPlayers[match.player1Id], careerWithProfile)
+        val p2Info = resolvePlayerUiInfo(match.player2Id, allPlayers[match.player2Id], careerWithProfile)
+        val p1Name = abbreviateName(p1Info.name)
+        val p2Name = abbreviateName(p2Info.name)
+
+        return SpannableStringBuilder().apply {
+            appendTickerFlag(context, p1Info.countryCode)
+            append(" $p1Name  ${match.player1Score} : ${match.player2Score}  $p2Name ")
+            appendTickerFlag(context, p2Info.countryCode)
         }
     }
 
@@ -743,7 +800,7 @@ object UIHelper {
         overlayView: View,
         isVisible: Boolean,
         message: String? = null,
-        tickerText: String? = null
+        tickerText: CharSequence? = null
     ) {
         overlayView.visibility = if (isVisible) View.VISIBLE else View.GONE
 
@@ -785,6 +842,41 @@ object UIHelper {
             pulseIcon.tag = null
             pulseIcon.scaleX = 1.0f
             pulseIcon.scaleY = 1.0f
+        }
+    }
+
+    /**
+     * Zentrale Bindung des Simulierungs-Overlays: leitet Sichtbarkeit, Nachricht und
+     * Live-Ticker aus dem [SimulationOverlayState] ab und delegiert an [bindLoadingOverlay].
+     */
+    fun bindSimulationOverlay(
+        overlayView: View,
+        overlayState: SimulationOverlayState?
+    ) {
+        if (overlayState == null) {
+            bindLoadingOverlay(overlayView, isVisible = false)
+            return
+        }
+        val context = overlayView.context
+        if (overlayState.isDebugFastSim) {
+            val message = if (overlayState.tournamentName.isNotBlank()) {
+                context.getString(
+                    R.string.simulating_season_progress_format,
+                    overlayState.current,
+                    overlayState.total,
+                    overlayState.tournamentName
+                )
+            } else {
+                context.getString(R.string.simulating_tournament)
+            }
+            bindLoadingOverlay(overlayView, isVisible = true, message = message)
+        } else {
+            bindLoadingOverlay(
+                overlayView,
+                isVisible = true,
+                message = context.getString(R.string.simulating_cpu_matches),
+                tickerText = overlayState.latestMatchTicker
+            )
         }
     }
 
