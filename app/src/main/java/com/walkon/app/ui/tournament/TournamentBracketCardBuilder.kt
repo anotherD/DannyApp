@@ -1,5 +1,6 @@
 package com.walkon.app.ui.tournament
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Typeface
 import android.view.LayoutInflater
@@ -56,6 +57,7 @@ object TournamentBracketCardBuilder {
      * @param isLargeLayout `true` für die größere Darstellung in der Listenansicht (analog zu Match-Karten),
      *                      `false` für die kompakte Darstellung im Turnierbaum.
      */
+    @SuppressLint("MissingInflatedId")
     fun createGroupCardView(
         context: Context,
         density: Float,

@@ -284,7 +284,6 @@ class FullSeasonSimulationTest {
     }
 
     private class InMemoryPlayerDao(val players: MutableList<Player>) : PlayerDao {
-        override fun getAllPlayers(): Flow<List<Player>> = flowOf(players)
         override suspend fun getAllPlayersList(): List<Player> = players.toList()
         override fun getAllPlayersSortedBySkill(): Flow<List<Player>> =
             flowOf(players.sortedWith(compareByDescending<Player> { it.skill }.thenByDescending { it.prizeMoney }.thenBy { it.name }))
