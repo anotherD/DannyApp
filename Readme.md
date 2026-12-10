@@ -69,7 +69,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
         - [x] Bei den Runden-Preisgeldern die Ranglisten-Ausnahmen anzeigen (z. B. £0 bei Auftaktniederlage gesetzter Spieler auf der European Tour).
     - [ ] Im Turnier-Rückblick (abgeschlossene Turniere) optional alle eigenen Spiele dieses Turniers gesammelt anzeigen.
 - [ ] **UI-Polish, Navigation & Branding:**
-    - [ ] Finaler App-Name, eigenes Launcher-Icon und überarbeitete, moderne Startseite (`MainActivity`).
+    - [ ] Finaler App-Name, eigenes Launcher-Icon und überarbeitete, moderne Startseite (`MainActivity`). Sound fehlt noch.
     - [x] Match-Nummer-Badge als echte integrierte Ausbeulung der Match-Kachel gestalten (statt darübergelagertem Badge).
     - [x] Eindeutige Match-Nummerierung einführen (mit Runden-Präfix wie `#L64-1` inkl. Platzhalter-Verweisen).
     - [x] Horizontales Ausfaden (`fadingEdge`) an den Bildschirmrändern links/rechts für horizontal scrollbare Elemente (Runden-Pills, Board-Pills, Gruppen-Pills, Ranglisten-Pills).
@@ -95,9 +95,15 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - [ ] **Erweiterte Q-School & Saison-Warnungen:**
     - [ ] Spielbare Q-School am Saisonende für User (bei Tourcard-Verlust) statt automatischem Gewinn der Tourcard.
     - [ ] Saison-Warnung im 2. Tourcard-Jahr: Anzeige, wie viel Preisgeld zum sicheren Erhalt der Tourcard (Top 64) fehlt.
+    - [ ] Zu beginn der neuen Saision die gewinner der Tourcards anzeigen.
 - [ ] **Saison-Historie & Erfolge:** Übersicht abgeschlossener Saisons mit Titeln, besten Major-Resultaten und Karriere-Meilensteinen des Users.
 - [ ] **Optionale Non-Ranking-Events:** Integration von *Premier League*, *World Masters* und *World Series of Darts (inkl. Finals)*.
 - [ ] **Detaillierte Match- & Spieler-Statistiken:** 3-Dart-Average, Checkout-Quote, 180er-Zähler für User und detaillierte CPU-Simulation.
+- [ ] ** Weitere Spiele implemetieren **
+    - [ ] Bulls-eye Challange
+    - [ ] 121 - mit Speicher-Funktion und niedrigen start (1,21,41) Und statistik Speicherung
+- [ ] ** DB in cloud speichern **
+- [ ] ** FireBase Einrichtung **
 
 ### 2. Spielerdatenbank & CSV-Pipeline (`scripts/`)
 - [ ] **Python-Generator-Script ins Repo aufnehmen (`scripts/`):**
