@@ -64,8 +64,8 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
     private var activeActionJob: Job? = null
     private var currentCareerId: Long = 0L
 
-    private val _simulationOverlayState = MutableStateFlow<SimulationOverlayState?>(null)
-    val simulationOverlayState: StateFlow<SimulationOverlayState?> = _simulationOverlayState.asStateFlow()
+    private val simulationController = TournamentSimulationController(getApplication(), viewModelScope, getApplication<Application>().appContainer)
+    val simulationOverlayState: StateFlow<SimulationOverlayState?> = simulationController.simulationOverlayState
 
     private val _uiState = MutableStateFlow<TournamentCalendarState>(TournamentCalendarState.Loading)
     val uiState: StateFlow<TournamentCalendarState> = _uiState.asStateFlow()
