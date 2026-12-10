@@ -17,62 +17,6 @@ class SeasonRepository(
     private val tournamentRepository: TournamentRepository
 ) {
 
-    constructor(
-        seasonDao: SeasonDao,
-        tourCardDao: TourCardDao,
-        playerDao: PlayerDao
-    ) : this(
-        seasonDao,
-        tourCardDao,
-        playerDao,
-        TournamentRepository(
-            object : TournamentDao {
-                private val list = mutableListOf<Tournament>()
-                override fun getTournamentsForSeason(seasonId: Long): Flow<List<Tournament>> = kotlinx.coroutines.flow.flowOf(list)
-                override suspend fun getTournamentsListForSeason(seasonId: Long): List<Tournament> = list.filter { it.seasonId == seasonId }
-                override suspend fun getTournamentsListForSeasons(seasonIds: List<Long>): List<Tournament> = list.filter { it.seasonId in seasonIds }
-                override suspend fun getTournamentById(id: Long): Tournament? = list.find { it.id == id }
-                override suspend fun insertTournament(tournament: Tournament): Long = tournament.id
-                override suspend fun insertTournaments(tournaments: List<Tournament>) { list.addAll(tournaments) }
-                override suspend fun updateTournament(tournament: Tournament) {}
-                override suspend fun deleteTournament(tournament: Tournament) {}
-                override suspend fun deleteTournamentById(id: Long) {}
-                override suspend fun deleteTournamentsForSeason(seasonId: Long) { list.removeIf { it.seasonId == seasonId } }
-            },
-            object : TournamentMatchDao {
-                override fun getMatchesForTournament(tournamentId: Long): Flow<List<TournamentMatch>> = kotlinx.coroutines.flow.flowOf(emptyList())
-                override fun getMatchesFlowForSeason(seasonId: Long): Flow<List<TournamentMatch>> = kotlinx.coroutines.flow.flowOf(emptyList())
-                override suspend fun getMatchesListForTournament(tournamentId: Long): List<TournamentMatch> = emptyList()
-                override suspend fun getMatchesListForSeason(seasonId: Long): List<TournamentMatch> = emptyList()
-                override suspend fun getMatchById(id: Long): TournamentMatch? = null
-                override suspend fun insertMatch(match: TournamentMatch): Long = 0L
-                override suspend fun insertMatches(matches: List<TournamentMatch>) {}
-                override suspend fun updateMatch(match: TournamentMatch) {}
-                override suspend fun deleteMatch(match: TournamentMatch) {}
-                override suspend fun deleteMatchesForTournament(tournamentId: Long) {}
-            },
-            object : TournamentParticipantDao {
-                override suspend fun getParticipantsForTournament(tournamentId: Long): List<TournamentParticipant> = emptyList()
-                override suspend fun getSeededParticipantsForTournament(tournamentId: Long): List<TournamentParticipant> = emptyList()
-                override suspend fun getParticipantForPlayerInTournament(tournamentId: Long, playerId: Long): TournamentParticipant? = null
-                override suspend fun getParticipantsForSeasons(seasonIds: List<Long>): List<TournamentParticipant> = emptyList()
-                override fun getParticipantsFlowForSeasons(seasonIds: List<Long>): Flow<List<TournamentParticipant>> = kotlinx.coroutines.flow.flowOf(emptyList())
-                override suspend fun insertParticipants(participants: List<TournamentParticipant>) {}
-                override suspend fun updateParticipant(participant: TournamentParticipant) {}
-            },
-            null,
-            object : MatchStatsDao {
-                override suspend fun insertMatchPlayerStats(stats: List<MatchPlayerStatsEntity>) {}
-                override suspend fun getStatsForMatch(matchId: Long): List<MatchPlayerStatsEntity> = emptyList()
-                override fun getStatsFlowForPlayer(playerId: Long): Flow<List<MatchPlayerStatsEntity>> = kotlinx.coroutines.flow.flowOf(emptyList())
-                override suspend fun insertMatchThrows(throws: List<MatchThrowEntity>) {}
-                override suspend fun getThrowsForMatch(matchId: Long): List<MatchThrowEntity> = emptyList()
-                override suspend fun deleteThrowsForMatch(matchId: Long) {}
-                override suspend fun deleteThrowsFromId(matchId: Long, setNumber: Int, legNumber: Int, firstThrowIdToDelete: Long) {}
-            }
-        )
-    )
-
     /**
      * Liefert einen [Flow] aller Saisons einer bestimmten Karriere, absteigend nach Saisonnummer sortiert.
      */
