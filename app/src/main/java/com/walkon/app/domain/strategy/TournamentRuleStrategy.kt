@@ -20,10 +20,10 @@ interface TournamentRuleStrategy {
     val usesPrecedingQualifier: Boolean get() = false
 
     /**
-     * Gibt an, ob für dieses Turnier Preisgeld und Platzierungen vergeben werden.
+     * Gibt an, ob für dieses Turnier Preisgeld vergeben wird.
      * Standardmäßig true für Hauptturniere (`!event.isQualifier`).
      */
-    val awardsPrizeMoneyAndPlacements: Boolean get() = !event.isQualifier
+    val awardsPrizeMoney: Boolean get() = !event.isQualifier
 
     /**
      * Erstellt die initialen Turnier-Matches basierend auf den Qualifikationsergebnissen.

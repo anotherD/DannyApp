@@ -9,6 +9,7 @@ import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.OrderOfMeritType
 import com.walkon.app.domain.enums.SkillLevel
+import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.model.OomSeasonGroupBreakdown
 import com.walkon.app.domain.model.OomTournamentResultBreakdown
 import com.walkon.app.domain.model.OrderOfMeritEntry
@@ -178,9 +179,11 @@ class GetOrderOfMeritUseCase(
                     season.seasonNumber,
                     tournament,
                     OomTournamentResultBreakdown(
+                        tournamentId = tournament.id,
                         tournamentName = tournament.name,
                         reachedRoundKey = placement.reachedRound,
-                        prizeMoney = placement.prizeMoney
+                        prizeMoney = placement.prizeMoney,
+                        isQualifier = TournamentEvent.valueOf(tournament.type).isQualifier
                     )
                 )
             } else {
@@ -194,7 +197,7 @@ class GetOrderOfMeritUseCase(
                 OomSeasonGroupBreakdown(
                     seasonNumber = seasonNumber,
                     results = list
-                        .sortedByDescending { (_, tournament, _) -> tournament.order }
+                        .sortedWith(compareByDescending<Triple<Int, Tournament, OomTournamentResultBreakdown>> { it.second.order }.thenByDescending { it.second.id })
                         .map { (_, _, breakdown) -> breakdown }
                 )
             }

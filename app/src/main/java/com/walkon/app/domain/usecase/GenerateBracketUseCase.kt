@@ -63,18 +63,24 @@ class GenerateBracketUseCase(
                 createQualifierMatches = ::createQualifierMatches
             )
 
-            if (strategy.awardsPrizeMoneyAndPlacements) {
-                val storedParticipants = tournamentRepository.getParticipantsForTournament(tournamentId)
-                val updatedParticipants = storedParticipants.map { participant ->
+            val storedParticipants = tournamentRepository.getParticipantsForTournament(tournamentId)
+            val updatedParticipants = storedParticipants.map { participant ->
+                val (reachedRoundName, initialPrize) = if (event.isQualifier) {
+                    val startRoundName = tournamentMatches.firstOrNull { !it.isCompleted }?.round
+                        ?: tournamentMatches.firstOrNull()?.round
+                        ?: TournamentRound.QUAL_R1.name
+                    Pair(startRoundName, 0.0)
+                } else {
                     val (reachedRound, initialPrize) = event.resolveInitialPlacement(participant.qualificationType)
-                    participant.copy(
-                        reachedRound = reachedRound.name,
-                        prizeMoney = initialPrize
-                    )
+                    Pair(reachedRound.name, initialPrize)
                 }
-                if (updatedParticipants.isNotEmpty()) {
-                    tournamentRepository.insertParticipants(updatedParticipants)
-                }
+                participant.copy(
+                    reachedRound = reachedRoundName,
+                    prizeMoney = initialPrize
+                )
+            }
+            if (updatedParticipants.isNotEmpty()) {
+                tournamentRepository.insertParticipants(updatedParticipants)
             }
 
             tournamentRepository.insertMatches(tournamentMatches)

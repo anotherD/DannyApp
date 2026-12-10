@@ -426,4 +426,7 @@
     <!-- Order of Merit Player Detail Dialog -->
     <string name="oom_player_detail_subtitle">Turnierergebnisse %1$s</string>
     <string name="oom_player_detail_empty">Keine gewerteten Turnierergebnisse in dieser Rangliste vorhanden.</string>
+    <string name="oom_player_detail_filter_qualifiers">Qualifier</string>
+    <string name="oom_player_detail_filter_zero_prize">Kein Preisgeld</string>
+    <string name="oom_player_detail_round_unknown">Unbekannt</string>
 </resources>

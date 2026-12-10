@@ -16,7 +16,9 @@ data class OomSeasonGroupBreakdown(
 )
 
 data class OomTournamentResultBreakdown(
+    val tournamentId: Long,
     val tournamentName: String,
     val reachedRoundKey: String?,
-    val prizeMoney: Double
+    val prizeMoney: Double,
+    val isQualifier: Boolean
 )

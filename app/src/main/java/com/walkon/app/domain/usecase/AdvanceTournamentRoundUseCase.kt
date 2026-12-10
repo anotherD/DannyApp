@@ -159,11 +159,25 @@ class AdvanceTournamentRoundUseCase(
             val allMatches = tournamentRepository.getMatchesListForTournament(tournamentId)
 
             if (state.isFinalRound) {
-                if (strategy.awardsPrizeMoneyAndPlacements) {
-                    val finalMatches = allMatches.filter { it.round == TournamentRound.F.name || it.round == TournamentRound.QUAL_FINAL.name }
-                    val finalMatch = requireNotNull(finalMatches.firstOrNull()) {
-                        "Final-Match für Turnier $tournamentId ($event) nicht gefunden"
+                if (event.isQualifier) {
+                    val finalMatches = allMatches.filter { it.round == TournamentRound.QUAL_FINAL.name }
+                    check(finalMatches.isNotEmpty()) {
+                        "Keine QUAL_FINAL-Matches für Qualifier-Turnier $tournamentId ($event) gefunden"
                     }
+                    for (finalMatch in finalMatches) {
+                        val winnerId = requireNotNull(finalMatch.winnerId) {
+                            "Final-Match ${finalMatch.id} in Turnier $tournamentId hat keinen winnerId"
+                        }
+                        tournamentRepository.upsertPlayerPlacement(
+                            tournamentId = tournamentId,
+                            playerId = winnerId,
+                            reachedRound = TournamentRound.WINNER.name,
+                            prizeMoney = 0.0
+                        )
+                    }
+                } else {
+                    val finalMatches = allMatches.filter { it.round == TournamentRound.F.name }
+                    val finalMatch = finalMatches.single()
                     val winnerId = requireNotNull(finalMatch.winnerId) {
                         "Final-Match ${finalMatch.id} in Turnier $tournamentId hat keinen winnerId"
                     }
@@ -357,18 +371,21 @@ class AdvanceTournamentRoundUseCase(
         }
         tournamentRepository.insertMatches(updatedNextRoundMatches)
 
-        if (strategy.awardsPrizeMoneyAndPlacements && currentRoundKey != TournamentRound.GROUP.name) {
+        if (currentRoundKey != TournamentRound.GROUP.name) {
             val nextRoundEnum = TournamentRound.fromKey(nextRoundKey)
-            if (nextRoundEnum != null) {
-                val prizeMoneyForNextRound = event.getRankingPrizeMoney(nextRoundEnum)
-                for (winnerId in sortedWinners) {
-                    tournamentRepository.upsertPlayerPlacement(
-                        tournamentId = tournament.id,
-                        playerId = winnerId,
-                        reachedRound = nextRoundEnum.name,
-                        prizeMoney = prizeMoneyForNextRound
-                    )
-                }
+            val reachedRoundName = nextRoundEnum?.name ?: nextRoundKey
+            val prizeMoneyForNextRound = if (strategy.awardsPrizeMoney && nextRoundEnum != null) {
+                event.getRankingPrizeMoney(nextRoundEnum)
+            } else {
+                0.0
+            }
+            for (winnerId in sortedWinners) {
+                tournamentRepository.upsertPlayerPlacement(
+                    tournamentId = tournament.id,
+                    playerId = winnerId,
+                    reachedRound = reachedRoundName,
+                    prizeMoney = prizeMoneyForNextRound
+                )
             }
         }
     }
@@ -386,27 +403,29 @@ class AdvanceTournamentRoundUseCase(
 
         val currentRoundKey = match.round
 
-        if (strategy.awardsPrizeMoneyAndPlacements && currentRoundKey != TournamentRound.GROUP.name) {
-            val roundSequence = QualificationHelper.getRoundSequence(event, allMatches)
-            val currentRoundEnum = requireNotNull(TournamentRound.fromKey(currentRoundKey)) {
-                "Ungültige Runde '$currentRoundKey' in Turnier ${match.tournamentId} ($event)"
-            }
-            val currentIdx = roundSequence.indexOf(currentRoundEnum)
+        if (currentRoundKey != TournamentRound.GROUP.name) {
+            val roundKeySequence = QualificationHelper.getRoundSequenceKeys(event, allMatches)
+            val currentIdx = roundKeySequence.indexOf(currentRoundKey)
             check(currentIdx >= 0) {
-                "Runde $currentRoundEnum nicht in Runden-Sequenz für $event gefunden"
+                "Runde $currentRoundKey nicht in Runden-Sequenz für $event gefunden"
             }
-            val reachedRound = if (currentRoundEnum == TournamentRound.F) {
-                TournamentRound.WINNER
+            val reachedRound = if (currentRoundKey == TournamentRound.F.name || currentRoundKey == TournamentRound.QUAL_FINAL.name) {
+                TournamentRound.WINNER.name
             } else {
-                checkNotNull(roundSequence.getOrNull(currentIdx + 1)) {
-                    "Keine Folgerunde für $currentRoundEnum in $event gefunden"
+                checkNotNull(roundKeySequence.getOrNull(currentIdx + 1)) {
+                    "Keine Folgerunde für $currentRoundKey in $event gefunden"
                 }
+            }
+            val prizeMoney = if (strategy.awardsPrizeMoney) {
+                event.getRankingPrizeMoney(TournamentRound.valueOf(reachedRound))
+            } else {
+                0.0
             }
             tournamentRepository.upsertPlayerPlacement(
                 tournamentId = match.tournamentId,
                 playerId = winnerId,
-                reachedRound = reachedRound.name,
-                prizeMoney = event.getRankingPrizeMoney(reachedRound)
+                reachedRound = reachedRound,
+                prizeMoney = prizeMoney
             )
         }
 

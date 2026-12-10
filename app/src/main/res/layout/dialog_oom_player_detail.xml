@@ -36,6 +36,34 @@
 
     </LinearLayout>
 
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chipGroupOomDetailFilters"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:paddingBottom="@dimen/chip_group_pad_v"
+        app:chipSpacingHorizontal="@dimen/chip_spacing"
+        app:singleLine="true"
+        app:singleSelection="false">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipOomFilterQualifiers"
+            style="@style/Widget.WalkOn.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="false"
+            android:text="@string/oom_player_detail_filter_qualifiers" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipOomFilterZeroPrize"
+            style="@style/Widget.WalkOn.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="false"
+            android:text="@string/oom_player_detail_filter_zero_prize" />
+
+    </com.google.android.material.chip.ChipGroup>
+
     <com.google.android.material.divider.MaterialDivider
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
