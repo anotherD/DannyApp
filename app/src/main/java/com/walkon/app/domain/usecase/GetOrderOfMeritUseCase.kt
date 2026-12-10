@@ -2,13 +2,17 @@ package com.walkon.app.domain.usecase
 
 import com.walkon.app.data.db.CareerRepository
 import com.walkon.app.data.db.PlayerRepository
+import com.walkon.app.data.db.Season
 import com.walkon.app.data.db.SeasonRepository
 import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.OrderOfMeritType
 import com.walkon.app.domain.enums.SkillLevel
+import com.walkon.app.domain.model.OomSeasonGroupBreakdown
+import com.walkon.app.domain.model.OomTournamentResultBreakdown
 import com.walkon.app.domain.model.OrderOfMeritEntry
+import com.walkon.app.domain.model.OrderOfMeritPlayerBreakdown
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -45,42 +49,11 @@ class GetOrderOfMeritUseCase(
 
         val seasonMap = seasons.associateBy { it.id }
 
-        val tournamentChronologicalDescendingComparator = compareByDescending<Tournament> {
-            val season = requireNotNull(seasonMap[it.seasonId]) { "Season mit ID ${it.seasonId} nicht gefunden" }
-            season.seasonNumber
-        }.thenByDescending { it.order }
-            .thenByDescending { it.id }
-
-        val startedOrCompletedTournaments = allTournaments.filter { it.isCompleted || it.currentRound != null || seasonMap[it.seasonId]?.isCompleted == true }
-
-        val oomTournaments = startedOrCompletedTournaments.groupBy { it.name }
-            .flatMap { (_, tournaments) ->
-                tournaments.sortedWith(tournamentChronologicalDescendingComparator).take(2)
-            }
-            .sortedWith(tournamentChronologicalDescendingComparator)
-
-        val ptOomTournaments = startedOrCompletedTournaments.filter {
-            val tournamentType = it.type.uppercase()
-            tournamentType.contains("PLAYERS_CHAMPIONSHIP") || tournamentType.contains("EUROPEAN_TOUR")
-        }.groupBy { it.name }
-            .flatMap { (_, tournaments) ->
-                tournaments.sortedWith(tournamentChronologicalDescendingComparator).take(1)
-            }
-            .sortedWith(tournamentChronologicalDescendingComparator)
-
-        val pcOomTournaments = allTournaments.filter {
-            it.seasonId == currentSeason.id && it.type.uppercase().contains("PLAYERS_CHAMPIONSHIP")
-        }.sortedWith(tournamentChronologicalDescendingComparator)
-
-        val etOomTournaments = allTournaments.filter {
-            it.seasonId == currentSeason.id && it.type.uppercase().contains("EUROPEAN_TOUR")
-        }.sortedWith(tournamentChronologicalDescendingComparator)
-
-        val relevantTournaments = when (type) {
-            OrderOfMeritType.OOM -> oomTournaments
-            OrderOfMeritType.PT_OOM -> ptOomTournaments
-            OrderOfMeritType.PC_OOM -> pcOomTournaments
-            OrderOfMeritType.ET_OOM -> etOomTournaments
+        val relevantTournaments = resolveRelevantTournaments(type, currentSeason, allTournaments, seasonMap)
+        val oomTournaments = if (type == OrderOfMeritType.OOM) {
+            relevantTournaments
+        } else {
+            resolveRelevantTournaments(OrderOfMeritType.OOM, currentSeason, allTournaments, seasonMap)
         }
 
         val selectedTournamentIds = relevantTournaments.map { it.id }.toSet()
@@ -161,6 +134,123 @@ class GetOrderOfMeritUseCase(
 
         sorted.mapIndexed { index, entry ->
             entry.copy(rank = index + 1)
+        }
+    }
+
+    suspend fun getPlayerBreakdown(
+        careerId: Long,
+        playerId: Long,
+        type: OrderOfMeritType
+    ): OrderOfMeritPlayerBreakdown = withContext(Dispatchers.IO) {
+        require(careerId > 0L) { "Ungültige Karriere-ID: $careerId" }
+        require(playerId == USER_ID || playerId > 0L) { "Ungültige Spieler-ID: $playerId" }
+
+        val seasons = seasonRepository.getSeasonsListForCareer(careerId)
+        require(seasons.isNotEmpty()) { "Keine Saisons für Karriere-ID $careerId gefunden" }
+
+        val seasonIds = seasons.map { it.id }
+        val currentSeason = seasonRepository.getCurrentSeasonForCareer(careerId)
+        val allTournaments = tournamentRepository.getTournamentsListForSeasons(seasonIds)
+        val seasonMap = seasons.associateBy { it.id }
+
+        val relevantTournaments = resolveRelevantTournaments(type, currentSeason, allTournaments, seasonMap)
+
+        val playerName: String
+        val countryCode: String
+        if (playerId == USER_ID) {
+            val careerWithProfile = careerRepository.getCareerById(careerId)
+            playerName = careerWithProfile.playerName
+            countryCode = careerWithProfile.countryCode
+        } else {
+            val player = playerRepository.getPlayerById(playerId)
+            playerName = player.name
+            countryCode = player.countryCode
+        }
+
+        val allPlacements = tournamentRepository.getPlacementsForSeasons(seasonIds)
+        val placementMap = allPlacements.filter { it.playerId == playerId }.associateBy { it.tournamentId }
+
+        val results = relevantTournaments.mapNotNull { tournament ->
+            val placement = placementMap[tournament.id]
+            if (placement != null) {
+                val season = requireNotNull(seasonMap[tournament.seasonId]) { "Season mit ID ${tournament.seasonId} nicht gefunden" }
+                Triple(
+                    season.seasonNumber,
+                    tournament,
+                    OomTournamentResultBreakdown(
+                        tournamentName = tournament.name,
+                        reachedRoundKey = placement.reachedRound,
+                        prizeMoney = placement.prizeMoney
+                    )
+                )
+            } else {
+                null
+            }
+        }
+
+        val seasonGroups = results
+            .groupBy { (seasonNumber, _, _) -> seasonNumber }
+            .map { (seasonNumber, list) ->
+                OomSeasonGroupBreakdown(
+                    seasonNumber = seasonNumber,
+                    results = list
+                        .sortedByDescending { (_, tournament, _) -> tournament.order }
+                        .map { (_, _, breakdown) -> breakdown }
+                )
+            }
+            .sortedByDescending { it.seasonNumber }
+
+        OrderOfMeritPlayerBreakdown(
+            playerId = playerId,
+            playerName = playerName,
+            countryCode = countryCode,
+            type = type,
+            seasonGroups = seasonGroups
+        )
+    }
+
+    private fun resolveRelevantTournaments(
+        type: OrderOfMeritType,
+        currentSeason: Season,
+        allTournaments: List<Tournament>,
+        seasonMap: Map<Long, Season>
+    ): List<Tournament> {
+        val tournamentChronologicalDescendingComparator = compareByDescending<Tournament> {
+            val season = requireNotNull(seasonMap[it.seasonId]) { "Season mit ID ${it.seasonId} nicht gefunden" }
+            season.seasonNumber
+        }.thenByDescending { it.order }
+            .thenByDescending { it.id }
+
+        val startedOrCompletedTournaments = allTournaments.filter { it.isCompleted || it.currentRound != null || seasonMap[it.seasonId]?.isCompleted == true }
+
+        val oomTournaments = startedOrCompletedTournaments.groupBy { it.name }
+            .flatMap { (_, tournaments) ->
+                tournaments.sortedWith(tournamentChronologicalDescendingComparator).take(2)
+            }
+            .sortedWith(tournamentChronologicalDescendingComparator)
+
+        val ptOomTournaments = startedOrCompletedTournaments.filter {
+            val tournamentType = it.type.uppercase()
+            tournamentType.contains("PLAYERS_CHAMPIONSHIP") || tournamentType.contains("EUROPEAN_TOUR")
+        }.groupBy { it.name }
+            .flatMap { (_, tournaments) ->
+                tournaments.sortedWith(tournamentChronologicalDescendingComparator).take(1)
+            }
+            .sortedWith(tournamentChronologicalDescendingComparator)
+
+        val pcOomTournaments = allTournaments.filter {
+            it.seasonId == currentSeason.id && it.type.uppercase().contains("PLAYERS_CHAMPIONSHIP")
+        }.sortedWith(tournamentChronologicalDescendingComparator)
+
+        val etOomTournaments = allTournaments.filter {
+            it.seasonId == currentSeason.id && it.type.uppercase().contains("EUROPEAN_TOUR")
+        }.sortedWith(tournamentChronologicalDescendingComparator)
+
+        return when (type) {
+            OrderOfMeritType.OOM -> oomTournaments
+            OrderOfMeritType.PT_OOM -> ptOomTournaments
+            OrderOfMeritType.PC_OOM -> pcOomTournaments
+            OrderOfMeritType.ET_OOM -> etOomTournaments
         }
     }
 

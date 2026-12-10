@@ -5,6 +5,7 @@ Bei JEDER Änderung an Datenmodellen, Datenbank-Schemas (Room DB), Fachlogiken (
 - **Fokus auf Fachlogik:** Dokumentiere ausschließlich Fachregeln, PDC-Ausnahmen und grobe Architektur-Pfade – niemals Tabellenspalten, DB-Versionsnummern, XML-IDs oder UI-Details (`dp`/Farben).
 
 Vor dem Abschluss JEDER Aufgabe sind folgende Schritte einzuhalten:
-1. **DB- & Code-Änderungen:** Wurden DB-Entitäten oder Versionen geändert? -> `docs/ARCHITEKTUR.md` nachführen.
-2. **Fachlogik-Änderungen:** Wurden Regeln angepasst oder erweitert? -> `docs/SAISON_LOGIK.md` nachführen.
-3. **Readme:** Bei neuen Modulen oder Kernfeatures -> `Readme.md` aktualisieren.
+1. Du wirst dich immer an die in `docs/INSTRUCTIONS.md` aufgestellten Regeln halten.
+2. **DB- & Code-Änderungen:** Wurden DB-Entitäten oder Versionen geändert? -> `docs/ARCHITEKTUR.md` nachführen.
+3. **Fachlogik-Änderungen:** Wurden Regeln angepasst oder erweitert? -> `docs/SAISON_LOGIK.md` nachführen.
+4. **Readme:** Bei neuen Modulen oder Kernfeatures -> `Readme.md` aktualisieren.
