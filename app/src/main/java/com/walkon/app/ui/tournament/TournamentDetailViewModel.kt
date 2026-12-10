@@ -27,7 +27,6 @@ import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.model.PrizeMoneyItem
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -133,7 +132,6 @@ class TournamentDetailViewModel(
     private val playerRepository = application.appContainer.playerRepository
     private val careerRepository = application.appContainer.careerRepository
 
-    private val completeMatchUseCase = application.appContainer.completeMatchUseCase
     private val advanceTournamentRoundUseCase = application.appContainer.advanceTournamentRoundUseCase
     private val tournamentProgressionUseCase = application.appContainer.tournamentProgressionUseCase
     private val tournamentQualificationUseCase = application.appContainer.tournamentQualificationUseCase
@@ -143,8 +141,8 @@ class TournamentDetailViewModel(
     private val _uiState = MutableStateFlow<TournamentDetailState>(TournamentDetailState.Loading)
     val uiState: StateFlow<TournamentDetailState> = _uiState.asStateFlow()
 
-    private val _simulationOverlayState = MutableStateFlow<SimulationOverlayState?>(null)
-    val simulationOverlayState: StateFlow<SimulationOverlayState?> = _simulationOverlayState.asStateFlow()
+    private val simulationController = TournamentSimulationController(getApplication(), viewModelScope, getApplication<Application>().appContainer)
+    val simulationOverlayState: StateFlow<SimulationOverlayState?> = simulationController.simulationOverlayState
 
     companion object {
         private const val KEY_TOURNAMENT_ID = "state_tournament_id"
@@ -166,7 +164,6 @@ class TournamentDetailViewModel(
     private val selectedRoundIndexFlow = savedStateHandle.getStateFlow(KEY_SELECTED_ROUND_INDEX, 0)
     private val selectedGroupIndexFlow = savedStateHandle.getStateFlow(KEY_SELECTED_GROUP_INDEX, 0)
     private var loadJob: Job? = null
-    private var activeActionJob: Job? = null
 
     init {
         if (currentTournamentId > 0L) {
@@ -213,7 +210,7 @@ class TournamentDetailViewModel(
                     tournamentRepository.getMatchesForTournament(tournamentId),
                     selectedRoundIndexFlow,
                     selectedGroupIndexFlow,
-                    _simulationOverlayState
+                    simulationOverlayState
                 ) { tournaments, matches, _, _, overlayState ->
                     if (overlayState != null) null
                     else {
@@ -221,7 +218,10 @@ class TournamentDetailViewModel(
                         val event = TournamentEvent.valueOf(updatedTournament.type)
                         Triple(updatedTournament, event, matches)
                     }
-                }.filterNotNull().collect { (tournament, event, matches) ->
+                }.filterNotNull().collect { triple ->
+                    val tournament = triple.first
+                    val event = triple.second
+                    val matches = triple.third
                     val allTournaments = tournamentRepository.getTournamentsListForSeason(tournament.seasonId)
                     val careerWithProfile = careerRepository.getCareerById(currentCareerId)
                     val careerName = careerWithProfile.career.name
@@ -645,24 +645,7 @@ class TournamentDetailViewModel(
      * Startet das aktuelle Turnier und wendet automatischen Fortschritt an.
      */
     fun startTournament() {
-        if (activeActionJob?.isActive == true) return
-        activeActionJob = viewModelScope.launch {
-            _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false)
-            try {
-                val allPlayers = playerRepository.getAllPlayersList().associateBy { it.id }
-                val careerWithProfile = careerRepository.getCareerById(currentCareerId)
-                tournamentProgressionUseCase.startTournament(currentTournamentId) { match, totalCount ->
-                    val ticker = UIHelper.formatMatchTicker(getApplication<Application>(), match, allPlayers, careerWithProfile)
-                    _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                    val stepDelayMs = (2600L / totalCount.coerceAtLeast(1)).coerceIn(85L, 240L)
-                    delay(stepDelayMs)
-                }
-            } catch (e: Exception) {
-                getApplication<Application>().appContainer.reportError("Turnier starten", e)
-            } finally {
-                _simulationOverlayState.value = null
-            }
-        }
+        simulationController.startTournament(currentCareerId, currentTournamentId)
     }
 
     /**
@@ -684,30 +667,7 @@ class TournamentDetailViewModel(
      * Simuliert alle verbleibenden CPU-Matches der aktiven Runde.
      */
     fun simulateCpuMatches() {
-        if (activeActionJob?.isActive == true) return
-        activeActionJob = viewModelScope.launch {
-            _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false)
-            try {
-                val allPlayers = playerRepository.getAllPlayersList().associateBy { it.id }
-                val careerWithProfile = careerRepository.getCareerById(currentCareerId)
-                tournamentProgressionUseCase.runExclusive {
-                    completeMatchUseCase.simulateAllOpenCpuMatches(
-                        tournamentId = currentTournamentId,
-                        stopAtUserMatch = true,
-                        onMatchSimulated = { match, totalCount ->
-                            val ticker = UIHelper.formatMatchTicker(getApplication<Application>(), match, allPlayers, careerWithProfile)
-                            _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                            val stepDelayMs = (2600L / totalCount.coerceAtLeast(1)).coerceIn(85L, 240L)
-                            delay(stepDelayMs)
-                        }
-                    )
-                }
-            } catch (e: Exception) {
-                getApplication<Application>().appContainer.reportError("Match simulieren", e)
-            } finally {
-                _simulationOverlayState.value = null
-            }
-        }
+        simulationController.simulateCpuMatches(currentCareerId, currentTournamentId, applyAutoProgressAfter = false)
     }
 
     /**
@@ -724,17 +684,9 @@ class TournamentDetailViewModel(
      * Simuliert das gesamte Turnier bis zum Finale.
      */
     fun simulateCompleteTournament() {
-        if (activeActionJob?.isActive == true) return
-        activeActionJob = viewModelScope.launch {
-            _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = true)
-            try {
-                hasUserSelectedRound = false
-                tournamentProgressionUseCase.simulateCompleteTournament(currentTournamentId)
-            } catch (e: Exception) {
-                getApplication<Application>().appContainer.reportError("Runde simulieren", e)
-            } finally {
-                _simulationOverlayState.value = null
-            }
+        simulationController.runDebugFastSim { _ ->
+            hasUserSelectedRound = false
+            tournamentProgressionUseCase.simulateCompleteTournament(currentTournamentId)
         }
     }
 
@@ -742,27 +694,8 @@ class TournamentDetailViewModel(
      * Rückt das Turnier in die nächste Runde vor.
      */
     fun advanceRound() {
-        if (activeActionJob?.isActive == true) return
-        activeActionJob = viewModelScope.launch {
-            _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false)
-            try {
-                val allPlayers = playerRepository.getAllPlayersList().associateBy { it.id }
-                val careerWithProfile = careerRepository.getCareerById(currentCareerId)
-                tournamentProgressionUseCase.runExclusive {
-                    hasUserSelectedRound = false
-                    advanceTournamentRoundUseCase(currentTournamentId)
-                    tournamentProgressionUseCase.applyAutoProgress(currentTournamentId) { match, totalCount ->
-                        val ticker = UIHelper.formatMatchTicker(getApplication<Application>(), match, allPlayers, careerWithProfile)
-                        _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                        val stepDelayMs = (2600L / totalCount.coerceAtLeast(1)).coerceIn(85L, 240L)
-                        delay(stepDelayMs)
-                    }
-                }
-            } catch (e: Exception) {
-                getApplication<Application>().appContainer.reportError("Rundenwechsel", e)
-            } finally {
-                _simulationOverlayState.value = null
-            }
+        simulationController.advanceRound(currentCareerId, currentTournamentId) {
+            hasUserSelectedRound = false
         }
     }
 
@@ -770,27 +703,7 @@ class TournamentDetailViewModel(
      * Setzt den Gewinner eines User-Matches mit vordefiniertem Sieger.
      */
     fun setUserMatchWinner(matchId: Long, userWins: Boolean) {
-        if (activeActionJob?.isActive == true) return
-        activeActionJob = viewModelScope.launch {
-            _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false)
-            try {
-                val allPlayers = playerRepository.getAllPlayersList().associateBy { it.id }
-                val careerWithProfile = careerRepository.getCareerById(currentCareerId)
-                tournamentProgressionUseCase.runExclusive {
-                    completeMatchUseCase.completeWithPresetWinner(matchId, userWins)
-                    tournamentProgressionUseCase.applyAutoProgress(currentTournamentId) { match, totalCount ->
-                        val ticker = UIHelper.formatMatchTicker(getApplication<Application>(), match, allPlayers, careerWithProfile)
-                        _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                        val stepDelayMs = (2600L / totalCount.coerceAtLeast(1)).coerceIn(85L, 240L)
-                        delay(stepDelayMs)
-                    }
-                }
-            } catch (e: Exception) {
-                getApplication<Application>().appContainer.reportError("Match speichern", e)
-            } finally {
-                _simulationOverlayState.value = null
-            }
-        }
+        simulationController.setUserMatchWinner(currentCareerId, currentTournamentId, matchId, userWins)
     }
 
     /**
@@ -798,26 +711,9 @@ class TournamentDetailViewModel(
      * um eventuell geänderte Auto-Simulation/Auto-Fortschritt-Einstellungen anzuwenden.
      */
     fun onSettingsResumed() {
-        if (currentTournamentId > 0L && _simulationOverlayState.value == null) {
-            viewModelScope.launch {
-                _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false)
-                try {
-                    val allPlayers = playerRepository.getAllPlayersList().associateBy { it.id }
-                    val careerWithProfile = careerRepository.getCareerById(currentCareerId)
-                    val roundAdvanced = tournamentProgressionUseCase.applyAutoProgress(currentTournamentId) { match, totalCount ->
-                        val ticker = UIHelper.formatMatchTicker(getApplication<Application>(), match, allPlayers, careerWithProfile)
-                        _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-                        val stepDelayMs = (2600L / totalCount.coerceAtLeast(1)).coerceIn(85L, 240L)
-                        delay(stepDelayMs)
-                    }
-                    if (roundAdvanced) {
-                        hasUserSelectedRound = false
-                    }
-                } catch (e: Exception) {
-                    getApplication<Application>().appContainer.reportError("Auto-Fortschritt nach Einstellungen", e)
-                } finally {
-                    _simulationOverlayState.value = null
-                }
+        if (currentTournamentId > 0L) {
+            simulationController.applyAutoProgressWithOverlay(currentCareerId, currentTournamentId) {
+                hasUserSelectedRound = false
             }
         }
     }

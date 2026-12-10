@@ -2,7 +2,6 @@ package com.walkon.app.ui.tournament
 
 import android.content.Context
 import com.walkon.app.AppContainer
-import com.walkon.app.data.db.Career
 import com.walkon.app.data.db.CareerWithProfile
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.ui.UIHelper
@@ -25,27 +24,11 @@ class TournamentSimulationController(
     val simulationOverlayState: StateFlow<SimulationOverlayState?> = _simulationOverlayState.asStateFlow()
 
     private suspend fun createTickerCallback(careerId: Long): suspend (TournamentMatch, Int) -> Unit {
+        require(careerId > 0L) { "Ungültige Karriere-ID: $careerId" }
         val allPlayers = appContainer.playerRepository.getAllPlayersList().associateBy { it.id }
-        val careerWithProfile = if (careerId > 0L) {
-            appContainer.careerRepository.getCareerById(careerId)
-        } else {
-            null
-        }
+        val careerWithProfile = appContainer.careerRepository.getCareerById(careerId)
         return { match, totalCount ->
-            val ticker = careerWithProfile?.let { UIHelper.formatMatchTicker(context, match, allPlayers, it) }
-                ?: UIHelper.formatMatchTicker(
-                    context,
-                    match,
-                    allPlayers,
-                    CareerWithProfile(
-                        career = Career(name = "", level = 1),
-                        profileName = "",
-                        playerName = "",
-                        countryCode = "ENG",
-                        currentTournamentName = null,
-                        currentTournamentRound = null
-                    )
-                )
+            val ticker = UIHelper.formatMatchTicker(context, match, allPlayers, careerWithProfile)
             _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
             val stepDelayMs = (2600L / totalCount.coerceAtLeast(1)).coerceIn(85L, 240L)
             delay(stepDelayMs)
