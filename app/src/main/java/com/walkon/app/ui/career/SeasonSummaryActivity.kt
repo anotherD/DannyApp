@@ -60,7 +60,6 @@ class SeasonSummaryActivity : BaseActivity() {
 
     private lateinit var btnStartNextSeason: Button
     private lateinit var layoutSeasonSummaryLoadingOverlay: View
-    private lateinit var tvSeasonSummaryLoadingText: TextView
 
     override fun buildUpNavigationExtras(parentScreen: AppScreen, intent: Intent) {
         if (parentScreen == AppScreen.CAREER_OVERVIEW) {
@@ -115,7 +114,6 @@ class SeasonSummaryActivity : BaseActivity() {
 
         btnStartNextSeason = findViewById(R.id.btnStartNextSeason)
         layoutSeasonSummaryLoadingOverlay = findViewById(R.id.layoutSeasonSummaryLoadingOverlay)
-        tvSeasonSummaryLoadingText = findViewById(R.id.tvOverlayMessage)
 
         val summaryBackPressedCallback = object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() {
@@ -168,19 +166,17 @@ class SeasonSummaryActivity : BaseActivity() {
                 viewModel.uiState.collect { state ->
                     when (state) {
                         is SeasonSummaryUiState.Loading -> {
-                            layoutSeasonSummaryLoadingOverlay.visibility = View.VISIBLE
-                            tvSeasonSummaryLoadingText.text = getString(R.string.loading)
+                            UIHelper.bindLoadingOverlay(layoutSeasonSummaryLoadingOverlay, isVisible = true, message = getString(R.string.loading))
                             btnStartNextSeason.isEnabled = false
                             summaryBackPressedCallback.isEnabled = false
                         }
                         is SeasonSummaryUiState.Advancing -> {
-                            layoutSeasonSummaryLoadingOverlay.visibility = View.VISIBLE
-                            tvSeasonSummaryLoadingText.text = getString(R.string.season_summary_advancing_text)
+                            UIHelper.bindLoadingOverlay(layoutSeasonSummaryLoadingOverlay, isVisible = true, message = getString(R.string.season_summary_advancing_text))
                             btnStartNextSeason.isEnabled = false
                             summaryBackPressedCallback.isEnabled = true
                         }
                         is SeasonSummaryUiState.Ready -> {
-                            layoutSeasonSummaryLoadingOverlay.visibility = View.GONE
+                            UIHelper.bindLoadingOverlay(layoutSeasonSummaryLoadingOverlay, isVisible = false)
                             btnStartNextSeason.isEnabled = true
                             summaryBackPressedCallback.isEnabled = false
                             val summary = state.summary
@@ -363,7 +359,7 @@ class SeasonSummaryActivity : BaseActivity() {
                             finish()
                         }
                         is SeasonSummaryUiState.Error -> {
-                            layoutSeasonSummaryLoadingOverlay.visibility = View.GONE
+                            UIHelper.bindLoadingOverlay(layoutSeasonSummaryLoadingOverlay, isVisible = false)
                             btnStartNextSeason.isEnabled = true
                             showMessage(state.message, isError = true)
                         }
