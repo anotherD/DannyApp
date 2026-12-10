@@ -17,6 +17,9 @@
 
     <dimen name="loading_overlay_text_size">19.6dp</dimen>
     <dimen name="loading_overlay_spacing">24.49dp</dimen>
+    <dimen name="loading_overlay_icon_size">117.58dp</dimen>
+    <dimen name="loading_overlay_ticker_size">15.92dp</dimen>
+    <dimen name="loading_overlay_ticker_margin_top">12.25dp</dimen>
 
     <!-- ==================== Bottom FAB-Leiste [curve=sqrt] ==================== -->
     <dimen name="list_bottom_padding_fab">88.18dp</dimen>
