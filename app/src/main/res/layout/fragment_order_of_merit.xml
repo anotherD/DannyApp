@@ -12,7 +12,7 @@
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:paddingHorizontal="@dimen/screen_margin_h"
-        android:paddingVertical="@dimen/list_screen_padding"
+        android:paddingVertical="@dimen/oom_list_padding_v"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

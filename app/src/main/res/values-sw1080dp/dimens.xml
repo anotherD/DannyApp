@@ -4,7 +4,6 @@
     <!-- ==================== Allgemein – Karten, Buttons, Abstände & Overlays [curve=sqrt] ==================== -->
     <dimen name="screen_margin_h">24dp</dimen> <!-- [curve=linear] -->
     <dimen name="fading_edge_length">55.43dp</dimen>
-    <dimen name="list_screen_padding">27.71dp</dimen>
 
     <dimen name="primary_bottom_button_margin_bottom">41.57dp</dimen>
 
@@ -45,6 +44,7 @@
     <!-- Nutzt außerdem: fading_edge_length -->
 
     <!-- ==================== Startseite [curve=medium] ==================== -->
+    <dimen name="start_padding_v">32.68dp</dimen>
     <dimen name="start_button_min_height">98.03dp</dimen>
     <dimen name="start_button_min_width">449.32dp</dimen>
     <dimen name="start_button_pad_h">40.85dp</dimen>
@@ -197,7 +197,7 @@
     <dimen name="group_table_spacing_small">7.64dp</dimen>
     <dimen name="group_table_spacing_medium">15.28dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h,
-                         list_screen_padding, Sektion Bottom FAB-Leiste, Sektion Filter- & Auswahl-Chips,
+                         Sektion Bottom FAB-Leiste, Sektion Filter- & Auswahl-Chips,
                          action_button_*, tournament_card_sim_* -->
 
     <!-- ==================== Turnieransicht -> Turnierbaum [curve=none] ==================== -->
@@ -234,6 +234,7 @@
     <!-- Nutzt außerdem: screen_margin_h, fading_edge_length, list_bottom_padding_fab, Sektion Filter- & Auswahl-Chips -->
 
     <!-- ==================== Ranglisten [curve=ultra_flat] ==================== -->
+    <dimen name="oom_list_padding_v">17.83dp</dimen>
     <dimen name="oom_content_max_width">504.27dp</dimen>
     <dimen name="oom_row_padding_h">20.37dp</dimen>
     <dimen name="oom_row_padding_v">12.73dp</dimen>
@@ -248,8 +249,7 @@
     <dimen name="oom_card_stroke_thick">2.55dp</dimen>
     <dimen name="sticky_card_elevation">20.37dp</dimen>
     <dimen name="oom_item_spacing">7.64dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h, list_screen_padding,
-         Sektion Filter- & Auswahl-Chips -->
+    <!-- Nutzt außerdem: screen_margin_h Sektion Filter- & Auswahl-Chips -->
 
     <!-- ==================== Saisonabschluss [curve=sqrt] ==================== -->
     <dimen name="summary_content_max_width">808.77dp</dimen><!-- [curve=medium] -->
