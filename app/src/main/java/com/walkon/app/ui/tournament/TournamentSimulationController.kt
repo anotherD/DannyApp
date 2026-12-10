@@ -118,9 +118,8 @@ class TournamentSimulationController(
                 val state = appContainer.advanceTournamentRoundUseCase.evaluateTournamentState(tournamentId)
                 val shouldShowOverlay = (appContainer.settingsManager.autoSimulateCpu && state?.hasOpenCpuMatchesInActiveRound == true) ||
                         (appContainer.settingsManager.autoAdvanceRound && state?.canAdvanceRound == true)
-                if (shouldShowOverlay) {
-                    _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false)
-                }
+                if (!shouldShowOverlay) return@launch
+                _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false)
 
                 val tickerCallback = createTickerCallback(careerId)
                 val roundAdvanced = appContainer.tournamentProgressionUseCase.applyAutoProgress(tournamentId, tickerCallback)

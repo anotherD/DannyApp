@@ -113,8 +113,14 @@ class AdvanceTournamentRoundUseCase(
             null
         }
 
+        val firstOpenUserMatchIndex = openPlayableMatches
+            .firstOrNull { it.player1Id == USER_ID || it.player2Id == USER_ID }
+            ?.matchIndex
         val hasOpenCpuMatches = activeRoundMatches.any { match ->
-            !match.isCompleted && match.player1Id > 0L && match.player2Id > 0L
+            !match.isCompleted &&
+                match.player1Id > 0L &&
+                match.player2Id > 0L &&
+                (firstOpenUserMatchIndex == null || match.matchIndex < firstOpenUserMatchIndex)
         }
         val isFinalRound = if (event.isQualifier) {
             currentRoundKey == TournamentRound.QUAL_FINAL.name
