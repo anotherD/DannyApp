@@ -409,4 +409,15 @@
     <dimen name="live_match_info_banner_padding_v">4.82dp</dimen> <!-- [curve=medium] -->
     <dimen name="live_match_info_banner_text_size">13.26dp</dimen> <!-- [curve=medium] -->
     <dimen name="live_match_info_banner_radius">9.64dp</dimen> <!-- [curve=medium] -->
+
+    <!-- ==================== Match Stats Dialog [curve=sqrt] ==================== -->
+    <dimen name="match_stats_dialog_max_height">554.26dp</dimen>
+    <dimen name="match_stats_card_margin_bottom">11.55dp</dimen>
+    <dimen name="match_stats_card_padding">13.86dp</dimen>
+    <dimen name="match_stats_section_title_size">15.01dp</dimen>
+    <dimen name="match_stats_header_player_size">16.17dp</dimen>
+    <dimen name="match_stats_header_sub_size">13.86dp</dimen>
+    <dimen name="match_stats_row_padding_v">4.62dp</dimen>
+    <dimen name="match_stats_row_text_size">15.01dp</dimen>
+    <dimen name="match_stats_center_col_width">147.8dp</dimen>
 </resources>
