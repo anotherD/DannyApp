@@ -91,6 +91,8 @@ data class PlayerMatchStats(
     val count140Plus: Int = 0,
     val count160Plus: Int = 0,
     val count180: Int = 0,
+    val count100PlusFinishes: Int = 0,
+    val legsWonAgainstThrow: Int = 0,
     val highFinish: Int = 0,
     val checkoutAttempts: Int = 0,
     val checkoutsHit: Int = 0,

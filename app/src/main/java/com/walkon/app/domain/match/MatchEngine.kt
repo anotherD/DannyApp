@@ -506,6 +506,8 @@ class MatchEngine(
         val count140Add = if (!isBust && scoredInTurn in 140..159) 1 else 0
         val count160Add = if (!isBust && scoredInTurn in 160..179) 1 else 0
         val count180Add = if (!isBust && scoredInTurn == 180) 1 else 0
+        val count100PlusFinishesAdd = if (isCheckout && startScore >= 100) 1 else 0
+        val legsWonAgainstThrowAdd = if (isCheckout && activeId != currentState.legStarterId) 1 else 0
 
         val newHighFinish = if (isCheckout) maxOf(activeStats.highFinish, startScore) else activeStats.highFinish
         val newCheckoutAttempts = activeStats.checkoutAttempts + if (isCheckout) maxOf(1, checkoutDartsInTurn) else checkoutDartsInTurn
@@ -538,6 +540,8 @@ class MatchEngine(
             count140Plus = activeStats.count140Plus + count140Add,
             count160Plus = activeStats.count160Plus + count160Add,
             count180 = activeStats.count180 + count180Add,
+            count100PlusFinishes = activeStats.count100PlusFinishes + count100PlusFinishesAdd,
+            legsWonAgainstThrow = activeStats.legsWonAgainstThrow + legsWonAgainstThrowAdd,
             highFinish = newHighFinish,
             checkoutAttempts = newCheckoutAttempts,
             checkoutsHit = newCheckoutsHit,

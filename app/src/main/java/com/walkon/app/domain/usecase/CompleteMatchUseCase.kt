@@ -494,7 +494,9 @@ class CompleteMatchUseCase(
             count60Plus = stats.count60Plus,
             count80Plus = stats.count80Plus,
             count120Plus = stats.count120Plus,
-            count160Plus = stats.count160Plus
+            count160Plus = stats.count160Plus,
+            count100PlusFinishes = stats.count100PlusFinishes,
+            legsWonAgainstThrow = stats.legsWonAgainstThrow
         )
     }
 
