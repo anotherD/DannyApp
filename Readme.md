@@ -76,7 +76,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
     - [ ] Material 3 Expressive Motion: Taktilen Spring-/Jump-Effekt (`SpringAnimation` zentral in `UIHelper`) gezielt für primäre Buttons, FABs und Filter-Chips einbauen (nicht für scrollbare Listen-Kacheln).
     - [x] Toasts durch einheitliche UI-Hinweise (z. B. Material `Snackbar` oder eigene Status-Banner) ersetzen.
 - [ ] **Spieler-Detailansicht:** Klick auf einen Spielernamen (in Turnieren, Ranglisten oder Spielerliste) öffnet die Detailseite mit Karriere-Stats und Erfolgen.
-- [ ] **Match-Detailansicht:** Klick auf ein abgeschlossenes oder laufendes Match öffnet die Match-Statistiken (Leg-/Set-Verlauf, Averages, Check-outs).
+- [x] **Match-Detailansicht:** Klick auf ein abgeschlossenes Match (in Rundenliste oder Turnierbaum) öffnet den scrollbaren 5-Kachel-Statistik-Dialog (`MatchStatsDialog`).
 - [ ] Entwicklungs-Hinweis zu DB-Fallbacks aus INSTRUCTIONS.md entfernen, sobald Produktiv-Migrationen greifen
 
 ---
