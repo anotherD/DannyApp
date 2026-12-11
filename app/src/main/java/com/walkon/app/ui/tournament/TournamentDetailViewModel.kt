@@ -7,6 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.walkon.app.R
 import com.walkon.app.appContainer
 import com.walkon.app.data.db.CareerWithProfile
+import com.walkon.app.data.db.MatchPlayerStatsEntity
+import com.walkon.app.data.db.PLACEHOLDER_OPEN_DRAW_ID
 import com.walkon.app.data.db.Player
 import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentMatch
@@ -14,6 +16,7 @@ import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.config.TournamentConfigLoader
 import com.walkon.app.domain.enums.MatchDistancePreset
+import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.model.Country
@@ -27,8 +30,11 @@ import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.model.PrizeMoneyItem
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
@@ -118,6 +124,19 @@ sealed interface TournamentDetailState {
     data class Error(val message: String) : TournamentDetailState
 }
 
+sealed interface TournamentDetailUiEvent {
+    data class ShowMatchStatsDialog(
+        val player1Stats: MatchPlayerStatsEntity,
+        val player2Stats: MatchPlayerStatsEntity,
+        val player1Ui: PlayerUiInfo,
+        val player2Ui: PlayerUiInfo,
+        val winnerId: Long?,
+        val isSetFormat: Boolean,
+        val tournamentName: String,
+        val roundDisplayName: String
+    ) : TournamentDetailUiEvent
+}
+
 /**
  * ViewModel managing UI state and user interactions for tournament details.
  */
@@ -140,6 +159,9 @@ class TournamentDetailViewModel(
 
     private val _uiState = MutableStateFlow<TournamentDetailState>(TournamentDetailState.Loading)
     val uiState: StateFlow<TournamentDetailState> = _uiState.asStateFlow()
+
+    private val _uiEvent = MutableSharedFlow<TournamentDetailUiEvent>(extraBufferCapacity = 1)
+    val uiEvent: SharedFlow<TournamentDetailUiEvent> = _uiEvent.asSharedFlow()
 
     private val simulationController = TournamentSimulationController(getApplication(), viewModelScope, getApplication<Application>().appContainer)
     val simulationOverlayState: StateFlow<SimulationOverlayState?> = simulationController.simulationOverlayState
@@ -755,5 +777,52 @@ class TournamentDetailViewModel(
             preloadedPlayers = preloadedPlayers
         )
         return TournamentDetailUiHelper.mapEntrantGroupsToUi(getApplication(), domainGroups)
+    }
+
+    /**
+     * Wird aufgerufen, wenn ein abgeschlossenes Match angetippt wird, um die Statistiken anzuzeigen.
+     */
+    fun onCompletedMatchClicked(matchModel: MatchUiModel) {
+        if (!matchModel.isCompleted || matchModel.match.player1Id == PLACEHOLDER_OPEN_DRAW_ID || matchModel.match.player2Id == PLACEHOLDER_OPEN_DRAW_ID) {
+            return
+        }
+        viewModelScope.launch {
+            try {
+                val statsList = tournamentRepository.getStatsForMatch(matchModel.match.id)
+                val player1Stats = requireNotNull(statsList.find { it.playerId == matchModel.match.player1Id })
+                val player2Stats = requireNotNull(statsList.find { it.playerId == matchModel.match.player2Id })
+
+                val currentState = _uiState.value
+                val (tournament, event, preset) = when (currentState) {
+                    is TournamentDetailState.Active -> Triple(currentState.tournament, currentState.event, currentState.matchDistancePreset)
+                    is TournamentDetailState.Review -> Triple(currentState.tournament, currentState.event, currentState.matchDistancePreset)
+                    else -> return@launch
+                }
+
+                val allMatches = tournamentRepository.getMatchesListForTournament(tournament.id)
+                val totalQualifierRounds = if (event.isQualifier) {
+                    QualificationHelper.getRoundSequenceKeys(event, allMatches).size
+                } else {
+                    null
+                }
+                val matchDistance = event.getMatchDistanceByRoundKey(matchModel.match.round, preset, totalQualifierRounds)
+                val isSetFormat = matchDistance.format != MatchFormatType.LEGS
+
+                _uiEvent.emit(
+                    TournamentDetailUiEvent.ShowMatchStatsDialog(
+                        player1Stats = player1Stats,
+                        player2Stats = player2Stats,
+                        player1Ui = matchModel.player1,
+                        player2Ui = matchModel.player2,
+                        winnerId = matchModel.match.winnerId,
+                        isSetFormat = isSetFormat,
+                        tournamentName = tournament.name,
+                        roundDisplayName = TournamentUiHelper.getDisplayRoundName(matchModel.match.round, getApplication())
+                    )
+                )
+            } catch (exception: Exception) {
+                getApplication<Application>().appContainer.reportError("Match-Statistiken laden", exception)
+            }
+        }
     }
 }

@@ -434,6 +434,7 @@
     <string name="live_match_info_meta_format">, %1$s, %2$s</string>
 
     <!-- Match Stats Dialog -->
+    <string name="match_stats_dialog_title">Match-Statistiken</string>
     <string name="match_stats_subtitle_format">%1$s • %2$s</string>
     <string name="match_stats_section_overview">Übersicht</string>
     <string name="match_stats_section_result_legs">Ergebnis &amp; Legs</string>

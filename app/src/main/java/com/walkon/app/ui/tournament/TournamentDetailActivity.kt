@@ -21,6 +21,7 @@ import com.walkon.app.domain.model.TournamentAdvanceAction
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.RoundStatus
+import com.walkon.app.ui.match.MatchStatsDialog
 import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.GrandSlamGroupItem
 import com.walkon.app.ui.model.MatchUiModel
@@ -175,7 +176,9 @@ class TournamentDetailActivity : BaseActivity() {
         roundPagerAdapter = TournamentRoundPagerAdapter(
             onMatchClick = { matchModel ->
                 val state = viewModel.uiState.value
-                if (state is TournamentDetailState.Active && !matchModel.isCompleted && matchModel.isUserMatch) {
+                if (matchModel.isCompleted && (state is TournamentDetailState.Active || state is TournamentDetailState.Review)) {
+                    viewModel.onCompletedMatchClicked(matchModel)
+                } else if (state is TournamentDetailState.Active && matchModel.isUserMatch) {
                     if (matchModel.match.id == state.nextPlayableUserMatchId) {
                         showUserMatchOptionsDialog(matchModel)
                     } else {
@@ -203,7 +206,9 @@ class TournamentDetailActivity : BaseActivity() {
 
         bracketView.onMatchClick = { matchModel ->
             val state = viewModel.uiState.value
-            if (state is TournamentDetailState.Active && !matchModel.isCompleted && matchModel.isUserMatch) {
+            if (matchModel.isCompleted && (state is TournamentDetailState.Active || state is TournamentDetailState.Review)) {
+                viewModel.onCompletedMatchClicked(matchModel)
+            } else if (state is TournamentDetailState.Active && matchModel.isUserMatch) {
                 if (matchModel.match.id == state.nextPlayableUserMatchId) {
                     showUserMatchOptionsDialog(matchModel)
                 } else {
@@ -240,6 +245,26 @@ class TournamentDetailActivity : BaseActivity() {
                 launch {
                     viewModel.uiState.collect { state ->
                         renderState(state)
+                    }
+                }
+                launch {
+                    viewModel.uiEvent.collect { event ->
+                        when (event) {
+                            is TournamentDetailUiEvent.ShowMatchStatsDialog -> {
+                                MatchStatsDialog.show(
+                                    context = this@TournamentDetailActivity,
+                                    player1Stats = event.player1Stats,
+                                    player2Stats = event.player2Stats,
+                                    player1Ui = event.player1Ui,
+                                    player2Ui = event.player2Ui,
+                                    winnerId = event.winnerId,
+                                    isSetFormat = event.isSetFormat,
+                                    tournamentName = event.tournamentName,
+                                    roundDisplayName = event.roundDisplayName,
+                                    titleResId = R.string.match_stats_dialog_title
+                                )
+                            }
+                        }
                     }
                 }
                 launch {

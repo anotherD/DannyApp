@@ -115,7 +115,7 @@ object MatchStatsDialog {
             .setView(dialogView)
             .setPositiveButton(R.string.dialog_close, null)
             .setOnDismissListener { onDismiss?.invoke() }
-            .setCancelable(false)
+            .setCancelable(true)
             .create()
 
         dialog.show()
