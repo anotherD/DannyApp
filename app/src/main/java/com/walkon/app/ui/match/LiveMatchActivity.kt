@@ -486,7 +486,15 @@ class LiveMatchActivity : BaseActivity() {
 
     private fun renderMatchState(matchState: MatchState) {
         updatePlayerNames()
-        findViewById<View>(R.id.layoutBullOffStrip).visibility = if (matchState.phase == MatchPhase.BULL_OFF) View.VISIBLE else View.GONE
+        val isBullOff = (matchState.phase == MatchPhase.BULL_OFF)
+        findViewById<View>(R.id.containerBullOffPlayer1).visibility = if (isBullOff) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.containerBullOffPlayer2).visibility = if (isBullOff) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.rvHistoryLeft).visibility = if (isBullOff) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.rvHistoryRight).visibility = if (isBullOff) View.GONE else View.VISIBLE
+
+        findViewById<View>(R.id.cardDart2).visibility = if (isBullOff) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.cardDart3).visibility = if (isBullOff) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.tvBullOffLabel).visibility = if (isBullOff) View.VISIBLE else View.GONE
         val p1Stats = matchState.player1Stats
         val p2Stats = matchState.player2Stats
         val activeId = matchState.activePlayerId
@@ -855,7 +863,7 @@ class LiveMatchActivity : BaseActivity() {
     }
 
     private fun renderBullOffRounds(rounds: List<BullOffRoundUi>) {
-        val stripContainer = findViewById<ViewGroup>(R.id.layoutBullOffStrip)
+        val middleContent = findViewById<ViewGroup>(R.id.layoutMiddleContent)
         val containerP1 = findViewById<LinearLayout>(R.id.containerBullOffPlayer1)
         val containerP2 = findViewById<LinearLayout>(R.id.containerBullOffPlayer2)
 
@@ -868,10 +876,10 @@ class LiveMatchActivity : BaseActivity() {
         val isNewRoundAdded = rounds.size > containerP1.childCount
 
         if (isNewRoundAdded && containerP1.childCount > 0) {
-            TransitionManager.beginDelayedTransition(stripContainer)
+            TransitionManager.beginDelayedTransition(middleContent)
         }
 
-        // Adjust child count for Player 1 (newest round added at end -> rightmost, next to center)
+        // Adjust child count for Player 1 (top to bottom chronological)
         while (containerP1.childCount < rounds.size) {
             val itemView = layoutInflater.inflate(R.layout.item_bull_off_throw, containerP1, false)
             containerP1.addView(itemView)
@@ -880,28 +888,27 @@ class LiveMatchActivity : BaseActivity() {
             containerP1.removeViewAt(containerP1.childCount - 1)
         }
 
-        // Update Player 1 icons (Round 1 at left .. Round N at right)
+        // Update Player 1 icons (Round 1 at top .. Round N at bottom)
         for (i in rounds.indices) {
             val view = containerP1.getChildAt(i)
             val ivIcon = view.findViewById<ImageView>(R.id.ivBullOffIcon)
             ivIcon.setImageResource(getBullOffDrawableRes(rounds[i].player1Outcome))
         }
 
-        // Adjust child count for Player 2 (newest round inserted at index 0 -> leftmost, next to center)
+        // Adjust child count for Player 2 (top to bottom chronological, without reversal)
         while (containerP2.childCount < rounds.size) {
             val itemView = layoutInflater.inflate(R.layout.item_bull_off_throw, containerP2, false)
-            containerP2.addView(itemView, 0)
+            containerP2.addView(itemView)
         }
         while (containerP2.childCount > rounds.size) {
             containerP2.removeViewAt(containerP2.childCount - 1)
         }
 
-        // Update Player 2 icons (Round N at index 0 [left] .. Round 1 at index N-1 [right])
-        val p2Rounds = rounds.reversed()
-        for (i in p2Rounds.indices) {
+        // Update Player 2 icons (Round 1 at top .. Round N at bottom)
+        for (i in rounds.indices) {
             val view = containerP2.getChildAt(i)
             val ivIcon = view.findViewById<ImageView>(R.id.ivBullOffIcon)
-            ivIcon.setImageResource(getBullOffDrawableRes(p2Rounds[i].player2Outcome))
+            ivIcon.setImageResource(getBullOffDrawableRes(rounds[i].player2Outcome))
         }
     }
 

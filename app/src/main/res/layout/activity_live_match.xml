@@ -196,43 +196,6 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>
 
-    <!-- Horizontale Leiste für Ausbull-Grafiken -->
-    <LinearLayout
-        android:id="@+id/layoutBullOffStrip"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:baselineAligned="false"
-        android:orientation="horizontal"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/layoutHeader">
-
-        <!-- Linke Hälfte (Spieler 1): rechtsbündig zur Mitte -->
-        <LinearLayout
-            android:id="@+id/containerBullOffPlayer1"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clipChildren="true"
-            android:clipToPadding="true"
-            android:gravity="end|center_vertical"
-            android:orientation="horizontal"
-            android:paddingVertical="@dimen/live_match_bull_strip_padding_v" />
-
-        <!-- Rechte Hälfte (Spieler 2): linksbündig zur Mitte -->
-        <LinearLayout
-            android:id="@+id/containerBullOffPlayer2"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clipChildren="true"
-            android:clipToPadding="true"
-            android:gravity="start|center_vertical"
-            android:orientation="horizontal"
-            android:paddingVertical="@dimen/live_match_bull_strip_padding_v" />
-    </LinearLayout>
-
     <!-- Middle Section: 3 Columns (Left Stats | Center Column | Right Stats) -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutMiddleContent"
@@ -245,7 +208,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/layoutBullOffStrip">
+        app:layout_constraintTop_toBottomOf="@id/layoutHeader">
 
         <!-- Left Stats Column (Narrow) -->
         <LinearLayout
@@ -392,6 +355,16 @@
                     tools:text="19 %" />
             </LinearLayout>
 
+            <!-- Bull-Off Throw History Container (Left) -->
+            <LinearLayout
+                android:id="@+id/containerBullOffPlayer1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/live_match_stats_top_margin"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
             <!-- Leg Throw History RecyclerView -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvHistoryLeft"
@@ -531,6 +504,19 @@
                             android:textSize="@dimen/live_match_dart_sector_size"
                             tools:text="T19" />
                     </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvBullOffLabel"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="2"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="@string/live_match_bull_off_label"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/live_match_dart_score_size"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
                 </LinearLayout>
 
                 <!-- 2. Mitte: DartboardView -->
@@ -719,6 +705,16 @@
                     tools:text="8 %" />
             </LinearLayout>
 
+            <!-- Bull-Off Throw History Container (Right) -->
+            <LinearLayout
+                android:id="@+id/containerBullOffPlayer2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/live_match_stats_top_margin"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
             <!-- Leg Throw History RecyclerView -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvHistoryRight"
@@ -760,7 +756,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/layoutBullOffStrip">
+        app:layout_constraintTop_toBottomOf="@id/layoutHeader">
 
         <com.walkon.app.ui.match.InputDartboardView
             android:id="@+id/inputDartboardView"

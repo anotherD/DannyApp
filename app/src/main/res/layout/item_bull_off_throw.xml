@@ -3,6 +3,7 @@
     android:id="@+id/ivBullOffIcon"
     android:layout_width="@dimen/live_match_bull_icon_size"
     android:layout_height="@dimen/live_match_bull_icon_size"
-    android:layout_marginHorizontal="@dimen/live_match_bull_icon_spacing"
+    android:layout_gravity="center_horizontal"
+    android:layout_marginVertical="@dimen/live_match_bull_icon_spacing"
     android:contentDescription="@null"
     android:scaleType="fitCenter" />
