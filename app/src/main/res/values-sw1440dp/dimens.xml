@@ -404,4 +404,10 @@
     <dimen name="live_match_bull_icon_size">176dp</dimen>
     <dimen name="live_match_bull_icon_spacing">32dp</dimen>
     <dimen name="live_match_bull_strip_padding_v">24dp</dimen>
+
+    <dimen name="live_match_info_banner_margin_top">14.77dp</dimen> <!-- [curve=medium] -->
+    <dimen name="live_match_info_banner_padding_h">24.62dp</dimen> <!-- [curve=medium] -->
+    <dimen name="live_match_info_banner_padding_v">9.85dp</dimen> <!-- [curve=medium] -->
+    <dimen name="live_match_info_banner_text_size">27.09dp</dimen> <!-- [curve=medium] -->
+    <dimen name="live_match_info_banner_radius">19.7dp</dimen> <!-- [curve=medium] -->
 </resources>
