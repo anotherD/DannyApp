@@ -90,7 +90,7 @@
     <ScrollView
         android:id="@+id/scrollDistanceTable"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/info_dialog_table_height"
+        android:layout_height="wrap_content"
         android:fillViewport="true">
 
         <LinearLayout
