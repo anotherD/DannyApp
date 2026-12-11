@@ -276,27 +276,16 @@ class GrandSlamQualificationResolver(
         val pot2 = sorted48.drop(16).take(16)
         val pot3 = sorted48.drop(32).take(16)
 
-        val finalParticipants = pot1.mapIndexed { index, playerId ->
+        val finalParticipants = sorted48.mapIndexed { index, playerId ->
+            val existing = existingByPlayerId[playerId]
+            val qualType = existing?.qualificationType ?: "QUALIFIER"
+            val seedNum = if (index < 16) index + 1 else null
             TournamentParticipant(
-                id = existingByPlayerId[playerId]?.id ?: 0L,
+                id = existing?.id ?: 0L,
                 tournamentId = tournamentId,
                 playerId = playerId,
-                seedNumber = index + 1,
-                qualificationType = "OOM"
-            )
-        } + pot2.map { playerId ->
-            TournamentParticipant(
-                id = existingByPlayerId[playerId]?.id ?: 0L,
-                tournamentId = tournamentId,
-                playerId = playerId,
-                qualificationType = "POT_2"
-            )
-        } + pot3.map { playerId ->
-            TournamentParticipant(
-                id = existingByPlayerId[playerId]?.id ?: 0L,
-                tournamentId = tournamentId,
-                playerId = playerId,
-                qualificationType = "POT_3"
+                seedNumber = seedNum,
+                qualificationType = qualType
             )
         }
 

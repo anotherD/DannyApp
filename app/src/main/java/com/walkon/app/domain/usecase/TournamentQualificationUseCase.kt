@@ -594,6 +594,12 @@ class TournamentQualificationUseCase(
             }
         }
 
+        if (!persistToDb && precedingQualifierWinners.isEmpty()) {
+            return TournamentQualificationResult(
+                participants = storedParticipants
+            )
+        }
+
         return grandSlamQualificationResolver.finalizeMainTournamentField(
             tournamentId = tournamentId,
             storedParticipants = storedParticipants,
