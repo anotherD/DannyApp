@@ -227,6 +227,7 @@
     <string name="tournament_info_participants_preliminary">Teilnehmerfeld nach aktuellem Stand (nicht fix)</string>
     <string name="tournament_info_open_qualifier_slots">+ %1$d Plätze über %2$s</string>
     <string name="tournament_info_open_qualifier_slot_single">+ 1 Platz über %1$s</string>
+    <string name="tournament_info_open_grand_slam_slots">+ %1$d Plätze (weitere Turniere, internationale Champions &amp; Qualifier werden noch ermittelt)</string>
 
     <!-- Qualifier-Namen -->
     <string name="qualifier_name_et">ET-Qualifier</string>
@@ -266,8 +267,6 @@
     <string name="qualification_group_major">Major-Sieger &amp; Finalisten</string>
     <string name="qualification_group_additional">Internationale &amp; Sekundärtour-Qualifier</string>
     <string name="qualification_group_pro_tour_winner">ET- &amp; PC-Saisonsieger</string>
-    <string name="qualification_group_pot_2">Topf 2 (OOM Plätze 17–32)</string>
-    <string name="qualification_group_pot_3">Topf 3 (OOM Plätze 33–48)</string>
     <string name="career_options_title">Karriere verwalten</string>
     <string name="career_option_edit">Karriere bearbeiten</string>
     <string name="career_option_delete">Karriere löschen</string>

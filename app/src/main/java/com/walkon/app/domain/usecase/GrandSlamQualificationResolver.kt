@@ -30,7 +30,8 @@ class GrandSlamQualificationResolver(
         seasonId: Long,
         tourCardPlayerIds: List<Long>,
         allPlayers: List<Player>,
-        oomEntries: List<OrderOfMeritEntry>
+        oomEntries: List<OrderOfMeritEntry>,
+        includeAdditionalQualifiers: Boolean = true
     ): Pair<List<Long>, List<Long>> = withContext(Dispatchers.IO) {
         val season = seasonRepository.getSeasonById(seasonId)
         val currentSeasonTournaments = tournamentRepository.getTournamentsListForSeason(seasonId)
@@ -94,34 +95,38 @@ class GrandSlamQualificationResolver(
             }
         }
 
-        val regionalRegions = listOf(
-            ResolveNonSimulatedQualifiersUseCase.ASIAN_TOUR,
-            ResolveNonSimulatedQualifiersUseCase.CDC_NORTH_AMERICA,
-            ResolveNonSimulatedQualifiersUseCase.CDLC_LATIN_AMERICA,
-            ResolveNonSimulatedQualifiersUseCase.NORDIC_BALTIC,
-            ResolveNonSimulatedQualifiersUseCase.OCEANIA
-        )
-        val excludedForAdd = (tourCardPlayerIds.toSet() + majorIds.toSet() + USER_ID).toMutableSet()
-        val regionalQualifiers = mutableListOf<Long>()
-        for (region in regionalRegions) {
-            if (regionalQualifiers.size >= 4) break
-            val resolved = resolveNonSimulatedQualifiersUseCase.resolveRegional(
-                regionCountries = region,
-                count = 1,
-                excludedPlayerIds = excludedForAdd,
-                allPlayers = allPlayers,
-                oomList = oomEntries
+        val additionalIds = if (includeAdditionalQualifiers) {
+            val regionalRegions = listOf(
+                ResolveNonSimulatedQualifiersUseCase.ASIAN_TOUR,
+                ResolveNonSimulatedQualifiersUseCase.CDC_NORTH_AMERICA,
+                ResolveNonSimulatedQualifiersUseCase.CDLC_LATIN_AMERICA,
+                ResolveNonSimulatedQualifiersUseCase.NORDIC_BALTIC,
+                ResolveNonSimulatedQualifiersUseCase.OCEANIA
             )
-            regionalQualifiers.addAll(resolved)
-            excludedForAdd.addAll(resolved)
-        }
+            val excludedForAdd = (tourCardPlayerIds.toSet() + majorIds.toSet() + USER_ID).toMutableSet()
+            val regionalQualifiers = mutableListOf<Long>()
+            for (region in regionalRegions) {
+                if (regionalQualifiers.size >= 4) break
+                val resolved = resolveNonSimulatedQualifiersUseCase.resolveRegional(
+                    regionCountries = region,
+                    count = 1,
+                    excludedPlayerIds = excludedForAdd,
+                    allPlayers = allPlayers,
+                    oomList = oomEntries
+                )
+                regionalQualifiers.addAll(resolved)
+                excludedForAdd.addAll(resolved)
+            }
 
-        val unranked8 = resolveNonSimulatedQualifiersUseCase.resolveUnrankedPool(
-            count = 8,
-            excludedPlayerIds = excludedForAdd,
-            allPlayers = allPlayers
-        )
-        val additionalIds = regionalQualifiers + unranked8
+            val unranked8 = resolveNonSimulatedQualifiersUseCase.resolveUnrankedPool(
+                count = 8,
+                excludedPlayerIds = excludedForAdd,
+                allPlayers = allPlayers
+            )
+            regionalQualifiers + unranked8
+        } else {
+            emptyList()
+        }
 
         Pair(majorIds, additionalIds)
     }
@@ -154,14 +159,16 @@ class GrandSlamQualificationResolver(
         seasonId: Long,
         tourCardPlayerIds: List<Long>,
         allPlayers: List<Player>,
-        oomEntries: List<OrderOfMeritEntry>
+        oomEntries: List<OrderOfMeritEntry>,
+        includeAdditionalQualifiers: Boolean = true
     ): List<TournamentParticipant> = withContext(Dispatchers.IO) {
         val seasonTournaments = tournamentRepository.getTournamentsListForSeason(seasonId)
         val (majorIds, additionalIds) = resolveMajorAndAdditionalIds(
             seasonId = seasonId,
             tourCardPlayerIds = tourCardPlayerIds,
             allPlayers = allPlayers,
-            oomEntries = oomEntries
+            oomEntries = oomEntries,
+            includeAdditionalQualifiers = includeAdditionalQualifiers
         )
 
         val participants = mutableListOf<TournamentParticipant>()

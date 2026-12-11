@@ -275,8 +275,6 @@ object TournamentDetailMapper {
             "MAJOR" -> R.string.qualification_group_major
             "ADDITIONAL" -> R.string.qualification_group_additional
             "PRO_TOUR_WINNER" -> R.string.qualification_group_pro_tour_winner
-            "POT_2" -> R.string.qualification_group_pot_2
-            "POT_3" -> R.string.qualification_group_pot_3
             else -> R.string.qualification_group_qualifier
         }
         return context.getString(resId)
@@ -309,20 +307,24 @@ object TournamentDetailMapper {
 
         val targetCount = event.targetParticipantCount
         val missingSlots = targetCount - previewResult.participants.size
-        val openQualifierSlotsText = if (missingSlots > 0 && event.qualifierEventForMain != null) {
-            val qualifierName = when (event.qualifierEventForMain) {
-                TournamentEvent.QUALIFIER_ET -> context.getString(R.string.qualifier_name_et)
-                TournamentEvent.QUALIFIER_GRAND_SLAM -> context.getString(R.string.qualifier_name_grand_slam)
-                TournamentEvent.QUALIFIER_WM -> context.getString(R.string.qualifier_name_wm)
-                TournamentEvent.QUALIFIER_WORLD_MASTERS -> context.getString(R.string.qualifier_name_world_masters)
-                else -> null
-            }
-            if (qualifierName != null) {
-                if (missingSlots == 1) {
-                    context.getString(R.string.tournament_info_open_qualifier_slot_single, qualifierName)
-                } else {
-                    context.getString(R.string.tournament_info_open_qualifier_slots, missingSlots, qualifierName)
+        val openQualifierSlotsText = if (missingSlots > 0) {
+            if (event == TournamentEvent.GRAND_SLAM_OF_DARTS && !previewResult.isFrozen) {
+                context.getString(R.string.tournament_info_open_grand_slam_slots, missingSlots)
+            } else if (event.qualifierEventForMain != null) {
+                val qualifierName = when (event.qualifierEventForMain) {
+                    TournamentEvent.QUALIFIER_ET -> context.getString(R.string.qualifier_name_et)
+                    TournamentEvent.QUALIFIER_GRAND_SLAM -> context.getString(R.string.qualifier_name_grand_slam)
+                    TournamentEvent.QUALIFIER_WM -> context.getString(R.string.qualifier_name_wm)
+                    TournamentEvent.QUALIFIER_WORLD_MASTERS -> context.getString(R.string.qualifier_name_world_masters)
+                    else -> null
                 }
+                if (qualifierName != null) {
+                    if (missingSlots == 1) {
+                        context.getString(R.string.tournament_info_open_qualifier_slot_single, qualifierName)
+                    } else {
+                        context.getString(R.string.tournament_info_open_qualifier_slots, missingSlots, qualifierName)
+                    }
+                } else null
             } else null
         } else null
 

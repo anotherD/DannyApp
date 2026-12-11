@@ -189,7 +189,8 @@ class PreQualifyMainTournamentUseCase(
                     seasonId = seasonId,
                     tourCardPlayerIds = tourCardPlayerIds,
                     allPlayers = allPlayers,
-                    oomEntries = oomEntries
+                    oomEntries = oomEntries,
+                    includeAdditionalQualifiers = persistToDb
                 )
                 participants.addAll(grandSlamPreQualified)
             }
