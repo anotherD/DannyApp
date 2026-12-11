@@ -51,11 +51,14 @@ data class MatchBannerInfo(
 
 sealed interface LiveMatchUiEvent {
     data class ShowMatchFinishedDialog(
-        val winnerName: String,
-        val p1Score: Int,
-        val p2Score: Int,
-        val p1Avg: Double,
-        val p2Avg: Double
+        val p1Stats: MatchPlayerStatsEntity,
+        val p2Stats: MatchPlayerStatsEntity,
+        val player1Ui: PlayerUiInfo,
+        val player2Ui: PlayerUiInfo,
+        val winnerId: Long?,
+        val isSetFormat: Boolean,
+        val tournamentName: String,
+        val roundDisplayName: String
     ) : LiveMatchUiEvent
     data class ShowMessage(val text: String) : LiveMatchUiEvent
 }
@@ -388,6 +391,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
     private var currentMatchId: Long = -1L
     private var currentCareerId: Long = -1L
+    private var currentTournamentName: String = ""
+    private var currentRoundDisplayName: String = ""
 
     private var careerLevel: Int = 1
     private var opponentSkill: Int = 5
@@ -443,6 +448,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 val distanceText = context.getString(R.string.match_format_best_of, matchDistance.bestOf, formatText, "")
                 val roundName = TournamentUiHelper.getDisplayRoundName(match.round, context)
                 val metaText = context.getString(R.string.live_match_info_meta_format, roundName, distanceText)
+
+                currentTournamentName = tournament.name
+                currentRoundDisplayName = roundName
 
                 _matchBannerInfo.value = MatchBannerInfo(
                     tournamentName = tournament.name,
@@ -978,81 +986,88 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         val p1Score = if (isLegFormat) p1Stats.legsWon else p1Stats.setsWon
         val p2Score = if (isLegFormat) p2Stats.legsWon else p2Stats.setsWon
 
+        val p1Entity = MatchPlayerStatsEntity(
+            matchId = currentMatchId,
+            playerId = p1Stats.playerId,
+            threeDartAverage = p1Stats.threeDartAverage,
+            first9Average = p1Stats.first9Average,
+            totalPointsScored = p1Stats.totalPointsScored,
+            totalDartsThrown = p1Stats.totalDartsThrown,
+            count100Plus = p1Stats.count100Plus,
+            count140Plus = p1Stats.count140Plus,
+            count180 = p1Stats.count180,
+            highFinish = p1Stats.highFinish,
+            checkoutAttempts = p1Stats.checkoutAttempts,
+            checkoutsHit = p1Stats.checkoutsHit,
+            setsWon = p1Stats.setsWon,
+            setsLost = p2Stats.setsWon,
+            legsWon = p1Stats.totalLegsWon,
+            legsLost = p1Stats.totalLegsLost,
+            bestLegDarts = p1Stats.bestLegDarts,
+            worstLegDarts = p1Stats.worstLegDarts,
+            pointsTill170 = p1Stats.pointsTill170,
+            dartsTill170 = p1Stats.dartsTill170,
+            pointsTill100 = p1Stats.pointsTill100,
+            dartsTill100 = p1Stats.dartsTill100,
+            count60Plus = p1Stats.count60Plus,
+            count80Plus = p1Stats.count80Plus,
+            count120Plus = p1Stats.count120Plus,
+            count160Plus = p1Stats.count160Plus,
+            count100PlusFinishes = p1Stats.count100PlusFinishes,
+            legsWonAgainstThrow = p1Stats.legsWonAgainstThrow
+        )
+        val p2Entity = MatchPlayerStatsEntity(
+            matchId = currentMatchId,
+            playerId = p2Stats.playerId,
+            threeDartAverage = p2Stats.threeDartAverage,
+            first9Average = p2Stats.first9Average,
+            totalPointsScored = p2Stats.totalPointsScored,
+            totalDartsThrown = p2Stats.totalDartsThrown,
+            count100Plus = p2Stats.count100Plus,
+            count140Plus = p2Stats.count140Plus,
+            count180 = p2Stats.count180,
+            highFinish = p2Stats.highFinish,
+            checkoutAttempts = p2Stats.checkoutAttempts,
+            checkoutsHit = p2Stats.checkoutsHit,
+            setsWon = p2Stats.setsWon,
+            setsLost = p1Stats.setsWon,
+            legsWon = p2Stats.totalLegsWon,
+            legsLost = p2Stats.totalLegsLost,
+            bestLegDarts = p2Stats.bestLegDarts,
+            worstLegDarts = p2Stats.worstLegDarts,
+            pointsTill170 = p2Stats.pointsTill170,
+            dartsTill170 = p2Stats.dartsTill170,
+            pointsTill100 = p2Stats.pointsTill100,
+            dartsTill100 = p2Stats.dartsTill100,
+            count60Plus = p2Stats.count60Plus,
+            count80Plus = p2Stats.count80Plus,
+            count120Plus = p2Stats.count120Plus,
+            count160Plus = p2Stats.count160Plus,
+            count100PlusFinishes = p2Stats.count100PlusFinishes,
+            legsWonAgainstThrow = p2Stats.legsWonAgainstThrow
+        )
+
         try {
-            val p1Entity = MatchPlayerStatsEntity(
-                matchId = currentMatchId,
-                playerId = p1Stats.playerId,
-                threeDartAverage = p1Stats.threeDartAverage,
-                first9Average = p1Stats.first9Average,
-                totalPointsScored = p1Stats.totalPointsScored,
-                totalDartsThrown = p1Stats.totalDartsThrown,
-                count100Plus = p1Stats.count100Plus,
-                count140Plus = p1Stats.count140Plus,
-                count180 = p1Stats.count180,
-                highFinish = p1Stats.highFinish,
-                checkoutAttempts = p1Stats.checkoutAttempts,
-                checkoutsHit = p1Stats.checkoutsHit,
-                setsWon = p1Stats.setsWon,
-                setsLost = p2Stats.setsWon,
-                legsWon = p1Stats.totalLegsWon,
-                legsLost = p1Stats.totalLegsLost,
-                bestLegDarts = p1Stats.bestLegDarts,
-                worstLegDarts = p1Stats.worstLegDarts,
-                pointsTill170 = p1Stats.pointsTill170,
-                dartsTill170 = p1Stats.dartsTill170,
-                pointsTill100 = p1Stats.pointsTill100,
-                dartsTill100 = p1Stats.dartsTill100,
-                count60Plus = p1Stats.count60Plus,
-                count80Plus = p1Stats.count80Plus,
-                count120Plus = p1Stats.count120Plus,
-                count160Plus = p1Stats.count160Plus,
-                count100PlusFinishes = p1Stats.count100PlusFinishes,
-                legsWonAgainstThrow = p1Stats.legsWonAgainstThrow
-            )
-            val p2Entity = MatchPlayerStatsEntity(
-                matchId = currentMatchId,
-                playerId = p2Stats.playerId,
-                threeDartAverage = p2Stats.threeDartAverage,
-                first9Average = p2Stats.first9Average,
-                totalPointsScored = p2Stats.totalPointsScored,
-                totalDartsThrown = p2Stats.totalDartsThrown,
-                count100Plus = p2Stats.count100Plus,
-                count140Plus = p2Stats.count140Plus,
-                count180 = p2Stats.count180,
-                highFinish = p2Stats.highFinish,
-                checkoutAttempts = p2Stats.checkoutAttempts,
-                checkoutsHit = p2Stats.checkoutsHit,
-                setsWon = p2Stats.setsWon,
-                setsLost = p1Stats.setsWon,
-                legsWon = p2Stats.totalLegsWon,
-                legsLost = p2Stats.totalLegsLost,
-                bestLegDarts = p2Stats.bestLegDarts,
-                worstLegDarts = p2Stats.worstLegDarts,
-                pointsTill170 = p2Stats.pointsTill170,
-                dartsTill170 = p2Stats.dartsTill170,
-                pointsTill100 = p2Stats.pointsTill100,
-                dartsTill100 = p2Stats.dartsTill100,
-                count60Plus = p2Stats.count60Plus,
-                count80Plus = p2Stats.count80Plus,
-                count120Plus = p2Stats.count120Plus,
-                count160Plus = p2Stats.count160Plus,
-                count100PlusFinishes = p2Stats.count100PlusFinishes,
-                legsWonAgainstThrow = p2Stats.legsWonAgainstThrow
-            )
             completeMatchUseCase.completeLiveMatch(currentMatchId, p1Score, p2Score, listOf(p1Entity, p2Entity))
         } catch (exception: Exception) {
             getApplication<Application>().appContainer.reportError("LiveMatchViewModel Match-Abschluss", exception)
         }
 
         val winnerId = matchState.winnerId
-        val winnerName = if (winnerId == p1Stats.playerId) _player1Ui.value?.name ?: "" else _player2Ui.value?.name ?: ""
+        val isSetFormat = matchState.matchDistance.format != MatchFormatType.LEGS
+        val p1Ui = checkNotNull(_player1Ui.value) { "Player 1 UIInfo darf beim Match-Abschluss nicht null sein" }
+        val p2Ui = checkNotNull(_player2Ui.value) { "Player 2 UIInfo darf beim Match-Abschluss nicht null sein" }
+
         _uiEvent.emit(
             LiveMatchUiEvent.ShowMatchFinishedDialog(
-                winnerName = winnerName,
-                p1Score = p1Score,
-                p2Score = p2Score,
-                p1Avg = p1Stats.threeDartAverage,
-                p2Avg = p2Stats.threeDartAverage
+                p1Stats = p1Entity,
+                p2Stats = p2Entity,
+                player1Ui = p1Ui,
+                player2Ui = p2Ui,
+                winnerId = winnerId,
+                isSetFormat = isSetFormat,
+                tournamentName = currentTournamentName,
+                roundDisplayName = currentRoundDisplayName
             )
         )
     }

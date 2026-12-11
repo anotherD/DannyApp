@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingVertical="@dimen/match_stats_row_padding_v"
+    android:gravity="center_vertical">
+
+    <TextView
+        android:id="@+id/tvStatValueLeft"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="start"
+        android:textSize="@dimen/match_stats_row_text_size"
+        android:textColor="@color/grau_text_hell"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/tvStatLabelCenter"
+        android:layout_width="@dimen/match_stats_center_col_width"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textSize="@dimen/match_stats_row_text_size"
+        android:textColor="@color/grau_text_gedaempft"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/tvStatValueRight"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="end"
+        android:textSize="@dimen/match_stats_row_text_size"
+        android:textColor="@color/grau_text_hell"
+        android:maxLines="1" />
+
+</LinearLayout>

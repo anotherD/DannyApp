@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/info_dialog_padding_h"
+    android:paddingTop="@dimen/info_dialog_padding_v">
+
+    <TextView
+        android:id="@+id/tvMatchStatsSubtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textSize="@dimen/match_stats_header_sub_size"
+        android:textColor="@color/grau_text_gedaempft"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingVertical="@dimen/info_dialog_spacing_small">
+
+        <TextView
+            android:id="@+id/tvMatchStatsPlayer1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="start"
+            android:singleLine="true"
+            android:textSize="@dimen/match_stats_header_player_size"
+            android:textColor="@color/grau_text_hell" />
+
+        <Space
+            android:layout_width="@dimen/match_stats_center_col_width"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/tvMatchStatsPlayer2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:singleLine="true"
+            android:textSize="@dimen/match_stats_header_player_size"
+            android:textColor="@color/grau_text_hell" />
+
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/scrollMatchStats"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/match_stats_dialog_max_height"
+        android:scrollbars="vertical">
+
+        <LinearLayout
+            android:id="@+id/layoutMatchStatsCards"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 1. Übersicht -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.WalkOn.Card.Compact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/match_stats_card_margin_bottom"
+                app:cardBackgroundColor="@color/anthrazit_container">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/match_stats_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/match_stats_section_overview"
+                        android:textColor="@color/rot_hell"
+                        android:textSize="@dimen/match_stats_section_title_size"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/containerSectionOverview"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 2. Ergebnis & Legs -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.WalkOn.Card.Compact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/match_stats_card_margin_bottom"
+                app:cardBackgroundColor="@color/anthrazit_container">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/match_stats_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/match_stats_section_result_legs"
+                        android:textColor="@color/rot_hell"
+                        android:textSize="@dimen/match_stats_section_title_size"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/containerSectionResultLegs"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 3. Averages -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.WalkOn.Card.Compact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/match_stats_card_margin_bottom"
+                app:cardBackgroundColor="@color/anthrazit_container">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/match_stats_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/match_stats_section_averages"
+                        android:textColor="@color/rot_hell"
+                        android:textSize="@dimen/match_stats_section_title_size"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/containerSectionAverages"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 4. Scoring -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.WalkOn.Card.Compact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/match_stats_card_margin_bottom"
+                app:cardBackgroundColor="@color/anthrazit_container">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/match_stats_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/match_stats_section_scoring"
+                        android:textColor="@color/rot_hell"
+                        android:textSize="@dimen/match_stats_section_title_size"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/containerSectionScoring"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 5. Checkouts -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.WalkOn.Card.Compact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/match_stats_card_margin_bottom"
+                app:cardBackgroundColor="@color/anthrazit_container">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/match_stats_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/match_stats_section_checkouts"
+                        android:textColor="@color/rot_hell"
+                        android:textSize="@dimen/match_stats_section_title_size"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/containerSectionCheckouts"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

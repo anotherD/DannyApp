@@ -840,26 +840,18 @@ class LiveMatchActivity : BaseActivity() {
     }
 
     private fun showMatchFinishedDialog(event: LiveMatchUiEvent.ShowMatchFinishedDialog) {
-        val message = getString(
-            R.string.live_match_finished_message,
-            event.winnerName,
-            event.p1Score,
-            event.p2Score,
-            event.p1Avg,
-            event.p2Avg
+        MatchStatsDialog.show(
+            context = this,
+            player1Stats = event.p1Stats,
+            player2Stats = event.p2Stats,
+            player1Ui = event.player1Ui,
+            player2Ui = event.player2Ui,
+            winnerId = event.winnerId,
+            isSetFormat = event.isSetFormat,
+            tournamentName = event.tournamentName,
+            roundDisplayName = event.roundDisplayName,
+            onDismiss = { finish() }
         )
-
-        val dialog = MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_WalkOn_MaterialAlertDialog)
-            .setTitle(R.string.live_match_finished_title)
-            .setMessage(message)
-            .setPositiveButton(R.string.dialog_close, null)
-            .setOnDismissListener { finish() }
-            .setCancelable(false)
-            .create()
-
-        dialog.show()
-        DialogHelper.styleDialogButtons(dialog)
-        DialogHelper.configureDialogWindow(dialog)
     }
 
     private fun renderBullOffRounds(rounds: List<BullOffRoundUi>) {

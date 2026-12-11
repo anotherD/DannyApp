@@ -432,4 +432,35 @@
     <string name="oom_player_detail_filter_zero_prize">Kein Preisgeld</string>
     <string name="oom_player_detail_round_unknown">Unbekannt</string>
     <string name="live_match_info_meta_format">, %1$s, %2$s</string>
+
+    <!-- Match Stats Dialog -->
+    <string name="match_stats_subtitle_format">%1$s • %2$s</string>
+    <string name="match_stats_section_overview">Übersicht</string>
+    <string name="match_stats_section_result_legs">Ergebnis &amp; Legs</string>
+    <string name="match_stats_section_averages">Averages</string>
+    <string name="match_stats_section_scoring">Scoring</string>
+    <string name="match_stats_section_checkouts">Checkouts</string>
+    <string name="match_stats_row_sets">Sets</string>
+    <string name="match_stats_row_legs">Legs</string>
+    <string name="match_stats_row_breaks">Breaks</string>
+    <string name="match_stats_row_best_leg">Bestes Leg</string>
+    <string name="match_stats_row_worst_leg">Schlechtestes Leg</string>
+    <string name="match_stats_row_avg_3dart">3-Dart-Average</string>
+    <string name="match_stats_row_avg_first9">First-9-Average</string>
+    <string name="match_stats_row_scoring_avg">Scoring Avg.</string>
+    <string name="match_stats_row_score_till_170">Score bis 170</string>
+    <string name="match_stats_row_score_till_100">Score bis 100</string>
+    <string name="match_stats_row_180">180</string>
+    <string name="match_stats_row_160_plus">160+</string>
+    <string name="match_stats_row_140_plus">140+</string>
+    <string name="match_stats_row_120_plus">120+</string>
+    <string name="match_stats_row_100_plus">100+</string>
+    <string name="match_stats_row_80_plus">80+</string>
+    <string name="match_stats_row_60_plus">60+</string>
+    <string name="match_stats_row_checkout_rate">Doppel</string>
+    <string name="match_stats_row_high_finish">Höchstes Checkout</string>
+    <string name="match_stats_row_100_plus_finishes">100+ Finishes</string>
+    <string name="match_stats_checkout_format">%1$d/%2$d (%3$d%%)</string>
+    <string name="match_stats_darts_format">%1$d Darts</string>
+    <string name="match_stats_none">-</string>
 </resources>
