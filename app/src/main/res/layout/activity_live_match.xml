@@ -9,15 +9,13 @@
     tools:context=".ui.match.LiveMatchActivity">
 
     <!-- Info Banner: Tournament Name + Round & Distance -->
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutMatchInfoBanner"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/live_match_header_margin_h"
         android:layout_marginTop="@dimen/live_match_info_banner_margin_top"
         android:background="@drawable/bg_live_match_info_banner"
-        android:gravity="center"
-        android:orientation="horizontal"
         android:paddingHorizontal="@dimen/live_match_info_banner_padding_h"
         android:paddingVertical="@dimen/live_match_info_banner_padding_v"
         app:layout_constraintEnd_toEndOf="parent"
@@ -28,12 +26,17 @@
             android:id="@+id/tvMatchInfoTournament"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:ellipsize="end"
-            android:gravity="end"
             android:maxLines="1"
             android:textColor="@color/grau_text_gedaempft"
             android:textSize="@dimen/live_match_info_banner_text_size"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/tvMatchInfoMeta"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
             tools:text="World Championship" />
 
         <TextView
@@ -43,8 +46,12 @@
             android:maxLines="1"
             android:textColor="@color/grau_text_gedaempft"
             android:textSize="@dimen/live_match_info_banner_text_size"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tvMatchInfoTournament"
+            app:layout_constraintTop_toTopOf="parent"
             tools:text=", Viertelfinale, Best of 13 Sets" />
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- Top Header: 2 equal-width columns (Player 1 Left, Player 2 Right) -->
     <LinearLayout
