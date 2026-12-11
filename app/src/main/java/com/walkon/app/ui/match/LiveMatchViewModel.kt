@@ -797,7 +797,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 }
             }
         } else if (currentState.phase == MatchPhase.IN_PROGRESS) {
-            val currentIndex = _activeDartInputIndex.value ?: 0
+            val currentIndex = _activeDartInputIndex.value ?: return
             val darts = _currentTurnDarts.value.copyOf()
             darts[currentIndex] = result
             _currentTurnDarts.value = darts
