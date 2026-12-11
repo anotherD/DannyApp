@@ -3,6 +3,7 @@ package com.walkon.app.ui.match
 import android.content.Context
 import android.graphics.Typeface
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -63,11 +64,11 @@ object MatchStatsDialog {
 
         val inflater = LayoutInflater.from(context)
 
-        val containerOverview = dialogView.findViewById<LinearLayout>(R.id.containerSectionOverview)
-        val containerResultLegs = dialogView.findViewById<LinearLayout>(R.id.containerSectionResultLegs)
-        val containerAverages = dialogView.findViewById<LinearLayout>(R.id.containerSectionAverages)
-        val containerScoring = dialogView.findViewById<LinearLayout>(R.id.containerSectionScoring)
-        val containerCheckouts = dialogView.findViewById<LinearLayout>(R.id.containerSectionCheckouts)
+        val containerOverview = bindSectionCard(dialogView, R.id.cardSectionOverview, R.string.match_stats_section_overview)
+        val containerResultLegs = bindSectionCard(dialogView, R.id.cardSectionResultLegs, R.string.match_stats_section_result_legs)
+        val containerAverages = bindSectionCard(dialogView, R.id.cardSectionAverages, R.string.match_stats_section_averages)
+        val containerScoring = bindSectionCard(dialogView, R.id.cardSectionScoring, R.string.match_stats_section_scoring)
+        val containerCheckouts = bindSectionCard(dialogView, R.id.cardSectionCheckouts, R.string.match_stats_section_checkouts)
 
         // 1. Übersicht
         if (isSetFormat) {
@@ -120,6 +121,12 @@ object MatchStatsDialog {
         dialog.show()
         DialogHelper.styleDialogButtons(dialog)
         DialogHelper.configureDialogWindow(dialog)
+    }
+
+    private fun bindSectionCard(dialogView: View, cardId: Int, @StringRes titleResId: Int): LinearLayout {
+        val cardView = dialogView.findViewById<View>(cardId)
+        cardView.findViewById<TextView>(R.id.tvStatsCardTitle).text = dialogView.context.getString(titleResId)
+        return cardView.findViewById<LinearLayout>(R.id.containerStatsCardRows)
     }
 
     private fun addStatRow(

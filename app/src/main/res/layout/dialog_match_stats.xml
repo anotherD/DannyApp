@@ -61,166 +61,25 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- 1. Übersicht -->
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.WalkOn.Card.Compact"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/match_stats_card_margin_bottom"
-                app:cardBackgroundColor="@color/anthrazit_container">
+            <include
+                android:id="@+id/cardSectionOverview"
+                layout="@layout/include_match_stats_card" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/match_stats_card_padding">
+            <include
+                android:id="@+id/cardSectionResultLegs"
+                layout="@layout/include_match_stats_card" />
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:text="@string/match_stats_section_overview"
-                        android:textColor="@color/rot_hell"
-                        android:textSize="@dimen/match_stats_section_title_size"
-                        android:textStyle="bold" />
+            <include
+                android:id="@+id/cardSectionAverages"
+                layout="@layout/include_match_stats_card" />
 
-                    <LinearLayout
-                        android:id="@+id/containerSectionOverview"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
+            <include
+                android:id="@+id/cardSectionScoring"
+                layout="@layout/include_match_stats_card" />
 
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- 2. Ergebnis & Legs -->
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.WalkOn.Card.Compact"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/match_stats_card_margin_bottom"
-                app:cardBackgroundColor="@color/anthrazit_container">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/match_stats_card_padding">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/match_stats_section_result_legs"
-                        android:textColor="@color/rot_hell"
-                        android:textSize="@dimen/match_stats_section_title_size"
-                        android:textStyle="bold" />
-
-                    <LinearLayout
-                        android:id="@+id/containerSectionResultLegs"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- 3. Averages -->
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.WalkOn.Card.Compact"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/match_stats_card_margin_bottom"
-                app:cardBackgroundColor="@color/anthrazit_container">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/match_stats_card_padding">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/match_stats_section_averages"
-                        android:textColor="@color/rot_hell"
-                        android:textSize="@dimen/match_stats_section_title_size"
-                        android:textStyle="bold" />
-
-                    <LinearLayout
-                        android:id="@+id/containerSectionAverages"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- 4. Scoring -->
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.WalkOn.Card.Compact"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/match_stats_card_margin_bottom"
-                app:cardBackgroundColor="@color/anthrazit_container">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/match_stats_card_padding">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/match_stats_section_scoring"
-                        android:textColor="@color/rot_hell"
-                        android:textSize="@dimen/match_stats_section_title_size"
-                        android:textStyle="bold" />
-
-                    <LinearLayout
-                        android:id="@+id/containerSectionScoring"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- 5. Checkouts -->
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.WalkOn.Card.Compact"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/match_stats_card_margin_bottom"
-                app:cardBackgroundColor="@color/anthrazit_container">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/match_stats_card_padding">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/match_stats_section_checkouts"
-                        android:textColor="@color/rot_hell"
-                        android:textSize="@dimen/match_stats_section_title_size"
-                        android:textStyle="bold" />
-
-                    <LinearLayout
-                        android:id="@+id/containerSectionCheckouts"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
+            <include
+                android:id="@+id/cardSectionCheckouts"
+                layout="@layout/include_match_stats_card" />
 
         </LinearLayout>
 
