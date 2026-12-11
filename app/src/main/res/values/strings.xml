@@ -430,4 +430,5 @@
     <string name="oom_player_detail_filter_qualifiers">Qualifier</string>
     <string name="oom_player_detail_filter_zero_prize">Kein Preisgeld</string>
     <string name="oom_player_detail_round_unknown">Unbekannt</string>
+    <string name="live_match_info_meta_format">, %1$s, %2$s</string>
 </resources>

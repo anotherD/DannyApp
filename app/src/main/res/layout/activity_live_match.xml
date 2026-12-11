@@ -8,6 +8,44 @@
     android:background="@color/anthrazit_hintergrund"
     tools:context=".ui.match.LiveMatchActivity">
 
+    <!-- Info Banner: Tournament Name + Round & Distance -->
+    <LinearLayout
+        android:id="@+id/layoutMatchInfoBanner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/live_match_header_margin_h"
+        android:layout_marginTop="@dimen/live_match_info_banner_margin_top"
+        android:background="@drawable/bg_live_match_info_banner"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/live_match_info_banner_padding_h"
+        android:paddingVertical="@dimen/live_match_info_banner_padding_v"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvMatchInfoTournament"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:gravity="end"
+            android:maxLines="1"
+            android:textColor="@color/grau_text_gedaempft"
+            android:textSize="@dimen/live_match_info_banner_text_size"
+            tools:text="World Championship" />
+
+        <TextView
+            android:id="@+id/tvMatchInfoMeta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="@color/grau_text_gedaempft"
+            android:textSize="@dimen/live_match_info_banner_text_size"
+            tools:text=", Viertelfinale, Best of 13 Sets" />
+    </LinearLayout>
+
     <!-- Top Header: 2 equal-width columns (Player 1 Left, Player 2 Right) -->
     <LinearLayout
         android:id="@+id/layoutHeader"
@@ -19,7 +57,7 @@
         android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/layoutMatchInfoBanner">
 
         <!-- Player 1 Header Container -->
         <androidx.constraintlayout.widget.ConstraintLayout

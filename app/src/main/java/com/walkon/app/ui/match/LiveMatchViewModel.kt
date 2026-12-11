@@ -3,6 +3,7 @@ package com.walkon.app.ui.match
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.walkon.app.R
 import com.walkon.app.appContainer
 import com.walkon.app.data.ScoliaEvent
 import com.walkon.app.data.db.MatchPlayerStatsEntity
@@ -22,6 +23,7 @@ import com.walkon.app.domain.match.ScoliaDomainMapper
 import com.walkon.app.domain.usecase.QualificationHelper
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.PlayerUiInfo
+import com.walkon.app.ui.tournament.TournamentUiHelper
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -40,6 +42,11 @@ data class BullOffRoundUi(
     val roundNumber: Int,
     val player1Outcome: BullOffThrowOutcome,
     val player2Outcome: BullOffThrowOutcome
+)
+
+data class MatchBannerInfo(
+    val tournamentName: String,
+    val metaText: String
 )
 
 sealed interface LiveMatchUiEvent {
@@ -370,6 +377,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     private val _bullOffRounds = MutableStateFlow<List<BullOffRoundUi>>(emptyList())
     val bullOffRounds: StateFlow<List<BullOffRoundUi>> = _bullOffRounds.asStateFlow()
 
+    private val _matchBannerInfo = MutableStateFlow<MatchBannerInfo?>(null)
+    val matchBannerInfo: StateFlow<MatchBannerInfo?> = _matchBannerInfo.asStateFlow()
+
     private val _isBullOffOverlayVisible = MutableStateFlow(false)
     val isBullOffOverlayVisible: StateFlow<Boolean> = _isBullOffOverlayVisible.asStateFlow()
 
@@ -422,6 +432,22 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 val allMatches = tournamentRepository.getMatchesListForTournament(match.tournamentId)
                 val totalQualifierRounds = if (event.isQualifier) QualificationHelper.getRoundSequenceKeys(event, allMatches).size else null
                 val matchDistance = event.getMatchDistanceByRoundKey(match.round, preset, totalQualifierRounds)
+
+                val context = getApplication<Application>()
+                val formatText = when (matchDistance.format) {
+                    MatchFormatType.LEGS -> context.getString(R.string.match_format_legs)
+                    MatchFormatType.SETS_BEST_OF_5_LEGS -> context.getString(R.string.match_format_sets_5legs)
+                    MatchFormatType.SETS_BEST_OF_3_LEGS -> context.getString(R.string.match_format_sets_3legs)
+                    MatchFormatType.SETS_DOUBLE_IN_OUT -> context.getString(R.string.match_format_sets_double_in_out)
+                }
+                val distanceText = context.getString(R.string.match_format_best_of, matchDistance.bestOf, formatText, "")
+                val roundName = TournamentUiHelper.getDisplayRoundName(match.round, context)
+                val metaText = context.getString(R.string.live_match_info_meta_format, roundName, distanceText)
+
+                _matchBannerInfo.value = MatchBannerInfo(
+                    tournamentName = tournament.name,
+                    metaText = metaText
+                )
 
                 val oomList = getOrderOfMeritUseCase(careerId, OrderOfMeritType.OOM)
                 val p1Rank = oomList.find { it.playerId == match.player1Id }?.rank ?: Int.MAX_VALUE

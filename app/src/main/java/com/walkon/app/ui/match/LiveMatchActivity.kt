@@ -247,6 +247,20 @@ class LiveMatchActivity : BaseActivity() {
                     }
                 }
                 launch {
+                    viewModel.matchBannerInfo.collect { info ->
+                        val banner = findViewById<View>(R.id.layoutMatchInfoBanner)
+                        val tvTournament = findViewById<TextView>(R.id.tvMatchInfoTournament)
+                        val tvMeta = findViewById<TextView>(R.id.tvMatchInfoMeta)
+                        if (info != null) {
+                            banner?.visibility = View.VISIBLE
+                            tvTournament?.text = info.tournamentName
+                            tvMeta?.text = info.metaText
+                        } else {
+                            banner?.visibility = View.GONE
+                        }
+                    }
+                }
+                launch {
                     viewModel.uiEvent.collect { event ->
                         when (event) {
                             is LiveMatchUiEvent.ShowMatchFinishedDialog -> showMatchFinishedDialog(event)

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/anthrazit_flaeche" />
+    <stroke
+        android:width="@dimen/live_match_header_stroke_inactive"
+        android:color="@color/grau_rahmen_dunkel" />
+    <corners android:radius="@dimen/live_match_info_banner_radius" />
+</shape>
