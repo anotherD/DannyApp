@@ -401,8 +401,8 @@
     <dimen name="live_match_input_overlay_padding">12dp</dimen>
     <dimen name="live_match_close_button_padding">24dp</dimen>
 
-    <dimen name="live_match_bull_icon_size">132dp</dimen>
-    <dimen name="live_match_bull_icon_spacing">24dp</dimen>
+    <dimen name="live_match_bull_icon_size">69.44dp</dimen> <!-- [curve=medium] -->
+    <dimen name="live_match_bull_icon_spacing">6.13dp</dimen> <!-- [curve=medium] -->
     <dimen name="live_match_bull_strip_padding_v">18dp</dimen>
 
     <dimen name="live_match_info_banner_margin_top">12.25dp</dimen> <!-- [curve=medium] -->
