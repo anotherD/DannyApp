@@ -285,14 +285,19 @@ class FullSeasonSimulationTest {
     }
 
     private class InMemoryPlayerDao(val players: MutableList<Player>) : PlayerDao {
-        override suspend fun getAllPlayersList(): List<Player> = players.toList()
+        override suspend fun getAllPlayersList(): List<Player> = players.filter { it.isActive }.toList()
         override fun getAllPlayersSortedBySkill(): Flow<List<Player>> =
-            flowOf(players.sortedWith(compareByDescending<Player> { it.skill }.thenByDescending { it.prizeMoney }.thenBy { it.name }))
+            flowOf(players.filter { it.isActive }.sortedWith(compareByDescending<Player> { it.skill }.thenByDescending { it.prizeMoney }.thenBy { it.name }))
         override fun getAllPlayersSortedByName(): Flow<List<Player>> =
-            flowOf(players.sortedBy { it.name })
+            flowOf(players.filter { it.isActive }.sortedBy { it.name })
         override suspend fun getPlayerById(id: Long): Player? =
             players.find { it.id == id }
         override suspend fun getPlayerCount(): Int = players.size
+        override suspend fun deactivateAllPlayers() {
+            for (i in players.indices) {
+                players[i] = players[i].copy(isActive = false)
+            }
+        }
         override suspend fun insertPlayer(player: Player): Long {
             players.removeIf { it.id == player.id }
             players.add(player)
@@ -317,7 +322,7 @@ class FullSeasonSimulationTest {
                 }
             }
         }
-        override suspend fun csvUpdatePlayerStats(name: String, skill: Int, countryCode: String, prizeMoney: Double, tourCardYear: Int, updatedAt: Long) {
+        override suspend fun csvUpdatePlayerStats(name: String, skill: Int, countryCode: String, prizeMoney: Double, tourCardYear: Int, isActive: Boolean, updatedAt: Long) {
             val idx = players.indexOfFirst { it.name == name }
             if (idx >= 0) {
                 val existing = players[idx]
@@ -326,6 +331,7 @@ class FullSeasonSimulationTest {
                     countryCode = countryCode,
                     prizeMoney = prizeMoney,
                     tourCardYear = tourCardYear,
+                    isActive = isActive,
                     updatedAt = updatedAt
                 )
             }

@@ -298,9 +298,13 @@ class SeasonRepository(
         require(previousTourCards.isNotEmpty()) { "Keine Tourcards der Vorsaison (ID $previousSeasonId) gefunden" }
 
         val top64PlayerIds = oomEntries.take(64).map { it.playerId }.toSet()
+        val activePlayerIds = playerDao.getAllPlayersList().map { it.id }.toSet() + USER_ID
 
         val retainedCards = mutableListOf<TourCard>()
         for (previousCard in previousTourCards) {
+            if (previousCard.playerId !in activePlayerIds) {
+                continue
+            }
             val isTop64 = previousCard.playerId in top64PlayerIds
             if (isTop64) {
                 // Behält Tourcard; Jahr 1 steigt auf Jahr 2 auf, Jahr 2 bleibt Jahr 2

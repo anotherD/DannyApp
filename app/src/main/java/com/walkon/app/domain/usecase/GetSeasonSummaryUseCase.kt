@@ -168,15 +168,16 @@ class GetSeasonSummaryUseCase(
         // Verlust der Tourcard
         val top64PlayerIds = oomList.take(64).map { it.playerId }.toSet()
         val oomRankMap = oomList.associate { it.playerId to it.rank }
+        val activePlayerIds = allPlayers.map { it.id }.toSet() + USER_ID
 
         val relegatedPlayers = seasonTourCards
-            .filter { it.tourCard.tourCardYear == 2 && it.tourCard.playerId !in top64PlayerIds }
+            .filter { (it.tourCard.tourCardYear == 2 && it.tourCard.playerId !in top64PlayerIds) || it.tourCard.playerId !in activePlayerIds }
             .map { tcWithPlayer ->
                 val playerId = tcWithPlayer.tourCard.playerId
                 val (playerName, countryCode) = if (playerId == USER_ID) {
                     careerWithProfile.playerName to careerWithProfile.countryCode
                 } else {
-                    val player = tcWithPlayer.player ?: requireNotNull(playerMap[playerId]) { "Spieler mit ID $playerId nicht gefunden" }
+                    val player = tcWithPlayer.player ?: playerRepository.getPlayerById(playerId)
                     player.name to player.countryCode
                 }
                 RelegatedPlayerSummary(

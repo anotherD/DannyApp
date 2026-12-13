@@ -13,13 +13,13 @@ import kotlinx.coroutines.flow.Flow
 interface PlayerDao {
 
 
-    @Query("SELECT * FROM players ORDER BY skill DESC, price_money DESC, name ASC")
+    @Query("SELECT * FROM players WHERE is_active = 1 ORDER BY skill DESC, price_money DESC, name ASC")
     suspend fun getAllPlayersList(): List<Player>
 
-    @Query("SELECT * FROM players ORDER BY skill DESC, price_money DESC, name ASC")
+    @Query("SELECT * FROM players WHERE is_active = 1 ORDER BY skill DESC, price_money DESC, name ASC")
     fun getAllPlayersSortedBySkill(): Flow<List<Player>>
 
-    @Query("SELECT * FROM players ORDER BY name ASC")
+    @Query("SELECT * FROM players WHERE is_active = 1 ORDER BY name ASC")
     fun getAllPlayersSortedByName(): Flow<List<Player>>
 
     @Query("SELECT * FROM players WHERE id = :id")
@@ -27,6 +27,9 @@ interface PlayerDao {
 
     @Query("SELECT COUNT(*) FROM players")
     suspend fun getPlayerCount(): Int
+
+    @Query("UPDATE players SET is_active = 0")
+    suspend fun deactivateAllPlayers()
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertPlayer(player: Player): Long
@@ -49,16 +52,17 @@ interface PlayerDao {
     suspend fun csvInsertNewPlayers(players: List<Player>)
 
     // Aktualisiert gezielt nur die Stammdaten bestehender Spieler, ID bleibt erhalten!
-    @Query("UPDATE players SET skill = :skill, country_code = :countryCode, price_money = :prizeMoney, tour_card_year = :tourCardYear, updated_at = :updatedAt WHERE name = :name")
-    suspend fun csvUpdatePlayerStats(name: String, skill: Int, countryCode: String, prizeMoney: Double, tourCardYear: Int, updatedAt: Long = System.currentTimeMillis())
+    @Query("UPDATE players SET skill = :skill, country_code = :countryCode, price_money = :prizeMoney, tour_card_year = :tourCardYear, is_active = :isActive, updated_at = :updatedAt WHERE name = :name")
+    suspend fun csvUpdatePlayerStats(name: String, skill: Int, countryCode: String, prizeMoney: Double, tourCardYear: Int, isActive: Boolean = true, updatedAt: Long = System.currentTimeMillis())
 
     // Hilfsfunktion, die beides sauber kombiniert
     @Transaction
     suspend fun syncPlayersFromCsv(csvPlayers: List<Player>) {
         val now = System.currentTimeMillis()
+        deactivateAllPlayers()
         csvInsertNewPlayers(csvPlayers)
         csvPlayers.forEach { player ->
-            csvUpdatePlayerStats(player.name, player.skill, player.countryCode, player.prizeMoney, player.tourCardYear, now)
+            csvUpdatePlayerStats(player.name, player.skill, player.countryCode, player.prizeMoney, player.tourCardYear, true, now)
         }
     }
 }

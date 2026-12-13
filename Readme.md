@@ -111,7 +111,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - [ ] **Spieler-Verwaltung in der App & Import-Logik:**
     - [ ] Spieler in der App bearbeitbar machen & eigene Custom-Spieler anlegen (`is_custom` / `manual_skill_override` schützen vor CSV-Überschreibung).
     - [ ] Spieler-Profil erweitern (Geburtsdatum, Spielerbild/Avatar).
-    - [ ] Soft-Delete (`is_active = false`) beim CSV-Import für ausgeschiedene Spieler (Tourcard in Stammdaten entziehen, laufende Karrieren sauber auslaufen lassen).
+    - [x] Soft-Delete (`is_active = false`) beim CSV-Import für ausgeschiedene Spieler (Tourcard in Stammdaten entziehen, laufende Karrieren sauber auslaufen lassen).
     - [ ] Erweiterte regionale Qualifier-Pools für die WM und weitere Turniere (Women's Series, Asian Tour, African Qualifier, Challenge/Development Tour).
 
 ---

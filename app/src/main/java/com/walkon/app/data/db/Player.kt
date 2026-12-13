@@ -28,6 +28,8 @@ data class Player(
     val prizeMoney: Double = 0.0, // Preisgeld
     @ColumnInfo(name = "tour_card_year")
     val tourCardYear: Int = 0, // Tourcard-Jahr (0 = keine, 1 = 1. Jahr, 2 = 2. Jahr)
+    @ColumnInfo(name = "is_active")
+    val isActive: Boolean = true,
     @ColumnInfo(name = "updated_at")
     val updatedAt: Long = System.currentTimeMillis()
 ) {
