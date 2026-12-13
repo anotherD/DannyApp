@@ -303,4 +303,85 @@ class TournamentConfigValidationTest {
             assertTrue("Kalendereintrag darf kein 'order'-Feld enthalten", !entry.has("order"))
         }
     }
+
+    @Test
+    fun parseDateRangeValidFormats() {
+        val single = TournamentConfigLoader.parseDateRange("27.01.2027", 2027)
+        assertEquals(java.time.LocalDate.of(2027, 1, 27), single.startDate)
+        assertEquals(java.time.LocalDate.of(2027, 1, 27), single.endDate)
+        assertEquals(java.time.MonthDay.of(1, 27), single.startMonthDay)
+        assertEquals(java.time.MonthDay.of(1, 27), single.endMonthDay)
+        assertTrue(!single.endsInNextCalendarYear)
+
+        val sameMonth = TournamentConfigLoader.parseDateRange("28.–31.01.2027", 2027)
+        assertEquals(java.time.LocalDate.of(2027, 1, 28), sameMonth.startDate)
+        assertEquals(java.time.LocalDate.of(2027, 1, 31), sameMonth.endDate)
+        assertEquals(java.time.MonthDay.of(1, 28), sameMonth.startMonthDay)
+        assertEquals(java.time.MonthDay.of(1, 31), sameMonth.endMonthDay)
+        assertTrue(!sameMonth.endsInNextCalendarYear)
+
+        val crossMonth = TournamentConfigLoader.parseDateRange("27.09.–03.10.2027", 2027)
+        assertEquals(java.time.LocalDate.of(2027, 9, 27), crossMonth.startDate)
+        assertEquals(java.time.LocalDate.of(2027, 10, 3), crossMonth.endDate)
+        assertEquals(java.time.MonthDay.of(9, 27), crossMonth.startMonthDay)
+        assertEquals(java.time.MonthDay.of(10, 3), crossMonth.endMonthDay)
+        assertTrue(!crossMonth.endsInNextCalendarYear)
+
+        val crossYear = TournamentConfigLoader.parseDateRange("11.12.2027–03.01.2028", 2027)
+        assertEquals(java.time.LocalDate.of(2027, 12, 11), crossYear.startDate)
+        assertEquals(java.time.LocalDate.of(2028, 1, 3), crossYear.endDate)
+        assertEquals(java.time.MonthDay.of(12, 11), crossYear.startMonthDay)
+        assertEquals(java.time.MonthDay.of(1, 3), crossYear.endMonthDay)
+        assertTrue(crossYear.endsInNextCalendarYear)
+    }
+
+    @Test
+    fun parseDateRangeInvalidFormatThrowsIllegalStateException() {
+        assertThrows(IllegalStateException::class.java) {
+            TournamentConfigLoader.parseDateRange("invalid-date", 2027)
+        }
+    }
+
+    @Test
+    fun parseDateRangeYearMismatchThrowsIllegalStateException() {
+        assertThrows(IllegalStateException::class.java) {
+            TournamentConfigLoader.parseDateRange("27.01.2026", 2027)
+        }
+    }
+
+    @Test
+    fun duplicateSlotKeyThrowsIllegalStateException() {
+        val root = JSONObject(loadValidJsonString())
+        val calendarArray = root.getJSONArray("calendar")
+        calendarArray.getJSONObject(1).put("slotKey", calendarArray.getJSONObject(0).getString("slotKey"))
+        assertThrows(IllegalStateException::class.java) {
+            TournamentConfigLoader.parse(root.toString())
+        }
+    }
+
+    @Test
+    fun blankSlotKeyThrowsIllegalStateException() {
+        val root = JSONObject(loadValidJsonString())
+        val calendarArray = root.getJSONArray("calendar")
+        calendarArray.getJSONObject(0).put("slotKey", "   ")
+        assertThrows(IllegalStateException::class.java) {
+            TournamentConfigLoader.parse(root.toString())
+        }
+    }
+
+    @Test
+    fun missingEtQualifierSlotKeyThrowsIllegalStateException() {
+        val root = JSONObject(loadValidJsonString())
+        val calendarArray = root.getJSONArray("calendar")
+        for (i in 0 until calendarArray.length()) {
+            val entry = calendarArray.getJSONObject(i)
+            if (entry.getString("slotKey") == "QUAL_ET_1") {
+                entry.put("slotKey", "QUAL_ET_999")
+                break
+            }
+        }
+        assertThrows(IllegalStateException::class.java) {
+            TournamentConfigLoader.parse(root.toString())
+        }
+    }
 }

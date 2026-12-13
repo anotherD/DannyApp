@@ -9,6 +9,8 @@ import com.walkon.app.domain.model.Country
 import com.walkon.app.domain.model.MatchDistance
 import org.json.JSONObject
 import java.io.InputStream
+import java.time.LocalDate
+import java.time.MonthDay
 
 /**
  * Zentraler Loader für die Saison-Konfiguration aus `assets/season_calendar_2027.json`.
@@ -68,7 +70,7 @@ object TournamentConfigLoader {
         val seasonYear = root.getInt("seasonYear")
         val source = root.getString("source")
         val events = parseEvents(root.getJSONObject("events"))
-        val calendar = parseCalendar(root.getJSONArray("calendar"))
+        val calendar = parseCalendar(root.getJSONArray("calendar"), seasonYear)
         val config = SeasonConfig(
             seasonYear = seasonYear,
             source = source,
@@ -89,6 +91,76 @@ object TournamentConfigLoader {
      */
     fun clearCache() {
         cachedConfig = null
+    }
+
+    /**
+     * Fail-Fast Hilfsmethode zum Parsen von Datumsspannen im Kalender.
+     * Unterstützt Formate:
+     * - Einzeltag: "dd.MM.yyyy"
+     * - Mehrtägig im selben Monat: "dd.–dd.MM.yyyy"
+     * - Monatsübergreifend im selben Jahr: "dd.MM.–dd.MM.yyyy"
+     * - Jahresübergreifend: "dd.MM.yyyy–dd.MM.yyyy"
+     */
+    fun parseDateRange(dateStr: String, seasonYear: Int): ParsedDateRange {
+        val singleDayRegex = Regex("""^(\d{2})\.(\d{2})\.(\d{4})$""")
+        val sameMonthRegex = Regex("""^(\d{2})\.?[–-](\d{2})\.(\d{2})\.(\d{4})$""")
+        val sameYearCrossMonthRegex = Regex("""^(\d{2})\.(\d{2})\.?[–-](\d{2})\.(\d{2})\.(\d{4})$""")
+        val crossYearRegex = Regex("""^(\d{2})\.(\d{2})\.(\d{4})\.?[–-](\d{2})\.(\d{2})\.(\d{4})$""")
+
+        val (startDate, endDate) = try {
+            when {
+                singleDayRegex.matches(dateStr) -> {
+                    val match = singleDayRegex.matchEntire(dateStr)!!
+                    val (day, month, year) = match.destructured
+                    val date = LocalDate.of(year.toInt(), month.toInt(), day.toInt())
+                    date to date
+                }
+                sameMonthRegex.matches(dateStr) -> {
+                    val match = sameMonthRegex.matchEntire(dateStr)!!
+                    val (startDay, endDay, month, year) = match.destructured
+                    val y = year.toInt()
+                    val m = month.toInt()
+                    LocalDate.of(y, m, startDay.toInt()) to LocalDate.of(y, m, endDay.toInt())
+                }
+                sameYearCrossMonthRegex.matches(dateStr) -> {
+                    val match = sameYearCrossMonthRegex.matchEntire(dateStr)!!
+                    val (startDay, startMonth, endDay, endMonth, year) = match.destructured
+                    val y = year.toInt()
+                    LocalDate.of(y, startMonth.toInt(), startDay.toInt()) to LocalDate.of(y, endMonth.toInt(), endDay.toInt())
+                }
+                crossYearRegex.matches(dateStr) -> {
+                    val match = crossYearRegex.matchEntire(dateStr)!!
+                    val (startDay, startMonth, startYear, endDay, endMonth, endYear) = match.destructured
+                    LocalDate.of(startYear.toInt(), startMonth.toInt(), startDay.toInt()) to LocalDate.of(endYear.toInt(), endMonth.toInt(), endDay.toInt())
+                }
+                else -> throw IllegalStateException("Unbekanntes oder ungültiges Datumsformat: '$dateStr'")
+            }
+        } catch (e: Exception) {
+            if (e is IllegalStateException) throw e
+            throw IllegalStateException("Fehler beim Parsen des Datums '$dateStr': ${e.message}", e)
+        }
+
+        if (startDate.year != seasonYear) {
+            throw IllegalStateException(
+                "Startjahr ${startDate.year} in Datumsangabe '$dateStr' stimmt nicht mit Saisonjahr $seasonYear überein."
+            )
+        }
+
+        if (endDate.isBefore(startDate)) {
+            throw IllegalStateException(
+                "Enddatum $endDate liegt vor Startdatum $startDate in Datumsangabe '$dateStr'."
+            )
+        }
+
+        val endsInNextCalendarYear = endDate.year > startDate.year
+
+        return ParsedDateRange(
+            startDate = startDate,
+            endDate = endDate,
+            startMonthDay = MonthDay.of(startDate.monthValue, startDate.dayOfMonth),
+            endMonthDay = MonthDay.of(endDate.monthValue, endDate.dayOfMonth),
+            endsInNextCalendarYear = endsInNextCalendarYear
+        )
     }
 
     private fun parseEvents(eventsJson: JSONObject): Map<TournamentEvent, EventRuleConfig> {
@@ -175,20 +247,28 @@ object TournamentConfigLoader {
         return distances
     }
 
-    private fun parseCalendar(calendarJson: org.json.JSONArray): List<CalendarEntryConfig> {
+    private fun parseCalendar(calendarJson: org.json.JSONArray, seasonYear: Int): List<CalendarEntryConfig> {
         val calendar = mutableListOf<CalendarEntryConfig>()
         for (index in 0 until calendarJson.length()) {
             val entryJson = calendarJson.getJSONObject(index)
             require(!entryJson.has("order")) {
                 "Redundantes 'order'-Feld im Kalender-Eintrag '${entryJson.optString("name")}' ist nicht mehr erlaubt"
             }
+            val slotKey = entryJson.getString("slotKey")
+            val dateStr = entryJson.getString("date")
+            val parsedDate = parseDateRange(dateStr, seasonYear)
+
             calendar.add(
                 CalendarEntryConfig(
                     order = index + 1,
+                    slotKey = slotKey,
                     name = entryJson.getString("name"),
                     type = TournamentEvent.valueOf(entryJson.getString("type")),
                     hostCountry = entryJson.getString("hostCountry"),
-                    hostCity = entryJson.getString("hostCity")
+                    hostCity = entryJson.getString("hostCity"),
+                    startMonthDay = parsedDate.startMonthDay,
+                    endMonthDay = parsedDate.endMonthDay,
+                    endsInNextCalendarYear = parsedDate.endsInNextCalendarYear
                 )
             )
         }
@@ -346,6 +426,11 @@ object TournamentConfigLoader {
         }
 
         for (entry in calendar) {
+            if (entry.slotKey.isBlank()) {
+                throw IllegalStateException(
+                    "slotKey darf für Kalendereintrag ${entry.order} ('${entry.name}') nicht leer sein."
+                )
+            }
             if (!Country.isValidCode(entry.hostCountry)) {
                 throw IllegalStateException(
                     "Ungültiger hostCountry-Code '${entry.hostCountry}' bei Kalendereintrag " +
@@ -357,6 +442,17 @@ object TournamentConfigLoader {
                     "hostCity darf für Kalendereintrag ${entry.order} ('${entry.name}') nicht leer sein."
                 )
             }
+        }
+
+        val duplicateSlotKeys = calendar.map { it.slotKey }
+            .groupingBy { it }
+            .eachCount()
+            .filter { it.value > 1 }
+            .keys
+        if (duplicateSlotKeys.isNotEmpty()) {
+            throw IllegalStateException(
+                "Duplizierte slotKeys im Kalender gefunden: ${duplicateSlotKeys.joinToString()}."
+            )
         }
 
         val duplicateNames = calendar.map { it.name }
@@ -397,16 +493,16 @@ object TournamentConfigLoader {
                 "Anzahl der EUROPEAN_TOUR-Events (${europeanTourEntries.size}) und QUALIFIER_ET-Events (${qualifierEtEntries.size}) stimmt nicht überein."
             )
         }
-        val etQualifierMap = qualifierEtEntries.associateBy { it.name }
+        val etQualifierSlotKeyMap = qualifierEtEntries.associateBy { it.slotKey }
         for (etEntry in europeanTourEntries) {
-            val expectedQualifierName = "${etEntry.name} Qualifier"
-            val qualifierEntry = etQualifierMap[expectedQualifierName]
+            val expectedQualifierSlotKey = "QUAL_${etEntry.slotKey}"
+            val qualifierEntry = etQualifierSlotKeyMap[expectedQualifierSlotKey]
                 ?: throw IllegalStateException(
-                    "Zu European Tour Event '${etEntry.name}' fehlt der Qualifier '$expectedQualifierName'."
+                    "Zu European Tour Event '${etEntry.name}' (slotKey='${etEntry.slotKey}') fehlt der Qualifier mit slotKey '$expectedQualifierSlotKey'."
                 )
             if (qualifierEntry.order >= etEntry.order) {
                 throw IllegalStateException(
-                    "Qualifier '${qualifierEntry.name}' (order=${qualifierEntry.order}) muss vor dem Hauptturnier '${etEntry.name}' (order=${etEntry.order}) stattfinden."
+                    "Qualifier '${qualifierEntry.name}' (slotKey='${qualifierEntry.slotKey}', order=${qualifierEntry.order}) muss vor dem Hauptturnier '${etEntry.name}' (slotKey='${etEntry.slotKey}', order=${etEntry.order}) stattfinden."
                 )
             }
         }
@@ -471,12 +567,24 @@ object TournamentConfigLoader {
 
     // Datenklassen der Saison-Konfiguration
 
+    data class ParsedDateRange(
+        val startDate: LocalDate,
+        val endDate: LocalDate,
+        val startMonthDay: MonthDay,
+        val endMonthDay: MonthDay,
+        val endsInNextCalendarYear: Boolean
+    )
+
     data class CalendarEntryConfig(
         val order: Int,
+        val slotKey: String,
         val name: String,
         val type: TournamentEvent,
         val hostCountry: String,
-        val hostCity: String
+        val hostCity: String,
+        val startMonthDay: MonthDay,
+        val endMonthDay: MonthDay,
+        val endsInNextCalendarYear: Boolean
     )
 
     data class EventRuleConfig(
