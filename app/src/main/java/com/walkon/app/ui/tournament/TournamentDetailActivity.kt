@@ -567,6 +567,12 @@ class TournamentDetailActivity : BaseActivity() {
             is TournamentDetailState.Review -> state.matchDistancePreset
             else -> MatchDistancePreset.DEFAULT
         }
+        val totalPrizeFundText = when (state) {
+            is TournamentDetailState.Preview -> state.totalPrizeFundText
+            is TournamentDetailState.Active -> state.totalPrizeFundText
+            is TournamentDetailState.Review -> state.totalPrizeFundText
+            else -> null
+        }
         TournamentDialogs.showPrizeMoneyDialog(
             context = this,
             prizeMoneyItems = currentPrizeMoneyItems,
@@ -574,7 +580,8 @@ class TournamentDetailActivity : BaseActivity() {
             participantGroups = participantGroups,
             isParticipantsFrozen = isParticipantsFrozen,
             openQualifierSlotsText = openQualifierSlotsText,
-            matchDistancePreset = matchDistancePreset
+            matchDistancePreset = matchDistancePreset,
+            totalPrizeFundText = totalPrizeFundText
         )
     }
 

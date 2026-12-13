@@ -63,6 +63,7 @@ sealed interface TournamentDetailState {
         val event: TournamentEvent,
         val host: String,
         val hostCountryCode: String,
+        val totalPrizeFundText: String,
         val activeRoundDisplayName: String,
         val availableRounds: List<String>,
         val availableRoundDisplayNames: List<String>,
@@ -98,6 +99,7 @@ sealed interface TournamentDetailState {
         val event: TournamentEvent,
         val host: String,
         val hostCountryCode: String,
+        val totalPrizeFundText: String,
         val winner: PlayerUiInfo,
         val userReachedRoundText: String,
         val userEarnedPrizeMoneyText: String,
@@ -274,8 +276,10 @@ class TournamentDetailViewModel(
         careerWithProfile: CareerWithProfile
     ) {
         val host = TournamentUiHelper.getTournamentCity(tournament.hostCity)
-        val totalPrizeText = if (event.effectiveTotalPrizeFund > 0) {
-            getApplication<Application>().getString(R.string.tournament_total_prize_fund_format, event.effectiveTotalPrizeFund.toLong())
+        val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
+        val totalPrize = event.getEffectiveTotalPrizeFund(eventRules)
+        val totalPrizeText = if (totalPrize > 0) {
+            getApplication<Application>().getString(R.string.tournament_total_prize_fund_format, totalPrize.toLong())
         } else {
             getApplication<Application>().getString(R.string.tournament_qualifying_no_prize)
         }
@@ -331,6 +335,13 @@ class TournamentDetailViewModel(
         seasonNumber: Int,
         careerWithProfile: CareerWithProfile
     ) {
+        val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
+        val totalPrize = event.getEffectiveTotalPrizeFund(eventRules)
+        val totalPrizeText = if (totalPrize > 0) {
+            getApplication<Application>().getString(R.string.tournament_total_prize_fund_format, totalPrize.toLong())
+        } else {
+            getApplication<Application>().getString(R.string.tournament_qualifying_no_prize)
+        }
         val availableRounds = QualificationHelper.getRoundSequenceKeys(event, allMatches)
         val availableRoundDisplayNames = availableRounds.map { TournamentUiHelper.getDisplayRoundName(it, getApplication()) }
 
@@ -469,6 +480,7 @@ class TournamentDetailViewModel(
             event = event,
             host = TournamentUiHelper.getTournamentCity(tournament.hostCity),
             hostCountryCode = tournament.hostCountry,
+            totalPrizeFundText = totalPrizeText,
             activeRoundDisplayName = activeRoundDisplayName,
             availableRounds = availableRounds,
             availableRoundDisplayNames = availableRoundDisplayNames,
@@ -511,6 +523,13 @@ class TournamentDetailViewModel(
         seasonNumber: Int,
         careerWithProfile: CareerWithProfile
     ) {
+        val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
+        val totalPrize = event.getEffectiveTotalPrizeFund(eventRules)
+        val totalPrizeText = if (totalPrize > 0) {
+            getApplication<Application>().getString(R.string.tournament_total_prize_fund_format, totalPrize.toLong())
+        } else {
+            getApplication<Application>().getString(R.string.tournament_qualifying_no_prize)
+        }
         val finalMatch = allMatches.find { it.round == TournamentRound.F.name } ?: allMatches.lastOrNull()
         val allPlayersMap = playerRepository.getAllPlayersList().associateBy { it.id }
 
@@ -611,6 +630,7 @@ class TournamentDetailViewModel(
             event = event,
             host = TournamentUiHelper.getTournamentCity(tournament.hostCity),
             hostCountryCode = tournament.hostCountry,
+            totalPrizeFundText = totalPrizeText,
             winner = winner,
             userReachedRoundText = userReachedRoundText,
             userEarnedPrizeMoneyText = userEarnedPrizeMoneyText,

@@ -44,7 +44,8 @@ object TournamentDialogs {
         participantGroups: List<EntrantGroupInfo> = emptyList(),
         isParticipantsFrozen: Boolean = false,
         openQualifierSlotsText: String? = null,
-        matchDistancePreset: MatchDistancePreset = MatchDistancePreset.DEFAULT
+        matchDistancePreset: MatchDistancePreset = MatchDistancePreset.DEFAULT,
+        totalPrizeFundText: String? = null
     ) {
         if (prizeMoneyItems.isEmpty()) return
 
@@ -65,7 +66,7 @@ object TournamentDialogs {
         val dividerOpenSlots = dialogView.findViewById<View>(R.id.dividerInfoOpenSlots)
         val tvOpenSlots = dialogView.findViewById<TextView>(R.id.tvInfoOpenSlots)
 
-        val totalPrize = if (event != null && event.effectiveTotalPrizeFund > 0) {
+        val totalPrize = totalPrizeFundText ?: if (event != null && event.effectiveTotalPrizeFund > 0) {
             context.getString(R.string.tournament_total_prize_fund_format, event.effectiveTotalPrizeFund.toLong())
         } else {
             context.getString(R.string.tournament_qualifying_no_prize)
