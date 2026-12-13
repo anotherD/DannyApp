@@ -21,7 +21,7 @@ Beim Erstellen einer neuen Karriere wird automatisch **Saison 1** initialisiert.
 
 ---
 
-## 📊 2.1 Optionale initiale Order of Merit (Karrierestart)
+### 📊 2.1 Optionale initiale Order of Merit (Karrierestart)
 
 Beim Anlegen einer neuen Karriere entscheidet der User über eine Option (**„Order of Merit vorbefüllen“**, Standard: **aktiv / `true`**), ob die Ranglisten mit realen historischen Preisgeldern starten oder bei **£0**:
 
