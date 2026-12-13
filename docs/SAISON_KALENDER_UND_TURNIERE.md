@@ -56,7 +56,7 @@ Natürlich kann kein Spieler mehrfach an einem Turnier teilnehmen.
 * **Ladezeitpunkt:** Die Datei wird einmalig beim App-Start (`WalkOnApp.onCreate`) fail-fast validiert und im Speicher gecacht; Änderungen greifen erst nach einem kompletten App-Neustart.
 * **Match-Distanzen (`distances`):** Werden zur Laufzeit für jedes startende Match aus dem Cache gelesen (Änderungen wirken sofort auf noch nicht gestartete Matches, bestehende DB-Ergebnisse bleiben unverändert; während unterbrochener Live-Matches nicht ändern).
 * **Preisgelder (`prizes` & `totalPrizeFund`):** Wirken sofort auf zukünftige Turnierstarts und Rundenwechsel (gewichtete Summe muss exakt `totalPrizeFund` ergeben, sonst Fail-Fast-Abbruch beim Start).
-* **Kalender-Einträge (`calendar`):** Werden nur bei Saison-Erstellung in die DB geschrieben (`tournaments`). Turniernamen nicht innerhalb einer laufenden Karriere umbenennen, da `GetOrderOfMeritUseCase` das 2-Jahres-Abschmelzen über `tournament.name` zuordnet und `QUALIFIER_ET` exakt `"<ET-Name> Qualifier"` heißen muss.
+* **Kalender-Einträge (`calendar`):** Jeder Eintrag besitzt eine eindeutige technische Kennung `slotKey` (z. B. `PC_1`, `ET_1`, `QUAL_ET_1`, `WORLD_CHAMPIONSHIP`) und ein einheitliches Datum (`"dd.MM.yyyy"` oder `"dd.MM.yyyy-dd.MM.yyyy"`). Dadurch können Turniernamen und Austragungsorte zwischen Saisons beliebig geändert werden, solange der `slotKey` gleich bleibt. Gestrichene Turniere (oder kurze Test-Saisons) fallen exakt 2 Jahre (`OOM`) bzw. 1 Jahr (`PT OOM`) nach ihrem Turnier-Enddatum automatisch aus den Ranglisten heraus (Stichtag vor Saisonstart: 4. Januar).
 
 ---
 
