@@ -70,7 +70,7 @@ Wenn du `initial_placements.csv` in den Assets bearbeitest:
 * **Spielstärke (`skill`) & Land (`country_code`):** Wirken **sofort** auf alle noch nicht simulierten Matches und UI-Anzeigen, da bestehende Datenbank-IDs erhalten bleiben (`csvUpdatePlayerStats`).
 * **Tourcards (`tour_card_year`) & historische OOM (`initial_placements.csv`):** Laufende Saisons behalten ihre vergebenen Tourcards (`tour_cards`) und historischen Platzierungen unverändert. Änderungen daran greifen erst beim Anlegen einer **neuen Karriere**.
 * **Neue Spieler:** Stehen in laufenden Karrieren sofort als Nicht-Tourcard-Holder (`tour_card_year == 0`) für regionale/internationale Qualifier und künftige Q-Schools bereit.
-* **Keine Löschung bestehender IDs:** `syncPlayersFromCsv` entfernt keine Spieler aus der Datenbank, damit historische Match-Ergebnisse konsistent bleiben. Bestehende Spielernamen in `darts_rankings.csv` daher nicht umbenennen, da sonst ein zweiter Datensatz angelegt wird.
+* **Soft-Delete ausgeschiedener Spieler (`is_active = false`):** `syncPlayersFromCsv` löscht keine Datensätze aus der Datenbank (historische Match-Ergebnisse bleiben konsistent), setzt aber Spieler, die nicht mehr in `darts_rankings.csv` stehen, auf `is_active = false`. Sie spielen ihre laufende Saison noch zu Ende, verlieren am Saisonende jedoch garantiert ihre Tourcard und stehen in zukünftigen Q-Schools und Qualifiern nicht mehr zur Verfügung. Bestehende Spielernamen in `darts_rankings.csv` daher nicht umbenennen, da sonst ein zweiter Datensatz angelegt wird.
 
 ---
 
