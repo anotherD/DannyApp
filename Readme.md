@@ -94,7 +94,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - [ ] **Erweiterte Q-School & Saison-Warnungen:**
     - [ ] Spielbare Q-School am Saisonende für User (bei Tourcard-Verlust) statt automatischem Gewinn der Tourcard.
     - [ ] Saison-Warnung im 2. Tourcard-Jahr: Anzeige, wie viel Preisgeld zum sicheren Erhalt der Tourcard (Top 64) fehlt.
-    - [ ] Zu beginn der neuen Saision die gewinner der Tourcards anzeigen.
+    - [x] Zu beginn der neuen Saision die gewinner der Tourcards anzeigen.
 - [ ] **Saison-Historie & Erfolge:** Übersicht abgeschlossener Saisons mit Titeln, besten Major-Resultaten und Karriere-Meilensteinen des Users.
 - [ ] **Optionale Non-Ranking-Events:** Integration von *Premier League*, *World Masters* und *World Series of Darts (inkl. Finals)*.
 - [ ] **Detaillierte Match- & Spieler-Statistiken:** 3-Dart-Average, Checkout-Quote, 180er-Zähler für User und detaillierte CPU-Simulation.

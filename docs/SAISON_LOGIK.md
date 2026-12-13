@@ -42,6 +42,7 @@ Nach Abschluss aller Turniere einer Saison wird der Saisonwechsel nicht automati
   * Spieler außerhalb der Top 64 im **1. Jahr** (`tourCardYear == 1`) behalten ihre Tourcard und steigen ins 2. Jahr auf (`tourCardYear = 2`).
   * Spieler außerhalb der Top 64 im **2. Jahr** (`tourCardYear == 2`) verlieren ihre Tourcard (gilt auch für `USER_ID`).
 * **Q-School-Simulation (Auffüllung auf 128 Cards mit `tourCardYear = 1`):** Alle Spieler ohne Tourcard (inklusive soeben ausgeschiedener Spieler) nehmen an der Q-School teil. Hat `USER_ID` seine Tourcard verloren, gewinnt er die Q-School vorläufig garantiert (`tourCardYear = 1`); die verbleibenden freien Plätze werden absteigend nach `skill` (bei gleicher Spielstärke zufällig gemischt) aus den CPU-Kandidaten besetzt.
+* **Q-School-Gewinner-Dialog:** Unmittelbar nach dem Saisonwechsel blendet die Karriere-Übersicht (`CareerDetailActivity`) einen Bestätigungs-Dialog mit allen neu vergebenen 2-Jahres-Tourcards (`tourCardYear == 1`) ein.
 
 ## 🏆 4. Turnierteilnahmen & Entkopplung der Match-Zuweisung
 
