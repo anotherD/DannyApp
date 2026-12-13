@@ -97,43 +97,22 @@ object TournamentConfigLoader {
      * Fail-Fast Hilfsmethode zum Parsen von Datumsspannen im Kalender.
      * Unterstützt Formate:
      * - Einzeltag: "dd.MM.yyyy"
-     * - Mehrtägig im selben Monat: "dd.–dd.MM.yyyy"
-     * - Monatsübergreifend im selben Jahr: "dd.MM.–dd.MM.yyyy"
-     * - Jahresübergreifend: "dd.MM.yyyy–dd.MM.yyyy"
+     * - Zeitspanne: "dd.MM.yyyy-dd.MM.yyyy"
      */
     fun parseDateRange(dateStr: String, seasonYear: Int): ParsedDateRange {
-        val singleDayRegex = Regex("""^(\d{2})\.(\d{2})\.(\d{4})$""")
-        val sameMonthRegex = Regex("""^(\d{2})\.?[–-](\d{2})\.(\d{2})\.(\d{4})$""")
-        val sameYearCrossMonthRegex = Regex("""^(\d{2})\.(\d{2})\.?[–-](\d{2})\.(\d{2})\.(\d{4})$""")
-        val crossYearRegex = Regex("""^(\d{2})\.(\d{2})\.(\d{4})\.?[–-](\d{2})\.(\d{2})\.(\d{4})$""")
-
+        val formatter = java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy")
         val (startDate, endDate) = try {
-            when {
-                singleDayRegex.matches(dateStr) -> {
-                    val match = singleDayRegex.matchEntire(dateStr)!!
-                    val (day, month, year) = match.destructured
-                    val date = LocalDate.of(year.toInt(), month.toInt(), day.toInt())
-                    date to date
+            if (dateStr.contains('-')) {
+                val parts = dateStr.split('-')
+                if (parts.size != 2) {
+                    throw IllegalStateException("Ungültiges Datumsformat: '$dateStr'")
                 }
-                sameMonthRegex.matches(dateStr) -> {
-                    val match = sameMonthRegex.matchEntire(dateStr)!!
-                    val (startDay, endDay, month, year) = match.destructured
-                    val y = year.toInt()
-                    val m = month.toInt()
-                    LocalDate.of(y, m, startDay.toInt()) to LocalDate.of(y, m, endDay.toInt())
-                }
-                sameYearCrossMonthRegex.matches(dateStr) -> {
-                    val match = sameYearCrossMonthRegex.matchEntire(dateStr)!!
-                    val (startDay, startMonth, endDay, endMonth, year) = match.destructured
-                    val y = year.toInt()
-                    LocalDate.of(y, startMonth.toInt(), startDay.toInt()) to LocalDate.of(y, endMonth.toInt(), endDay.toInt())
-                }
-                crossYearRegex.matches(dateStr) -> {
-                    val match = crossYearRegex.matchEntire(dateStr)!!
-                    val (startDay, startMonth, startYear, endDay, endMonth, endYear) = match.destructured
-                    LocalDate.of(startYear.toInt(), startMonth.toInt(), startDay.toInt()) to LocalDate.of(endYear.toInt(), endMonth.toInt(), endDay.toInt())
-                }
-                else -> throw IllegalStateException("Unbekanntes oder ungültiges Datumsformat: '$dateStr'")
+                val start = LocalDate.parse(parts[0], formatter)
+                val end = LocalDate.parse(parts[1], formatter)
+                start to end
+            } else {
+                val date = LocalDate.parse(dateStr, formatter)
+                date to date
             }
         } catch (e: Exception) {
             if (e is IllegalStateException) throw e

@@ -313,26 +313,33 @@ class TournamentConfigValidationTest {
         assertEquals(java.time.MonthDay.of(1, 27), single.endMonthDay)
         assertTrue(!single.endsInNextCalendarYear)
 
-        val sameMonth = TournamentConfigLoader.parseDateRange("28.–31.01.2027", 2027)
+        val sameMonth = TournamentConfigLoader.parseDateRange("28.01.2027-31.01.2027", 2027)
         assertEquals(java.time.LocalDate.of(2027, 1, 28), sameMonth.startDate)
         assertEquals(java.time.LocalDate.of(2027, 1, 31), sameMonth.endDate)
         assertEquals(java.time.MonthDay.of(1, 28), sameMonth.startMonthDay)
         assertEquals(java.time.MonthDay.of(1, 31), sameMonth.endMonthDay)
         assertTrue(!sameMonth.endsInNextCalendarYear)
 
-        val crossMonth = TournamentConfigLoader.parseDateRange("27.09.–03.10.2027", 2027)
+        val crossMonth = TournamentConfigLoader.parseDateRange("27.09.2027-03.10.2027", 2027)
         assertEquals(java.time.LocalDate.of(2027, 9, 27), crossMonth.startDate)
         assertEquals(java.time.LocalDate.of(2027, 10, 3), crossMonth.endDate)
         assertEquals(java.time.MonthDay.of(9, 27), crossMonth.startMonthDay)
         assertEquals(java.time.MonthDay.of(10, 3), crossMonth.endMonthDay)
         assertTrue(!crossMonth.endsInNextCalendarYear)
 
-        val crossYear = TournamentConfigLoader.parseDateRange("11.12.2027–03.01.2028", 2027)
+        val crossYear = TournamentConfigLoader.parseDateRange("11.12.2027-03.01.2028", 2027)
         assertEquals(java.time.LocalDate.of(2027, 12, 11), crossYear.startDate)
         assertEquals(java.time.LocalDate.of(2028, 1, 3), crossYear.endDate)
         assertEquals(java.time.MonthDay.of(12, 11), crossYear.startMonthDay)
         assertEquals(java.time.MonthDay.of(1, 3), crossYear.endMonthDay)
         assertTrue(crossYear.endsInNextCalendarYear)
+    }
+
+    @Test
+    fun parseDateRangeOldFormatThrowsIllegalStateException() {
+        assertThrows(IllegalStateException::class.java) {
+            TournamentConfigLoader.parseDateRange("28.–31.01.2027", 2027)
+        }
     }
 
     @Test

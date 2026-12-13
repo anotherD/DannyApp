@@ -10,7 +10,7 @@
     },
     {
       "slotKey": "WORLD_MASTERS",
-      "date": "28.–31.01.2027",
+      "date": "28.01.2027-31.01.2027",
       "name": "World Masters",
       "hostCountry": "ENG",
       "type": "WORLD_MASTERS",
@@ -63,7 +63,7 @@
     },
     {
       "slotKey": "ET_1",
-      "date": "12.–14.02.2027",
+      "date": "12.02.2027-14.02.2027",
       "name": "Baltic Sea Darts Open",
       "hostCountry": "DEU",
       "type": "EUROPEAN_TOUR",
@@ -90,7 +90,7 @@
     },
     {
       "slotKey": "ET_2",
-      "date": "19.–21.02.2027",
+      "date": "19.02.2027-21.02.2027",
       "name": "Poland Darts Open",
       "hostCountry": "POL",
       "type": "EUROPEAN_TOUR",
@@ -117,7 +117,7 @@
     },
     {
       "slotKey": "ET_3",
-      "date": "26.–28.02.2027",
+      "date": "26.02.2027-28.02.2027",
       "name": "International Darts Open",
       "hostCountry": "DEU",
       "type": "EUROPEAN_TOUR",
@@ -126,7 +126,7 @@
     },
     {
       "slotKey": "UK_OPEN",
-      "date": "05.–07.03.2027",
+      "date": "05.03.2027-07.03.2027",
       "name": "UK Open",
       "hostCountry": "ENG",
       "type": "UK_OPEN",
@@ -189,7 +189,7 @@
     },
     {
       "slotKey": "ET_4",
-      "date": "19.–21.03.2027",
+      "date": "19.03.2027-21.03.2027",
       "name": "Darts Grand Prix de France",
       "hostCountry": "FRA",
       "type": "EUROPEAN_TOUR",
@@ -198,7 +198,7 @@
     },
     {
       "slotKey": "ET_5",
-      "date": "27.–29.03.2027",
+      "date": "27.03.2027-29.03.2027",
       "name": "German Darts Grand Prix",
       "hostCountry": "DEU",
       "type": "EUROPEAN_TOUR",
@@ -207,7 +207,7 @@
     },
     {
       "slotKey": "ET_6",
-      "date": "02.–04.04.2027",
+      "date": "02.04.2027-04.04.2027",
       "name": "European Darts Grand Prix",
       "hostCountry": "DEU",
       "type": "EUROPEAN_TOUR",
@@ -252,7 +252,7 @@
     },
     {
       "slotKey": "ET_7",
-      "date": "16.–18.04.2027",
+      "date": "16.04.2027-18.04.2027",
       "name": "European Darts Trophy",
       "hostCountry": "DEU",
       "type": "EUROPEAN_TOUR",
@@ -279,7 +279,7 @@
     },
     {
       "slotKey": "ET_8",
-      "date": "07.–09.05.2027",
+      "date": "07.05.2027-09.05.2027",
       "name": "Austrian Darts Open",
       "hostCountry": "AUT",
       "type": "EUROPEAN_TOUR",
@@ -324,7 +324,7 @@
     },
     {
       "slotKey": "ET_9",
-      "date": "21.–23.05.2027",
+      "date": "21.05.2027-23.05.2027",
       "name": "Czech Darts Open",
       "hostCountry": "CZE",
       "type": "EUROPEAN_TOUR",
@@ -387,7 +387,7 @@
     },
     {
       "slotKey": "EUROPEAN_OPEN",
-      "date": "18.–20.06.2027",
+      "date": "18.06.2027-20.06.2027",
       "name": "European Open",
       "hostCountry": "AUT",
       "type": "EUROPEAN_OPEN",
@@ -432,7 +432,7 @@
     },
     {
       "slotKey": "ET_10",
-      "date": "09.–11.07.2027",
+      "date": "09.07.2027-11.07.2027",
       "name": "German Darts Open",
       "hostCountry": "DEU",
       "type": "EUROPEAN_TOUR",
@@ -441,7 +441,7 @@
     },
     {
       "slotKey": "WORLD_MATCHPLAY",
-      "date": "17.–25.07.2027",
+      "date": "17.07.2027-25.07.2027",
       "name": "World Matchplay",
       "hostCountry": "ENG",
       "type": "WORLD_MATCHPLAY",
@@ -486,7 +486,7 @@
     },
     {
       "slotKey": "ET_11",
-      "date": "27.–29.08.2027",
+      "date": "27.08.2027-29.08.2027",
       "name": "Slovak Darts Open",
       "hostCountry": "SVK",
       "type": "EUROPEAN_TOUR",
@@ -495,7 +495,7 @@
     },
     {
       "slotKey": "ET_12",
-      "date": "03.–05.09.2027",
+      "date": "03.09.2027-05.09.2027",
       "name": "Belgian Darts Open",
       "hostCountry": "BEL",
       "type": "EUROPEAN_TOUR",
@@ -522,7 +522,7 @@
     },
     {
       "slotKey": "ET_13",
-      "date": "10.–12.09.2027",
+      "date": "10.09.2027-12.09.2027",
       "name": "Swiss Darts Trophy",
       "hostCountry": "CHE",
       "type": "EUROPEAN_TOUR",
@@ -567,7 +567,7 @@
     },
     {
       "slotKey": "WORLD_GRAND_PRIX",
-      "date": "27.09.–03.10.2027",
+      "date": "27.09.2027-03.10.2027",
       "name": "World Grand Prix",
       "hostCountry": "ENG",
       "type": "WORLD_GRAND_PRIX",
@@ -594,7 +594,7 @@
     },
     {
       "slotKey": "ET_14",
-      "date": "08.–10.10.2027",
+      "date": "08.10.2027-10.10.2027",
       "name": "Hungarian Darts Trophy",
       "hostCountry": "HUN",
       "type": "EUROPEAN_TOUR",
@@ -603,7 +603,7 @@
     },
     {
       "slotKey": "ET_15",
-      "date": "15.–17.10.2027",
+      "date": "15.10.2027-17.10.2027",
       "name": "Dutch Darts Championship",
       "hostCountry": "NLD",
       "type": "EUROPEAN_TOUR",
@@ -639,7 +639,7 @@
     },
     {
       "slotKey": "EUROPEAN_CHAMPIONSHIP",
-      "date": "26.–31.10.2027",
+      "date": "26.10.2027-31.10.2027",
       "name": "European Championship",
       "hostCountry": "DEU",
       "type": "EUROPEAN_CHAMPIONSHIP",
@@ -648,7 +648,7 @@
     },
     {
       "slotKey": "GRAND_SLAM_OF_DARTS",
-      "date": "06.–14.11.2027",
+      "date": "06.11.2027-14.11.2027",
       "name": "Grand Slam of Darts",
       "hostCountry": "ENG",
       "type": "GRAND_SLAM_OF_DARTS",
@@ -657,7 +657,7 @@
     },
     {
       "slotKey": "PLAYERS_CHAMPIONSHIP_FINALS",
-      "date": "26.–28.11.2027",
+      "date": "26.11.2027-28.11.2027",
       "name": "Players Championship Finals",
       "hostCountry": "ENG",
       "type": "PLAYERS_CHAMPIONSHIP_FINALS",
@@ -675,7 +675,7 @@
     },
     {
       "slotKey": "WORLD_CHAMPIONSHIP",
-      "date": "11.12.2027–03.01.2028",
+      "date": "11.12.2027-03.01.2028",
       "name": "World Championship",
       "hostCountry": "ENG",
       "type": "WORLD_CHAMPIONSHIP",
