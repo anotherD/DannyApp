@@ -149,7 +149,7 @@ class AppContainer(context: Context) {
      * Use case for generating season calendar.
      */
     val generateSeasonCalendarUseCase: GenerateSeasonCalendarUseCase by lazy {
-        GenerateSeasonCalendarUseCase(tournamentRepository)
+        GenerateSeasonCalendarUseCase(tournamentRepository, seasonRepository)
     }
 
     /**

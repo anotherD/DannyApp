@@ -766,7 +766,10 @@ class TournamentQualificationUseCase(
             type = event.name,
             order = 1,
             hostCountry = Country.DEFAULT_USER_CODE,
-            hostCity = "London"
+            hostCity = "London",
+            slotKey = event.name,
+            startDateEpochDay = 0L,
+            endDateEpochDay = 0L
         )
         val qualificationResult = resolveTournamentQualification(
             tournament = dummyTournament,

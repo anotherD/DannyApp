@@ -105,7 +105,7 @@ class SeasonRepository(
             isCompleted = true
         )
         val seasonId = seasonDao.insertSeason(newSeason)
-        val generateCalendarUseCase = GenerateSeasonCalendarUseCase(tournamentRepository)
+        val generateCalendarUseCase = GenerateSeasonCalendarUseCase(tournamentRepository, this@SeasonRepository)
         generateCalendarUseCase(seasonId)
         seasonId
     }
@@ -135,7 +135,7 @@ class SeasonRepository(
 
         tourCardDao.insertTourCards(tourCards)
 
-        val generateCalendarUseCase = GenerateSeasonCalendarUseCase(tournamentRepository)
+        val generateCalendarUseCase = GenerateSeasonCalendarUseCase(tournamentRepository, this@SeasonRepository)
         generateCalendarUseCase(seasonId, shortTestSeason)
 
         seasonId
@@ -172,7 +172,7 @@ class SeasonRepository(
 
         tourCardDao.insertTourCards(tourCards)
 
-        val generateCalendarUseCase = GenerateSeasonCalendarUseCase(tournamentRepository)
+        val generateCalendarUseCase = GenerateSeasonCalendarUseCase(tournamentRepository, this@SeasonRepository)
         generateCalendarUseCase(newSeasonId, isShortTestSeason)
 
         newSeasonId
