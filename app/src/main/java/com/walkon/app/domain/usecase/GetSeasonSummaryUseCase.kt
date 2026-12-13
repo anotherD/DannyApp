@@ -9,6 +9,7 @@ import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.data.db.USER_ID
+import com.walkon.app.domain.config.TournamentConfigLoader
 import com.walkon.app.domain.enums.OrderOfMeritType
 import com.walkon.app.domain.enums.SkillLevel
 import com.walkon.app.domain.enums.TournamentEvent
@@ -21,6 +22,7 @@ import com.walkon.app.domain.model.SeasonSummaryData
 import com.walkon.app.domain.model.UserTourCardOutcome
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.time.LocalDate
 
 /**
  * UseCase zur Berechnung der Saison-Zusammenfassung nach Abschluss aller Turniere einer Saison.
@@ -291,17 +293,21 @@ class GetSeasonSummaryUseCase(
             tournament.seasonId != currentSeasonId
         }
 
-        val tournamentChronologicalDescendingComparator = compareByDescending<Tournament> {
-            val season = requireNotNull(seasonMap[it.seasonId])
-            season.seasonNumber
-        }.thenByDescending { it.order }
+        val completedSeasonNumber = seasonMap[currentSeasonId]?.seasonNumber ?: 1
+        val baseYear = TournamentConfigLoader.safeConfig()?.seasonYear ?: 2027
+        val preSeasonCutoffDate = LocalDate.of(baseYear + completedSeasonNumber - 1, 1, 4).minusYears(2)
+
+        val tournamentChronologicalDescendingComparator = compareByDescending<Tournament> { it.endDateEpochDay }
+            .thenByDescending { it.order }
             .thenByDescending { it.id }
 
         val startedOrCompletedPreSeasonTournaments = preSeasonTournaments.filter {
             it.isCompleted || it.currentRound != null || seasonMap[it.seasonId]?.isCompleted == true
         }
 
-        val oomTournaments = startedOrCompletedPreSeasonTournaments.groupBy { it.name }
+        val oomTournaments = startedOrCompletedPreSeasonTournaments
+            .filter { LocalDate.ofEpochDay(it.endDateEpochDay).isAfter(preSeasonCutoffDate) }
+            .groupBy { it.slotKey }
             .flatMap { (_, tList) ->
                 tList.sortedWith(tournamentChronologicalDescendingComparator).take(2)
             }

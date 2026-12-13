@@ -28,14 +28,14 @@ class InitializeCareerOomUseCase(
         val playerName: String,
         val playerId: Long,
         val dateStr: String,
-        val mappedTournamentName: String,
+        val mappedSlotKey: String,
         val prizeMoney: Double,
     )
 
     private data class AssignedPlacement(
         val playerId: Long,
         val seasonNumber: Int,
-        val mappedTournamentName: String,
+        val mappedSlotKey: String,
         val prizeMoney: Double,
     )
 
@@ -74,13 +74,13 @@ class InitializeCareerOomUseCase(
 
             val playerId = nameToPlayerId[playerName] ?: continue
 
-            val mappedName = mapRawTournamentName(rawTournamentName)
+            val mappedSlotKey = mapRawTournamentToSlotKey(rawTournamentName)
             parsedEntries.add(
                 RawPlacement(
                     playerName = playerName,
                     playerId = playerId,
                     dateStr = dateStr,
-                    mappedTournamentName = mappedName,
+                    mappedSlotKey = mappedSlotKey,
                     prizeMoney = prizeMoney,
                 )
             )
@@ -104,17 +104,17 @@ class InitializeCareerOomUseCase(
         }
 
         val assignedEntries = mutableListOf<AssignedPlacement>()
-        val groupedByPlayerAndTournament = parsedEntries.groupBy { Pair(it.playerId, it.mappedTournamentName) }
+        val groupedByPlayerAndTournament = parsedEntries.groupBy { Pair(it.playerId, it.mappedSlotKey) }
 
         for ((_, group) in groupedByPlayerAndTournament) {
             val sortedGroup = group.sortedBy { it.dateStr }
             if (sortedGroup.size == 2) {
-                assignedEntries.add(AssignedPlacement(sortedGroup[0].playerId, -1, sortedGroup[0].mappedTournamentName, sortedGroup[0].prizeMoney))
-                assignedEntries.add(AssignedPlacement(sortedGroup[1].playerId, 0, sortedGroup[1].mappedTournamentName, sortedGroup[1].prizeMoney))
+                assignedEntries.add(AssignedPlacement(sortedGroup[0].playerId, -1, sortedGroup[0].mappedSlotKey, sortedGroup[0].prizeMoney))
+                assignedEntries.add(AssignedPlacement(sortedGroup[1].playerId, 0, sortedGroup[1].mappedSlotKey, sortedGroup[1].prizeMoney))
             } else {
                 for (entry in sortedGroup) {
                     val seasonNum = if (entry.dateStr < cutoffDate) -1 else 0
-                    assignedEntries.add(AssignedPlacement(entry.playerId, seasonNum, entry.mappedTournamentName, entry.prizeMoney))
+                    assignedEntries.add(AssignedPlacement(entry.playerId, seasonNum, entry.mappedSlotKey, entry.prizeMoney))
                 }
             }
         }
@@ -123,7 +123,7 @@ class InitializeCareerOomUseCase(
 
         for (entry in assignedEntries) {
             val seasonTournaments = if (entry.seasonNumber == -1) tournamentsMinus1 else tournaments0
-            val tournament = resolveTournament(seasonTournaments, entry.mappedTournamentName)
+            val tournament = resolveTournament(seasonTournaments, entry.mappedSlotKey)
             val key = Triple(entry.playerId, entry.seasonNumber, tournament.id)
             val currentSum = placementSumMap.getOrDefault(key, 0.0)
             placementSumMap[key] = currentSum + entry.prizeMoney
@@ -192,62 +192,36 @@ class InitializeCareerOomUseCase(
         }
     }
 
-    private fun mapRawTournamentName(rawName: String): String {
+    private fun mapRawTournamentToSlotKey(rawName: String): String {
         val pcMatch = Regex("^PC(\\d+)$").matchEntire(rawName)
         if (pcMatch != null) {
-            return "Players Championship ${pcMatch.groupValues[1]}"
+            return "PC_${pcMatch.groupValues[1]}"
         }
 
         val etMatch = Regex("^ET(\\d+)$").matchEntire(rawName)
         if (etMatch != null) {
-            return "European Tour ${etMatch.groupValues[1]}"
+            return "ET_${etMatch.groupValues[1]}"
         }
 
         if (rawName.equals("World Masters", ignoreCase = true)) {
-            return "World Masters"
+            return "WORLD_MASTERS"
         }
 
-        val directHits = setOf(
-            "World Championship",
-            "UK Open",
-            "World Matchplay",
-            "World Grand Prix",
-            "European Championship",
-            "Grand Slam of Darts",
-            "Players Championship Finals",
-            "European Open",
-        )
-        if (directHits.contains(rawName)) {
-            return rawName
+        return when (rawName) {
+            "World Championship" -> "WORLD_CHAMPIONSHIP"
+            "UK Open" -> "UK_OPEN"
+            "World Matchplay" -> "WORLD_MATCHPLAY"
+            "World Grand Prix" -> "WORLD_GRAND_PRIX"
+            "European Championship" -> "EUROPEAN_CHAMPIONSHIP"
+            "Grand Slam of Darts" -> "GRAND_SLAM_OF_DARTS"
+            "Players Championship Finals" -> "PLAYERS_CHAMPIONSHIP_FINALS"
+            "European Open" -> "EUROPEAN_OPEN"
+            else -> "UK_OPEN"
         }
-
-        return "UK Open"
     }
 
-    private fun resolveTournament(seasonTournaments: List<Tournament>, mappedName: String): Tournament {
-        val pcMatch = Regex("^Players Championship (\\d+)$").matchEntire(mappedName)
-        if (pcMatch != null) {
-            val num = pcMatch.groupValues[1].toInt()
-            val pcList = seasonTournaments
-                .filter { it.type == TournamentEvent.PLAYERS_CHAMPIONSHIP.name }
-                .sortedBy { it.order }
-            if (num in 1..pcList.size) {
-                return pcList[num - 1]
-            }
-        }
-
-        val etMatch = Regex("^(?:European Tour|ET)(\\d+)$").matchEntire(mappedName)
-        if (etMatch != null) {
-            val num = etMatch.groupValues[1].toInt()
-            val etList = seasonTournaments
-                .filter { it.type == TournamentEvent.EUROPEAN_TOUR.name }
-                .sortedBy { it.order }
-            if (num in 1..etList.size) {
-                return etList[num - 1]
-            }
-        }
-
-        return seasonTournaments.firstOrNull { it.name.equals(mappedName, ignoreCase = true) }
-            ?: seasonTournaments.first { it.name == "UK Open" }
+    private fun resolveTournament(seasonTournaments: List<Tournament>, mappedSlotKey: String): Tournament {
+        return seasonTournaments.firstOrNull { it.slotKey == mappedSlotKey }
+            ?: seasonTournaments.first { it.slotKey == "UK_OPEN" }
     }
 }

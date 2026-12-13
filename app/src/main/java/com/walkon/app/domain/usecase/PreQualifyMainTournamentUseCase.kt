@@ -36,10 +36,10 @@ class PreQualifyMainTournamentUseCase(
 
         return when (qualifierEvent) {
             TournamentEvent.QUALIFIER_ET -> {
-                val expectedMainName = qualifierTournament.name.removeSuffix(" Qualifier").trim()
+                val expectedMainSlotKey = qualifierTournament.slotKey.removePrefix("QUAL_")
                 seasonTournaments.firstOrNull {
-                    it.type == TournamentEvent.EUROPEAN_TOUR.name && it.name == expectedMainName
-                } ?: throw IllegalStateException("Hauptturnier '$expectedMainName' für European Tour Qualifier (${qualifierTournament.id}) nicht gefunden.")
+                    it.type == TournamentEvent.EUROPEAN_TOUR.name && it.slotKey == expectedMainSlotKey
+                } ?: throw IllegalStateException("Hauptturnier '$expectedMainSlotKey' für European Tour Qualifier (${qualifierTournament.id}) nicht gefunden.")
             }
             TournamentEvent.QUALIFIER_GRAND_SLAM -> {
                 seasonTournaments.firstOrNull {
@@ -71,9 +71,9 @@ class PreQualifyMainTournamentUseCase(
         val qualifierEvent = mainEvent.qualifierEventForMain ?: return null
         return when (qualifierEvent) {
             TournamentEvent.QUALIFIER_ET -> {
-                val expectedQualName = "${mainTournament.name} Qualifier"
+                val expectedQualSlotKey = "QUAL_${mainTournament.slotKey}"
                 seasonTournaments.firstOrNull {
-                    it.type == TournamentEvent.QUALIFIER_ET.name && it.name == expectedQualName
+                    it.type == TournamentEvent.QUALIFIER_ET.name && it.slotKey == expectedQualSlotKey
                 }
             }
             TournamentEvent.QUALIFIER_GRAND_SLAM -> {

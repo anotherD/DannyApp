@@ -7,6 +7,7 @@ import com.walkon.app.data.db.SeasonRepository
 import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.data.db.USER_ID
+import com.walkon.app.domain.config.TournamentConfigLoader
 import com.walkon.app.domain.enums.OrderOfMeritType
 import com.walkon.app.domain.enums.SkillLevel
 import com.walkon.app.domain.enums.TournamentEvent
@@ -20,6 +21,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.withContext
+import java.time.LocalDate
 import kotlin.random.Random
 
 class GetOrderOfMeritUseCase(
@@ -212,30 +214,49 @@ class GetOrderOfMeritUseCase(
         )
     }
 
+    private fun resolveReferenceDate(currentSeason: Season, allTournaments: List<Tournament>): LocalDate {
+        val startedInCurrentSeason = allTournaments.filter {
+            it.seasonId == currentSeason.id && (it.isCompleted || it.currentRound != null)
+        }
+        return if (startedInCurrentSeason.isNotEmpty()) {
+            LocalDate.ofEpochDay(startedInCurrentSeason.maxOf { it.endDateEpochDay })
+        } else {
+            val baseYear = TournamentConfigLoader.safeConfig()?.seasonYear ?: 2027
+            LocalDate.of(baseYear + currentSeason.seasonNumber - 1, 1, 4)
+        }
+    }
+
     private fun resolveRelevantTournaments(
         type: OrderOfMeritType,
         currentSeason: Season,
         allTournaments: List<Tournament>,
         seasonMap: Map<Long, Season>
     ): List<Tournament> {
-        val tournamentChronologicalDescendingComparator = compareByDescending<Tournament> {
-            val season = requireNotNull(seasonMap[it.seasonId]) { "Season mit ID ${it.seasonId} nicht gefunden" }
-            season.seasonNumber
-        }.thenByDescending { it.order }
+        val tournamentChronologicalDescendingComparator = compareByDescending<Tournament> { it.endDateEpochDay }
+            .thenByDescending { it.order }
             .thenByDescending { it.id }
 
         val startedOrCompletedTournaments = allTournaments.filter { it.isCompleted || it.currentRound != null || seasonMap[it.seasonId]?.isCompleted == true }
 
-        val oomTournaments = startedOrCompletedTournaments.groupBy { it.name }
+        val referenceDate = resolveReferenceDate(currentSeason, allTournaments)
+        val oomCutoffDate = referenceDate.minusYears(2)
+        val ptOomCutoffDate = referenceDate.minusYears(1)
+
+        val oomTournaments = startedOrCompletedTournaments
+            .filter { LocalDate.ofEpochDay(it.endDateEpochDay).isAfter(oomCutoffDate) }
+            .groupBy { it.slotKey }
             .flatMap { (_, tournaments) ->
                 tournaments.sortedWith(tournamentChronologicalDescendingComparator).take(2)
             }
             .sortedWith(tournamentChronologicalDescendingComparator)
 
-        val ptOomTournaments = startedOrCompletedTournaments.filter {
-            val tournamentType = it.type.uppercase()
-            tournamentType.contains("PLAYERS_CHAMPIONSHIP") || tournamentType.contains("EUROPEAN_TOUR")
-        }.groupBy { it.name }
+        val ptOomTournaments = startedOrCompletedTournaments
+            .filter {
+                val tournamentType = it.type.uppercase()
+                (tournamentType.contains("PLAYERS_CHAMPIONSHIP") || tournamentType.contains("EUROPEAN_TOUR")) &&
+                        LocalDate.ofEpochDay(it.endDateEpochDay).isAfter(ptOomCutoffDate)
+            }
+            .groupBy { it.slotKey }
             .flatMap { (_, tournaments) ->
                 tournaments.sortedWith(tournamentChronologicalDescendingComparator).take(1)
             }
