@@ -64,10 +64,10 @@ object TournamentDetailUiHelper {
                 val tvPlayerRight = rowView.findViewById<TextView>(R.id.tvEntrantPlayerRight)
 
                 if (rowPlayers.isNotEmpty()) {
-                    val pLeft = rowPlayers[0]
+                    val leftPlayer = rowPlayers[0]
                     tvPlayerLeft.alpha = if (isPreliminary) 0.72f else 1.0f
-                    UIHelper.bindSmartPlayerName(tvPlayerLeft, pLeft)
-                    if (pLeft.id == USER_ID) {
+                    UIHelper.bindSmartPlayerName(tvPlayerLeft, leftPlayer)
+                    if (leftPlayer.id == USER_ID) {
                         tvPlayerLeft.setTextColor(ContextCompat.getColor(context, R.color.rot_sehr_hell))
                         tvPlayerLeft.setTypeface(null, Typeface.BOLD)
                     } else {
@@ -82,10 +82,10 @@ object TournamentDetailUiHelper {
                     }
                 }
                 if (rowPlayers.size > 1) {
-                    val pRight = rowPlayers[1]
+                    val rightPlayer = rowPlayers[1]
                     tvPlayerRight.alpha = if (isPreliminary) 0.72f else 1.0f
-                    UIHelper.bindSmartPlayerName(tvPlayerRight, pRight)
-                    if (pRight.id == USER_ID) {
+                    UIHelper.bindSmartPlayerName(tvPlayerRight, rightPlayer)
+                    if (rightPlayer.id == USER_ID) {
                         tvPlayerRight.setTextColor(ContextCompat.getColor(context, R.color.rot_sehr_hell))
                         tvPlayerRight.setTypeface(null, Typeface.BOLD)
                     } else {

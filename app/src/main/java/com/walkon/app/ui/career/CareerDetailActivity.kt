@@ -119,7 +119,9 @@ class CareerDetailActivity : BaseActivity() {
         careerViewModel.loadCareer(careerId)
         calendarViewModel.loadTournaments(careerId)
         oomViewModel.loadOrderOfMerit(careerId)
-        checkAndShowQSchoolWinners(intent)
+        if (savedInstanceState == null) {
+            checkAndShowQSchoolWinners(intent)
+        }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

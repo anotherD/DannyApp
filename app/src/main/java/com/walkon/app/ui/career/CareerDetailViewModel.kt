@@ -77,6 +77,7 @@ class CareerDetailViewModel(
 
     suspend fun loadQSchoolWinners(seasonId: Long): Pair<Int, List<PlayerUiInfo>>? {
         val currentCareerId = savedStateHandle.get<Long>("state_career_id") ?: -1L
+        require(currentCareerId > 0L) { "Ungültige Karriere-ID: $currentCareerId" }
         return try {
             val season = seasonRepository.getSeasonById(seasonId)
             val careerWithProfile = careerRepository.getCareerById(currentCareerId)
@@ -93,8 +94,8 @@ class CareerDetailViewModel(
 
             val cpuWinners = winnersWithPlayer
                 .filter { it.tourCard.playerId != USER_ID }
-                .mapNotNull { tcWithPlayer ->
-                    val player = tcWithPlayer.player ?: return@mapNotNull null
+                .map { tcWithPlayer ->
+                    val player = requireNotNull(tcWithPlayer.player) { "CPU-Spieler mit ID ${tcWithPlayer.tourCard.playerId} nicht gefunden" }
                     PlayerUiInfo(
                         id = player.id,
                         name = player.name,
