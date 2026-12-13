@@ -1,14 +1,17 @@
 package com.walkon.app.ui.tournament
 
 import android.content.Context
+import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.color.MaterialColors
 import com.walkon.app.R
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.USER_ID
@@ -61,12 +64,40 @@ object TournamentDetailUiHelper {
                 val tvPlayerRight = rowView.findViewById<TextView>(R.id.tvEntrantPlayerRight)
 
                 if (rowPlayers.isNotEmpty()) {
+                    val pLeft = rowPlayers[0]
                     tvPlayerLeft.alpha = if (isPreliminary) 0.72f else 1.0f
-                    UIHelper.bindSmartPlayerName(tvPlayerLeft, rowPlayers[0])
+                    UIHelper.bindSmartPlayerName(tvPlayerLeft, pLeft)
+                    if (pLeft.id == USER_ID) {
+                        tvPlayerLeft.setTextColor(ContextCompat.getColor(context, R.color.rot_sehr_hell))
+                        tvPlayerLeft.setTypeface(null, Typeface.BOLD)
+                    } else {
+                        tvPlayerLeft.setTextColor(
+                            MaterialColors.getColor(
+                                tvPlayerLeft,
+                                com.google.android.material.R.attr.colorOnSurfaceVariant,
+                                ContextCompat.getColor(context, R.color.grau_text_gedaempft)
+                            )
+                        )
+                        tvPlayerLeft.setTypeface(null, Typeface.NORMAL)
+                    }
                 }
                 if (rowPlayers.size > 1) {
+                    val pRight = rowPlayers[1]
                     tvPlayerRight.alpha = if (isPreliminary) 0.72f else 1.0f
-                    UIHelper.bindSmartPlayerName(tvPlayerRight, rowPlayers[1])
+                    UIHelper.bindSmartPlayerName(tvPlayerRight, pRight)
+                    if (pRight.id == USER_ID) {
+                        tvPlayerRight.setTextColor(ContextCompat.getColor(context, R.color.rot_sehr_hell))
+                        tvPlayerRight.setTypeface(null, Typeface.BOLD)
+                    } else {
+                        tvPlayerRight.setTextColor(
+                            MaterialColors.getColor(
+                                tvPlayerRight,
+                                com.google.android.material.R.attr.colorOnSurfaceVariant,
+                                ContextCompat.getColor(context, R.color.grau_text_gedaempft)
+                            )
+                        )
+                        tvPlayerRight.setTypeface(null, Typeface.NORMAL)
+                    }
                     tvPlayerRight.visibility = View.VISIBLE
                 } else {
                     tvPlayerRight.visibility = View.INVISIBLE

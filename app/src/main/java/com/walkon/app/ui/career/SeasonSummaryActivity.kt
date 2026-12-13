@@ -353,6 +353,7 @@ class SeasonSummaryActivity : BaseActivity() {
                             val intent = Intent(this@SeasonSummaryActivity, CareerDetailActivity::class.java).apply {
                                 putExtra(EXTRA_CAREER_ID, careerId)
                                 putExtra(EXTRA_CAREER_NAME, careerName)
+                                putExtra(CareerDetailActivity.EXTRA_QSCHOOL_SEASON_ID, state.newSeasonId)
                                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                             }
                             startActivity(intent)

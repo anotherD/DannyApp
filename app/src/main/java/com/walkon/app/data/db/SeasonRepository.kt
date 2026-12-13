@@ -77,6 +77,16 @@ class SeasonRepository(
     }
 
     /**
+     * Ruft alle Q-School-Gewinner (Tourcards im 1. Jahr) für eine Saison ab.
+     *
+     * @throws IllegalArgumentException wenn [seasonId] <= 0.
+     */
+    suspend fun getQSchoolWinnersForSeason(seasonId: Long): List<TourCardWithPlayer> = withContext(Dispatchers.IO) {
+        require(seasonId > 0L) { "Ungültige Saison-ID: $seasonId" }
+        tourCardDao.getTourCardsListForSeason(seasonId).filter { it.tourCard.tourCardYear == 1 }
+    }
+
+    /**
      * Liefert alle eindeutigen Spieler-IDs, die in der angegebenen Saison eine Tourcard besitzen.
      */
     suspend fun getTourCardPlayerIdsForSeason(seasonId: Long): List<Long> {
@@ -176,12 +186,12 @@ class SeasonRepository(
     ): List<TourCard> {
         val tourCards = if (seasonNumber == 1 || previousSeasonId == null) {
             val cards = mutableListOf<TourCard>()
-            // 1. Human User receives 1 Tourcard (playerId = USER_ID, tourCardYear = 2)
+            // 1. Human User receives 1 Tourcard (playerId = USER_ID, tourCardYear = 1)
             cards.add(
                 TourCard(
                     seasonId = seasonId,
                     playerId = USER_ID,
-                    tourCardYear = 2
+                    tourCardYear = 1
                 )
             )
             // 2. Determine CPU Tourcards (127 spots)

@@ -6,7 +6,9 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.walkon.app.appContainer
 import com.walkon.app.data.db.CareerWithProfile
+import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.OrderOfMeritType
+import com.walkon.app.ui.model.PlayerUiInfo
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -27,7 +29,9 @@ class CareerDetailViewModel(
     private val savedStateHandle: SavedStateHandle
 ) : AndroidViewModel(application) {
 
-    private val careerRepository = application.appContainer.careerRepository
+    private val appContainer = application.appContainer
+    private val careerRepository = appContainer.careerRepository
+    private val seasonRepository = appContainer.seasonRepository
     private val _careerState = MutableStateFlow<CareerDetailState>(CareerDetailState.Loading)
     val careerState: StateFlow<CareerDetailState> = _careerState.asStateFlow()
 
@@ -68,6 +72,47 @@ class CareerDetailViewModel(
                 getApplication<Application>().appContainer.reportError("Karriere laden", e)
                 _careerState.value = CareerDetailState.Error(e.message ?: "Unbekannter Fehler")
             }
+        }
+    }
+
+    suspend fun loadQSchoolWinners(seasonId: Long): Pair<Int, List<PlayerUiInfo>>? {
+        val currentCareerId = savedStateHandle.get<Long>("state_career_id") ?: -1L
+        return try {
+            val season = seasonRepository.getSeasonById(seasonId)
+            val careerWithProfile = careerRepository.getCareerById(currentCareerId)
+            val winnersWithPlayer = seasonRepository.getQSchoolWinnersForSeason(seasonId)
+
+            val userWinner = winnersWithPlayer.find { it.tourCard.playerId == USER_ID }
+            val userPlayerUi = userWinner?.let {
+                PlayerUiInfo(
+                    id = USER_ID,
+                    name = careerWithProfile.playerName,
+                    countryCode = careerWithProfile.countryCode
+                )
+            }
+
+            val cpuWinners = winnersWithPlayer
+                .filter { it.tourCard.playerId != USER_ID }
+                .mapNotNull { tcWithPlayer ->
+                    val player = tcWithPlayer.player ?: return@mapNotNull null
+                    PlayerUiInfo(
+                        id = player.id,
+                        name = player.name,
+                        countryCode = player.countryCode
+                    )
+                }
+                .sortedBy { it.name }
+
+            val winnersList = mutableListOf<PlayerUiInfo>()
+            if (userPlayerUi != null) {
+                winnersList.add(userPlayerUi)
+            }
+            winnersList.addAll(cpuWinners)
+
+            season.seasonNumber to winnersList
+        } catch (e: Exception) {
+            appContainer.reportError("Q-School Gewinner laden", e)
+            null
         }
     }
 }
