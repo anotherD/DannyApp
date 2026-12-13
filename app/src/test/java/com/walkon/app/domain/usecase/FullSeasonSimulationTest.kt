@@ -450,6 +450,9 @@ class FullSeasonSimulationTest {
         override suspend fun getRawTourCardsForSeason(seasonId: Long): List<TourCard> =
             tourCards.filter { it.seasonId == seasonId }
 
+        override suspend fun getTourCardsForSeasons(seasonIds: List<Long>): List<TourCard> =
+            tourCards.filter { it.seasonId in seasonIds }
+
         override suspend fun insertTourCard(tourCard: TourCard): Long {
             val id = if (tourCard.id == 0L) nextId++ else tourCard.id
             val updated = tourCard.copy(id = id)

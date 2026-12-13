@@ -21,6 +21,9 @@ interface TourCardDao {
     @Query("SELECT * FROM tour_cards WHERE season_id = :seasonId")
     suspend fun getRawTourCardsForSeason(seasonId: Long): List<TourCard>
 
+    @Query("SELECT * FROM tour_cards WHERE season_id IN (:seasonIds)")
+    suspend fun getTourCardsForSeasons(seasonIds: List<Long>): List<TourCard>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertTourCard(tourCard: TourCard): Long
 

@@ -31,6 +31,8 @@ data class TourCard(
     val playerId: Long,
     @ColumnInfo(name = "tour_card_year")
     val tourCardYear: Int,
+    @ColumnInfo(name = "is_reset_after_card_loss")
+    val isResetAfterCardLoss: Boolean = false,
     @ColumnInfo(name = "created_at")
     val createdAt: Long = System.currentTimeMillis()
 ) {

@@ -4,6 +4,7 @@ import com.walkon.app.data.db.CareerRepository
 import com.walkon.app.data.db.PlayerRepository
 import com.walkon.app.data.db.Season
 import com.walkon.app.data.db.SeasonRepository
+import com.walkon.app.data.db.TourCard
 import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.data.db.USER_ID
@@ -51,6 +52,8 @@ class GetOrderOfMeritUseCase(
         val userSkill = SkillLevel.DEFAULT.value
 
         val seasonMap = seasons.associateBy { it.id }
+        val tournamentMap = allTournaments.associateBy { it.id }
+        val playerResetEpochDayMap = resolvePlayerPrizeResetEpochDays(seasons, allTournaments)
 
         val relevantTournaments = resolveRelevantTournaments(type, currentSeason, allTournaments, seasonMap)
         val oomTournaments = if (type == OrderOfMeritType.OOM) {
@@ -60,7 +63,16 @@ class GetOrderOfMeritUseCase(
         }
 
         val selectedTournamentIds = relevantTournaments.map { it.id }.toSet()
-        val filteredPlacements = allPlacements.filter { it.tournamentId in selectedTournamentIds }
+        val filteredPlacements = allPlacements.filter { placement ->
+            if (placement.tournamentId !in selectedTournamentIds) return@filter false
+            val resetEpoch = playerResetEpochDayMap[placement.playerId]
+            if (resetEpoch == null) {
+                true
+            } else {
+                val tournament = tournamentMap[placement.tournamentId]
+                tournament != null && tournament.endDateEpochDay >= resetEpoch
+            }
+        }
         val prizeMoneyMap = mutableMapOf<Long, Double>()
 
         // Ensure user is in map
@@ -78,7 +90,17 @@ class GetOrderOfMeritUseCase(
             prizeMoneyMap[placement.playerId] = current + placement.prizeMoney
         }
 
-        val placementPrizeMap = allPlacements.associate { (it.playerId to it.tournamentId) to it.prizeMoney }
+        val placementPrizeMap = allPlacements
+            .filter { placement ->
+                val resetEpoch = playerResetEpochDayMap[placement.playerId]
+                if (resetEpoch == null) {
+                    true
+                } else {
+                    val tournament = tournamentMap[placement.tournamentId]
+                    tournament != null && tournament.endDateEpochDay >= resetEpoch
+                }
+            }
+            .associate { (it.playerId to it.tournamentId) to it.prizeMoney }
 
         val entries = prizeMoneyMap.map { (playerId, prizeMoney) ->
             val isUser = playerId == USER_ID
@@ -171,7 +193,17 @@ class GetOrderOfMeritUseCase(
         }
 
         val allPlacements = tournamentRepository.getPlacementsForSeasons(seasonIds)
-        val placementMap = allPlacements.filter { it.playerId == playerId }.associateBy { it.tournamentId }
+        val playerResetEpochDayMap = resolvePlayerPrizeResetEpochDays(seasons, allTournaments)
+        val resetEpoch = playerResetEpochDayMap[playerId]
+        val placementMap = allPlacements.filter { placement ->
+            if (placement.playerId != playerId) return@filter false
+            if (resetEpoch == null) {
+                true
+            } else {
+                val tournament = allTournaments.find { it.id == placement.tournamentId }
+                tournament != null && tournament.endDateEpochDay >= resetEpoch
+            }
+        }.associateBy { it.tournamentId }
 
         val results = relevantTournaments.mapNotNull { tournament ->
             val placement = placementMap[tournament.id]
@@ -212,6 +244,44 @@ class GetOrderOfMeritUseCase(
             type = type,
             seasonGroups = seasonGroups
         )
+    }
+
+    private suspend fun resolvePlayerPrizeResetEpochDays(
+        seasons: List<Season>,
+        allTournaments: List<Tournament>
+    ): Map<Long, Long> {
+        val validSeasons = seasons.filter { it.seasonNumber >= 1 }.sortedBy { it.seasonNumber }
+        if (validSeasons.isEmpty()) return emptyMap()
+
+        val seasonCards = seasonRepository.getTourCardsForSeasons(validSeasons.map { it.id })
+            .groupBy { it.seasonId }
+
+        val playerResetMap = mutableMapOf<Long, Long>()
+        val seasonByNumber = validSeasons.associateBy { it.seasonNumber }
+
+        for (season in validSeasons) {
+            if (season.seasonNumber < 2) continue
+            val prevSeason = seasonByNumber[season.seasonNumber - 1] ?: continue
+            val prevCards = seasonCards[prevSeason.id] ?: emptyList()
+            val currentCards = seasonCards[season.id] ?: emptyList()
+            val currentCardMap = currentCards.associateBy { it.playerId }
+
+            val baseYear = TournamentConfigLoader.safeConfig()?.seasonYear ?: 2027
+            val resetEpochDay = LocalDate.of(baseYear + season.seasonNumber - 1, 1, 4).toEpochDay()
+
+            for (prevCard in prevCards) {
+                val currentCard = currentCardMap[prevCard.playerId]
+                val lostTourCard = (currentCard == null || currentCard.isResetAfterCardLoss)
+                if (lostTourCard) {
+                    val existing = playerResetMap[prevCard.playerId]
+                    if (existing == null || resetEpochDay > existing) {
+                        playerResetMap[prevCard.playerId] = resetEpochDay
+                    }
+                }
+            }
+        }
+
+        return playerResetMap
     }
 
     private fun resolveReferenceDate(currentSeason: Season, allTournaments: List<Tournament>): LocalDate {

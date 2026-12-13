@@ -89,6 +89,14 @@ class SeasonRepository(
     }
 
     /**
+     * Ruft alle Tourcards für die angegebenen Saisons ab.
+     */
+    suspend fun getTourCardsForSeasons(seasonIds: List<Long>): List<TourCard> = withContext(Dispatchers.IO) {
+        if (seasonIds.isEmpty()) return@withContext emptyList()
+        tourCardDao.getTourCardsForSeasons(seasonIds)
+    }
+
+    /**
      * Liefert alle eindeutigen Spieler-IDs, die in der angegebenen Saison eine Tourcard besitzen.
      */
     suspend fun getTourCardPlayerIdsForSeason(seasonId: Long): List<Long> {
@@ -328,6 +336,7 @@ class SeasonRepository(
             // Sonst: Nicht in Top 64 & war Jahr 2 -> verliert Tourcard
         }
 
+        val previousCardHolderIds = previousTourCards.map { it.playerId }.toSet()
         val retainedPlayerIds = retainedCards.map { it.playerId }.toSet()
         val userRetained = USER_ID in retainedPlayerIds
         val userWonQSchool = !userRetained
@@ -340,7 +349,8 @@ class SeasonRepository(
                 TourCard(
                     seasonId = seasonId,
                     playerId = USER_ID,
-                    tourCardYear = 1
+                    tourCardYear = 1,
+                    isResetAfterCardLoss = (USER_ID in previousCardHolderIds)
                 )
             )
         }
@@ -366,7 +376,8 @@ class SeasonRepository(
                     TourCard(
                         seasonId = seasonId,
                         playerId = cpuPlayer.id,
-                        tourCardYear = 1
+                        tourCardYear = 1,
+                        isResetAfterCardLoss = (cpuPlayer.id in previousCardHolderIds)
                     )
                 )
             }
