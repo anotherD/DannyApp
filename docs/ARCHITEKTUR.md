@@ -66,6 +66,12 @@ Wenn du `initial_placements.csv` in den Assets bearbeitest:
    ```
 3. Beim nächsten App-Start erkennt die App automatisch die neuere CSV-Version und synchronisiert die Daten einmalig.
 
+#### Auswirkungen eines CSV-Updates auf laufende Karrieren
+* **Spielstärke (`skill`) & Land (`country_code`):** Wirken **sofort** auf alle noch nicht simulierten Matches und UI-Anzeigen, da bestehende Datenbank-IDs erhalten bleiben (`csvUpdatePlayerStats`).
+* **Tourcards (`tour_card_year`) & historische OOM (`initial_placements.csv`):** Laufende Saisons behalten ihre vergebenen Tourcards (`tour_cards`) und historischen Platzierungen unverändert. Änderungen daran greifen erst beim Anlegen einer **neuen Karriere**.
+* **Neue Spieler:** Stehen in laufenden Karrieren sofort als Nicht-Tourcard-Holder (`tour_card_year == 0`) für regionale/internationale Qualifier und künftige Q-Schools bereit.
+* **Keine Löschung bestehender IDs:** `syncPlayersFromCsv` entfernt keine Spieler aus der Datenbank, damit historische Match-Ergebnisse konsistent bleiben. Bestehende Spielernamen in `darts_rankings.csv` daher nicht umbenennen, da sonst ein zweiter Datensatz angelegt wird.
+
 ---
 
 ## 🌳 4. Persistente Turnierbaum-Speicherung & Fortschrittssteuerung
