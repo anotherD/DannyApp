@@ -14,7 +14,6 @@ import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.USER_ID
-import com.walkon.app.domain.config.TournamentConfigLoader
 import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.enums.TournamentEvent
@@ -214,7 +213,6 @@ class TournamentDetailViewModel(
      * Lädt ein Turnier und initialisiert den reaktiven UI-State.
      */
     fun loadTournament(tournamentId: Long, careerId: Long) {
-        TournamentConfigLoader.loadFromAssets(getApplication())
         this.currentTournamentId = tournamentId
         this.currentCareerId = careerId
         savedStateHandle[KEY_TOURNAMENT_ID] = tournamentId

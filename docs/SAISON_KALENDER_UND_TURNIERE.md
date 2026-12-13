@@ -52,6 +52,12 @@ Für die Turnier-Vorschau, Setzlisten-, Qualifikations- und Gruppenberechnung gr
 
 Natürlich kann kein Spieler mehrfach an einem Turnier teilnehmen.
 
+#### Hinweise zum Bearbeiten von `season_calendar_2027.json` (Laufzeit- & Karriere-Auswirkungen)
+* **Ladezeitpunkt:** Die Datei wird einmalig beim App-Start (`WalkOnApp.onCreate`) fail-fast validiert und im Speicher gecacht; Änderungen greifen erst nach einem kompletten App-Neustart.
+* **Match-Distanzen (`distances`):** Werden zur Laufzeit für jedes startende Match aus dem Cache gelesen (Änderungen wirken sofort auf noch nicht gestartete Matches, bestehende DB-Ergebnisse bleiben unverändert; während unterbrochener Live-Matches nicht ändern).
+* **Preisgelder (`prizes` & `totalPrizeFund`):** Wirken sofort auf zukünftige Turnierstarts und Rundenwechsel (gewichtete Summe muss exakt `totalPrizeFund` ergeben, sonst Fail-Fast-Abbruch beim Start).
+* **Kalender-Einträge (`calendar`):** Werden nur bei Saison-Erstellung in die DB geschrieben (`tournaments`). Turniernamen nicht innerhalb einer laufenden Karriere umbenennen, da `GetOrderOfMeritUseCase` das 2-Jahres-Abschmelzen über `tournament.name` zuordnet und `QUALIFIER_ET` exakt `"<ET-Name> Qualifier"` heißen muss.
+
 ---
 
 ### 2.0 Zentrale Regeln für nicht-simulierte Qualifier (Regional & International)
