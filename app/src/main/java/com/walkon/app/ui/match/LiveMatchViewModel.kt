@@ -68,6 +68,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     private val tournamentRepository = application.appContainer.tournamentRepository
     private val playerRepository = application.appContainer.playerRepository
     private val careerRepository = application.appContainer.careerRepository
+    private val seasonRepository = application.appContainer.seasonRepository
     private val getOrderOfMeritUseCase = application.appContainer.getOrderOfMeritUseCase
     private val completeMatchUseCase = application.appContainer.completeMatchUseCase
     private val scoliaRepository = application.appContainer.scoliaRepository
@@ -434,9 +435,10 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
                 val event = TournamentEvent.valueOf(tournament.type)
                 val preset = MatchDistancePreset.fromName(careerWithProfile.career.matchDistancePreset)
+                val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
                 val allMatches = tournamentRepository.getMatchesListForTournament(match.tournamentId)
                 val totalQualifierRounds = if (event.isQualifier) QualificationHelper.getRoundSequenceKeys(event, allMatches).size else null
-                val matchDistance = event.getMatchDistanceByRoundKey(match.round, preset, totalQualifierRounds)
+                val matchDistance = event.getMatchDistanceByRoundKey(match.round, preset, totalQualifierRounds, eventRulesOverride = eventRules)
 
                 val context = getApplication<Application>()
                 val formatText = when (matchDistance.format) {

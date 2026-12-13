@@ -182,7 +182,8 @@ class FullSeasonSimulationTest {
         )
 
         advanceTournamentRoundUseCase = AdvanceTournamentRoundUseCase(
-            tournamentRepository = tournamentRepository
+            tournamentRepository = tournamentRepository,
+            seasonRepository = seasonRepository
         )
 
         completeMatchUseCase = CompleteMatchUseCase(

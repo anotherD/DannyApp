@@ -59,11 +59,12 @@ class CompleteMatchUseCase(
 
             val tournament = tournamentRepository.getTournamentById(match.tournamentId)
             val preset = getCareerMatchDistancePreset(tournament.seasonId)
+            val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
 
             val event = TournamentEvent.valueOf(tournament.type)
             val allMatches = tournamentRepository.getMatchesListForTournament(match.tournamentId)
             val totalQualifierRounds = if (event.isQualifier) QualificationHelper.getRoundSequenceKeys(event, allMatches).size else null
-            val matchDistance = event.getMatchDistanceByRoundKey(match.round, preset, totalQualifierRounds)
+            val matchDistance = event.getMatchDistanceByRoundKey(match.round, preset, totalQualifierRounds, eventRulesOverride = eventRules)
 
             val validationError = MatchScoreValidator.validateMatchScore(
                 player1Score = player1Score,
@@ -103,10 +104,11 @@ class CompleteMatchUseCase(
 
             val tournament = tournamentRepository.getTournamentById(match.tournamentId)
             val preset = getCareerMatchDistancePreset(tournament.seasonId)
+            val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
             val event = TournamentEvent.valueOf(tournament.type)
             val allMatches = tournamentRepository.getMatchesListForTournament(match.tournamentId)
             val totalQualifierRounds = if (event.isQualifier) QualificationHelper.getRoundSequenceKeys(event, allMatches).size else null
-            val matchDistance = event.getMatchDistanceByRoundKey(match.round, preset, totalQualifierRounds)
+            val matchDistance = event.getMatchDistanceByRoundKey(match.round, preset, totalQualifierRounds, eventRulesOverride = eventRules)
 
             val isPlayer1User = (match.player1Id == USER_ID)
             val isPlayer1Winner = if (isPlayer1User) userWins else !userWins
@@ -203,10 +205,11 @@ class CompleteMatchUseCase(
         tournamentRepository.runInTransaction {
             val tournament = tournamentRepository.getTournamentById(match.tournamentId)
             val preset = getCareerMatchDistancePreset(tournament.seasonId)
+            val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
             val event = TournamentEvent.valueOf(tournament.type)
             val allMatches = tournamentRepository.getMatchesListForTournament(match.tournamentId)
             val totalQualifierRounds = if (event.isQualifier) QualificationHelper.getRoundSequenceKeys(event, allMatches).size else null
-            val matchDistance = event.getMatchDistanceByRoundKey(match.round, preset, totalQualifierRounds)
+            val matchDistance = event.getMatchDistanceByRoundKey(match.round, preset, totalQualifierRounds, eventRulesOverride = eventRules)
 
             val career = getCareerForSeason(tournament.seasonId)
             val skill1 = getPlayerSkill(match.player1Id)
@@ -271,6 +274,7 @@ class CompleteMatchUseCase(
             val tournament = tournamentRepository.getTournamentById(tournamentId)
             val preset = getCareerMatchDistancePreset(tournament.seasonId)
             val career = getCareerForSeason(tournament.seasonId)
+            val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
             val event = TournamentEvent.valueOf(tournament.type)
             val allMatches = tournamentRepository.getMatchesListForTournament(tournamentId).toMutableList()
             val playersMap = playerRepository.getAllPlayersList().associateBy { it.id }
@@ -278,7 +282,7 @@ class CompleteMatchUseCase(
             val activeRoundKey = advanceTournamentRoundUseCase.evaluateTournamentState(tournamentId)?.activeRoundKey ?: return@runInTransaction allMatches
 
             val totalQualifierRounds = if (event.isQualifier) QualificationHelper.getRoundSequenceKeys(event, allMatches).size else null
-            val matchDistance = event.getMatchDistanceByRoundKey(activeRoundKey, preset, totalQualifierRounds)
+            val matchDistance = event.getMatchDistanceByRoundKey(activeRoundKey, preset, totalQualifierRounds, eventRulesOverride = eventRules)
 
             val roundKeySequence = QualificationHelper.getRoundSequenceKeys(event, allMatches)
             val currentIdx = roundKeySequence.indexOf(activeRoundKey)
@@ -296,7 +300,7 @@ class CompleteMatchUseCase(
                 null
             }
             val prizeMoney = if (!isGroupMatch && strategy.awardsPrizeMoney && reachedRound != null) {
-                event.getRankingPrizeMoney(TournamentRound.valueOf(reachedRound))
+                event.getRankingPrizeMoney(TournamentRound.valueOf(reachedRound), eventRulesOverride = eventRules)
             } else {
                 0.0
             }

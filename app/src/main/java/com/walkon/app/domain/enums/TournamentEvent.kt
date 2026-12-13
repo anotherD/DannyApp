@@ -129,6 +129,12 @@ enum class TournamentEvent(val totalPrizeFund: Double) {
         get() = TournamentConfigLoader.safeConfig()
             ?.events?.get(this)?.totalPrizeFund ?: totalPrizeFund
 
+    fun getEffectiveTotalPrizeFund(
+        eventRulesOverride: Map<TournamentEvent, TournamentConfigLoader.EventRuleConfig>? = null
+    ): Double {
+        return eventRulesOverride?.get(this)?.totalPrizeFund ?: effectiveTotalPrizeFund
+    }
+
     /**
      * Liefert die offizielle Match-Distanz (Best-of-Legs oder Best-of-Sets) für die jeweilige Runde,
      * skaliert um das optionale [preset].
@@ -259,24 +265,27 @@ enum class TournamentEvent(val totalPrizeFund: Double) {
      * Ermittelt die Einstiegsrunde und das sofort garantierte Einstiegs-Ranglistenpreisgeld
      * für einen Teilnehmer beim Turnierstart anhand seines Qualifikationstyps.
      */
-    fun resolveInitialPlacement(qualificationType: String?): Pair<TournamentRound, Double> {
+    fun resolveInitialPlacement(
+        qualificationType: String?,
+        eventRulesOverride: Map<TournamentEvent, TournamentConfigLoader.EventRuleConfig>? = null
+    ): Pair<TournamentRound, Double> {
         return when (this) {
             PLAYERS_CHAMPIONSHIP -> TournamentRound.L128 to 0.0
             EUROPEAN_TOUR -> when (qualificationType) {
                 "OOM" -> TournamentRound.L32 to 0.0
                 "PT_OOM" -> TournamentRound.L48 to 0.0
-                else -> TournamentRound.L48 to getRankingPrizeMoney(TournamentRound.L48)
+                else -> TournamentRound.L48 to getRankingPrizeMoney(TournamentRound.L48, eventRulesOverride = eventRulesOverride)
             }
             UK_OPEN, EUROPEAN_OPEN -> when (qualificationType) {
-                "OOM_TOP_32" -> TournamentRound.L64 to getRankingPrizeMoney(TournamentRound.L64)
-                "OOM_33_64" -> TournamentRound.R3_96 to getRankingPrizeMoney(TournamentRound.R3_96)
-                "OOM_65_96" -> TournamentRound.R2_128 to getRankingPrizeMoney(TournamentRound.R2_128)
-                else -> TournamentRound.R1_160 to getRankingPrizeMoney(TournamentRound.R1_160)
+                "OOM_TOP_32" -> TournamentRound.L64 to getRankingPrizeMoney(TournamentRound.L64, eventRulesOverride = eventRulesOverride)
+                "OOM_33_64" -> TournamentRound.R3_96 to getRankingPrizeMoney(TournamentRound.R3_96, eventRulesOverride = eventRulesOverride)
+                "OOM_65_96" -> TournamentRound.R2_128 to getRankingPrizeMoney(TournamentRound.R2_128, eventRulesOverride = eventRulesOverride)
+                else -> TournamentRound.R1_160 to getRankingPrizeMoney(TournamentRound.R1_160, eventRulesOverride = eventRulesOverride)
             }
-            GRAND_SLAM_OF_DARTS -> TournamentRound.GROUP_3RD to getRankingPrizeMoney(TournamentRound.GROUP_3RD)
+            GRAND_SLAM_OF_DARTS -> TournamentRound.GROUP_3RD to getRankingPrizeMoney(TournamentRound.GROUP_3RD, eventRulesOverride = eventRulesOverride)
             else -> {
                 val startRound = getRoundSequence().firstOrNull() ?: TournamentRound.L32
-                startRound to getRankingPrizeMoney(startRound)
+                startRound to getRankingPrizeMoney(startRound, eventRulesOverride = eventRulesOverride)
             }
         }
     }

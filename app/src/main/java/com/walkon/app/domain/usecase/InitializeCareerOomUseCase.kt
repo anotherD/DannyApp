@@ -148,17 +148,18 @@ class InitializeCareerOomUseCase(
         }
 
         val seasonsWithTournaments = listOf(
-            tournamentsMinus1,
-            tournaments0,
+            seasonIdMinus1 to tournamentsMinus1,
+            seasonId0 to tournaments0,
         )
 
-        for (seasonTournaments in seasonsWithTournaments) {
+        for ((seasonId, seasonTournaments) in seasonsWithTournaments) {
+            val eventRules = seasonRepository.getEventRulesForSeason(seasonId)
             val rankingTournaments = seasonTournaments.filter { t ->
                 val event = TournamentEvent.valueOf(t.type)
-                !event.isQualifier && event.effectiveTotalPrizeFund > 0.0
+                !event.isQualifier && event.getEffectiveTotalPrizeFund(eventRules) > 0.0
             }
             val totalWeight = rankingTournaments.sumOf { t ->
-                TournamentEvent.valueOf(t.type).effectiveTotalPrizeFund
+                TournamentEvent.valueOf(t.type).getEffectiveTotalPrizeFund(eventRules)
             }
 
             if (totalWeight > 0.0) {
@@ -168,7 +169,7 @@ class InitializeCareerOomUseCase(
 
                     for (tournament in rankingTournaments) {
                         val event = TournamentEvent.valueOf(tournament.type)
-                        val share = seasonPrizeMoney * (event.effectiveTotalPrizeFund / totalWeight)
+                        val share = seasonPrizeMoney * (event.getEffectiveTotalPrizeFund(eventRules) / totalWeight)
                         if (share > 0.0) {
                             placementsToInsert.add(
                                 TournamentParticipant(

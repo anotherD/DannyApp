@@ -10,6 +10,7 @@ import com.walkon.app.data.db.PLACEHOLDER_GROUP_WINNER_MIN_ID
 import com.walkon.app.data.db.Player
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.USER_ID
+import com.walkon.app.domain.config.TournamentConfigLoader
 import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.enums.SkillLevel
@@ -181,14 +182,15 @@ object TournamentDetailMapper {
         context: Context,
         event: TournamentEvent,
         sequence: List<TournamentRound>,
-        preset: MatchDistancePreset = MatchDistancePreset.DEFAULT
+        preset: MatchDistancePreset = MatchDistancePreset.DEFAULT,
+        eventRulesOverride: Map<TournamentEvent, TournamentConfigLoader.EventRuleConfig>? = null
     ): List<PrizeMoneyItem> {
         val reversedSequence = sequence.reversed()
         val roundItems = reversedSequence.flatMap { round ->
             if (event == TournamentEvent.GRAND_SLAM_OF_DARTS && round == TournamentRound.GROUP) {
-                val groupDistanceText = formatMatchDistance(context, event.getMatchDistance(TournamentRound.GROUP, preset))
+                val groupDistanceText = formatMatchDistance(context, event.getMatchDistance(TournamentRound.GROUP, preset, eventRulesOverride = eventRulesOverride))
                 listOf(TournamentRound.GROUP_2ND, TournamentRound.GROUP_3RD).map { groupPlacementRound ->
-                    val prize = event.getRankingPrizeMoney(groupPlacementRound)
+                    val prize = event.getRankingPrizeMoney(groupPlacementRound, eventRulesOverride = eventRulesOverride)
                     val prizeText = if (prize > 0) "£%,d".format(Locale.US, prize.toLong()) else "£0"
                     PrizeMoneyItem(
                         roundName = TournamentUiHelper.getDisplayRoundName(groupPlacementRound.name, context),
@@ -197,9 +199,9 @@ object TournamentDetailMapper {
                     )
                 }
             } else {
-                val prize = event.getRankingPrizeMoney(round)
+                val prize = event.getRankingPrizeMoney(round, eventRulesOverride = eventRulesOverride)
                 val prizeText = if (prize > 0) "£%,d".format(Locale.US, prize.toLong()) else "£0"
-                val distance = event.getMatchDistance(round, preset)
+                val distance = event.getMatchDistance(round, preset, eventRulesOverride = eventRulesOverride)
                 listOf(
                     PrizeMoneyItem(
                         roundName = TournamentUiHelper.getDisplayRoundName(round.name, context),
@@ -213,9 +215,9 @@ object TournamentDetailMapper {
             return roundItems
         }
 
-        val winnerPrize = event.getRankingPrizeMoney(TournamentRound.WINNER)
+        val winnerPrize = event.getRankingPrizeMoney(TournamentRound.WINNER, eventRulesOverride = eventRulesOverride)
         val winnerPrizeText = if (winnerPrize > 0) "£%,d".format(Locale.US, winnerPrize.toLong()) else "£0"
-        val winnerDistance = event.getMatchDistance(TournamentRound.F, preset)
+        val winnerDistance = event.getMatchDistance(TournamentRound.F, preset, eventRulesOverride = eventRulesOverride)
         val winnerItem = PrizeMoneyItem(
             roundName = TournamentUiHelper.getDisplayRoundName(TournamentRound.WINNER.name, context),
             matchDistanceText = formatMatchDistance(context, winnerDistance),

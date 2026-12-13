@@ -63,6 +63,7 @@ class GenerateBracketUseCase(
                 createQualifierMatches = ::createQualifierMatches
             )
 
+            val eventRules = seasonRepository.getEventRulesForSeason(season.id)
             val storedParticipants = tournamentRepository.getParticipantsForTournament(tournamentId)
             val updatedParticipants = storedParticipants.map { participant ->
                 val (reachedRoundName, initialPrize) = if (event.isQualifier) {
@@ -71,7 +72,7 @@ class GenerateBracketUseCase(
                         ?: TournamentRound.QUAL_R1.name
                     Pair(startRoundName, 0.0)
                 } else {
-                    val (reachedRound, initialPrize) = event.resolveInitialPlacement(participant.qualificationType)
+                    val (reachedRound, initialPrize) = event.resolveInitialPlacement(participant.qualificationType, eventRulesOverride = eventRules)
                     Pair(reachedRound.name, initialPrize)
                 }
                 participant.copy(

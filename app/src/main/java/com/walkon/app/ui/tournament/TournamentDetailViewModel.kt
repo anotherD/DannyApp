@@ -309,7 +309,7 @@ class TournamentDetailViewModel(
             host = host,
             hostCountryCode = tournament.hostCountry,
             totalPrizeFundText = totalPrizeText,
-            prizeMoneyItems = getPrizeMoneyItems(event, preset),
+            prizeMoneyItems = getPrizeMoneyItems(tournament, event, preset),
             isNextPlanned = isNextPlanned,
             careerName = careerName,
             seasonNumber = seasonNumber,
@@ -477,7 +477,7 @@ class TournamentDetailViewModel(
             selectedGroupIndex = selectedGroupIndexFlow.value,
             matches = matchUiModels,
             allRoundsMatches = allRoundsMatches,
-            prizeMoneyItems = getPrizeMoneyItems(event, preset),
+            prizeMoneyItems = getPrizeMoneyItems(tournament, event, preset),
             isCurrentRoundCompleted = isCurrentRoundCompleted,
             isSelectedRoundPlayable = isSelectedRoundPlayable,
             canAdvanceRound = canAdvanceRound,
@@ -621,7 +621,7 @@ class TournamentDetailViewModel(
             selectedGroupIndex = selectedGroupIndexFlow.value,
             matches = matchUiModels,
             allRoundsMatches = allRoundsMatches,
-            prizeMoneyItems = getPrizeMoneyItems(event, preset),
+            prizeMoneyItems = getPrizeMoneyItems(tournament, event, preset),
             careerName = careerName,
             isQualifier = isQualifier,
             qualifierWinners = qualifierWinners,
@@ -653,12 +653,14 @@ class TournamentDetailViewModel(
     /**
      * Erstellt die Liste der Preisgeldverteilung für das Event.
      */
-    private fun getPrizeMoneyItems(
+    private suspend fun getPrizeMoneyItems(
+        tournament: Tournament,
         event: TournamentEvent,
         preset: MatchDistancePreset = MatchDistancePreset.DEFAULT
     ): List<PrizeMoneyItem> {
+        val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
         val rounds = QualificationHelper.getRoundSequenceKeys(event).mapNotNull { TournamentRound.fromKey(it) }
-        return TournamentDetailMapper.buildPrizeMoneyItems(getApplication(), event, rounds, preset)
+        return TournamentDetailMapper.buildPrizeMoneyItems(getApplication(), event, rounds, preset, eventRulesOverride = eventRules)
     }
 
     /**
@@ -803,7 +805,8 @@ class TournamentDetailViewModel(
                 } else {
                     null
                 }
-                val matchDistance = event.getMatchDistanceByRoundKey(matchModel.match.round, preset, totalQualifierRounds)
+                val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
+                val matchDistance = event.getMatchDistanceByRoundKey(matchModel.match.round, preset, totalQualifierRounds, eventRulesOverride = eventRules)
                 val isSetFormat = matchDistance.format != MatchFormatType.LEGS
 
                 _uiEvent.emit(

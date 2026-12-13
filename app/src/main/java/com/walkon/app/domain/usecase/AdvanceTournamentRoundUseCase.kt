@@ -1,5 +1,6 @@
 package com.walkon.app.domain.usecase
 
+import com.walkon.app.data.db.SeasonRepository
 import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.TournamentRepository
@@ -18,7 +19,8 @@ import kotlinx.coroutines.withContext
  * based on the winner-based placement model (instant entry prize money + immediate winner promotions).
  */
 class AdvanceTournamentRoundUseCase(
-    private val tournamentRepository: TournamentRepository
+    private val tournamentRepository: TournamentRepository,
+    private val seasonRepository: SeasonRepository
 ) {
     /** Single source of truth for group-stage standings – shared with the advance logic. */
     private val calculateGroupStandingsUseCase: CalculateGroupStandingsUseCase = CalculateGroupStandingsUseCase()
@@ -187,11 +189,12 @@ class AdvanceTournamentRoundUseCase(
                     val winnerId = requireNotNull(finalMatch.winnerId) {
                         "Final-Match ${finalMatch.id} in Turnier $tournamentId hat keinen winnerId"
                     }
+                    val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
                     tournamentRepository.upsertPlayerPlacement(
                         tournamentId = tournamentId,
                         playerId = winnerId,
                         reachedRound = TournamentRound.WINNER.name,
-                        prizeMoney = event.getRankingPrizeMoney(TournamentRound.WINNER)
+                        prizeMoney = event.getRankingPrizeMoney(TournamentRound.WINNER, eventRulesOverride = eventRules)
                     )
                 }
                 tournamentRepository.updateTournament(tournament.copy(isCompleted = true, currentRound = null))
@@ -228,6 +231,7 @@ class AdvanceTournamentRoundUseCase(
         currentRoundKey: String,
         allMatches: List<TournamentMatch>
     ) {
+        val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
         if (event == TournamentEvent.GRAND_SLAM_OF_DARTS && currentRoundKey == TournamentRound.GROUP.name) {
             val groupMatches = allMatches.filter { it.round == TournamentRound.GROUP.name }
             val l16Matches = allMatches.filter { it.round == TournamentRound.L16.name }.sortedBy { it.matchIndex }
@@ -248,7 +252,7 @@ class AdvanceTournamentRoundUseCase(
                         tournamentId = tournament.id,
                         playerId = groupWinner.playerId,
                         reachedRound = TournamentRound.L16.name,
-                        prizeMoney = event.getRankingPrizeMoney(TournamentRound.L16)
+                        prizeMoney = event.getRankingPrizeMoney(TournamentRound.L16, eventRulesOverride = eventRules)
                     )
                 }
                 val groupRunnerUp = sortedGroup.getOrNull(1)
@@ -257,7 +261,7 @@ class AdvanceTournamentRoundUseCase(
                         tournamentId = tournament.id,
                         playerId = groupRunnerUp.playerId,
                         reachedRound = TournamentRound.GROUP_2ND.name,
-                        prizeMoney = event.getRankingPrizeMoney(TournamentRound.GROUP_2ND)
+                        prizeMoney = event.getRankingPrizeMoney(TournamentRound.GROUP_2ND, eventRulesOverride = eventRules)
                     )
                 }
             }
@@ -381,7 +385,7 @@ class AdvanceTournamentRoundUseCase(
             val nextRoundEnum = TournamentRound.fromKey(nextRoundKey)
             val reachedRoundName = nextRoundEnum?.name ?: nextRoundKey
             val prizeMoneyForNextRound = if (strategy.awardsPrizeMoney && nextRoundEnum != null) {
-                event.getRankingPrizeMoney(nextRoundEnum)
+                event.getRankingPrizeMoney(nextRoundEnum, eventRulesOverride = eventRules)
             } else {
                 0.0
             }
@@ -406,6 +410,7 @@ class AdvanceTournamentRoundUseCase(
         val strategy = TournamentRuleStrategyRegistry.getStrategy(event)
         val allMatches = tournamentRepository.getMatchesListForTournament(match.tournamentId)
         val winnerId = requireNotNull(match.winnerId) { "Abgeschlossenes Match ${match.id} hat keinen winnerId" }
+        val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
 
         val currentRoundKey = match.round
 
@@ -423,7 +428,7 @@ class AdvanceTournamentRoundUseCase(
                 }
             }
             val prizeMoney = if (strategy.awardsPrizeMoney) {
-                event.getRankingPrizeMoney(TournamentRound.valueOf(reachedRound))
+                event.getRankingPrizeMoney(TournamentRound.valueOf(reachedRound), eventRulesOverride = eventRules)
             } else {
                 0.0
             }
