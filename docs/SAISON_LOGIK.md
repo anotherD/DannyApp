@@ -7,7 +7,7 @@ Dieses Dokument beschreibt die Fachlogik zur Erstellung und Verwaltung von Saiso
 ## 📌 1. Das Tourcard Reglement (128er-Regel)
 
 In jeder Saison gibt es **exakt 128 Tourcard-Holder**:
-* **1 Tourcard für den menschlichen User:** `USER_ID (-1L)` startet im 1. Tourcard-Jahr (`tourCardYear = 2`, fest vorgegeben).
+* **1 Tourcard für den menschlichen User:** `USER_ID (-1L)` startet im 1. Tourcard-Jahr (`tourCardYear = 1`, fest vorgegeben).
 * **127 Tourcards für CPU-Spieler:** Jeweils im 1. oder 2. Tourcard-Jahr (`tourCardYear = 1` oder `2`).
 
 ---
