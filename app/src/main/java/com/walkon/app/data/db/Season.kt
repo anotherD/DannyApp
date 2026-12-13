@@ -27,10 +27,13 @@ data class Season(
     val seasonNumber: Int = 1,
     @ColumnInfo(name = "is_completed")
     val isCompleted: Boolean = false,
+    @ColumnInfo(name = "events_config_json")
+    val eventsConfigJson: String = "",
     @ColumnInfo(name = "created_at")
     val createdAt: Long = System.currentTimeMillis()
 ) {
     init {
         require(seasonNumber >= -1) { "Season number must be at least -1, got $seasonNumber" }
+        require(eventsConfigJson.isNotBlank()) { "Season eventsConfigJson must not be blank" }
     }
 }

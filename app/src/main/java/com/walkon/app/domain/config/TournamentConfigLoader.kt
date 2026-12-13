@@ -69,13 +69,16 @@ object TournamentConfigLoader {
         val root = JSONObject(json)
         val seasonYear = root.getInt("seasonYear")
         val source = root.getString("source")
-        val events = parseEvents(root.getJSONObject("events"))
+        val eventsJsonObject = root.getJSONObject("events")
+        val rawEventsJson = eventsJsonObject.toString()
+        val events = parseEvents(eventsJsonObject)
         val calendar = parseCalendar(root.getJSONArray("calendar"), seasonYear)
         val config = SeasonConfig(
             seasonYear = seasonYear,
             source = source,
             events = events,
-            calendar = calendar
+            calendar = calendar,
+            rawEventsJson = rawEventsJson
         )
         validate(config)
         return config
@@ -91,6 +94,19 @@ object TournamentConfigLoader {
      */
     fun clearCache() {
         cachedConfig = null
+    }
+
+    /**
+     * Parst einen rohen JSON-String des "events"-Blocks und validiert die enthaltenen Regeln (Fail-Fast).
+     */
+    fun parseEventsSnapshot(rawEventsJson: String): Map<TournamentEvent, EventRuleConfig> {
+        val eventsJson = JSONObject(rawEventsJson)
+        val events = parseEvents(eventsJson)
+        for ((event, ruleConfig) in events) {
+            validateDistances(event, ruleConfig.distances)
+            validatePrizes(event, ruleConfig)
+        }
+        return events
     }
 
     /**
@@ -579,6 +595,7 @@ object TournamentConfigLoader {
         val seasonYear: Int,
         val source: String,
         val events: Map<TournamentEvent, EventRuleConfig>,
-        val calendar: List<CalendarEntryConfig>
+        val calendar: List<CalendarEntryConfig>,
+        val rawEventsJson: String = ""
     )
 }

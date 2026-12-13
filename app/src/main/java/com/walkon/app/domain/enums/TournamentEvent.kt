@@ -136,12 +136,18 @@ enum class TournamentEvent(val totalPrizeFund: Double) {
      */
     fun getMatchDistance(
         round: TournamentRound,
-        preset: MatchDistancePreset = MatchDistancePreset.DEFAULT
+        preset: MatchDistancePreset = MatchDistancePreset.DEFAULT,
+        eventRulesOverride: Map<TournamentEvent, TournamentConfigLoader.EventRuleConfig>? = null
     ): MatchDistance {
-        val config = TournamentConfigLoader.safeConfig()
-            ?: error("TournamentConfigLoader wurde nicht initialisiert")
-        val eventConfig = config.events[this]
-            ?: error("Keine Event-Konfiguration für $this gefunden")
+        val eventConfig = if (eventRulesOverride != null) {
+            eventRulesOverride[this]
+                ?: error("Keine Event-Konfiguration für $this gefunden")
+        } else {
+            val config = TournamentConfigLoader.safeConfig()
+                ?: error("TournamentConfigLoader wurde nicht initialisiert")
+            config.events[this]
+                ?: error("Keine Event-Konfiguration für $this gefunden")
+        }
         val presetMap = eventConfig.distances[round]
             ?: error("Keine Match-Distanzen für Runde $round in Event $this gefunden")
         return presetMap[preset]
@@ -156,17 +162,23 @@ enum class TournamentEvent(val totalPrizeFund: Double) {
     fun getMatchDistanceByRoundKey(
         roundKey: String,
         preset: MatchDistancePreset = MatchDistancePreset.DEFAULT,
-        totalQualifierRounds: Int? = null
+        totalQualifierRounds: Int? = null,
+        eventRulesOverride: Map<TournamentEvent, TournamentConfigLoader.EventRuleConfig>? = null
     ): MatchDistance {
         if (!isQualifier) {
             val round = TournamentRound.valueOf(roundKey)
-            return getMatchDistance(round, preset)
+            return getMatchDistance(round, preset, eventRulesOverride)
         }
 
-        val config = TournamentConfigLoader.safeConfig()
-            ?: error("TournamentConfigLoader wurde nicht initialisiert")
-        val eventConfig = config.events[this]
-            ?: error("Keine Event-Konfiguration für $this gefunden")
+        val eventConfig = if (eventRulesOverride != null) {
+            eventRulesOverride[this]
+                ?: error("Keine Event-Konfiguration für $this gefunden")
+        } else {
+            val config = TournamentConfigLoader.safeConfig()
+                ?: error("TournamentConfigLoader wurde nicht initialisiert")
+            config.events[this]
+                ?: error("Keine Event-Konfiguration für $this gefunden")
+        }
 
         val definedList = eventConfig.definedRounds
 
@@ -201,7 +213,8 @@ enum class TournamentEvent(val totalPrizeFund: Double) {
     fun getRankingPrizeMoney(
         round: TournamentRound,
         isPreQualifiedSeedRelevant: Boolean = false,
-        lostFirstMatch: Boolean = false
+        lostFirstMatch: Boolean = false,
+        eventRulesOverride: Map<TournamentEvent, TournamentConfigLoader.EventRuleConfig>? = null
     ): Double {
         // Sonderregel European Tour (PDC Rule 4.5):
         // Vorqualifizierte Spieler erhalten bei Auftaktniederlage £0 für alle Ranglisten
@@ -212,10 +225,15 @@ enum class TournamentEvent(val totalPrizeFund: Double) {
             return 0.0
         }
 
-        val config = TournamentConfigLoader.safeConfig()
-            ?: error("TournamentConfigLoader wurde nicht initialisiert")
-        val eventConfig = config.events[this]
-            ?: error("Keine Event-Konfiguration für $this gefunden")
+        val eventConfig = if (eventRulesOverride != null) {
+            eventRulesOverride[this]
+                ?: error("Keine Event-Konfiguration für $this gefunden")
+        } else {
+            val config = TournamentConfigLoader.safeConfig()
+                ?: error("TournamentConfigLoader wurde nicht initialisiert")
+            config.events[this]
+                ?: error("Keine Event-Konfiguration für $this gefunden")
+        }
         return eventConfig.prizes[round]
             ?: error("Kein Preisgeld für Runde $round in Event $this gefunden")
     }

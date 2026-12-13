@@ -1,11 +1,13 @@
 package com.walkon.app.data.db
 
+import com.walkon.app.domain.config.TournamentConfigLoader
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.model.OrderOfMeritEntry
 import com.walkon.app.domain.usecase.GenerateSeasonCalendarUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Repository zur Verwaltung von Saisons und Tourcards.
@@ -93,16 +95,28 @@ class SeasonRepository(
         return tourCardDao.getTourCardsListForSeason(seasonId).map { it.tourCard.playerId }.distinct()
     }
 
+    private val seasonEventRulesCache = ConcurrentHashMap<Long, Map<TournamentEvent, TournamentConfigLoader.EventRuleConfig>>()
+
+    suspend fun getEventRulesForSeason(seasonId: Long): Map<TournamentEvent, TournamentConfigLoader.EventRuleConfig> = withContext(Dispatchers.IO) {
+        seasonEventRulesCache[seasonId]?.let { return@withContext it }
+        val season = getSeasonById(seasonId)
+        val parsed = TournamentConfigLoader.parseEventsSnapshot(season.eventsConfigJson)
+        seasonEventRulesCache[seasonId] = parsed
+        parsed
+    }
+
     /**
      * Erstellt eine historische Vor-Saison (-1 oder 0) für eine Karriere und generiert den Saisonkalender.
      */
     suspend fun createHistoricalSeason(careerId: Long, seasonNumber: Int): Long = withContext(Dispatchers.IO) {
         require(careerId > 0L) { "Ungültige Karriere-ID: $careerId" }
         require(seasonNumber == -1 || seasonNumber == 0) { "Historische Saisonnummer muss -1 oder 0 sein, war: $seasonNumber" }
+        val rawEventsJson = requireNotNull(TournamentConfigLoader.safeConfig()) { "TournamentConfigLoader wurde nicht initialisiert" }.rawEventsJson
         val newSeason = Season(
             careerId = careerId,
             seasonNumber = seasonNumber,
-            isCompleted = true
+            isCompleted = true,
+            eventsConfigJson = rawEventsJson
         )
         val seasonId = seasonDao.insertSeason(newSeason)
         val generateCalendarUseCase = GenerateSeasonCalendarUseCase(tournamentRepository, this@SeasonRepository)
@@ -121,9 +135,11 @@ class SeasonRepository(
             seasonDao.updateSeason(currentSeason.copy(isCompleted = true))
         }
 
+        val rawEventsJson = requireNotNull(TournamentConfigLoader.safeConfig()) { "TournamentConfigLoader wurde nicht initialisiert" }.rawEventsJson
         val newSeason = Season(
             careerId = careerId,
-            seasonNumber = nextSeasonNumber
+            seasonNumber = nextSeasonNumber,
+            eventsConfigJson = rawEventsJson
         )
         val seasonId = seasonDao.insertSeason(newSeason)
 
@@ -157,9 +173,11 @@ class SeasonRepository(
         seasonDao.updateSeason(currentSeason.copy(isCompleted = true))
 
         val nextSeasonNumber = currentSeason.seasonNumber + 1
+        val rawEventsJson = requireNotNull(TournamentConfigLoader.safeConfig()) { "TournamentConfigLoader wurde nicht initialisiert" }.rawEventsJson
         val newSeason = Season(
             careerId = careerId,
-            seasonNumber = nextSeasonNumber
+            seasonNumber = nextSeasonNumber,
+            eventsConfigJson = rawEventsJson
         )
         val newSeasonId = seasonDao.insertSeason(newSeason)
 

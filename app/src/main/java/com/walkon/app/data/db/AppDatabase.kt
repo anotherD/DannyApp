@@ -27,7 +27,7 @@ import kotlinx.coroutines.sync.withLock
         MatchPlayerStatsEntity::class,
         MatchThrowEntity::class
     ],
-    version = 6,
+    version = 7,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
