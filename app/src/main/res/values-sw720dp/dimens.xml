@@ -341,6 +341,12 @@
     <dimen name="info_dialog_spacing_small">9.42dp</dimen>
     <dimen name="info_dialog_spacing_medium">15.69dp</dimen>
     <dimen name="info_dialog_spacing_large">31.38dp</dimen>
+    <dimen name="player_profile_image_width">194.58dp</dimen>
+    <dimen name="player_profile_image_height">244.79dp</dimen>
+    <dimen name="player_profile_image_corner_radius">15.69dp</dimen>
+    <dimen name="player_profile_ranking_label_size">18.83dp</dimen>
+    <dimen name="player_profile_ranking_value_size">21.97dp</dimen>
+    <dimen name="player_profile_ranking_spacing">9.42dp</dimen>
     <!-- Nutzt außerdem: start_button_min_height -->
 
     <!-- ==================== Crash-Screen [curve=sqrt] ==================== -->
