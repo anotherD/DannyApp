@@ -1,6 +1,7 @@
 package com.walkon.app.ui.profile
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.activity.viewModels
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.walkon.app.R
 import com.walkon.app.data.db.UserProfile
 import com.walkon.app.ui.BaseActivity
+import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.util.DialogHelper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -24,6 +26,7 @@ class ProfilesActivity : BaseActivity() {
     private lateinit var rvItems: RecyclerView
     private lateinit var tvEmptyList: TextView
     private lateinit var btnCreateItem: Button
+    private lateinit var layoutBigCardListLoadingOverlay: View
     private var scrollToTopOnNextSubmit = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,6 +38,7 @@ class ProfilesActivity : BaseActivity() {
         rvItems = findViewById(R.id.rvItems)
         tvEmptyList = findViewById(R.id.tvEmptyList)
         btnCreateItem = findViewById(R.id.btnCreateItem)
+        layoutBigCardListLoadingOverlay = findViewById(R.id.layoutBigCardListLoadingOverlay)
 
         tvEmptyList.text = getString(R.string.profiles_empty_state)
         btnCreateItem.text = getString(R.string.profiles_create_new)
@@ -77,19 +81,29 @@ class ProfilesActivity : BaseActivity() {
     private fun observeProfiles() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.profilesState.collect { profiles ->
-                    profileAdapter.submitList(profiles) {
-                        if (scrollToTopOnNextSubmit) {
-                            scrollToTopOnNextSubmit = false
-                            rvItems.scrollToPosition(0)
+                viewModel.profilesState.collect { state ->
+                    when (state) {
+                        is ProfilesUiState.Loading -> {
+                            UIHelper.bindLoadingOverlay(layoutBigCardListLoadingOverlay, isVisible = true, message = getString(R.string.loading))
+                            rvItems.visibility = View.GONE
+                            tvEmptyList.visibility = View.GONE
                         }
-                    }
-                    if (profiles.isEmpty()) {
-                        rvItems.visibility = RecyclerView.GONE
-                        tvEmptyList.visibility = TextView.VISIBLE
-                    } else {
-                        rvItems.visibility = RecyclerView.VISIBLE
-                        tvEmptyList.visibility = TextView.GONE
+                        is ProfilesUiState.Success -> {
+                            UIHelper.bindLoadingOverlay(layoutBigCardListLoadingOverlay, isVisible = false)
+                            profileAdapter.submitList(state.profiles) {
+                                if (scrollToTopOnNextSubmit) {
+                                    scrollToTopOnNextSubmit = false
+                                    rvItems.scrollToPosition(0)
+                                }
+                            }
+                            if (state.profiles.isEmpty()) {
+                                rvItems.visibility = RecyclerView.GONE
+                                tvEmptyList.visibility = TextView.VISIBLE
+                            } else {
+                                rvItems.visibility = RecyclerView.VISIBLE
+                                tvEmptyList.visibility = TextView.GONE
+                            }
+                        }
                     }
                 }
             }

@@ -10,7 +10,13 @@ import com.walkon.app.data.db.UserProfile
 import com.walkon.app.domain.model.Country
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+
+sealed interface ProfilesUiState {
+    object Loading : ProfilesUiState
+    data class Success(val profiles: List<UserProfile>) : ProfilesUiState
+}
 
 sealed interface SaveProfileResult {
     data class Success(val profileName: String) : SaveProfileResult
@@ -23,11 +29,12 @@ class ProfilesViewModel(application: Application) : AndroidViewModel(application
     private val userProfileRepository = application.appContainer.userProfileRepository
     private val careerRepository = application.appContainer.careerRepository
 
-    val profilesState: StateFlow<List<UserProfile>> = userProfileRepository.userProfilesFlow
+    val profilesState: StateFlow<ProfilesUiState> = userProfileRepository.userProfilesFlow
+        .map { ProfilesUiState.Success(it) }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList()
+            initialValue = ProfilesUiState.Loading
         )
 
     suspend fun getCareerCountForProfile(profileId: Long): Int {

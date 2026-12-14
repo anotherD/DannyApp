@@ -16,6 +16,7 @@ import com.walkon.app.domain.model.OrderOfMeritEntry
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.google.android.material.card.MaterialCardView
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
@@ -190,8 +191,14 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
                     OrderOfMeritType.ET_OOM -> viewModel.etOomEntries
                 }
 
-                flow.collect { entries ->
-                    if (entries.isEmpty()) {
+                flow.combine(viewModel.isLoading) { entries, isLoading ->
+                    entries to isLoading
+                }.collect { (entries, isLoading) ->
+                    if (isLoading && entries.isEmpty()) {
+                        tvEmptyOom.visibility = View.GONE
+                        rvOom.visibility = View.GONE
+                        hideAllStickyViews()
+                    } else if (entries.isEmpty()) {
                         tvEmptyOom.visibility = TextView.VISIBLE
                         rvOom.visibility = RecyclerView.GONE
                         hideAllStickyViews()

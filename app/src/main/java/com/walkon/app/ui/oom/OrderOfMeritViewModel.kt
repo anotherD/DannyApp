@@ -34,6 +34,9 @@ class OrderOfMeritViewModel(application: Application) : AndroidViewModel(applica
     private val _selectedOomType = MutableStateFlow(OrderOfMeritType.OOM)
     val selectedOomType: StateFlow<OrderOfMeritType> = _selectedOomType.asStateFlow()
 
+    private val _isLoading = MutableStateFlow(true)
+    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
+
     fun selectOomType(type: OrderOfMeritType) {
         _selectedOomType.value = type
     }
@@ -57,6 +60,7 @@ class OrderOfMeritViewModel(application: Application) : AndroidViewModel(applica
 
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
+            _isLoading.value = true
             try {
                 _oomEntries.value = getOrderOfMeritUseCase(careerId, OrderOfMeritType.OOM)
                 _ptOomEntries.value = getOrderOfMeritUseCase(careerId, OrderOfMeritType.PT_OOM)
@@ -64,6 +68,8 @@ class OrderOfMeritViewModel(application: Application) : AndroidViewModel(applica
                 _etOomEntries.value = getOrderOfMeritUseCase(careerId, OrderOfMeritType.ET_OOM)
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Rangliste laden", e)
+            } finally {
+                _isLoading.value = false
             }
 
             launch {

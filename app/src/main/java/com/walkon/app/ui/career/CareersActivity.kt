@@ -37,6 +37,7 @@ class CareersActivity : BaseActivity() {
     private lateinit var rvItems: RecyclerView
     private lateinit var tvEmptyList: TextView
     private lateinit var btnCreateItem: Button
+    private lateinit var layoutBigCardListLoadingOverlay: View
     private var scrollToTopOnNextSubmit = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,6 +49,7 @@ class CareersActivity : BaseActivity() {
         rvItems = findViewById(R.id.rvItems)
         tvEmptyList = findViewById(R.id.tvEmptyList)
         btnCreateItem = findViewById(R.id.btnCreateItem)
+        layoutBigCardListLoadingOverlay = findViewById(R.id.layoutBigCardListLoadingOverlay)
 
         tvEmptyList.text = getString(R.string.careers_empty_state)
         btnCreateItem.text = getString(R.string.careers_create_new)
@@ -93,19 +95,29 @@ class CareersActivity : BaseActivity() {
     private fun observeCareers() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.careersState.collect { careers ->
-                    careerAdapter.submitList(careers) {
-                        if (scrollToTopOnNextSubmit) {
-                            scrollToTopOnNextSubmit = false
-                            rvItems.scrollToPosition(0)
+                viewModel.careersState.collect { state ->
+                    when (state) {
+                        is CareersUiState.Loading -> {
+                            UIHelper.bindLoadingOverlay(layoutBigCardListLoadingOverlay, isVisible = true, message = getString(R.string.loading))
+                            rvItems.visibility = View.GONE
+                            tvEmptyList.visibility = View.GONE
                         }
-                    }
-                    if (careers.isEmpty()) {
-                        rvItems.visibility = RecyclerView.GONE
-                        tvEmptyList.visibility = TextView.VISIBLE
-                    } else {
-                        rvItems.visibility = RecyclerView.VISIBLE
-                        tvEmptyList.visibility = TextView.GONE
+                        is CareersUiState.Success -> {
+                            UIHelper.bindLoadingOverlay(layoutBigCardListLoadingOverlay, isVisible = false)
+                            careerAdapter.submitList(state.careers) {
+                                if (scrollToTopOnNextSubmit) {
+                                    scrollToTopOnNextSubmit = false
+                                    rvItems.scrollToPosition(0)
+                                }
+                            }
+                            if (state.careers.isEmpty()) {
+                                rvItems.visibility = RecyclerView.GONE
+                                tvEmptyList.visibility = TextView.VISIBLE
+                            } else {
+                                rvItems.visibility = RecyclerView.VISIBLE
+                                tvEmptyList.visibility = TextView.GONE
+                            }
+                        }
                     }
                 }
             }
