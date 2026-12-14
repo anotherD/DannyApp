@@ -340,6 +340,12 @@
     <dimen name="info_dialog_spacing_small">6dp</dimen>
     <dimen name="info_dialog_spacing_medium">10dp</dimen>
     <dimen name="info_dialog_spacing_large">20dp</dimen>
+    <dimen name="player_profile_image_width">124dp</dimen>
+    <dimen name="player_profile_image_height">156dp</dimen>
+    <dimen name="player_profile_image_corner_radius">10dp</dimen>
+    <dimen name="player_profile_ranking_label_size">12dp</dimen>
+    <dimen name="player_profile_ranking_value_size">14dp</dimen>
+    <dimen name="player_profile_ranking_spacing">6dp</dimen>
     <!-- Nutzt außerdem: start_button_min_height -->
 
     <!-- ==================== Crash-Screen [curve=sqrt] ==================== -->

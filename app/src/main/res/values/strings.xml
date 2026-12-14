@@ -430,6 +430,18 @@
     <string name="oom_player_detail_filter_qualifiers">Qualifier</string>
     <string name="oom_player_detail_filter_zero_prize">Kein Preisgeld</string>
     <string name="oom_player_detail_round_unknown">Unbekannt</string>
+    <string name="oom_player_detail_tab_profile">Profil</string>
+    <string name="oom_player_detail_tab_prizes">Preisgelder</string>
+    <string name="oom_player_detail_ranking_hint">Rangliste</string>
+    <string name="player_profile_season_stats_title">Saison-Statistiken (Saison %1$d)</string>
+    <string name="player_profile_stat_tournament_wins">Turniersiege</string>
+    <string name="player_profile_stat_season_avg">3-Dart-Average</string>
+    <string name="player_profile_stat_first9_avg">First-9-Average</string>
+    <string name="player_profile_stat_checkout_rate">Checkout-Quote</string>
+    <string name="player_profile_stat_high_finish">Höchstes Checkout</string>
+    <string name="player_profile_stat_180s">180er</string>
+    <string name="player_profile_avg_format">%.2f</string>
+    <string name="cd_player_portrait">Spielerbild</string>
     <string name="live_match_info_meta_format">, %1$s, %2$s</string>
 
     <!-- Match Stats Dialog -->

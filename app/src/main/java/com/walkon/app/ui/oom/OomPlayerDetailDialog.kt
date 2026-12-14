@@ -1,37 +1,57 @@
 package com.walkon.app.ui.oom
 
 import android.content.Context
+import android.graphics.BitmapFactory
 import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.ArrayAdapter
+import android.widget.AutoCompleteTextView
 import android.widget.CompoundButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.divider.MaterialDivider
 import com.walkon.app.R
 import com.walkon.app.domain.enums.OrderOfMeritType
+import com.walkon.app.domain.model.OomPlayerRankingSummary
 import com.walkon.app.domain.model.OrderOfMeritPlayerBreakdown
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.tournament.TournamentUiHelper
 import com.walkon.app.util.DialogHelper
-import com.google.android.material.chip.Chip
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.divider.MaterialDivider
+import java.io.IOException
+import kotlin.math.roundToInt
 
 object OomPlayerDetailDialog {
 
     fun show(context: Context, breakdown: OrderOfMeritPlayerBreakdown) {
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_oom_player_detail, null)
         val tvPlayerName = dialogView.findViewById<TextView>(R.id.tvOomDetailPlayerName)
-        val tvSubtitle = dialogView.findViewById<TextView>(R.id.tvOomDetailSubtitle)
-        val scrollView = dialogView.findViewById<ScrollView>(R.id.scrollOomPlayerDetail)
-        val container = dialogView.findViewById<LinearLayout>(R.id.layoutOomDetailContainer)
-        val tvEmpty = dialogView.findViewById<TextView>(R.id.tvOomDetailEmpty)
+
+        val chipGroupTabs = dialogView.findViewById<ChipGroup>(R.id.chipGroupOomDetailTabs)
+        val chipTabProfile = dialogView.findViewById<Chip>(R.id.chipOomTabProfile)
+        val chipTabPrizes = dialogView.findViewById<Chip>(R.id.chipOomTabPrizes)
+
+        val scrollProfile = dialogView.findViewById<ScrollView>(R.id.scrollOomTabProfile)
+        val ivProfileImage = dialogView.findViewById<ImageView>(R.id.ivPlayerProfileImage)
+        val tvProfileStatsTitle = dialogView.findViewById<TextView>(R.id.tvProfileStatsTitle)
+        val layoutProfileStatsRows = dialogView.findViewById<LinearLayout>(R.id.layoutProfileStatsRows)
+
+        val layoutTabPrizes = dialogView.findViewById<LinearLayout>(R.id.layoutOomTabPrizes)
+        val actvRanking = dialogView.findViewById<AutoCompleteTextView>(R.id.actvOomDetailRanking)
         val chipQualifiers = dialogView.findViewById<Chip>(R.id.chipOomFilterQualifiers)
         val chipZeroPrize = dialogView.findViewById<Chip>(R.id.chipOomFilterZeroPrize)
+        val scrollPrizes = dialogView.findViewById<ScrollView>(R.id.scrollOomPlayerDetail)
+        val containerPrizes = dialogView.findViewById<LinearLayout>(R.id.layoutOomDetailContainer)
+        val tvPrizesEmpty = dialogView.findViewById<TextView>(R.id.tvOomDetailEmpty)
 
-        UIHelper.attachVerticalEdgeFade(scrollView, R.color.anthrazit_container_hoch)
+        UIHelper.attachVerticalEdgeFade(scrollProfile, R.color.anthrazit_container_hoch)
+        UIHelper.attachVerticalEdgeFade(scrollPrizes, R.color.anthrazit_container_hoch)
 
         UIHelper.bindSmartPlayerName(
             tvPlayerName,
@@ -42,53 +62,84 @@ object OomPlayerDetailDialog {
             )
         )
 
-        val typeString = context.getString(
-            when (breakdown.type) {
-                OrderOfMeritType.OOM -> R.string.oom_tab_oom
-                OrderOfMeritType.PT_OOM -> R.string.oom_tab_pt
-                OrderOfMeritType.PC_OOM -> R.string.oom_tab_pc
-                OrderOfMeritType.ET_OOM -> R.string.oom_tab_et
-            }
-        )
-        tvSubtitle.text = context.getString(R.string.oom_player_detail_subtitle, typeString)
-
-        if (breakdown.type == OrderOfMeritType.OOM) {
-            chipQualifiers.visibility = View.VISIBLE
-        } else {
-            chipQualifiers.visibility = View.GONE
-            chipQualifiers.isChecked = false
+        val updateTabSelection = { isProfile: Boolean ->
+            scrollProfile.visibility = if (isProfile) View.VISIBLE else View.GONE
+            layoutTabPrizes.visibility = if (isProfile) View.GONE else View.VISIBLE
+            UIHelper.styleSelectionChip(chipTabProfile, isProfile)
+            UIHelper.styleSelectionChip(chipTabPrizes, !isProfile)
         }
 
-        UIHelper.styleSelectionChip(chipQualifiers, chipQualifiers.isChecked)
+        chipGroupTabs.setOnCheckedStateChangeListener { _, checkedIds ->
+            val isProfileSelected = checkedIds.contains(R.id.chipOomTabProfile)
+            updateTabSelection(isProfileSelected)
+        }
+        updateTabSelection(true)
+
+        loadPlayerPortrait(context, breakdown.playerName, ivProfileImage)
+
+        bindProfileRankings(context, dialogView, breakdown.rankings)
+        bindProfileStats(context, breakdown, tvProfileStatsTitle, layoutProfileStatsRows)
+
+        var selectedRankingType = breakdown.type
+
+        val getRankingTypeString = { type: OrderOfMeritType ->
+            context.getString(
+                when (type) {
+                    OrderOfMeritType.OOM -> R.string.oom_tab_oom
+                    OrderOfMeritType.PT_OOM -> R.string.oom_tab_pt
+                    OrderOfMeritType.PC_OOM -> R.string.oom_tab_pc
+                    OrderOfMeritType.ET_OOM -> R.string.oom_tab_et
+                }
+            )
+        }
+
+        val rankingLabels = OrderOfMeritType.entries.map { getRankingTypeString(it) }
+        val dropdownAdapter = ArrayAdapter(context, R.layout.item_dropdown, rankingLabels)
+        actvRanking.setAdapter(dropdownAdapter)
+        actvRanking.setText(getRankingTypeString(selectedRankingType), false)
+        UIHelper.setupDropdownAutoComplete(actvRanking)
+
+        val updateQualifiersFilterVisibility = {
+            if (selectedRankingType == OrderOfMeritType.OOM) {
+                chipQualifiers.visibility = View.VISIBLE
+            } else {
+                chipQualifiers.visibility = View.GONE
+                chipQualifiers.isChecked = false
+            }
+            UIHelper.styleSelectionChip(chipQualifiers, chipQualifiers.isChecked)
+        }
+
+        updateQualifiersFilterVisibility()
         UIHelper.styleSelectionChip(chipZeroPrize, chipZeroPrize.isChecked)
 
         val renderResults = {
             val viewsToRemove = mutableListOf<View>()
-            for (i in 0 until container.childCount) {
-                val child = container.getChildAt(i)
-                if (child != tvEmpty) {
+            for (i in 0 until containerPrizes.childCount) {
+                val child = containerPrizes.getChildAt(i)
+                if (child != tvPrizesEmpty) {
                     viewsToRemove.add(child)
                 }
             }
-            viewsToRemove.forEach { container.removeView(it) }
+            viewsToRemove.forEach { containerPrizes.removeView(it) }
 
-            val filteredSeasonGroups = breakdown.seasonGroups.map { seasonGroup ->
+            val seasonGroups = breakdown.breakdownsByType.getValue(selectedRankingType)
+            val filteredSeasonGroups = seasonGroups.map { seasonGroup ->
                 val filteredResults = seasonGroup.results.filter { result ->
                     if (result.isQualifier) {
                         chipQualifiers.isChecked
                     } else {
-                        (result.prizeMoney > 0.0 || chipZeroPrize.isChecked)
+                        result.prizeMoney > 0.0 || chipZeroPrize.isChecked
                     }
                 }
                 seasonGroup.copy(results = filteredResults)
             }.filter { it.results.isNotEmpty() }
 
             if (filteredSeasonGroups.isEmpty()) {
-                tvEmpty.visibility = View.VISIBLE
+                tvPrizesEmpty.visibility = View.VISIBLE
             } else {
-                tvEmpty.visibility = View.GONE
+                tvPrizesEmpty.visibility = View.GONE
                 filteredSeasonGroups.forEachIndexed { seasonIndex, seasonGroup ->
-                    val groupView = LayoutInflater.from(context).inflate(R.layout.item_entrant_group, container, false)
+                    val groupView = LayoutInflater.from(context).inflate(R.layout.item_entrant_group, containerPrizes, false)
                     val divider = groupView.findViewById<MaterialDivider>(R.id.dividerEntrantGroup)
                     val tvGroupTitle = groupView.findViewById<TextView>(R.id.tvEntrantGroupTitle)
 
@@ -98,10 +149,10 @@ object OomPlayerDetailDialog {
                     } else {
                         divider.visibility = View.VISIBLE
                     }
-                    container.addView(groupView)
+                    containerPrizes.addView(groupView)
 
                     seasonGroup.results.forEach { result ->
-                        val resultView = LayoutInflater.from(context).inflate(R.layout.item_prize_money, container, false)
+                        val resultView = LayoutInflater.from(context).inflate(R.layout.item_prize_money, containerPrizes, false)
                         val tvRoundName = resultView.findViewById<TextView>(R.id.tvPrizeRoundName)
                         val tvMatchDistance = resultView.findViewById<TextView>(R.id.tvPrizeMatchDistance)
                         val tvMoney = resultView.findViewById<TextView>(R.id.tvPrizeMoney)
@@ -122,15 +173,18 @@ object OomPlayerDetailDialog {
                                 tvMatchDistance.visibility = View.GONE
                             }
                         }
-                        tvMoney.text = if (result.prizeMoney > 0.0) {
-                            context.getString(R.string.prize_money_format, result.prizeMoney)
-                        } else {
-                            "£0"
-                        }
-                        container.addView(resultView)
+                        tvMoney.text = context.getString(R.string.prize_money_format, result.prizeMoney)
+                        containerPrizes.addView(resultView)
                     }
                 }
             }
+        }
+
+        actvRanking.setOnItemClickListener { _, _, position, _ ->
+            val newType = OrderOfMeritType.entries.getOrNull(position) ?: return@setOnItemClickListener
+            selectedRankingType = newType
+            updateQualifiersFilterVisibility()
+            renderResults()
         }
 
         val chipCheckedChangeListener = CompoundButton.OnCheckedChangeListener { buttonView, _ ->
@@ -155,5 +209,81 @@ object OomPlayerDetailDialog {
         dialog.show()
         DialogHelper.configureDialogWindow(dialog)
     }
-}
 
+    private fun loadPlayerPortrait(context: Context, playerName: String, imageView: ImageView) {
+        val slug = playerName.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
+        val bitmap = try {
+            context.assets.open("players/$slug.webp").use { inputStream ->
+                BitmapFactory.decodeStream(inputStream)
+            }
+        } catch (_: IOException) {
+            try {
+                context.assets.open("players/anonymous.webp").use { inputStream ->
+                    BitmapFactory.decodeStream(inputStream)
+                }
+            } catch (_: IOException) {
+                null
+            }
+        }
+        imageView.setImageBitmap(bitmap)
+    }
+
+    private fun bindProfileRankings(
+        context: Context,
+        dialogView: View,
+        rankings: List<OomPlayerRankingSummary>
+    ) {
+        val rankingMap = rankings.associateBy { it.type }
+        val mapping = listOf(
+            OrderOfMeritType.OOM to R.id.tvRankingValueOom,
+            OrderOfMeritType.PT_OOM to R.id.tvRankingValuePt,
+            OrderOfMeritType.PC_OOM to R.id.tvRankingValuePc,
+            OrderOfMeritType.ET_OOM to R.id.tvRankingValueEt
+        )
+
+        mapping.forEach { (type, valViewId) ->
+            val tvVal = dialogView.findViewById<TextView>(valViewId)
+            val summary = rankingMap[type]
+            if (summary?.rank != null && summary.prizeMoney != null) {
+                val rankStr = context.getString(R.string.rank_format, summary.rank)
+                val moneyStr = context.getString(R.string.prize_money_format, summary.prizeMoney)
+                tvVal.text = "$rankStr ($moneyStr)"
+            } else {
+                tvVal.text = context.getString(R.string.match_stats_none)
+            }
+        }
+    }
+
+    private fun bindProfileStats(
+        context: Context,
+        breakdown: OrderOfMeritPlayerBreakdown,
+        tvTitle: TextView,
+        container: LinearLayout
+    ) {
+        tvTitle.text = context.getString(R.string.player_profile_season_stats_title, breakdown.seasonStats.seasonNumber)
+        container.removeAllViews()
+
+        val stats = breakdown.seasonStats
+        val statsList = listOf(
+            context.getString(R.string.player_profile_stat_tournament_wins) to stats.tournamentWins.toString(),
+            context.getString(R.string.player_profile_stat_season_avg) to (stats.threeDartAverage?.let { context.getString(R.string.player_profile_avg_format, it) } ?: context.getString(R.string.match_stats_none)),
+            context.getString(R.string.player_profile_stat_first9_avg) to (stats.first9Average?.let { context.getString(R.string.player_profile_avg_format, it) } ?: context.getString(R.string.match_stats_none)),
+            context.getString(R.string.player_profile_stat_checkout_rate) to (if (stats.checkoutAttempts > 0) {
+                val pct = ((stats.checkoutsHit.toDouble() / stats.checkoutAttempts.toDouble()) * 100).roundToInt()
+                context.getString(R.string.match_stats_checkout_format, stats.checkoutsHit, stats.checkoutAttempts, pct)
+            } else {
+                context.getString(R.string.match_stats_none)
+            }),
+            context.getString(R.string.player_profile_stat_high_finish) to (stats.highFinish?.toString() ?: context.getString(R.string.match_stats_none)),
+            context.getString(R.string.player_profile_stat_180s) to stats.total180s.toString()
+        )
+
+        val inflater = LayoutInflater.from(context)
+        statsList.forEach { (label, value) ->
+            val rowView = inflater.inflate(R.layout.item_level_info_row, container, false)
+            rowView.findViewById<TextView>(R.id.tvLevelRowLabel).text = label
+            rowView.findViewById<TextView>(R.id.tvLevelRowAvg).text = value
+            container.addView(rowView)
+        }
+    }
+}
