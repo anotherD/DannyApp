@@ -279,6 +279,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
+            android:paddingTop="@dimen/chip_group_pad_v"
             android:paddingBottom="@dimen/chip_group_pad_v"
             app:chipSpacingHorizontal="@dimen/chip_spacing"
             app:singleLine="true"
