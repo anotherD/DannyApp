@@ -314,6 +314,36 @@ object OomPlayerDetailDialog {
             }
         }
         imageView.setImageBitmap(bitmap)
+        if (bitmap != null) {
+            imageView.post {
+                if (imageView.width > 0 && imageView.height > 0) {
+                    val scale = maxOf(imageView.width.toFloat() / bitmap.width.toFloat(), imageView.height.toFloat() / bitmap.height.toFloat())
+                    val dx = (imageView.width.toFloat() - bitmap.width.toFloat() * scale) / 2f
+                    imageView.imageMatrix = android.graphics.Matrix().apply { setScale(scale, scale); postTranslate(dx, 0f) }
+                } else {
+                    imageView.addOnLayoutChangeListener(object : View.OnLayoutChangeListener {
+                        override fun onLayoutChange(
+                            v: View,
+                            left: Int,
+                            top: Int,
+                            right: Int,
+                            bottom: Int,
+                            oldLeft: Int,
+                            oldTop: Int,
+                            oldRight: Int,
+                            oldBottom: Int
+                        ) {
+                            imageView.removeOnLayoutChangeListener(this)
+                            if (imageView.width > 0 && imageView.height > 0) {
+                                val scale = maxOf(imageView.width.toFloat() / bitmap.width.toFloat(), imageView.height.toFloat() / bitmap.height.toFloat())
+                                val dx = (imageView.width.toFloat() - bitmap.width.toFloat() * scale) / 2f
+                                imageView.imageMatrix = android.graphics.Matrix().apply { setScale(scale, scale); postTranslate(dx, 0f) }
+                            }
+                        }
+                    })
+                }
+            }
+        }
     }
 
     private fun bindProfileRankings(

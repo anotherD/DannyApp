@@ -201,7 +201,7 @@
                         android:layout_width="@dimen/player_profile_image_width"
                         android:layout_height="@dimen/player_profile_image_height"
                         android:contentDescription="@string/cd_player_portrait"
-                        android:scaleType="centerCrop" />
+                        android:scaleType="matrix" />
 
                 </com.google.android.material.card.MaterialCardView>
 
