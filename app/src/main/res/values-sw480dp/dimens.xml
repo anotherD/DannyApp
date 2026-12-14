@@ -310,6 +310,7 @@
 
     <!-- ==================== Dialoge & Info-Popups [curve=medium] ==================== -->
     <dimen name="dialog_max_width">458.14dp</dimen>
+    <dimen name="dialog_corner_radius">28.93dp</dimen>
     <dimen name="dialog_padding">24.11dp</dimen>
     <dimen name="dialog_title_size">24.11dp</dimen>
     <dimen name="dialog_message_text_size">18.08dp</dimen>

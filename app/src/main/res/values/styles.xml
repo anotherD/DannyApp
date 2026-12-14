@@ -160,6 +160,11 @@
         <item name="android:textColor">@color/dialog_btn_text_destructive</item>
     </style>
 
+    <style name="ShapeAppearanceOverlay.WalkOn.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/dialog_corner_radius</item>
+    </style>
+
     <style name="ThemeOverlay.WalkOn.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="materialAlertDialogTitleTextStyle">@style/TextAppearance.WalkOn.DialogTitle</item>
         <item name="materialAlertDialogBodyTextStyle">@style/TextAppearance.WalkOn.DialogBody</item>
@@ -167,6 +172,7 @@
         <item name="buttonBarPositiveButtonStyle">@style/Widget.WalkOn.DialogButton.Positive</item>
         <item name="buttonBarNegativeButtonStyle">@style/Widget.WalkOn.DialogButton.Negative</item>
         <item name="buttonBarNeutralButtonStyle">@style/Widget.WalkOn.DialogButton</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.WalkOn.Dialog</item>
     </style>
 
     <style name="ThemeOverlay.WalkOn.MaterialAlertDialog.Destructive" parent="ThemeOverlay.WalkOn.MaterialAlertDialog">
