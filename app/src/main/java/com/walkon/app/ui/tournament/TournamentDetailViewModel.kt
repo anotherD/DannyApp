@@ -809,8 +809,12 @@ class TournamentDetailViewModel(
         viewModelScope.launch {
             try {
                 val statsList = tournamentRepository.getStatsForMatch(matchModel.match.id)
-                val player1Stats = requireNotNull(statsList.find { it.playerId == matchModel.match.player1Id })
-                val player2Stats = requireNotNull(statsList.find { it.playerId == matchModel.match.player2Id })
+                val player1Stats = requireNotNull(statsList.find { it.playerId == matchModel.match.player1Id }) {
+                    "Match-Statistik für Spieler 1 (${matchModel.match.player1Id}) in Match ${matchModel.match.id} nicht gefunden"
+                }
+                val player2Stats = requireNotNull(statsList.find { it.playerId == matchModel.match.player2Id }) {
+                    "Match-Statistik für Spieler 2 (${matchModel.match.player2Id}) in Match ${matchModel.match.id} nicht gefunden"
+                }
 
                 val currentState = _uiState.value
                 val (tournament, event, preset) = when (currentState) {

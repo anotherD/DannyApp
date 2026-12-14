@@ -74,6 +74,7 @@ class TournamentConfigValidationTest {
             override suspend fun insertMatch(match: TournamentMatch): Long = 0L
             override suspend fun insertMatches(matches: List<TournamentMatch>) {}
             override suspend fun updateMatch(match: TournamentMatch) {}
+            override suspend fun updateMatches(matches: List<TournamentMatch>) {}
             override suspend fun deleteMatch(match: TournamentMatch) {}
             override suspend fun deleteMatchesForTournament(tournamentId: Long) {}
         }

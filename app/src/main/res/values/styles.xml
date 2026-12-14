@@ -173,6 +173,7 @@
         <item name="buttonBarNegativeButtonStyle">@style/Widget.WalkOn.DialogButton.Negative</item>
         <item name="buttonBarNeutralButtonStyle">@style/Widget.WalkOn.DialogButton</item>
         <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.WalkOn.Dialog</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearanceOverlay.WalkOn.Dialog</item>
     </style>
 
     <style name="ThemeOverlay.WalkOn.MaterialAlertDialog.Destructive" parent="ThemeOverlay.WalkOn.MaterialAlertDialog">

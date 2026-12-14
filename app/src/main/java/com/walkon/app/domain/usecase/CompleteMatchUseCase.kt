@@ -409,7 +409,7 @@ class CompleteMatchUseCase(
             }
 
             if (matchesSimulatedCount > 0) {
-                tournamentRepository.insertMatches(allMatches)
+                tournamentRepository.updateMatches(allMatches)
                 tournamentRepository.saveMatchPlayerStats(statsToInsert)
                 if (participantsMap.isNotEmpty()) {
                     tournamentRepository.insertParticipants(participantsMap.values.toList())

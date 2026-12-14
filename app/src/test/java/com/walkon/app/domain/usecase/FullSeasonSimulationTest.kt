@@ -552,6 +552,10 @@ class FullSeasonSimulationTest {
             matches.add(match)
         }
 
+        override suspend fun updateMatches(matches: List<TournamentMatch>) {
+            matches.forEach { updateMatch(it) }
+        }
+
         override suspend fun deleteMatch(match: TournamentMatch) {
             matches.removeIf { it.id == match.id }
         }

@@ -29,11 +29,14 @@ interface TournamentMatchDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertMatch(match: TournamentMatch): Long
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertMatches(matches: List<TournamentMatch>)
 
     @Update
     suspend fun updateMatch(match: TournamentMatch)
+
+    @Update
+    suspend fun updateMatches(matches: List<TournamentMatch>)
 
     @Delete
     suspend fun deleteMatch(match: TournamentMatch)

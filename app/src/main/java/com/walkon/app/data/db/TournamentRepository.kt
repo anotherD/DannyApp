@@ -130,6 +130,14 @@ class TournamentRepository(
         tournamentMatchDao.updateMatch(match)
     }
 
+    /**
+     * Aktualisiert eine Liste bestehender Matches in der Datenbank.
+     */
+    suspend fun updateMatches(matches: List<TournamentMatch>) {
+        if (matches.isEmpty()) return
+        tournamentMatchDao.updateMatches(matches)
+    }
+
     // --- Placements ---
 
     /**

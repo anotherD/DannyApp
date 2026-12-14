@@ -272,7 +272,7 @@ class AdvanceTournamentRoundUseCase(
                 val player2Id = groupWinners[2 * index + 1]
                 match.copy(player1Id = player1Id, player2Id = player2Id)
             }
-            tournamentRepository.insertMatches(updatedL16)
+            tournamentRepository.updateMatches(updatedL16)
             return
         }
 
@@ -379,7 +379,7 @@ class AdvanceTournamentRoundUseCase(
             val matchIndexInList = updatedNextRoundMatches.indexOf(nextMatch)
             updatedNextRoundMatches[matchIndexInList] = updated
         }
-        tournamentRepository.insertMatches(updatedNextRoundMatches)
+        tournamentRepository.updateMatches(updatedNextRoundMatches)
 
         if (currentRoundKey != TournamentRound.GROUP.name) {
             val nextRoundEnum = TournamentRound.fromKey(nextRoundKey)
