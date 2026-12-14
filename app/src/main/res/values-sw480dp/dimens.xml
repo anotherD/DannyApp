@@ -427,8 +427,9 @@
     <dimen name="match_stats_row_padding_v">4.82dp</dimen>
     <dimen name="match_stats_row_text_size">15.67dp</dimen>
     <dimen name="match_stats_center_col_width">154.32dp</dimen>
-    <dimen name="match_stats_portrait_size">96.45dp</dimen>
+    <dimen name="match_stats_portrait_size">108.51dp</dimen>
     <dimen name="match_stats_portrait_corner_radius">14.47dp</dimen>
     <dimen name="match_stats_portrait_name_spacing">7.23dp</dimen>
+    <dimen name="match_stats_score_padding_h">14.47dp</dimen>
     <dimen name="match_stats_score_size">43.4dp</dimen>
 </resources>

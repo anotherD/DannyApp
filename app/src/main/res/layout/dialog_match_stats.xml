@@ -73,6 +73,7 @@
             android:layout_height="wrap_content"
             android:maxLines="1"
             android:textColor="@color/grau_text_hell"
+            android:paddingHorizontal="@dimen/match_stats_score_padding_h"
             android:textSize="@dimen/match_stats_score_size"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="@id/cardMatchStatsPlayer1Portrait"
