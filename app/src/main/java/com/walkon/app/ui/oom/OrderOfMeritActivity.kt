@@ -146,6 +146,14 @@ class OrderOfMeritActivity : BaseActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (careerId > 0L) {
+            careerViewModel.loadCareer(careerId)
+            oomViewModel.loadOrderOfMerit(careerId)
+        }
+    }
+
     private fun updateChipStyles(selectedChipId: Int) {
         for (i in 0 until chipGroupOomTypes.childCount) {
             val chip = chipGroupOomTypes.getChildAt(i) as? Chip ?: continue

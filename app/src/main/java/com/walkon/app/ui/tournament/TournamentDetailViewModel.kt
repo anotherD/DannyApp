@@ -221,9 +221,25 @@ class TournamentDetailViewModel(
         savedStateHandle[KEY_CAREER_ID] = careerId
         hasUserSelectedRound = false
 
+        observeTournament(tournamentId, showLoading = true)
+    }
+
+    /**
+     * Lädt die Turnierdaten samt aktuellem Karriere-/Profilstand neu,
+     * ohne die vom Benutzer gewählte Runde zurückzusetzen.
+     */
+    fun refreshTournamentData() {
+        if (currentTournamentId > 0L && currentCareerId > 0L) {
+            observeTournament(currentTournamentId, showLoading = false)
+        }
+    }
+
+    private fun observeTournament(tournamentId: Long, showLoading: Boolean) {
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
-            _uiState.value = TournamentDetailState.Loading
+            if (showLoading) {
+                _uiState.value = TournamentDetailState.Loading
+            }
             try {
                 val targetTournament = tournamentRepository.getTournamentById(tournamentId)
 
@@ -750,13 +766,15 @@ class TournamentDetailViewModel(
 
     /**
      * Wird aufgerufen, wenn der Benutzer aus den Einstellungen zurückkehrt,
-     * um eventuell geänderte Auto-Simulation/Auto-Fortschritt-Einstellungen anzuwenden.
+     * um eventuell geänderte Auto-Simulation/Auto-Fortschritt-Einstellungen sowie
+     * Profil-/Karriereänderungen anzuwenden.
      */
     fun onSettingsResumed() {
         if (currentTournamentId > 0L) {
             simulationController.applyAutoProgressWithOverlay(currentCareerId, currentTournamentId) {
                 hasUserSelectedRound = false
             }
+            refreshTournamentData()
         }
     }
 

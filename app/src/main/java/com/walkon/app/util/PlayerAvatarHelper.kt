@@ -5,11 +5,16 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.net.Uri
-import android.os.Build
+import android.util.Log
 import androidx.core.content.FileProvider
 import androidx.exifinterface.media.ExifInterface
+import com.google.android.gms.common.moduleinstall.InstallStatusListener
+import com.google.android.gms.common.moduleinstall.ModuleInstall
+import com.google.android.gms.common.moduleinstall.ModuleInstallRequest
+import com.google.android.gms.common.moduleinstall.ModuleInstallStatusUpdate
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.segmentation.subject.SubjectSegmentation
+import com.google.mlkit.vision.segmentation.subject.SubjectSegmenter
 import com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -19,6 +24,8 @@ import java.util.UUID
 import kotlin.coroutines.resume
 
 object PlayerAvatarHelper {
+
+    private const val TAG = "PlayerAvatarHelper"
 
     fun createTempCameraUri(context: Context): Pair<Uri, File> {
         val cameraDir = File(context.cacheDir, "camera").apply { mkdirs() }
@@ -31,7 +38,11 @@ object PlayerAvatarHelper {
         return uri to file
     }
 
-    suspend fun processAndSaveAvatar(context: Context, sourceUri: Uri): String = withContext(Dispatchers.IO) {
+    /**
+     * Skaliert und dreht das gewählte Bild, entfernt nach Möglichkeit den Hintergrund über
+     * ML Kit Subject Segmentation und speichert das Ergebnis verlustfrei als PNG.
+     */
+    suspend fun processAndSaveAvatar(context: Context, sourceUri: Uri): Pair<String, Boolean> = withContext(Dispatchers.IO) {
         val decodedBitmap = decodeDownscaledBitmap(context, sourceUri, maxDimension = 512)
         val degrees = getRotationDegrees(context, sourceUri)
         val rotatedBitmap = if (degrees != 0f) {
@@ -41,51 +52,131 @@ object PlayerAvatarHelper {
             decodedBitmap
         }
 
-        val foregroundBitmap = try {
-            val options = SubjectSegmenterOptions.Builder()
-                .enableForegroundBitmap()
-                .build()
-            val segmenter = SubjectSegmentation.getClient(options)
-            val inputImage = InputImage.fromBitmap(rotatedBitmap, 0)
+        val argbBitmap = if (rotatedBitmap.config != Bitmap.Config.ARGB_8888) {
+            rotatedBitmap.copy(Bitmap.Config.ARGB_8888, false)
+        } else {
+            rotatedBitmap
+        }
 
-            val resultBitmap = suspendCancellableCoroutine<Bitmap?> { continuation ->
-                segmenter.process(inputImage)
-                    .addOnSuccessListener { result ->
-                        if (continuation.isActive) {
-                            continuation.resume(result.foregroundBitmap)
+        val options = SubjectSegmenterOptions.Builder()
+            .enableForegroundBitmap()
+            .build()
+        val segmenter = SubjectSegmentation.getClient(options)
+        val foregroundBitmap = try {
+            val moduleReady = ensureSubjectSegmentationModule(context, segmenter)
+            if (!moduleReady) {
+                null
+            } else {
+                val inputImage = InputImage.fromBitmap(argbBitmap, 0)
+                suspendCancellableCoroutine<Bitmap?> { continuation ->
+                    segmenter.process(inputImage)
+                        .addOnSuccessListener { result ->
+                            if (continuation.isActive) {
+                                continuation.resume(result.foregroundBitmap)
+                            }
                         }
-                    }
-                    .addOnFailureListener {
-                        if (continuation.isActive) {
-                            continuation.resume(null)
+                        .addOnFailureListener { exception ->
+                            Log.w(TAG, "SubjectSegmentation fehlgeschlagen", exception)
+                            if (continuation.isActive) {
+                                continuation.resume(null)
+                            }
                         }
-                    }
+                }
             }
+        } catch (exception: Exception) {
+            Log.w(TAG, "SubjectSegmentation fehlgeschlagen", exception)
+            null
+        } finally {
             try {
                 segmenter.close()
             } catch (_: Exception) {
             }
-            resultBitmap
-        } catch (_: Exception) {
-            null
         }
 
-        val finalBitmap = foregroundBitmap ?: rotatedBitmap
+        val finalBitmap = foregroundBitmap ?: argbBitmap
 
         val avatarDir = File(context.filesDir, "profile_avatars").apply { mkdirs() }
-        val outputFile = File(avatarDir, "avatar_${UUID.randomUUID()}.webp")
+        val outputFile = File(avatarDir, "avatar_${UUID.randomUUID()}.png")
 
         outputFile.outputStream().use { out ->
-            @Suppress("DEPRECATION")
-            val format = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                Bitmap.CompressFormat.WEBP_LOSSY
-            } else {
-                Bitmap.CompressFormat.WEBP
-            }
-            finalBitmap.compress(format, 90, out)
+            finalBitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
         }
 
-        outputFile.absolutePath
+        outputFile.absolutePath to (foregroundBitmap != null)
+    }
+
+    /**
+     * Stellt sicher, dass das ML-Kit-Subject-Segmentation-Modul auf dem Gerät verfügbar ist,
+     * und stößt andernfalls die Installation über ModuleInstall an.
+     */
+    private suspend fun ensureSubjectSegmentationModule(
+        context: Context,
+        segmenter: SubjectSegmenter
+    ): Boolean {
+        val moduleInstallClient = ModuleInstall.getClient(context)
+        val isAvailable = suspendCancellableCoroutine<Boolean> { continuation ->
+            moduleInstallClient.areModulesAvailable(segmenter)
+                .addOnSuccessListener { response ->
+                    if (continuation.isActive) {
+                        continuation.resume(response.areModulesAvailable())
+                    }
+                }
+                .addOnFailureListener { exception ->
+                    Log.w(TAG, "ModuleInstall.areModulesAvailable fehlgeschlagen", exception)
+                    if (continuation.isActive) {
+                        continuation.resume(false)
+                    }
+                }
+        }
+        if (isAvailable) return true
+
+        return suspendCancellableCoroutine { continuation ->
+            lateinit var listener: InstallStatusListener
+            listener = InstallStatusListener { update ->
+                when (update.installState) {
+                    ModuleInstallStatusUpdate.InstallState.STATE_COMPLETED -> {
+                        moduleInstallClient.unregisterListener(listener)
+                        if (continuation.isActive) {
+                            continuation.resume(true)
+                        }
+                    }
+                    ModuleInstallStatusUpdate.InstallState.STATE_FAILED,
+                    ModuleInstallStatusUpdate.InstallState.STATE_CANCELED -> {
+                        Log.w(TAG, "SubjectSegmentation-Modulinstallation fehlgeschlagen/abgebrochen (state=${update.installState})")
+                        moduleInstallClient.unregisterListener(listener)
+                        if (continuation.isActive) {
+                            continuation.resume(false)
+                        }
+                    }
+                }
+            }
+
+            val request = ModuleInstallRequest.newBuilder()
+                .addApi(segmenter)
+                .setListener(listener)
+                .build()
+
+            continuation.invokeOnCancellation {
+                moduleInstallClient.unregisterListener(listener)
+            }
+
+            moduleInstallClient.installModules(request)
+                .addOnSuccessListener { response ->
+                    if (response.areModulesAlreadyInstalled()) {
+                        moduleInstallClient.unregisterListener(listener)
+                        if (continuation.isActive) {
+                            continuation.resume(true)
+                        }
+                    }
+                }
+                .addOnFailureListener { exception ->
+                    Log.w(TAG, "ModuleInstall.installModules fehlgeschlagen", exception)
+                    moduleInstallClient.unregisterListener(listener)
+                    if (continuation.isActive) {
+                        continuation.resume(false)
+                    }
+                }
+        }
     }
 
     fun deleteAvatarFile(avatarPath: String?) {

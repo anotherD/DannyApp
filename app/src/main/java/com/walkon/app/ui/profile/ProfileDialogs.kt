@@ -204,7 +204,7 @@ object ProfileDialogs {
             setAvatarProcessingState(true)
             lifecycleOwner.lifecycleScope.launch {
                 try {
-                    val newPath = PlayerAvatarHelper.processAndSaveAvatar(context, uri)
+                    val (newPath, backgroundRemoved) = PlayerAvatarHelper.processAndSaveAvatar(context, uri)
                     if (!dialog.isShowing && !isSaved) {
                         PlayerAvatarHelper.deleteAvatarFile(newPath)
                         return@launch
@@ -213,6 +213,12 @@ object ProfileDialogs {
                     newlyCreatedPaths.add(newPath)
                     currentAvatarPath = newPath
                     updateAvatarPreview()
+                    if (!backgroundRemoved && dialog.isShowing) {
+                        UIHelper.showSnackbar(
+                            dialog.window!!.decorView,
+                            context.getString(R.string.profile_avatar_bg_remove_failed)
+                        )
+                    }
                 } catch (e: Exception) {
                     context.appContainer.reportError("Profilbild verarbeiten", e)
                 } finally {
