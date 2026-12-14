@@ -361,6 +361,9 @@
     <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom -->
 
     <!-- ==================== Live-Match [curve=linear] ==================== -->
+    <dimen name="live_match_header_portrait_size">60.67dp</dimen>
+    <dimen name="live_match_header_portrait_corner_radius">9.33dp</dimen>
+    <dimen name="live_match_header_portrait_margin">7dp</dimen>
     <dimen name="live_match_hit_glow_radius">8.17dp</dimen> <!-- [curve=linear] -->
     <dimen name="live_match_hit_core_radius">4.08dp</dimen> <!-- [curve=linear] -->
     <dimen name="live_match_hit_center_radius">1.4dp</dimen> <!-- [curve=linear] -->
@@ -426,4 +429,7 @@
     <dimen name="match_stats_row_padding_v">4.32dp</dimen>
     <dimen name="match_stats_row_text_size">14.04dp</dimen>
     <dimen name="match_stats_center_col_width">138.26dp</dimen>
+    <dimen name="match_stats_portrait_size">86.41dp</dimen>
+    <dimen name="match_stats_portrait_corner_radius">12.96dp</dimen>
+    <dimen name="match_stats_portrait_spacing">17.28dp</dimen>
 </resources>
