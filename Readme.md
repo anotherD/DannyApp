@@ -37,6 +37,10 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - [x] **Karriere & Saison-Basis:** Karrieren anlegen, 128er-Tourcard-Vergabe für Saison 1 (`USER_ID = -1L`), Room DB.
 - [x] **Turnier-Engine & Kalender (2027):** Zentrale JSON-Konfiguration (`season_calendar_2027.json`) für alle Saisonturniere (PC, ET, Majors & TCH-Qualifier), Auslosung, Runden-Progression, Preisgeld-Ausnahmen & 4 dynamische Orders of Merit.
 - [x] **Turnier- & Ranglisten-UI:** Saisonkalender, Ranglisten-Ansicht mit 4 dynamischen Ranglisten (inkl. Spieler-Detail-Dialog mit gewerteten Turnierergebnissen pro Rangliste), Turnieransicht (Vorschau, Aktiv, Rückblick) inkl. Test-Modi.
+- [x] **Saison-Abschluss & Folgesaisons (Basis):**
+  - [x] Berechnung der Tourcards für Saison N+1 anhand der 2-Jahres-Order-of-Merit (Top 64 behalten Card, 2. Jahr verfällt).
+  - [x] Rudimentäre Q-School-Simulation (User gewinnt garantiert bei Card-Verlust; freie CPU-Plätze nach Spielstärke mit Zufallsauswahl bei Gleichstand) sowie Saison-Zusammenfassung und Level-Anpassung beim Saisonwechsel.
+
 ### 🚧 Nächste Schritte (Kern-Funktionen)
 - [ ] **Code-Refactoring & Turnierbaum-Stabilisierung:**
     - [ ] Turnier-UI und Turnierbaum-Ansicht (`TournamentBracketView`) nach Code-Bereinigung vollständig stabilisieren und Darstellungs-/Ausrichtungs-Bugs beheben.
@@ -48,9 +52,6 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
     - [x] Automatische Checkout-Darts-Auswertung (geometrische Kreis-Erkennung mit `80,0 mm`-Zielkreis und `50,0 mm`-Umstellkreisen für Scolia- & Touch-Würfe inkl. Korrekturen).
     - [x] Caller-Engine im Live-Match (`CallerVoiceEngine` mit sequenzieller Warteschlange, dynamischen Asset-Callern, Match-Persistenz & Scolia-Stummschaltung).
     - [ ] Scolia-JS-Automatisierung (9999er-Spiel mit 1–8 Spielern starten, automatisches Rematch bei Spielende / Reststand `< 200` & erweiterte Board-Status-Meldungen im Status-Dialog).
-- [ ] **Saison-Abschluss & Folgesaisons (Basis):**
-    - [x] Berechnung der Tourcards für Saison N+1 anhand der 2-Jahres-Order-of-Merit (Top 64 behalten Card, 2. Jahr verfällt).
-    - [x] Rudimentäre Q-School-Simulation (User gewinnt garantiert bei Card-Verlust; freie CPU-Plätze nach Spielstärke mit Zufallsauswahl bei Gleichstand) sowie Saison-Zusammenfassung und Level-Anpassung beim Saisonwechsel.
 - [ ] **Karriere-Verwaltung & Übersicht ausbauen:**
     - [x] Auf der Karrieren-Liste (`CareersActivity`) zusätzlich anzeigen, bei welchem Turnier und welcher Runde die Karriere aktuell steht.
     - [x] Karriere-Name nachträglich bearbeitbar machen.

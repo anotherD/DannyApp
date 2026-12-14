@@ -1,25 +1,25 @@
 rank;name;country;tour_card_year;price_money;yeartodate2025;yeartodate2026;skill_level
 1;Luke Littler;ENG;2;2947.5;1854.5;593.0;10
-2;Gian van Veen;NLD;2;1127.25;736.0;376.25;9
+2;Gian van Veen;NLD;2;1127.25;736.0;376.25;8
 3;Gerwyn Price;WAL;2;1030.5;352.5;628.0;9
-4;Luke Humphries;ENG;2;954.5;522.5;397.0;8
+4;Luke Humphries;ENG;2;954.5;522.5;397.0;9
 5;Jonny Clayton;WAL;2;719.25;415.0;269.25;8
 6;Ross Smith;ENG;2;678.0;209.0;454.0;8
 7;James Wade;ENG;2;674.0;350.0;309.0;7
 8;Michael van Gerwen;NLD;2;644.5;214.25;230.25;7
 9;Nathan Aspinall;ENG;2;624.0;320.0;254.0;7
 10;Wessel Nijman;NLD;2;595.25;220.75;359.5;7
-11;Stephen Bunting;ENG;2;595.25;285.5;209.75;7
+11;Stephen Bunting;ENG;2;595.25;285.5;209.75;6
 12;Josh Rock;NIR;2;594.25;346.0;223.25;7
-13;Ryan Searle;ENG;2;576.0;356.0;195.0;6
+13;Ryan Searle;ENG;2;576.0;356.0;195.0;5
 14;Danny Noppert;NLD;2;570.0;324.0;231.0;6
 15;Chris Dobey;ENG;2;560.0;228.75;231.25;6
 16;Gary Anderson;SCO;2;515.5;370.5;130.0;6
 17;Luke Woodhouse;ENG;2;511.0;218.5;257.5;6
-18;Jermaine Wattimena;NLD;2;504.0;236.0;243.0;6
-19;Krzysztof Ratajski;POL;2;498.75;224.5;249.25;5
-20;Martin Schindler;DEU;2;468.0;249.75;203.25;5
-21;Kevin Doets;NLD;2;456.75;131.5;290.25;5
+18;Jermaine Wattimena;NLD;2;504.0;236.0;243.0;5
+19;Krzysztof Ratajski;POL;2;498.75;224.5;249.25;6
+20;Martin Schindler;DEU;2;468.0;249.75;203.25;6
+21;Kevin Doets;NLD;2;456.75;131.5;290.25;6
 22;Damon Heta;AUS;2;416.75;227.0;164.75;5
 23;Dirk van Duijvenbode;NLD;2;396.75;186.25;195.5;5
 24;Rob Cross;ENG;2;390.25;177.0;198.25;5
@@ -34,7 +34,7 @@ rank;name;country;tour_card_year;price_money;yeartodate2025;yeartodate2026;skill
 33;Joe Cullen;ENG;2;275.5;142.5;108.0;4
 34;Ricardo Pietreczko;DEU;2;227.25;146.5;45.75;4
 35;Mike De Decker;BEL;2;220.25;146.0;59.25;4
-36;Peter Wright;SCO;2;220.0;134.5;35.5;4
+36;Peter Wright;SCO;2;220.0;134.5;35.5;3
 37;Michael Smith;ENG;2;208.25;119.5;73.75;4
 38;Karel Sedlacek;CZE;2;198.5;83.0;115.5;4
 39;Justin Hood;ENG;2;198.5;139.75;58.75;4
@@ -43,7 +43,7 @@ rank;name;country;tour_card_year;price_money;yeartodate2025;yeartodate2026;skill
 42;Sebastian Bialecki;POL;2;181.25;63.75;117.5;4
 43;Gabriel Clemens;DEU;2;177.0;74.75;87.25;4
 44;Ricky Evans;ENG;2;177.0;103.75;48.25;4
-45;James Hurrell;ENG;2;174.5;101.25;58.25;4
+45;James Hurrell;ENG;2;174.5;101.25;58.25;3
 46;Kim Huybrechts;BEL;2;174.0;53.0;113.5;4
 47;Brendan Dolan;IRL;2;169.25;81.25;63.0;3
 48;Madars Razma;LVA;2;168.75;83.75;60.0;3
@@ -59,23 +59,23 @@ rank;name;country;tour_card_year;price_money;yeartodate2025;yeartodate2026;skill
 58;Ian White;ENG;2;137.25;71.0;41.25;3
 59;Ritchie Edhouse;ENG;2;134.0;72.75;46.25;3
 60;Rob Owen;WAL;2;128.25;33.25;60.0;3
-61;Dimitri Van den Bergh;BEL;2;120.25;74.5;20.75;3
+61;Dimitri Van den Bergh;BEL;2;120.25;74.5;20.75;2
 62;Lukas Wenig;DEU;2;119.5;79.75;39.75;3
 63;Cristo Reyes;ESP;1;117.25;15.0;117.25;3
 64;Max Hopp;DEU;2;116.25;58.25;58.0;3
-65;Nick Kenny;WAL;2;116.0;56.5;34.5;3
+65;Nick Kenny;WAL;2;116.0;56.5;34.5;2
 66;Cam Crabtree;ENG;2;112.75;73.0;39.75;3
 67;Maik Kuivenhoven;NLD;2;111.25;26.0;85.25;3
 68;Martin Lukeman;ENG;2;110.0;74.5;20.5;3
 69;Ryan Meikle;ENG;2;109.25;70.75;23.5;3
 70;Mario Vandenbogaerde;BEL;2;107.5;63.75;43.75;3
 71;Wesley Plaisier;NLD;2;103.5;68.5;35.0;3
-72;Tom Sykes;ENG;1;97.25;5.5;97.25;3
+72;Tom Sykes;ENG;1;97.25;5.5;97.25;4
 73;Thibault Tricole;FRA;2;92.0;49.0;28.0;2
-74;Beau Greaves;ENG;1;86.75;31.0;86.75;2
+74;Beau Greaves;ENG;1;86.75;31.0;86.75;4
 75;Tom Bissell;ENG;2;84.25;20.25;64.0;2
 76;Adam Lipscombe;ENG;2;81.25;56.75;24.5;2
-77;Charlie Manby;ENG;1;74.25;62.5;74.25;2
+77;Charlie Manby;ENG;1;74.25;62.5;74.25;3
 78;Darryl Pilgrim;ENG;2;72.0;24.25;47.75;2
 79;Tommy Morris;ENG;0;69.75;1.0;69.75;2
 80;Cor Dekker;NOR;2;68.75;41.25;27.5;2
@@ -101,7 +101,7 @@ rank;name;country;tour_card_year;price_money;yeartodate2025;yeartodate2026;skill
 100;Greg Ritchie;SCO;2;34.75;13.5;21.25;2
 101;Jeffrey De Zwaan;NLD;1;34.0;1.25;34.0;2
 102;Kai Gotthardt;DEU;2;33.0;5.0;28.0;2
-103;Adam Paxton;ENG;2;32.75;11.75;21.0;2
+103;Adam Paxton;ENG;2;32.75;11.75;21.0;1
 104;David Sharp;SCO;1;32.5;0;32.5;2
 105;Stephen Burton;ENG;1;32.25;43.0;32.25;1
 106;Chris Landman;NLD;1;30.75;43.0;30.75;1
@@ -117,7 +117,7 @@ rank;name;country;tour_card_year;price_money;yeartodate2025;yeartodate2026;skill
 116;Derek Coulson;WAL;0;24.0;0;24.0;1
 117;Niall Culleton;IRL;1;24.0;0;24.0;1
 118;Rusty-Jake Rodriguez;AUT;2;22.5;7.5;15.0;1
-119;Stefan Bellmont;CHE;1;22.5;43.75;22.5;1
+119;Stefan Bellmont;CHE;1;22.5;43.75;22.5;2
 120;Adam Leek;AUS;1;22.5;0;22.5;1
 121;Scott Waites;ENG;0;22.5;5.0;22.5;1
 122;Steve Lennon;IRL;0;22.0;46.25;22.0;1
