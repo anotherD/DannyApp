@@ -21,6 +21,8 @@ data class UserProfile(
     val playerName: String = "",
     @ColumnInfo(name = "country_code")
     val countryCode: String = Country.DEFAULT_USER_CODE,
+    @ColumnInfo(name = "avatar_path")
+    val avatarPath: String? = null,
     @ColumnInfo(name = "created_at")
     val createdAt: Long = System.currentTimeMillis()
 ) {

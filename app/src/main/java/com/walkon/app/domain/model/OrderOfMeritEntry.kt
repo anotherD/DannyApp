@@ -7,5 +7,6 @@ data class OrderOfMeritEntry(
     val skill: Int,
     val prizeMoney: Double,
     val rank: Int,
-    val isUser: Boolean
+    val isUser: Boolean,
+    val avatarPath: String? = null
 )

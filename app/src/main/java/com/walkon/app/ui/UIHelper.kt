@@ -171,7 +171,8 @@ object UIHelper {
             name = careerWithProfile.playerName,
             countryCode = careerWithProfile.countryCode,
             skill = SkillLevel.DEFAULT.value,
-            seed = seed
+            seed = seed,
+            avatarPath = careerWithProfile.avatarPath
         )
     }
 

@@ -53,6 +53,7 @@ class GetOrderOfMeritUseCase(
         val careerWithProfile = careerRepository.getCareerById(careerId)
         val userName = careerWithProfile.playerName
         val userCountryCode = careerWithProfile.countryCode
+        val userAvatarPath = careerWithProfile.avatarPath
         val userSkill = SkillLevel.DEFAULT.value
 
         val seasonMap = seasons.associateBy { it.id }
@@ -130,7 +131,8 @@ class GetOrderOfMeritUseCase(
                 skill = skill,
                 prizeMoney = prizeMoney,
                 rank = 0,
-                isUser = isUser
+                isUser = isUser,
+                avatarPath = if (isUser) userAvatarPath else null
             )
         }
 

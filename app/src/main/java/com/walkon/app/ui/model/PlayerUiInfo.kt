@@ -5,5 +5,6 @@ data class PlayerUiInfo(
     val name: String,
     val countryCode: String? = null,
     val seed: Int? = null,
-    val skill: Int = 5
+    val skill: Int = 5,
+    val avatarPath: String? = null
 )
