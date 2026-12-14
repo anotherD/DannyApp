@@ -91,6 +91,7 @@ class TournamentConfigValidationTest {
             override suspend fun insertMatchPlayerStats(stats: List<MatchPlayerStatsEntity>) {}
             override suspend fun getStatsForMatch(matchId: Long): List<MatchPlayerStatsEntity> = emptyList()
             override fun getStatsFlowForPlayer(playerId: Long): Flow<List<MatchPlayerStatsEntity>> = kotlinx.coroutines.flow.flowOf(emptyList())
+            override suspend fun getStatsForPlayerInSeason(playerId: Long, seasonId: Long): List<MatchPlayerStatsEntity> = emptyList()
             override suspend fun insertMatchThrows(throws: List<MatchThrowEntity>) {}
             override suspend fun getThrowsForMatch(matchId: Long): List<MatchThrowEntity> = emptyList()
             override suspend fun deleteThrowsForMatch(matchId: Long) {}

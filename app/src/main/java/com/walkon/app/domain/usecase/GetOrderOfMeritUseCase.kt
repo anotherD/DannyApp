@@ -6,12 +6,16 @@ import com.walkon.app.data.db.Season
 import com.walkon.app.data.db.SeasonRepository
 import com.walkon.app.data.db.TourCard
 import com.walkon.app.data.db.Tournament
+import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.config.TournamentConfigLoader
 import com.walkon.app.domain.enums.OrderOfMeritType
 import com.walkon.app.domain.enums.SkillLevel
 import com.walkon.app.domain.enums.TournamentEvent
+import com.walkon.app.domain.enums.TournamentRound
+import com.walkon.app.domain.model.OomPlayerRankingSummary
+import com.walkon.app.domain.model.OomPlayerSeasonStats
 import com.walkon.app.domain.model.OomSeasonGroupBreakdown
 import com.walkon.app.domain.model.OomTournamentResultBreakdown
 import com.walkon.app.domain.model.OrderOfMeritEntry
@@ -178,8 +182,6 @@ class GetOrderOfMeritUseCase(
         val allTournaments = tournamentRepository.getTournamentsListForSeasons(seasonIds)
         val seasonMap = seasons.associateBy { it.id }
 
-        val relevantTournaments = resolveRelevantTournaments(type, currentSeason, allTournaments, seasonMap)
-
         val playerName: String
         val countryCode: String
         if (playerId == USER_ID) {
@@ -205,6 +207,76 @@ class GetOrderOfMeritUseCase(
             }
         }.associateBy { it.tournamentId }
 
+        val breakdownsByType = OrderOfMeritType.entries.associateWith { oomType ->
+            buildSeasonGroupsForType(oomType, currentSeason, allTournaments, seasonMap, placementMap)
+        }
+
+        val rankings = OrderOfMeritType.entries.map { oomType ->
+            val entries = invoke(careerId, oomType)
+            val entry = entries.find { it.playerId == playerId }
+            OomPlayerRankingSummary(
+                type = oomType,
+                rank = entry?.rank,
+                prizeMoney = entry?.prizeMoney
+            )
+        }
+
+        val currentSeasonTournaments = allTournaments.filter { it.seasonId == currentSeason.id }
+        val mainTournamentIds = currentSeasonTournaments
+            .filter { !TournamentEvent.valueOf(it.type).isQualifier }
+            .map { it.id }
+            .toSet()
+
+        val tournamentWins = allPlacements.count { placement ->
+            placement.playerId == playerId &&
+                    placement.tournamentId in mainTournamentIds &&
+                    placement.reachedRound == TournamentRound.WINNER.name
+        }
+
+        val seasonStatsList = tournamentRepository.getStatsForPlayerInSeason(playerId, currentSeason.id)
+        val totalPoints = seasonStatsList.sumOf { it.totalPointsScored }
+        val totalDarts = seasonStatsList.sumOf { it.totalDartsThrown }
+        val threeDartAverage = if (totalDarts > 0) (totalPoints * 3.0) / totalDarts else null
+
+        val validFirst9 = seasonStatsList.filter { it.first9Average > 0.0 }
+        val first9Average = if (validFirst9.isNotEmpty()) validFirst9.map { it.first9Average }.average() else null
+
+        val checkoutsHit = seasonStatsList.sumOf { it.checkoutsHit }
+        val checkoutAttempts = seasonStatsList.sumOf { it.checkoutAttempts }
+        val highFinish = seasonStatsList.maxOfOrNull { it.highFinish }?.takeIf { it > 0 }
+        val total180s = seasonStatsList.sumOf { it.count180 }
+
+        val seasonStats = OomPlayerSeasonStats(
+            seasonNumber = currentSeason.seasonNumber,
+            tournamentWins = tournamentWins,
+            threeDartAverage = threeDartAverage,
+            first9Average = first9Average,
+            checkoutsHit = checkoutsHit,
+            checkoutAttempts = checkoutAttempts,
+            highFinish = highFinish,
+            total180s = total180s
+        )
+
+        OrderOfMeritPlayerBreakdown(
+            playerId = playerId,
+            playerName = playerName,
+            countryCode = countryCode,
+            type = type,
+            breakdownsByType = breakdownsByType,
+            rankings = rankings,
+            seasonStats = seasonStats
+        )
+    }
+
+    private fun buildSeasonGroupsForType(
+        oomType: OrderOfMeritType,
+        currentSeason: Season,
+        allTournaments: List<Tournament>,
+        seasonMap: Map<Long, Season>,
+        placementMap: Map<Long, TournamentParticipant>
+    ): List<OomSeasonGroupBreakdown> {
+        val relevantTournaments = resolveRelevantTournaments(oomType, currentSeason, allTournaments, seasonMap)
+
         val results = relevantTournaments.mapNotNull { tournament ->
             val placement = placementMap[tournament.id]
             if (placement != null) {
@@ -225,7 +297,7 @@ class GetOrderOfMeritUseCase(
             }
         }
 
-        val seasonGroups = results
+        return results
             .groupBy { (seasonNumber, _, _) -> seasonNumber }
             .map { (seasonNumber, list) ->
                 OomSeasonGroupBreakdown(
@@ -236,14 +308,6 @@ class GetOrderOfMeritUseCase(
                 )
             }
             .sortedByDescending { it.seasonNumber }
-
-        OrderOfMeritPlayerBreakdown(
-            playerId = playerId,
-            playerName = playerName,
-            countryCode = countryCode,
-            type = type,
-            seasonGroups = seasonGroups
-        )
     }
 
     private suspend fun resolvePlayerPrizeResetEpochDays(
@@ -392,7 +456,7 @@ class GetOrderOfMeritUseCase(
                     flowOf(emptyList())
                 } else {
                     val seasonIds = seasons.map { it.id }
-                    val currentSeason = requireNotNull(seasons.maxByOrNull { it.seasonNumber })
+                    val currentSeason = requireNotNull(seasons.maxByOrNull { it.seasonNumber }) { "Keine Saison für Karriere-ID $careerId gefunden" }
                     combine(
                         tournamentRepository.getPlacementsFlowForSeasons(seasonIds),
                         seasonRepository.getTourCardsForSeason(currentSeason.id)

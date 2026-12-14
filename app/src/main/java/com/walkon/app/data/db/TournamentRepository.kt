@@ -225,6 +225,16 @@ class TournamentRepository(
     }
 
     /**
+     * Ruft alle gespeicherten Spielerstatistiken für einen Spieler in einer bestimmten Saison ab.
+     *
+     * @throws IllegalArgumentException wenn [seasonId] <= 0.
+     */
+    suspend fun getStatsForPlayerInSeason(playerId: Long, seasonId: Long): List<MatchPlayerStatsEntity> {
+        require(seasonId > 0L) { "Ungültige Saison-ID: $seasonId" }
+        return matchStatsDao.getStatsForPlayerInSeason(playerId, seasonId)
+    }
+
+    /**
      * Speichert eine Liste einzelner Dartwürfe für ein Match.
      */
     suspend fun appendMatchThrows(throws: List<MatchThrowEntity>) {

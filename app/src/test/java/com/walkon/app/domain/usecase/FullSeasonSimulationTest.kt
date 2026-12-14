@@ -620,6 +620,9 @@ class FullSeasonSimulationTest {
         override fun getStatsFlowForPlayer(playerId: Long): Flow<List<MatchPlayerStatsEntity>> =
             flowOf(statsList.filter { it.playerId == playerId })
 
+        override suspend fun getStatsForPlayerInSeason(playerId: Long, seasonId: Long): List<MatchPlayerStatsEntity> =
+            statsList.filter { it.playerId == playerId }
+
         override suspend fun insertMatchThrows(throws: List<MatchThrowEntity>) {
             throwsList.addAll(throws)
         }

@@ -18,6 +18,14 @@ interface MatchStatsDao {
     @Query("SELECT * FROM match_player_stats WHERE player_id = :playerId ORDER BY created_at DESC")
     fun getStatsFlowForPlayer(playerId: Long): Flow<List<MatchPlayerStatsEntity>>
 
+    @Query("""
+        SELECT mps.* FROM match_player_stats mps
+        INNER JOIN tournament_matches tm ON mps.match_id = tm.id
+        INNER JOIN tournaments t ON tm.tournament_id = t.id
+        WHERE mps.player_id = :playerId AND t.season_id = :seasonId AND tm.is_completed = 1
+    """)
+    suspend fun getStatsForPlayerInSeason(playerId: Long, seasonId: Long): List<MatchPlayerStatsEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertMatchThrows(throws: List<MatchThrowEntity>)
 

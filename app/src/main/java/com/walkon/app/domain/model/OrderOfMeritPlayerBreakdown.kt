@@ -7,8 +7,13 @@ data class OrderOfMeritPlayerBreakdown(
     val playerName: String,
     val countryCode: String,
     val type: OrderOfMeritType,
+    val breakdownsByType: Map<OrderOfMeritType, List<OomSeasonGroupBreakdown>>,
+    val rankings: List<OomPlayerRankingSummary>,
+    val seasonStats: OomPlayerSeasonStats
+) {
     val seasonGroups: List<OomSeasonGroupBreakdown>
-)
+        get() = breakdownsByType.getValue(type)
+}
 
 data class OomSeasonGroupBreakdown(
     val seasonNumber: Int,
@@ -21,4 +26,21 @@ data class OomTournamentResultBreakdown(
     val reachedRoundKey: String?,
     val prizeMoney: Double,
     val isQualifier: Boolean
+)
+
+data class OomPlayerRankingSummary(
+    val type: OrderOfMeritType,
+    val rank: Int?,
+    val prizeMoney: Double?
+)
+
+data class OomPlayerSeasonStats(
+    val seasonNumber: Int,
+    val tournamentWins: Int,
+    val threeDartAverage: Double?,
+    val first9Average: Double?,
+    val checkoutsHit: Int,
+    val checkoutAttempts: Int,
+    val highFinish: Int?,
+    val total180s: Int
 )
