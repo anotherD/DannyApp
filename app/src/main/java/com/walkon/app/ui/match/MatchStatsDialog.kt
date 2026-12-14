@@ -43,6 +43,9 @@ object MatchStatsDialog {
         UIHelper.bindSmartPlayerName(tvP1, player1Ui, isLeft = true)
         UIHelper.bindSmartPlayerName(tvP2, player2Ui, isLeft = false)
 
+        UIHelper.loadPlayerPortrait(context, player1Ui.name, dialogView.findViewById(R.id.ivMatchStatsPlayer1Portrait))
+        UIHelper.loadPlayerPortrait(context, player2Ui.name, dialogView.findViewById(R.id.ivMatchStatsPlayer2Portrait))
+
         if (winnerId != null) {
             if (winnerId == player1Ui.id) {
                 tvP1.setTypeface(tvP1.typeface, Typeface.BOLD)

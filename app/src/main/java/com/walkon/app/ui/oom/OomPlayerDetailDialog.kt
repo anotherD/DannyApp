@@ -1,7 +1,6 @@
 package com.walkon.app.ui.oom
 
 import android.content.Context
-import android.graphics.BitmapFactory
 import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.View
@@ -29,7 +28,6 @@ import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.tournament.TournamentUiHelper
 import com.walkon.app.util.DialogHelper
-import java.io.IOException
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -83,7 +81,7 @@ object OomPlayerDetailDialog {
             )
         )
 
-        loadPlayerPortrait(context, player.name, ivProfileImage)
+        UIHelper.loadPlayerPortrait(context, player.name, ivProfileImage)
 
         chipGroupTabs.visibility = View.GONE
         layoutTabPrizes.visibility = View.GONE
@@ -163,7 +161,7 @@ object OomPlayerDetailDialog {
         }
         updateTabSelection(true)
 
-        loadPlayerPortrait(context, breakdown.playerName, ivProfileImage)
+        UIHelper.loadPlayerPortrait(context, breakdown.playerName, ivProfileImage)
 
         bindProfileRankings(context, dialogView, breakdown.rankings)
         bindProfileStats(context, breakdown, tvProfileStatsTitle, layoutProfileStatsRows)
@@ -296,54 +294,6 @@ object OomPlayerDetailDialog {
         }
         dialog.show()
         DialogHelper.configureDialogWindow(dialog)
-    }
-
-    private fun loadPlayerPortrait(context: Context, playerName: String, imageView: ImageView) {
-        val slug = playerName.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
-        val bitmap = try {
-            context.assets.open("players/$slug.webp").use { inputStream ->
-                BitmapFactory.decodeStream(inputStream)
-            }
-        } catch (_: IOException) {
-            try {
-                context.assets.open("players/anonymous.webp").use { inputStream ->
-                    BitmapFactory.decodeStream(inputStream)
-                }
-            } catch (_: IOException) {
-                null
-            }
-        }
-        imageView.setImageBitmap(bitmap)
-        if (bitmap != null) {
-            imageView.post {
-                if (imageView.width > 0 && imageView.height > 0) {
-                    val scale = maxOf(imageView.width.toFloat() / bitmap.width.toFloat(), imageView.height.toFloat() / bitmap.height.toFloat())
-                    val dx = (imageView.width.toFloat() - bitmap.width.toFloat() * scale) / 2f
-                    imageView.imageMatrix = android.graphics.Matrix().apply { setScale(scale, scale); postTranslate(dx, 0f) }
-                } else {
-                    imageView.addOnLayoutChangeListener(object : View.OnLayoutChangeListener {
-                        override fun onLayoutChange(
-                            v: View,
-                            left: Int,
-                            top: Int,
-                            right: Int,
-                            bottom: Int,
-                            oldLeft: Int,
-                            oldTop: Int,
-                            oldRight: Int,
-                            oldBottom: Int
-                        ) {
-                            imageView.removeOnLayoutChangeListener(this)
-                            if (imageView.width > 0 && imageView.height > 0) {
-                                val scale = maxOf(imageView.width.toFloat() / bitmap.width.toFloat(), imageView.height.toFloat() / bitmap.height.toFloat())
-                                val dx = (imageView.width.toFloat() - bitmap.width.toFloat() * scale) / 2f
-                                imageView.imageMatrix = android.graphics.Matrix().apply { setScale(scale, scale); postTranslate(dx, 0f) }
-                            }
-                        }
-                    })
-                }
-            }
-        }
     }
 
     private fun bindProfileRankings(

@@ -7,12 +7,15 @@ import android.view.animation.AccelerateDecelerateInterpolator
 import android.content.Context
 import android.content.res.ColorStateList
 import android.view.inputmethod.InputMethodManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.Path
 import android.graphics.ColorFilter
 import android.graphics.LinearGradient
+import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.PixelFormat
 import android.graphics.Shader
 import android.graphics.Typeface
@@ -26,9 +29,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.AutoCompleteTextView
 import android.widget.HorizontalScrollView
-import androidx.core.widget.NestedScrollView
+import android.widget.ImageView
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.core.widget.NestedScrollView
+import java.io.IOException
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
@@ -71,6 +76,57 @@ fun SkillLevel.toColorResId(): Int {
 }
 
 object UIHelper {
+
+    /**
+     * Lädt und schneidet das Spielerporträt oben bündig zu.
+     */
+    fun loadPlayerPortrait(context: Context, playerName: String, imageView: ImageView) {
+        val slug = playerName.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
+        val bitmap = try {
+            context.assets.open("players/$slug.webp").use { inputStream ->
+                BitmapFactory.decodeStream(inputStream)
+            }
+        } catch (_: IOException) {
+            try {
+                context.assets.open("players/anonymous.webp").use { inputStream ->
+                    BitmapFactory.decodeStream(inputStream)
+                }
+            } catch (_: IOException) {
+                null
+            }
+        }
+        imageView.setImageBitmap(bitmap)
+        if (bitmap != null) {
+            imageView.post {
+                if (imageView.width > 0 && imageView.height > 0) {
+                    val scale = maxOf(imageView.width.toFloat() / bitmap.width.toFloat(), imageView.height.toFloat() / bitmap.height.toFloat())
+                    val dx = (imageView.width.toFloat() - bitmap.width.toFloat() * scale) / 2f
+                    imageView.imageMatrix = Matrix().apply { setScale(scale, scale); postTranslate(dx, 0f) }
+                } else {
+                    imageView.addOnLayoutChangeListener(object : View.OnLayoutChangeListener {
+                        override fun onLayoutChange(
+                            v: View,
+                            left: Int,
+                            top: Int,
+                            right: Int,
+                            bottom: Int,
+                            oldLeft: Int,
+                            oldTop: Int,
+                            oldRight: Int,
+                            oldBottom: Int
+                        ) {
+                            imageView.removeOnLayoutChangeListener(this)
+                            if (imageView.width > 0 && imageView.height > 0) {
+                                val scale = maxOf(imageView.width.toFloat() / bitmap.width.toFloat(), imageView.height.toFloat() / bitmap.height.toFloat())
+                                val dx = (imageView.width.toFloat() - bitmap.width.toFloat() * scale) / 2f
+                                imageView.imageMatrix = Matrix().apply { setScale(scale, scale); postTranslate(dx, 0f) }
+                            }
+                        }
+                    })
+                }
+            }
+        }
+    }
 
     /**
      * Zeigt eine Material-3-Snackbar mit anpassbaren Farben und automatischer Mehrzeiligkeit (max. 3 Zeilen) an.
