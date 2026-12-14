@@ -478,11 +478,9 @@ class LiveMatchActivity : BaseActivity() {
 
         if (p1Ui != null) {
             UIHelper.bindSmartPlayerName(tvP1Name, p1Ui, isLeft = true)
-            UIHelper.loadPlayerPortrait(this, p1Ui.name, findViewById(R.id.ivPlayer1Portrait))
         }
         if (p2Ui != null) {
             UIHelper.bindSmartPlayerName(tvP2Name, p2Ui, isLeft = false)
-            UIHelper.loadPlayerPortrait(this, p2Ui.name, findViewById(R.id.ivPlayer2Portrait))
         }
     }
 

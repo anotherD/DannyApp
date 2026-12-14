@@ -41,7 +41,7 @@ object MatchStatsDialog {
         val tvP2 = dialogView.findViewById<TextView>(R.id.tvMatchStatsPlayer2)
 
         UIHelper.bindSmartPlayerName(tvP1, player1Ui, isLeft = true)
-        UIHelper.bindSmartPlayerName(tvP2, player2Ui, isLeft = false)
+        UIHelper.bindSmartPlayerName(tvP2, player2Ui, isLeft = true)
 
         UIHelper.loadPlayerPortrait(context, player1Ui.name, dialogView.findViewById(R.id.ivMatchStatsPlayer1Portrait))
         UIHelper.loadPlayerPortrait(context, player2Ui.name, dialogView.findViewById(R.id.ivMatchStatsPlayer2Portrait))

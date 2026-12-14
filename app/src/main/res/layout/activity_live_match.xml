@@ -77,26 +77,6 @@
             android:paddingTop="@dimen/live_match_header_padding_top"
             android:paddingBottom="@dimen/live_match_header_padding_bottom">
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardPlayer1Portrait"
-                style="@style/Widget.WalkOn.Card.Compact"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/live_match_header_portrait_margin"
-                app:cardCornerRadius="@dimen/live_match_header_portrait_corner_radius"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <ImageView
-                    android:id="@+id/ivPlayer1Portrait"
-                    android:layout_width="@dimen/live_match_header_portrait_size"
-                    android:layout_height="@dimen/live_match_header_portrait_size"
-                    android:contentDescription="@string/cd_player_portrait"
-                    android:scaleType="matrix" />
-
-            </com.google.android.material.card.MaterialCardView>
-
             <TextView
                 android:id="@+id/tvPlayer1Name"
                 android:layout_width="0dp"
@@ -107,7 +87,7 @@
                 android:textColor="@color/grau_text_hell"
                 android:textSize="@dimen/live_match_header_name_size"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/cardPlayer1Portrait"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="Luke Littler" />
 
@@ -121,7 +101,7 @@
                 android:textSize="@dimen/live_match_header_score_size"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/cardPlayer1Portrait"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvPlayer1Name"
                 tools:text="359" />
 
@@ -142,13 +122,13 @@
                 android:id="@+id/ivStarterDartLeft"
                 android:layout_width="@dimen/live_match_header_starter_icon_size"
                 android:layout_height="@dimen/live_match_header_starter_icon_size"
-                android:layout_marginEnd="@dimen/live_match_header_starter_icon_margin"
+                android:layout_marginStart="@dimen/live_match_header_starter_icon_margin"
                 android:layout_marginBottom="@dimen/live_match_header_starter_icon_margin"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_dart_throw"
                 android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+                app:layout_constraintStart_toStartOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <!-- Player 2 Header Container -->
@@ -161,26 +141,6 @@
             android:paddingTop="@dimen/live_match_header_padding_top"
             android:paddingBottom="@dimen/live_match_header_padding_bottom">
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardPlayer2Portrait"
-                style="@style/Widget.WalkOn.Card.Compact"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/live_match_header_portrait_margin"
-                app:cardCornerRadius="@dimen/live_match_header_portrait_corner_radius"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <ImageView
-                    android:id="@+id/ivPlayer2Portrait"
-                    android:layout_width="@dimen/live_match_header_portrait_size"
-                    android:layout_height="@dimen/live_match_header_portrait_size"
-                    android:contentDescription="@string/cd_player_portrait"
-                    android:scaleType="matrix" />
-
-            </com.google.android.material.card.MaterialCardView>
-
             <TextView
                 android:id="@+id/tvPlayer2Name"
                 android:layout_width="0dp"
@@ -190,7 +150,7 @@
                 android:singleLine="true"
                 android:textColor="@color/grau_text_gedaempft"
                 android:textSize="@dimen/live_match_header_name_size"
-                app:layout_constraintEnd_toStartOf="@id/cardPlayer2Portrait"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="Luke Humphries" />
@@ -204,7 +164,7 @@
                 android:textColor="@color/grau_text_gedaempft"
                 android:textSize="@dimen/live_match_header_score_size"
                 android:textStyle="bold"
-                app:layout_constraintEnd_toStartOf="@id/cardPlayer2Portrait"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvPlayer2Name"
                 tools:text="166" />
@@ -225,14 +185,14 @@
                 android:id="@+id/ivStarterDartRight"
                 android:layout_width="@dimen/live_match_header_starter_icon_size"
                 android:layout_height="@dimen/live_match_header_starter_icon_size"
-                android:layout_marginStart="@dimen/live_match_header_starter_icon_margin"
+                android:layout_marginEnd="@dimen/live_match_header_starter_icon_margin"
                 android:layout_marginBottom="@dimen/live_match_header_starter_icon_margin"
                 android:contentDescription="@null"
                 android:scaleX="-1"
                 android:src="@drawable/ic_dart_throw"
                 android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
+                app:layout_constraintEnd_toEndOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>
 

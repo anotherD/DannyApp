@@ -361,9 +361,6 @@
     <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom -->
 
     <!-- ==================== Live-Match [curve=linear] ==================== -->
-    <dimen name="live_match_header_portrait_size">78dp</dimen>
-    <dimen name="live_match_header_portrait_corner_radius">12dp</dimen>
-    <dimen name="live_match_header_portrait_margin">9dp</dimen>
     <dimen name="live_match_hit_glow_radius">10.5dp</dimen> <!-- [curve=linear] -->
     <dimen name="live_match_hit_core_radius">5.25dp</dimen> <!-- [curve=linear] -->
     <dimen name="live_match_hit_center_radius">1.8dp</dimen> <!-- [curve=linear] -->
@@ -419,17 +416,18 @@
     <dimen name="live_match_info_banner_text_size">14.32dp</dimen> <!-- [curve=medium] -->
     <dimen name="live_match_info_banner_radius">10.41dp</dimen> <!-- [curve=medium] -->
 
-    <!-- ==================== Match Stats Dialog [curve=sqrt] ==================== -->
-    <dimen name="match_stats_dialog_max_height">587.88dp</dimen>
-    <dimen name="match_stats_card_margin_bottom">12.25dp</dimen>
-    <dimen name="match_stats_card_padding">14.7dp</dimen>
-    <dimen name="match_stats_section_title_size">15.92dp</dimen>
-    <dimen name="match_stats_header_player_size">17.15dp</dimen>
-    <dimen name="match_stats_header_sub_size">14.7dp</dimen>
-    <dimen name="match_stats_row_padding_v">4.9dp</dimen>
-    <dimen name="match_stats_row_text_size">15.92dp</dimen>
-    <dimen name="match_stats_center_col_width">156.77dp</dimen>
-    <dimen name="match_stats_portrait_size">97.98dp</dimen>
-    <dimen name="match_stats_portrait_corner_radius">14.7dp</dimen>
-    <dimen name="match_stats_portrait_spacing">19.6dp</dimen>
+    <!-- ==================== Match Stats Dialog [curve=medium] ==================== -->
+    <dimen name="match_stats_dialog_max_height">624.74dp</dimen>
+    <dimen name="match_stats_card_margin_bottom">13.02dp</dimen>
+    <dimen name="match_stats_card_padding">15.62dp</dimen>
+    <dimen name="match_stats_section_title_size">16.92dp</dimen>
+    <dimen name="match_stats_header_player_size">18.22dp</dimen>
+    <dimen name="match_stats_header_sub_size">15.62dp</dimen>
+    <dimen name="match_stats_row_padding_v">5.21dp</dimen>
+    <dimen name="match_stats_row_text_size">16.92dp</dimen>
+    <dimen name="match_stats_center_col_width">166.6dp</dimen>
+    <dimen name="match_stats_portrait_size">104.12dp</dimen>
+    <dimen name="match_stats_portrait_corner_radius">15.62dp</dimen>
+    <dimen name="match_stats_portrait_name_spacing">7.81dp</dimen>
+    <dimen name="match_stats_vs_size">52.06dp</dimen>
 </resources>
