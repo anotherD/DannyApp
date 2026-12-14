@@ -148,12 +148,7 @@ object ProfileDialogs {
             )
         }
 
-        UIHelper.loadPlayerPortrait(
-            context = context,
-            playerName = existingProfile?.displayPlayerName ?: "",
-            imageView = ivDialogProfileAvatar,
-            customAvatarPath = currentAvatarPath
-        )
+        updateAvatarPreview()
 
         val countries = Country.getAllCountries()
         val countryDisplayList = countries.map { "${it.flagEmoji}  ${it.displayName}" }

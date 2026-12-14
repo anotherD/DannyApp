@@ -90,19 +90,25 @@ object UIHelper {
         val bitmap = if (!customAvatarPath.isNullOrBlank() && File(customAvatarPath).exists()) {
             BitmapFactory.decodeFile(customAvatarPath)
         } else {
-            val slug = playerName.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
+            val slug = playerName.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').ifEmpty { "anonymous" }
             try {
-                context.assets.open("players/$slug.webp").use { inputStream ->
-                    BitmapFactory.decodeStream(inputStream)
-                }
-            } catch (_: IOException) {
-                try {
+                if (slug == "anonymous") {
                     context.assets.open("players/anonymous.webp").use { inputStream ->
                         BitmapFactory.decodeStream(inputStream)
                     }
-                } catch (_: IOException) {
-                    null
+                } else {
+                    try {
+                        context.assets.open("players/$slug.webp").use { inputStream ->
+                            BitmapFactory.decodeStream(inputStream)
+                        }
+                    } catch (_: IOException) {
+                        context.assets.open("players/anonymous.webp").use { inputStream ->
+                            BitmapFactory.decodeStream(inputStream)
+                        }
+                    }
                 }
+            } catch (_: IOException) {
+                null
             }
         }
         imageView.setImageBitmap(bitmap)
