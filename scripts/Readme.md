@@ -21,3 +21,20 @@ Die resultierenden csv darts_rankings.csv und initial_placements.csv sind für d
 
 # Weitere Informationen:
 Das file dartslytics_players_backup.csv dient als backup, falls die Seite einmal nicht mehr verfügbar ist, wollen wir die wertvollen Informationen nicht verlieren.
+
+# Datenformate und Endpunkte
+## Stammdaten 
+Datenformat für https://api.dartslytics.com/get_players_mapping
+```json
+{
+  "40676":
+  {
+    "first_name":"Luke",
+    "last_name":"Littler",
+    "slug":"luke-littler",
+    "country":"GB-ENG"
+  }
+},
+```
+
+
