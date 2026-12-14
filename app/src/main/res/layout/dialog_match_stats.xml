@@ -35,7 +35,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:cardCornerRadius="@dimen/match_stats_portrait_corner_radius"
-            app:layout_constraintEnd_toStartOf="@id/guideMatchStatsCenter"
+            app:layout_constraintEnd_toStartOf="@id/tvMatchStatsScore"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -55,7 +55,7 @@
             android:layout_height="wrap_content"
             app:cardCornerRadius="@dimen/match_stats_portrait_corner_radius"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/guideMatchStatsCenter"
+            app:layout_constraintStart_toEndOf="@id/tvMatchStatsScore"
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView

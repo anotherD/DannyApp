@@ -46,7 +46,11 @@ object MatchStatsDialog {
         val tvMatchStatsScore = dialogView.findViewById<TextView>(R.id.tvMatchStatsScore)
         val scoreLeft = if (isSetFormat) player1Stats.setsWon else player1Stats.legsWon
         val scoreRight = if (isSetFormat) player2Stats.setsWon else player2Stats.legsWon
-        tvMatchStatsScore.text = "$scoreLeft : $scoreRight"
+        tvMatchStatsScore.text = buildString {
+            append(scoreLeft)
+            append(" - ")
+            append(scoreRight)
+        }
 
         UIHelper.loadPlayerPortrait(context, player1Ui.name, dialogView.findViewById(R.id.ivMatchStatsPlayer1Portrait))
         UIHelper.loadPlayerPortrait(context, player2Ui.name, dialogView.findViewById(R.id.ivMatchStatsPlayer2Portrait))
@@ -85,7 +89,8 @@ object MatchStatsDialog {
         addStatRow(inflater, containerOverview, context.getString(R.string.match_stats_row_legs), player1Stats.legsWon.toString(), player2Stats.legsWon.toString())
         addStatRow(inflater, containerOverview, context.getString(R.string.match_stats_row_avg_3dart), formatAvg(player1Stats.threeDartAverage), formatAvg(player2Stats.threeDartAverage))
         addStatRow(inflater, containerOverview, context.getString(R.string.match_stats_row_scoring_avg), formatScoringAvg(player1Stats.pointsTill170, player1Stats.dartsTill170), formatScoringAvg(player2Stats.pointsTill170, player2Stats.dartsTill170))
-        addStatRow(inflater, containerOverview, context.getString(R.string.match_stats_row_checkout_rate), formatCheckout(player1Stats.checkoutsHit, player1Stats.checkoutAttempts, context), formatCheckout(player2Stats.checkoutsHit, player2Stats.checkoutAttempts, context))
+        addStatRow(inflater, containerOverview, context.getString(R.string.match_stats_row_checkout_rate), formatCheckoutRatio(player1Stats.checkoutsHit, player1Stats.checkoutAttempts), formatCheckoutRatio(player2Stats.checkoutsHit, player2Stats.checkoutAttempts))
+        addStatRow(inflater, containerOverview, context.getString(R.string.live_match_checkout_percent_label), formatCheckoutPercent(player1Stats.checkoutsHit, player1Stats.checkoutAttempts), formatCheckoutPercent(player2Stats.checkoutsHit, player2Stats.checkoutAttempts))
         addStatRow(inflater, containerOverview, context.getString(R.string.match_stats_row_best_leg), formatDarts(player1Stats.bestLegDarts, context), formatDarts(player2Stats.bestLegDarts, context))
         addStatRow(inflater, containerOverview, context.getString(R.string.match_stats_row_100_plus_finishes), player1Stats.count100PlusFinishes.toString(), player2Stats.count100PlusFinishes.toString())
 
@@ -114,7 +119,8 @@ object MatchStatsDialog {
         addStatRow(inflater, containerScoring, context.getString(R.string.match_stats_row_60_plus), player1Stats.count60Plus.toString(), player2Stats.count60Plus.toString())
 
         // 5. Checkouts
-        addStatRow(inflater, containerCheckouts, context.getString(R.string.match_stats_row_checkout_rate), formatCheckout(player1Stats.checkoutsHit, player1Stats.checkoutAttempts, context), formatCheckout(player2Stats.checkoutsHit, player2Stats.checkoutAttempts, context))
+        addStatRow(inflater, containerCheckouts, context.getString(R.string.match_stats_row_checkout_rate), formatCheckoutRatio(player1Stats.checkoutsHit, player1Stats.checkoutAttempts), formatCheckoutRatio(player2Stats.checkoutsHit, player2Stats.checkoutAttempts))
+        addStatRow(inflater, containerCheckouts, context.getString(R.string.live_match_checkout_percent_label), formatCheckoutPercent(player1Stats.checkoutsHit, player1Stats.checkoutAttempts), formatCheckoutPercent(player2Stats.checkoutsHit, player2Stats.checkoutAttempts))
         addStatRow(inflater, containerCheckouts, context.getString(R.string.match_stats_row_high_finish), formatHighFinish(player1Stats.highFinish, context), formatHighFinish(player2Stats.highFinish, context))
         addStatRow(inflater, containerCheckouts, context.getString(R.string.match_stats_row_100_plus_finishes), player1Stats.count100PlusFinishes.toString(), player2Stats.count100PlusFinishes.toString())
 
@@ -161,13 +167,11 @@ object MatchStatsDialog {
         return String.format(Locale.US, "%.2f", avg)
     }
 
-    private fun formatCheckout(hit: Int, attempts: Int, context: Context): String {
-        val pct = if (attempts > 0) {
-            Math.round((hit.toDouble() / attempts.toDouble()) * 100).toInt()
-        } else {
-            0
-        }
-        return context.getString(R.string.match_stats_checkout_format, hit, attempts, pct)
+    private fun formatCheckoutRatio(hit: Int, attempts: Int): String = "$hit/$attempts"
+
+    private fun formatCheckoutPercent(hit: Int, attempts: Int): String {
+        val pct = if (attempts > 0) Math.round((hit.toDouble() / attempts.toDouble()) * 100).toInt() else 0
+        return "$pct %"
     }
 
     private fun formatDarts(darts: Int?, context: Context): String {
