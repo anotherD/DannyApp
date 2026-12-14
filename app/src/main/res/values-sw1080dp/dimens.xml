@@ -429,5 +429,5 @@
     <dimen name="match_stats_portrait_size">163.39dp</dimen>
     <dimen name="match_stats_portrait_corner_radius">24.51dp</dimen>
     <dimen name="match_stats_portrait_name_spacing">12.25dp</dimen>
-    <dimen name="match_stats_vs_size">81.69dp</dimen>
+    <dimen name="match_stats_score_size">73.52dp</dimen>
 </resources>
