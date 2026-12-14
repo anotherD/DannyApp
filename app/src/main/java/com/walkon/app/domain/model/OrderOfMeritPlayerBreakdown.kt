@@ -9,7 +9,8 @@ data class OrderOfMeritPlayerBreakdown(
     val type: OrderOfMeritType,
     val breakdownsByType: Map<OrderOfMeritType, List<OomSeasonGroupBreakdown>>,
     val rankings: List<OomPlayerRankingSummary>,
-    val seasonStats: OomPlayerSeasonStats
+    val seasonStats: OomPlayerSeasonStats,
+    val avatarPath: String? = null
 ) {
     val seasonGroups: List<OomSeasonGroupBreakdown>
         get() = breakdownsByType.getValue(type)

@@ -161,7 +161,7 @@ object OomPlayerDetailDialog {
         }
         updateTabSelection(true)
 
-        UIHelper.loadPlayerPortrait(context, breakdown.playerName, ivProfileImage)
+        UIHelper.loadPlayerPortrait(context, breakdown.playerName, ivProfileImage, customAvatarPath = breakdown.avatarPath)
 
         bindProfileRankings(context, dialogView, breakdown.rankings)
         bindProfileStats(context, breakdown, tvProfileStatsTitle, layoutProfileStatsRows)

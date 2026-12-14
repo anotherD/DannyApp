@@ -33,6 +33,7 @@ import android.widget.ImageView
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.core.widget.NestedScrollView
+import java.io.File
 import java.io.IOException
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
@@ -80,19 +81,28 @@ object UIHelper {
     /**
      * Lädt und schneidet das Spielerporträt oben bündig zu.
      */
-    fun loadPlayerPortrait(context: Context, playerName: String, imageView: ImageView) {
-        val slug = playerName.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
-        val bitmap = try {
-            context.assets.open("players/$slug.webp").use { inputStream ->
-                BitmapFactory.decodeStream(inputStream)
-            }
-        } catch (_: IOException) {
+    fun loadPlayerPortrait(
+        context: Context,
+        playerName: String,
+        imageView: ImageView,
+        customAvatarPath: String? = null
+    ) {
+        val bitmap = if (!customAvatarPath.isNullOrBlank() && File(customAvatarPath).exists()) {
+            BitmapFactory.decodeFile(customAvatarPath)
+        } else {
+            val slug = playerName.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
             try {
-                context.assets.open("players/anonymous.webp").use { inputStream ->
+                context.assets.open("players/$slug.webp").use { inputStream ->
                     BitmapFactory.decodeStream(inputStream)
                 }
             } catch (_: IOException) {
-                null
+                try {
+                    context.assets.open("players/anonymous.webp").use { inputStream ->
+                        BitmapFactory.decodeStream(inputStream)
+                    }
+                } catch (_: IOException) {
+                    null
+                }
             }
         }
         imageView.setImageBitmap(bitmap)

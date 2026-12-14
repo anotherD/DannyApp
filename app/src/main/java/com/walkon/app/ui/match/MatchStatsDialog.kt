@@ -48,8 +48,18 @@ object MatchStatsDialog {
         val scoreRight = if (isSetFormat) player2Stats.setsWon else player2Stats.legsWon
         tvMatchStatsScore.text = "$scoreLeft\u2009-\u2009$scoreRight"
 
-        UIHelper.loadPlayerPortrait(context, player1Ui.name, dialogView.findViewById(R.id.ivMatchStatsPlayer1Portrait))
-        UIHelper.loadPlayerPortrait(context, player2Ui.name, dialogView.findViewById(R.id.ivMatchStatsPlayer2Portrait))
+        UIHelper.loadPlayerPortrait(
+            context,
+            player1Ui.name,
+            dialogView.findViewById(R.id.ivMatchStatsPlayer1Portrait),
+            customAvatarPath = player1Ui.avatarPath
+        )
+        UIHelper.loadPlayerPortrait(
+            context,
+            player2Ui.name,
+            dialogView.findViewById(R.id.ivMatchStatsPlayer2Portrait),
+            customAvatarPath = player2Ui.avatarPath
+        )
 
         if (winnerId != null) {
             if (winnerId == player1Ui.id) {

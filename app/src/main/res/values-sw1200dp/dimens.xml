@@ -76,6 +76,9 @@
     <dimen name="manage_button_elevation">7.3dp</dimen>
     <dimen name="career_card_corner_radius">21.91dp</dimen>
     <dimen name="career_card_stroke_width">1.83dp</dimen>
+    <dimen name="profile_card_avatar_size">102.24dp</dimen>
+    <dimen name="profile_card_avatar_corner_radius">14.61dp</dimen>
+    <dimen name="profile_card_avatar_margin_start">21.91dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom -->
 
     <!-- ==================== Karriere-Übersicht [curve=linear] ==================== -->

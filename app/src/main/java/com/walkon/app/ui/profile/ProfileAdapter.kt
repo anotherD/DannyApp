@@ -3,6 +3,7 @@ package com.walkon.app.ui.profile
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -20,6 +21,7 @@ class ProfileAdapter(
         val tvProfileName: TextView = view.findViewById(R.id.tvProfileName)
         val tvPlayerNameAndFlag: TextView = view.findViewById(R.id.tvPlayerNameAndFlag)
         val tvProfileDescription: TextView = view.findViewById(R.id.tvProfileDescription)
+        val ivProfileAvatar: ImageView = view.findViewById(R.id.ivProfileAvatar)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProfileViewHolder {
@@ -33,6 +35,13 @@ class ProfileAdapter(
         holder.tvProfileName.text = profile.name
 
         UIHelper.formatFlagAndText(holder.tvPlayerNameAndFlag, profile.countryCode, profile.playerName)
+
+        UIHelper.loadPlayerPortrait(
+            holder.itemView.context,
+            profile.displayPlayerName,
+            holder.ivProfileAvatar,
+            customAvatarPath = profile.avatarPath
+        )
 
         if (profile.description.isNotBlank()) {
             holder.tvProfileDescription.text = profile.description

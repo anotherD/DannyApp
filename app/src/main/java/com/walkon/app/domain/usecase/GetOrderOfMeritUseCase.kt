@@ -186,14 +186,17 @@ class GetOrderOfMeritUseCase(
 
         val playerName: String
         val countryCode: String
+        val avatarPath: String?
         if (playerId == USER_ID) {
             val careerWithProfile = careerRepository.getCareerById(careerId)
             playerName = careerWithProfile.playerName
             countryCode = careerWithProfile.countryCode
+            avatarPath = careerWithProfile.avatarPath
         } else {
             val player = playerRepository.getPlayerById(playerId)
             playerName = player.name
             countryCode = player.countryCode
+            avatarPath = null
         }
 
         val allPlacements = tournamentRepository.getPlacementsForSeasons(seasonIds)
@@ -266,7 +269,8 @@ class GetOrderOfMeritUseCase(
             type = type,
             breakdownsByType = breakdownsByType,
             rankings = rankings,
-            seasonStats = seasonStats
+            seasonStats = seasonStats,
+            avatarPath = avatarPath
         )
     }
 
