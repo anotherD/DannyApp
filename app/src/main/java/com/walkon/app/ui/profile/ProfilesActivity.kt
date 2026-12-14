@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
 class ProfilesActivity : BaseActivity() {
 
     private val viewModel: ProfilesViewModel by viewModels()
+    private val profileImagePicker = ProfileImagePicker(this)
     private lateinit var profileAdapter: ProfileAdapter
     private lateinit var rvItems: RecyclerView
     private lateinit var tvEmptyList: TextView
@@ -139,9 +140,10 @@ class ProfilesActivity : BaseActivity() {
         ProfileDialogs.showProfileDialog(
             context = this,
             anchorView = findViewById(android.R.id.content),
-            onSave = { name, playerName, countryCode, description ->
+            imagePicker = profileImagePicker,
+            onSave = { name, playerName, countryCode, description, avatarPath ->
                 scrollToTopOnNextSubmit = true
-                val result = viewModel.saveUserProfile(name, playerName, countryCode, description)
+                val result = viewModel.saveUserProfile(name, playerName, countryCode, description, avatarPath)
                 if (result !is SaveProfileResult.Success) {
                     scrollToTopOnNextSubmit = false
                 }
@@ -154,9 +156,10 @@ class ProfilesActivity : BaseActivity() {
         ProfileDialogs.showProfileDialog(
             context = this,
             anchorView = findViewById(android.R.id.content),
+            imagePicker = profileImagePicker,
             existingProfile = profile,
-            onSave = { name, playerName, countryCode, description ->
-                viewModel.updateUserProfile(profile, name, playerName, countryCode, description)
+            onSave = { name, playerName, countryCode, description, avatarPath ->
+                viewModel.updateUserProfile(profile, name, playerName, countryCode, description, avatarPath)
             }
         )
     }

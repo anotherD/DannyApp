@@ -23,6 +23,7 @@ import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.ui.profile.ProfileDialogs
+import com.walkon.app.ui.profile.ProfileImagePicker
 import com.walkon.app.ui.profile.ProfilesViewModel
 import com.walkon.app.util.DialogHelper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -33,6 +34,7 @@ class CareersActivity : BaseActivity() {
 
     private val viewModel: CareersViewModel by viewModels()
     private val profilesViewModel: ProfilesViewModel by viewModels()
+    private val profileImagePicker = ProfileImagePicker(this)
     private lateinit var careerAdapter: CareerAdapter
     private lateinit var rvItems: RecyclerView
     private lateinit var tvEmptyList: TextView
@@ -138,8 +140,9 @@ class CareersActivity : BaseActivity() {
                         ProfileDialogs.showProfileDialog(
                             context = this@CareersActivity,
                             anchorView = findViewById(android.R.id.content),
-                            onSave = { name, playerName, countryCode, description ->
-                                profilesViewModel.saveUserProfile(name, playerName, countryCode, description)
+                            imagePicker = profileImagePicker,
+                            onSave = { name, playerName, countryCode, description, avatarPath ->
+                                profilesViewModel.saveUserProfile(name, playerName, countryCode, description, avatarPath)
                             },
                             onSuccess = { _ ->
                                 lifecycleScope.launch {

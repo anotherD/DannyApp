@@ -87,6 +87,12 @@
     <string name="profile_deleted_msg">Profil \'%s\' gelöscht.</string>
     <string name="profiles_create_player_name_hint">Spielername</string>
     <string name="profiles_create_country_hint">Land / Nationalität</string>
+    <string name="profile_avatar_title">Profilbild auswählen</string>
+    <string name="profile_avatar_camera">Foto aufnehmen (Kamera)</string>
+    <string name="profile_avatar_gallery">Aus Galerie wählen</string>
+    <string name="profile_avatar_remove">Profilbild entfernen</string>
+    <string name="profile_avatar_processing">Hintergrund wird entfernt…</string>
+    <string name="profile_avatar_hint">Tippen für Foto (Kamera / Galerie)</string>
     <string name="config_title">Konfiguration</string>
     <string name="config_debug_mode">Debug-Modus</string>
     <string name="config_auto_simulate_cpu">Autom. CPU-Simulation</string>

@@ -15,6 +15,56 @@
         android:textSize="@dimen/dialog_title_size"
         android:textStyle="bold" />
 
+    <LinearLayout
+        android:id="@+id/layoutProfileAvatarPicker"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/dialog_field_spacing"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.WalkOn.Card.Compact"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="@dimen/player_profile_image_corner_radius">
+
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/ivDialogProfileAvatar"
+                    android:layout_width="@dimen/profile_dialog_avatar_width"
+                    android:layout_height="@dimen/profile_dialog_avatar_height"
+                    android:contentDescription="@string/cd_player_portrait"
+                    android:scaleType="matrix" />
+
+                <ProgressBar
+                    android:id="@+id/pbDialogProfileAvatar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:visibility="gone" />
+
+            </FrameLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tvDialogProfileAvatarHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/info_dialog_spacing_tiny"
+            android:text="@string/profile_avatar_hint"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="@dimen/info_dialog_note_size" />
+
+    </LinearLayout>
+
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

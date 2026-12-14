@@ -347,6 +347,8 @@
     <dimen name="info_dialog_spacing_large">24.11dp</dimen>
     <dimen name="player_profile_image_width">149.5dp</dimen>
     <dimen name="player_profile_image_height">188.08dp</dimen>
+    <dimen name="profile_dialog_avatar_width">101.27dp</dimen>
+    <dimen name="profile_dialog_avatar_height">127.8dp</dimen>
     <dimen name="player_profile_image_corner_radius">12.06dp</dimen>
     <dimen name="player_profile_ranking_label_size">14.47dp</dimen>
     <dimen name="player_profile_ranking_value_size">16.88dp</dimen>

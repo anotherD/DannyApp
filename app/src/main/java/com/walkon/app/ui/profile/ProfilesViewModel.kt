@@ -8,6 +8,7 @@ import com.walkon.app.R
 import com.walkon.app.appContainer
 import com.walkon.app.data.db.UserProfile
 import com.walkon.app.domain.model.Country
+import com.walkon.app.util.PlayerAvatarHelper
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -41,7 +42,13 @@ class ProfilesViewModel(application: Application) : AndroidViewModel(application
         return careerRepository.getCareerCountForProfile(profileId)
     }
 
-    suspend fun saveUserProfile(name: String, playerName: String, countryCode: String, description: String): SaveProfileResult {
+    suspend fun saveUserProfile(
+        name: String,
+        playerName: String,
+        countryCode: String,
+        description: String,
+        avatarPath: String? = null
+    ): SaveProfileResult {
         val trimmedName = name.trim()
         val trimmedPlayerName = playerName.trim().ifEmpty { trimmedName }
         val existing = userProfileRepository.getProfileByName(trimmedName)
@@ -53,7 +60,8 @@ class ProfilesViewModel(application: Application) : AndroidViewModel(application
             name = trimmedName,
             playerName = trimmedPlayerName,
             countryCode = countryCode.ifEmpty { Country.DEFAULT_USER_CODE },
-            description = description.trim()
+            description = description.trim(),
+            avatarPath = avatarPath
         )
 
         return try {
@@ -72,7 +80,14 @@ class ProfilesViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    suspend fun updateUserProfile(profile: UserProfile, newName: String, newPlayerName: String, newCountryCode: String, newDescription: String): SaveProfileResult {
+    suspend fun updateUserProfile(
+        profile: UserProfile,
+        newName: String,
+        newPlayerName: String,
+        newCountryCode: String,
+        newDescription: String,
+        avatarPath: String? = null
+    ): SaveProfileResult {
         val trimmedName = newName.trim()
         val trimmedPlayerName = newPlayerName.trim().ifEmpty { trimmedName }
         if (trimmedName.isEmpty()) {
@@ -90,11 +105,15 @@ class ProfilesViewModel(application: Application) : AndroidViewModel(application
             name = trimmedName,
             playerName = trimmedPlayerName,
             countryCode = newCountryCode.ifEmpty { Country.DEFAULT_USER_CODE },
-            description = newDescription.trim()
+            description = newDescription.trim(),
+            avatarPath = avatarPath
         )
 
         return try {
             userProfileRepository.updateUserProfile(updatedProfile)
+            if (profile.avatarPath != avatarPath) {
+                PlayerAvatarHelper.deleteAvatarFile(profile.avatarPath)
+            }
             SaveProfileResult.Success(trimmedName)
         } catch (e: Exception) {
             val isDuplicate = e is SQLiteConstraintException ||
@@ -112,7 +131,9 @@ class ProfilesViewModel(application: Application) : AndroidViewModel(application
     suspend fun deleteUserProfile(profileId: Long) {
         require(profileId > 0L) { "Ungültige Profil-ID: $profileId" }
         try {
+            val profile = userProfileRepository.getUserProfiles().find { it.id == profileId }
             userProfileRepository.deleteUserProfile(profileId)
+            PlayerAvatarHelper.deleteAvatarFile(profile?.avatarPath)
         } catch (e: Exception) {
             getApplication<Application>().appContainer.reportError("Profil löschen", e)
             throw e
