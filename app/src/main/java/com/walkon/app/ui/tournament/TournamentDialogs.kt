@@ -7,6 +7,7 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
 import com.walkon.app.R
 import com.walkon.app.domain.enums.MatchDistancePreset
@@ -16,6 +17,7 @@ import com.walkon.app.ui.match.LiveMatchActivity
 import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PrizeMoneyItem
+import com.walkon.app.ui.oom.OomPlayerDetailDialog
 import com.walkon.app.util.DialogHelper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.chip.Chip
@@ -41,6 +43,7 @@ object TournamentDialogs {
         context: Context,
         prizeMoneyItems: List<PrizeMoneyItem>,
         event: TournamentEvent?,
+        careerId: Long,
         participantGroups: List<EntrantGroupInfo> = emptyList(),
         isParticipantsFrozen: Boolean = false,
         openQualifierSlotsText: String? = null,
@@ -106,7 +109,12 @@ object TournamentDialogs {
             context = context,
             container = layoutParticipantsContainer,
             groups = participantGroups,
-            isPreliminary = !isParticipantsFrozen
+            isPreliminary = !isParticipantsFrozen,
+            onPlayerClick = { playerId ->
+                (context as? AppCompatActivity)?.let {
+                    OomPlayerDetailDialog.showForCareerPlayer(it, careerId, playerId)
+                }
+            }
         )
 
         if (!openQualifierSlotsText.isNullOrEmpty()) {

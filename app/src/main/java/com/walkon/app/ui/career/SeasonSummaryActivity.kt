@@ -17,11 +17,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.walkon.app.R
 import com.walkon.app.data.db.Career
+import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.model.UserTourCardOutcome
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.PlayerUiInfo
+import com.walkon.app.ui.oom.OomPlayerDetailDialog
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.ui.tournament.TournamentDetailUiHelper
 import com.walkon.app.ui.tournament.TournamentUiHelper
@@ -245,29 +247,46 @@ class SeasonSummaryActivity : BaseActivity() {
 
                             if (summary.worldChampion != null) {
                                 layoutSummaryWorldChampionContainer.visibility = View.VISIBLE
+                                val wc = summary.worldChampion
                                 UIHelper.bindSmartPlayerName(
                                     tvSummaryWorldChampion,
                                     PlayerUiInfo(
-                                        id = summary.worldChampion.winnerId,
-                                        name = summary.worldChampion.winnerName,
-                                        countryCode = summary.worldChampion.winnerCountryCode
+                                        id = wc.winnerId,
+                                        name = wc.winnerName,
+                                        countryCode = wc.winnerCountryCode
                                     )
                                 )
+                                if (wc.winnerId > 0L || wc.winnerId == USER_ID) {
+                                    tvSummaryWorldChampion.setOnClickListener {
+                                        OomPlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, wc.winnerId)
+                                    }
+                                } else {
+                                    tvSummaryWorldChampion.setOnClickListener(null)
+                                }
                             } else {
                                 layoutSummaryWorldChampionContainer.visibility = View.GONE
+                                tvSummaryWorldChampion.setOnClickListener(null)
                             }
 
                             if (summary.oomLeader != null) {
                                 layoutSummaryOomLeaderContainer.visibility = View.VISIBLE
+                                val ol = summary.oomLeader
                                 UIHelper.bindSmartPlayerName(
                                     tvSummaryOomLeader,
                                     PlayerUiInfo(
-                                        id = summary.oomLeader.winnerId,
-                                        name = summary.oomLeader.winnerName,
-                                        countryCode = summary.oomLeader.winnerCountryCode
+                                        id = ol.winnerId,
+                                        name = ol.winnerName,
+                                        countryCode = ol.winnerCountryCode
                                     )
                                 )
-                                val leaderPrize = getString(R.string.prize_money_format, summary.oomLeader.prizeMoney)
+                                if (ol.winnerId > 0L || ol.winnerId == USER_ID) {
+                                    tvSummaryOomLeader.setOnClickListener {
+                                        OomPlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, ol.winnerId)
+                                    }
+                                } else {
+                                    tvSummaryOomLeader.setOnClickListener(null)
+                                }
+                                val leaderPrize = getString(R.string.prize_money_format, ol.prizeMoney)
                                 val leadFormatted = getString(R.string.prize_money_format, summary.oomLeadOverSecond)
                                 tvSummaryOomLeaderSub.text = getString(
                                     R.string.season_summary_oom_leader_sub_format,
@@ -276,27 +295,37 @@ class SeasonSummaryActivity : BaseActivity() {
                                 )
                             } else {
                                 layoutSummaryOomLeaderContainer.visibility = View.GONE
+                                tvSummaryOomLeader.setOnClickListener(null)
                             }
 
                             if (summary.topClimber != null) {
                                 layoutSummaryTopClimberContainer.visibility = View.VISIBLE
+                                val tc = summary.topClimber
                                 UIHelper.bindSmartPlayerName(
                                     tvSummaryTopClimber,
                                     PlayerUiInfo(
-                                        id = summary.topClimber.playerId,
-                                        name = summary.topClimber.playerName,
-                                        countryCode = summary.topClimber.countryCode
+                                        id = tc.playerId,
+                                        name = tc.playerName,
+                                        countryCode = tc.countryCode
                                     )
                                 )
-                                val climberPrize = getString(R.string.prize_money_format, summary.topClimber.prizeMoneyDelta)
+                                if (tc.playerId > 0L || tc.playerId == USER_ID) {
+                                    tvSummaryTopClimber.setOnClickListener {
+                                        OomPlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, tc.playerId)
+                                    }
+                                } else {
+                                    tvSummaryTopClimber.setOnClickListener(null)
+                                }
+                                val climberPrize = getString(R.string.prize_money_format, tc.prizeMoneyDelta)
                                 tvSummaryTopClimberSub.text = getString(
                                     R.string.season_summary_top_climber_sub_format,
-                                    summary.topClimber.newRank,
-                                    summary.topClimber.rankDelta,
+                                    tc.newRank,
+                                    tc.rankDelta,
                                     climberPrize
                                 )
                             } else {
                                 layoutSummaryTopClimberContainer.visibility = View.GONE
+                                tvSummaryTopClimber.setOnClickListener(null)
                             }
 
                             layoutMajorWinnersList.removeAllViews()
@@ -323,6 +352,13 @@ class SeasonSummaryActivity : BaseActivity() {
                                         ),
                                         isLeft = true
                                     )
+                                    if (winnerId > 0L || winnerId == USER_ID) {
+                                        tvWinner.setOnClickListener {
+                                            OomPlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, winnerId)
+                                        }
+                                    } else {
+                                        tvWinner.setOnClickListener(null)
+                                    }
                                     layoutMajorWinnersList.addView(rowView)
                                 }
                             }
@@ -342,9 +378,12 @@ class SeasonSummaryActivity : BaseActivity() {
                                 tvSummaryRelegatedNone.visibility = View.GONE
                                 layoutRelegatedPlayersList.visibility = View.VISIBLE
                                 TournamentDetailUiHelper.renderOpenDrawEntrants(
-                                    this@SeasonSummaryActivity,
-                                    layoutRelegatedPlayersList,
-                                    listOf(EntrantGroupInfo("", playerInfos))
+                                    context = this@SeasonSummaryActivity,
+                                    container = layoutRelegatedPlayersList,
+                                    groups = listOf(EntrantGroupInfo("", playerInfos)),
+                                    onPlayerClick = { playerId ->
+                                        OomPlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, playerId)
+                                    }
                                 )
                                 layoutRelegatedPlayersList.getChildAt(0)?.visibility = View.GONE
                             }

@@ -12,6 +12,7 @@ import com.walkon.app.domain.usecase.GetPlayersUseCase
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.navigation.AppScreen
+import com.walkon.app.ui.oom.OomPlayerDetailDialog
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import kotlinx.coroutines.Job
@@ -46,7 +47,9 @@ class SettingsPlayersActivity : BaseActivity() {
         chipSortName = findViewById(R.id.chipSortName)
 
         rvPlayers.layoutManager = LinearLayoutManager(this)
-        playerAdapter = SettingsPlayerAdapter()
+        playerAdapter = SettingsPlayerAdapter { player ->
+            OomPlayerDetailDialog.showStaticProfile(this, player)
+        }
         rvPlayers.adapter = playerAdapter
 
         updateSortChipStyles(chipGroupSort.checkedChipId)

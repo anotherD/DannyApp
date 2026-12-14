@@ -12,11 +12,16 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.divider.MaterialDivider
 import com.walkon.app.R
+import com.walkon.app.appContainer
+import com.walkon.app.data.db.Player
+import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.OrderOfMeritType
 import com.walkon.app.domain.model.OomPlayerRankingSummary
 import com.walkon.app.domain.model.OrderOfMeritPlayerBreakdown
@@ -25,9 +30,92 @@ import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.tournament.TournamentUiHelper
 import com.walkon.app.util.DialogHelper
 import java.io.IOException
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 object OomPlayerDetailDialog {
+
+    fun showForCareerPlayer(
+        activity: AppCompatActivity,
+        careerId: Long,
+        playerId: Long,
+        initialType: OrderOfMeritType = OrderOfMeritType.OOM
+    ) {
+        if (careerId <= 0L || (playerId <= 0L && playerId != USER_ID)) return
+        activity.lifecycleScope.launch {
+            try {
+                val breakdown = activity.appContainer.getOrderOfMeritUseCase.getPlayerBreakdown(careerId, playerId, initialType)
+                if (!activity.isFinishing && !activity.isDestroyed) {
+                    show(activity, breakdown)
+                }
+            } catch (e: Exception) {
+                activity.appContainer.reportError("Spieler-Details laden", e)
+            }
+        }
+    }
+
+    fun showStaticProfile(context: Context, player: Player) {
+        val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_oom_player_detail, null)
+        val tvPlayerName = dialogView.findViewById<TextView>(R.id.tvOomDetailPlayerName)
+        val chipGroupTabs = dialogView.findViewById<ChipGroup>(R.id.chipGroupOomDetailTabs)
+        val scrollProfile = dialogView.findViewById<ScrollView>(R.id.scrollOomTabProfile)
+        val ivProfileImage = dialogView.findViewById<ImageView>(R.id.ivPlayerProfileImage)
+        val layoutTabPrizes = dialogView.findViewById<LinearLayout>(R.id.layoutOomTabPrizes)
+
+        val tvRankingLabelOom = dialogView.findViewById<TextView>(R.id.tvRankingLabelOom)
+        val tvRankingValueOom = dialogView.findViewById<TextView>(R.id.tvRankingValueOom)
+        val tvRankingLabelPt = dialogView.findViewById<TextView>(R.id.tvRankingLabelPt)
+        val tvRankingValuePt = dialogView.findViewById<TextView>(R.id.tvRankingValuePt)
+        val tvRankingLabelPc = dialogView.findViewById<TextView>(R.id.tvRankingLabelPc)
+        val tvRankingValuePc = dialogView.findViewById<TextView>(R.id.tvRankingValuePc)
+        val tvRankingLabelEt = dialogView.findViewById<TextView>(R.id.tvRankingLabelEt)
+        val tvProfileStatsTitle = dialogView.findViewById<TextView>(R.id.tvProfileStatsTitle)
+
+        UIHelper.attachVerticalEdgeFade(scrollProfile, R.color.anthrazit_container_hoch)
+
+        UIHelper.bindSmartPlayerName(
+            tvPlayerName,
+            PlayerUiInfo(
+                id = player.id,
+                name = player.name,
+                countryCode = player.countryCode,
+                skill = player.skill
+            )
+        )
+
+        loadPlayerPortrait(context, player.name, ivProfileImage)
+
+        chipGroupTabs.visibility = View.GONE
+        layoutTabPrizes.visibility = View.GONE
+        scrollProfile.visibility = View.VISIBLE
+
+        tvRankingLabelOom.text = context.getString(R.string.player_profile_static_skill)
+        tvRankingValueOom.text = context.getString(R.string.player_skill_short_format, player.skill)
+
+        tvRankingLabelPt.text = context.getString(R.string.player_profile_static_tourcard)
+        tvRankingValuePt.text = when (player.tourCardYear) {
+            1 -> context.getString(R.string.player_profile_tourcard_year_1)
+            2 -> context.getString(R.string.player_profile_tourcard_year_2)
+            else -> context.getString(R.string.player_profile_tourcard_none)
+        }
+
+        tvRankingLabelPc.text = context.getString(R.string.player_profile_static_prize)
+        tvRankingValuePc.text = context.getString(R.string.prize_money_format, player.prizeMoney * 1000.0)
+
+        (tvRankingLabelEt.parent as? View)?.visibility = View.GONE
+        (tvProfileStatsTitle.parent?.parent as? View)?.visibility = View.GONE
+
+        val dialog = MaterialAlertDialogBuilder(context)
+            .setView(dialogView)
+            .setPositiveButton(R.string.dialog_close, null)
+            .create()
+
+        dialog.setOnShowListener {
+            DialogHelper.styleDialogButtons(dialog)
+        }
+        dialog.show()
+        DialogHelper.configureDialogWindow(dialog)
+    }
 
     fun show(context: Context, breakdown: OrderOfMeritPlayerBreakdown) {
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_oom_player_detail, null)

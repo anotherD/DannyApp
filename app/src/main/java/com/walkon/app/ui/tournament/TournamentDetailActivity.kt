@@ -26,6 +26,7 @@ import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.GrandSlamGroupItem
 import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PrizeMoneyItem
+import com.walkon.app.ui.oom.OomPlayerDetailDialog
 import com.walkon.app.ui.navigation.AppScreen
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
@@ -432,16 +433,31 @@ class TournamentDetailActivity : BaseActivity() {
                     tvReviewQualifierHeader.visibility = View.VISIBLE
                     layoutReviewQualifierWinnersList.visibility = View.VISIBLE
                     TournamentUiHelper.bindQualifierWinnersList(
-                        this, tvReviewQualifierHeader, layoutReviewQualifierWinnersList, state.qualifierWinners, textSizeResId = R.dimen.tour_hero_body_size
+                        context = this,
+                        headerTextView = tvReviewQualifierHeader,
+                        containerLayout = layoutReviewQualifierWinnersList,
+                        winners = state.qualifierWinners,
+                        textSizeResId = R.dimen.tour_hero_body_size,
+                        onPlayerClick = { playerId ->
+                            OomPlayerDetailDialog.showForCareerPlayer(this, careerId, playerId)
+                        }
                     )
                     tvReviewWinnerLabel.visibility = View.GONE
                     tvReviewWinner.visibility = View.GONE
+                    tvReviewWinner.setOnClickListener(null)
                 } else {
                     tvReviewQualifierHeader.visibility = View.GONE
                     layoutReviewQualifierWinnersList.visibility = View.GONE
                     tvReviewWinnerLabel.visibility = View.VISIBLE
                     tvReviewWinner.visibility = View.VISIBLE
                     UIHelper.bindSmartPlayerName(tvReviewWinner, state.winner)
+                    if (state.winner.id > 0L || state.winner.id == USER_ID) {
+                        tvReviewWinner.setOnClickListener {
+                            OomPlayerDetailDialog.showForCareerPlayer(this, careerId, state.winner.id)
+                        }
+                    } else {
+                        tvReviewWinner.setOnClickListener(null)
+                    }
                 }
                 tvReviewUserRound.text = getString(R.string.tournament_review_user_round, state.userReachedRoundText)
                 tvReviewUserPrize.text = getString(R.string.tournament_review_user_prize, state.userEarnedPrizeMoneyText)
@@ -577,6 +593,7 @@ class TournamentDetailActivity : BaseActivity() {
             context = this,
             prizeMoneyItems = currentPrizeMoneyItems,
             event = currentEvent,
+            careerId = careerId,
             participantGroups = participantGroups,
             isParticipantsFrozen = isParticipantsFrozen,
             openQualifierSlotsText = openQualifierSlotsText,

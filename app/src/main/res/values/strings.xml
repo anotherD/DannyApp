@@ -425,6 +425,12 @@
     <string name="scolia_warning_ignore">Ignorieren</string>
 
     <!-- Order of Merit Player Detail Dialog -->
+    <string name="player_profile_static_skill">Spielstärke</string>
+    <string name="player_profile_static_tourcard">Tourcard-Status</string>
+    <string name="player_profile_tourcard_year_1">1. Tourcard-Jahr</string>
+    <string name="player_profile_tourcard_year_2">2. Tourcard-Jahr</string>
+    <string name="player_profile_tourcard_none">Keine Tourcard</string>
+    <string name="player_profile_static_prize">Stammdaten-Preisgeld</string>
     <string name="oom_player_detail_empty">Keine gewerteten Turnierergebnisse in dieser Rangliste vorhanden.</string>
     <string name="oom_player_detail_filter_qualifiers">Qualifier</string>
     <string name="oom_player_detail_filter_zero_prize">Kein Preisgeld</string>

@@ -15,6 +15,7 @@ import com.walkon.app.R
 import com.walkon.app.appContainer
 import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentMatch
+import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.model.TournamentAdvanceAction
@@ -161,7 +162,8 @@ object TournamentUiHelper {
         containerLayout: LinearLayout,
         winners: List<PlayerUiInfo>?,
         @DimenRes textSizeResId: Int? = null,
-        textColorResId: Int? = null
+        textColorResId: Int? = null,
+        onPlayerClick: ((Long) -> Unit)? = null
     ) {
         containerLayout.removeAllViews()
         if (winners.isNullOrEmpty()) {
@@ -176,13 +178,28 @@ object TournamentUiHelper {
                 val tvPlayerRight = rowView.findViewById<TextView>(R.id.tvEntrantPlayerRight)
 
                 if (rowWinners.isNotEmpty()) {
-                    UIHelper.bindSmartPlayerName(tvPlayerLeft, rowWinners[0])
+                    val leftWinner = rowWinners[0]
+                    UIHelper.bindSmartPlayerName(tvPlayerLeft, leftWinner)
+                    if (onPlayerClick != null && (leftWinner.id > 0L || leftWinner.id == USER_ID)) {
+                        tvPlayerLeft.setOnClickListener { onPlayerClick(leftWinner.id) }
+                    } else {
+                        tvPlayerLeft.setOnClickListener(null)
+                    }
+                } else {
+                    tvPlayerLeft.setOnClickListener(null)
                 }
                 if (rowWinners.size > 1) {
-                    UIHelper.bindSmartPlayerName(tvPlayerRight, rowWinners[1])
+                    val rightWinner = rowWinners[1]
+                    UIHelper.bindSmartPlayerName(tvPlayerRight, rightWinner)
                     tvPlayerRight.visibility = View.VISIBLE
+                    if (onPlayerClick != null && (rightWinner.id > 0L || rightWinner.id == USER_ID)) {
+                        tvPlayerRight.setOnClickListener { onPlayerClick(rightWinner.id) }
+                    } else {
+                        tvPlayerRight.setOnClickListener(null)
+                    }
                 } else {
                     tvPlayerRight.visibility = View.INVISIBLE
+                    tvPlayerRight.setOnClickListener(null)
                 }
 
                 if (textColorResId != null) {

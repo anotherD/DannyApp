@@ -19,7 +19,9 @@ import com.walkon.app.ui.toColorResId
 /**
  * RecyclerView adapter for displaying players in the settings configuration screen.
  */
-class SettingsPlayerAdapter : ListAdapter<Player, SettingsPlayerAdapter.PlayerViewHolder>(PlayerDiffCallback) {
+class SettingsPlayerAdapter(
+    private val onPlayerClick: (Player) -> Unit = {}
+) : ListAdapter<Player, SettingsPlayerAdapter.PlayerViewHolder>(PlayerDiffCallback) {
 
     class PlayerViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvPlayerName: TextView = view.findViewById(R.id.tvPlayerName)
@@ -36,6 +38,10 @@ class SettingsPlayerAdapter : ListAdapter<Player, SettingsPlayerAdapter.PlayerVi
     override fun onBindViewHolder(holder: PlayerViewHolder, position: Int) {
         val player = getItem(position)
         val context = holder.itemView.context
+
+        holder.itemView.setOnClickListener {
+            onPlayerClick(player)
+        }
 
         UIHelper.bindSmartPlayerName(
             holder.tvPlayerName,

@@ -41,7 +41,8 @@ object TournamentDetailUiHelper {
         context: Context,
         container: LinearLayout,
         groups: List<EntrantGroupInfo>,
-        isPreliminary: Boolean = false
+        isPreliminary: Boolean = false,
+        onPlayerClick: ((Long) -> Unit)? = null
     ) {
         container.visibility = View.VISIBLE
         container.removeAllViews()
@@ -80,6 +81,13 @@ object TournamentDetailUiHelper {
                         )
                         tvPlayerLeft.setTypeface(null, Typeface.NORMAL)
                     }
+                    if (onPlayerClick != null && (leftPlayer.id > 0L || leftPlayer.id == USER_ID)) {
+                        tvPlayerLeft.setOnClickListener { onPlayerClick(leftPlayer.id) }
+                    } else {
+                        tvPlayerLeft.setOnClickListener(null)
+                    }
+                } else {
+                    tvPlayerLeft.setOnClickListener(null)
                 }
                 if (rowPlayers.size > 1) {
                     val rightPlayer = rowPlayers[1]
@@ -99,8 +107,14 @@ object TournamentDetailUiHelper {
                         tvPlayerRight.setTypeface(null, Typeface.NORMAL)
                     }
                     tvPlayerRight.visibility = View.VISIBLE
+                    if (onPlayerClick != null && (rightPlayer.id > 0L || rightPlayer.id == USER_ID)) {
+                        tvPlayerRight.setOnClickListener { onPlayerClick(rightPlayer.id) }
+                    } else {
+                        tvPlayerRight.setOnClickListener(null)
+                    }
                 } else {
                     tvPlayerRight.visibility = View.INVISIBLE
+                    tvPlayerRight.setOnClickListener(null)
                 }
 
                 container.addView(rowView)
