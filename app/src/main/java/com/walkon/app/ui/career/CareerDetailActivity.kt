@@ -242,6 +242,10 @@ class CareerDetailActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
         calendarViewModel.refreshSettings()
+        if (careerId > 0L) {
+            careerViewModel.loadCareer(careerId)
+            oomViewModel.loadOrderOfMerit(careerId)
+        }
         val model = boundTournamentModel
         if (model != null) {
             bindActiveTournament(containerActiveTournament, model, boundSimulatingTournamentId)
