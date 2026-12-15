@@ -466,12 +466,20 @@ class ScoliaWebViewManager(
                     const noBoardResId = $noBoardWarningResId;
                     const missingLoginResId = $missingLoginWarningResId;
                     const hasCredentials = $hasCredentials;
+                    const maxDurationMs = $AUTO_START_MAX_DURATION_MS;
+                    const autoStartStartTime = Date.now();
 
                     let gamePageStartTime = null;
                     let clickedX01Selector = false;
 
                     window.__scoliaAutoStartTimer = setInterval(function() {
                         try {
+                            if (Date.now() - autoStartStartTime >= maxDurationMs) {
+                                clearInterval(window.__scoliaAutoStartTimer);
+                                window.__scoliaAutoStartTimer = null;
+                                return;
+                            }
+
                             const path = window.location.pathname;
                             const dashboardLink = document.querySelector('a[href="/dashboard"]');
                             const x01Selector = document.getElementById('game-setup-game-selector-X01');
@@ -479,7 +487,7 @@ class ScoliaWebViewManager(
                             const hasSetupForm = x01Selector || boardInfo;
 
                             // 1. Bereits im Spiel
-                            if (dashboardLink && (path.includes('/match') || path.includes('/live') || !hasSetupForm)) {
+                            if (dashboardLink && (path.includes('/match') || path.includes('/live'))) {
                                 clearInterval(window.__scoliaAutoStartTimer);
                                 window.__scoliaAutoStartTimer = null;
                                 return;
@@ -591,5 +599,6 @@ class ScoliaWebViewManager(
         private const val BOARD_NAME_CHECK_INTERVAL_MS = 1500L
         private const val AUTO_START_POLL_INTERVAL_MS = 400L
         private const val BOARD_ONLINE_TIMEOUT_MS = 10_000L
+        private const val AUTO_START_MAX_DURATION_MS = 30_000L
     }
 }

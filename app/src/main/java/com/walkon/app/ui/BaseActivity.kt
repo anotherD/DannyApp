@@ -213,6 +213,21 @@ abstract class BaseActivity : AppCompatActivity() {
                         updateScoliaStatusIcon(state)
                     }
                 }
+                launch {
+                    appContainer.scoliaRepository.autoStartWarningResIds.collect { messageResId ->
+                        val dialog = com.google.android.material.dialog.MaterialAlertDialogBuilder(this@BaseActivity)
+                            .setTitle(R.string.scolia_warning_title)
+                            .setMessage(messageResId)
+                            .setPositiveButton(R.string.btn_open_scolia_browser) { _, _ ->
+                                openScoliaBrowser()
+                            }
+                            .setNegativeButton(R.string.dialog_close, null)
+                            .create()
+                        dialog.show()
+                        DialogHelper.styleDialogButtons(dialog)
+                        DialogHelper.configureDialogWindow(dialog)
+                    }
+                }
             }
         }
 
@@ -338,7 +353,9 @@ abstract class BaseActivity : AppCompatActivity() {
         val tvBrowserStatus = dialogView.findViewById<TextView>(R.id.tvScoliaBrowserStatus)
         val tvLoginStatus = dialogView.findViewById<TextView>(R.id.tvScoliaLoginStatus)
         val tvGameStatus = dialogView.findViewById<TextView>(R.id.tvScoliaGameStatus)
+        val tvBoardStatus = dialogView.findViewById<TextView>(R.id.tvScoliaBoardStatus)
         val tvDescription = dialogView.findViewById<TextView>(R.id.tvScoliaStatusDescription)
+        val btnAutoStartMatch = dialogView.findViewById<View>(R.id.btnScoliaAutoStartMatch)
 
         val activeColor = ContextCompat.getColor(this, R.color.scolia_status_text_active)
         val inactiveColor = ContextCompat.getColor(this, R.color.scolia_status_text_inactive)
@@ -353,6 +370,17 @@ abstract class BaseActivity : AppCompatActivity() {
         val isGameRunning = (state == ScoliaConnectionState.IN_GAME)
         tvGameStatus.text = getString(if (isGameRunning) R.string.scolia_value_game_active else R.string.scolia_value_game_inactive)
         tvGameStatus.setTextColor(if (isGameRunning) activeColor else inactiveColor)
+
+        val boardName = appContainer.scoliaRepository.connectedBoardName.value
+        if (boardName != null) {
+            tvBoardStatus.text = getString(R.string.scolia_value_board_connected, boardName)
+            tvBoardStatus.setTextColor(activeColor)
+        } else {
+            tvBoardStatus.text = getString(R.string.scolia_value_board_disconnected)
+            tvBoardStatus.setTextColor(inactiveColor)
+        }
+
+        btnAutoStartMatch.visibility = if (state != ScoliaConnectionState.IN_GAME) View.VISIBLE else View.GONE
 
         tvDescription.text = getString(messageResId)
         tvDescription.setLineSpacing(0f, 1.2f)
@@ -378,6 +406,16 @@ abstract class BaseActivity : AppCompatActivity() {
         }
 
         val dialog = builder.create()
+
+        btnAutoStartMatch.setOnClickListener {
+            dialog.dismiss()
+            showMessage(R.string.scolia_autostart_started)
+            appContainer.scoliaWebViewManager.startAutoMatch(
+                R.string.scolia_warning_no_board_online,
+                R.string.scolia_warning_missing_login
+            )
+        }
+
         dialog.show()
 
         DialogHelper.styleDialogButtons(dialog)

@@ -74,6 +74,29 @@
             android:textStyle="bold" />
     </LinearLayout>
 
+    <!-- Zeile 4: Board-Status -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/info_dialog_spacing_small"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/scolia_label_board"
+            android:textSize="@dimen/dialog_message_text_size"
+            android:textColor="?attr/colorOnSurface" />
+
+        <TextView
+            android:id="@+id/tvScoliaBoardStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/info_dialog_spacing_small"
+            android:textSize="@dimen/dialog_message_text_size"
+            android:textStyle="bold" />
+    </LinearLayout>
+
     <com.google.android.material.divider.MaterialDivider
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -86,5 +109,13 @@
         android:layout_height="wrap_content"
         android:textSize="@dimen/dialog_message_text_size"
         android:textColor="?attr/colorOnSurfaceVariant" />
+
+    <Button
+        android:id="@+id/btnScoliaAutoStartMatch"
+        style="@style/Widget.WalkOn.Button.AdvanceGame"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/info_dialog_spacing_medium"
+        android:text="@string/btn_autostart_scolia_match" />
 
 </LinearLayout>

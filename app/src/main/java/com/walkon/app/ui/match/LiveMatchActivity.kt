@@ -331,6 +331,15 @@ class LiveMatchActivity : BaseActivity() {
                 userIgnoredScoliaWarning = false
                 openScoliaBrowser()
             }
+            .setNeutralButton(R.string.btn_autostart_scolia_match) { _, _ ->
+                activeScoliaWarningDialog = null
+                userIgnoredScoliaWarning = false
+                showMessage(R.string.scolia_autostart_started)
+                appContainer.scoliaWebViewManager.startAutoMatch(
+                    R.string.scolia_warning_no_board_online,
+                    R.string.scolia_warning_missing_login
+                )
+            }
             .setNegativeButton(R.string.scolia_warning_ignore) { _, _ ->
                 userIgnoredScoliaWarning = true
                 activeScoliaWarningDialog = null

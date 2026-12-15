@@ -414,12 +414,17 @@
     <string name="scolia_label_browser">Browser:</string>
     <string name="scolia_label_login">Login-Status:</string>
     <string name="scolia_label_game">Spiel-Status:</string>
+    <string name="scolia_label_board">Board:</string>
     <string name="scolia_value_game_active">Spiel läuft</string>
     <string name="scolia_value_game_inactive">Kein Spiel aktiv</string>
     <string name="scolia_value_active">aktiv</string>
     <string name="scolia_value_inactive">inaktiv</string>
     <string name="scolia_value_logged_in">Eingeloggt</string>
     <string name="scolia_value_logged_out">Nicht eingeloggt</string>
+    <string name="scolia_value_board_connected">Verbunden (%s)</string>
+    <string name="scolia_value_board_disconnected">Kein Board verbunden</string>
+    <string name="btn_autostart_scolia_match">Autostart Scolia Match</string>
+    <string name="scolia_autostart_started">Scolia Match wird im Hintergrund gestartet…</string>
     <string name="scolia_status_disconnected">WebSocket-Verbindung zur Scolia Web-App ist nicht aktiv. Öffne auf der Startseite den Scolia Browser und melde dich an.</string>
     <string name="scolia_status_connected">WebSocket-Verbindung aktiv. Starte in der Scolia Web-App ein 9999-Punkte-Spiel (1–8 Spieler), um Würfe zu erfassen.</string>
     <string name="scolia_status_in_game">WebSocket verbunden und Wurf-/Takeout-Events werden in Echtzeit empfangen.</string>
@@ -430,6 +435,8 @@
     <string name="scolia_warning_game_ended">Das Spiel in der Scolia Web-App wurde beendet oder unterbrochen. Bitte starte ein neues 9999-Punkte-Spiel, damit weitere Würfe erfasst werden.</string>
     <string name="scolia_warning_connection_lost">Die Verbindung zur Scolia Web-App ist abgebrochen (Heartbeat-Timeout oder WebSocket getrennt). Bitte prüfe den Scolia Browser.</string>
     <string name="scolia_warning_low_score">Ein Spieler im Scolia-Browser hat weniger als 200 Restpunkte. Bitte starte rechtzeitig ein neues 9999-Punkte-Spiel, damit das Spiel nicht unterbrochen wird.</string>
+    <string name="scolia_warning_no_board_online">Kein Scolia-Board online gefunden. Bitte schalte dein Board ein und versuche es erneut.</string>
+    <string name="scolia_warning_missing_login">Für den Autostart sind keine Scolia-Zugangsdaten hinterlegt oder der Login ist fehlgeschlagen. Bitte öffne den Scolia Browser.</string>
     <string name="scolia_warning_ignore">Ignorieren</string>
 
     <!-- Order of Merit Player Detail Dialog -->
