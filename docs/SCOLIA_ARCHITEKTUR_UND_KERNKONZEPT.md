@@ -68,7 +68,7 @@ Nutzung des Scolia-Kamerasystems als reiner, lokaler **Hardware-Sensor zur Wurfe
   * Das Scolia-Logo in der Top-Toolbar visualisiert die drei Verbindungszustände (Graustufen = getrennt, gedämpft = verbunden/Lobby, voll grün = Spiel läuft).
   * Ein Klick auf das Logo öffnet den dreizeiligen Status-Dialog (**Browser**, **Login-Status**, **Spiel-Status** in Grün/Rot) samt Button **„Scolia Browser öffnen“**.
   * Im `LiveMatchActivity` warnt ein nicht-abbrechbarer **ACHTUNG-Dialog** beim Start (`onCreate` / `onResume`) sowie bei jedem Verbindungs- oder Spielabbruch während des Matches, solange `connectionState != IN_GAME` ist.
-
+  * Zusätzlich löst `ScoliaRepository.lowScoreWarnings` im `LiveMatchActivity` denselben Warndialog (mit Buttons „Scolia Browser öffnen“ und „Ignorieren“) aus, sobald irgendein Spieler im aktiven Scolia-Spiel unter 200 Restpunkte (`1..199`) fällt.
 ---
 
 ## ✅ Verifizierte Erkenntnisse aus Board-Tests
@@ -82,8 +82,7 @@ Nutzung des Scolia-Kamerasystems als reiner, lokaler **Hardware-Sensor zur Wurfe
 ---
 
 ## 🚀 Geplante Ausbaustufen (TODOs)
-
-* **JS-Automatisierung für Dauerbetrieb:** Automatisches Starten eines 9999er-Spiels (1–8 Spieler) nach Login sowie automatisches Rematch/Neustart bei `GAME_ENDED_STATISTICS` oder Reststand `< 200` per `evaluateJavascript(...)`.
+* **JS-Automatisierung für Dauerbetrieb:** Automatisches Starten eines 9999er-Spiels (1–8 Spieler) nach Login sowie automatisches Rematch/Neustart bei `GAME_ENDED_STATISTICS` per `evaluateJavascript(...)`.
 * **Erweiterte Board- & Kamera-Status-Infos:** Auswertung von `boardCurrentStateUpdate` (`Online`, `Calibrating`, `Throw`, `Takeout`) im Status-Dialog der Toolbar.
 
 ---
