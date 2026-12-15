@@ -15,6 +15,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
@@ -215,17 +216,10 @@ abstract class BaseActivity : AppCompatActivity() {
                 }
                 launch {
                     appContainer.scoliaRepository.autoStartWarningResIds.collect { messageResId ->
-                        val dialog = com.google.android.material.dialog.MaterialAlertDialogBuilder(this@BaseActivity)
-                            .setTitle(R.string.scolia_warning_title)
-                            .setMessage(messageResId)
-                            .setPositiveButton(R.string.btn_open_scolia_browser) { _, _ ->
-                                openScoliaBrowser()
-                            }
-                            .setNegativeButton(R.string.dialog_close, null)
-                            .create()
-                        dialog.show()
-                        DialogHelper.styleDialogButtons(dialog)
-                        DialogHelper.configureDialogWindow(dialog)
+                        showScoliaStatusDialog(
+                            warningTitleResId = R.string.scolia_warning_title,
+                            warningMessageResId = messageResId
+                        )
                     }
                 }
             }
@@ -340,10 +334,18 @@ abstract class BaseActivity : AppCompatActivity() {
         }
     }
 
-    private fun showScoliaStatusDialog() {
+    protected fun showScoliaStatusDialog(
+        @StringRes warningTitleResId: Int? = null,
+        @StringRes warningMessageResId: Int? = null,
+        @StringRes negativeButtonResId: Int = R.string.dialog_close,
+        cancelable: Boolean = true,
+        onOpenBrowserClicked: (() -> Unit)? = null,
+        onAutoStartClicked: (() -> Unit)? = null,
+        onNegativeClicked: (() -> Unit)? = null
+    ): AlertDialog {
         val state = appContainer.scoliaRepository.connectionState.value
         val isBrowserActive = appContainer.scoliaRepository.isBrowserActive.value
-        val messageResId = when (state) {
+        val messageResId = warningMessageResId ?: when (state) {
             ScoliaConnectionState.DISCONNECTED -> R.string.scolia_status_disconnected
             ScoliaConnectionState.CONNECTED -> R.string.scolia_status_connected
             ScoliaConnectionState.IN_GAME -> R.string.scolia_status_in_game
@@ -380,28 +382,37 @@ abstract class BaseActivity : AppCompatActivity() {
             tvBoardStatus.setTextColor(inactiveColor)
         }
 
-        btnAutoStartMatch.visibility = if (state != ScoliaConnectionState.IN_GAME) View.VISIBLE else View.GONE
+        btnAutoStartMatch.visibility = if (warningMessageResId == R.string.scolia_warning_low_score || state != ScoliaConnectionState.IN_GAME) View.VISIBLE else View.GONE
 
         tvDescription.text = getString(messageResId)
         tvDescription.setLineSpacing(0f, 1.2f)
 
         val isScoliaBrowser = this is com.walkon.app.ui.scolia.ScoliaBrowserActivity
+        val titleRes = warningTitleResId ?: R.string.scolia_status_dialog_title
         val builder = com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
-            .setTitle(getString(R.string.scolia_status_title))
+            .setTitle(getString(titleRes))
             .setView(dialogView)
+            .setCancelable(cancelable)
             .setNeutralButton(R.string.btn_show_scolia_log) { _, _ ->
                 showScoliaLogDialog()
             }
             .setPositiveButton(
-                if (isScoliaBrowser) getString(R.string.dialog_close)
+                if (warningTitleResId != null) getString(R.string.btn_open_scolia_browser)
+                else if (isScoliaBrowser) getString(R.string.dialog_close)
                 else getString(R.string.btn_open_scolia_browser)
             ) { _, _ ->
-                if (!isScoliaBrowser) {
+                if (onOpenBrowserClicked != null) {
+                    onOpenBrowserClicked()
+                } else if (!isScoliaBrowser) {
                     openScoliaBrowser()
                 }
             }
 
-        if (!isScoliaBrowser) {
+        if (negativeButtonResId != 0 || warningTitleResId != null) {
+            builder.setNegativeButton(getString(negativeButtonResId)) { _, _ ->
+                onNegativeClicked?.invoke()
+            }
+        } else if (!isScoliaBrowser) {
             builder.setNegativeButton(getString(R.string.dialog_close), null)
         }
 
@@ -409,17 +420,22 @@ abstract class BaseActivity : AppCompatActivity() {
 
         btnAutoStartMatch.setOnClickListener {
             dialog.dismiss()
-            showMessage(R.string.scolia_autostart_started)
-            appContainer.scoliaWebViewManager.startAutoMatch(
-                R.string.scolia_warning_no_board_online,
-                R.string.scolia_warning_missing_login
-            )
+            if (onAutoStartClicked != null) {
+                onAutoStartClicked()
+            } else {
+                showMessage(R.string.scolia_autostart_started)
+                appContainer.scoliaWebViewManager.startAutoMatch(
+                    R.string.scolia_warning_no_board_online,
+                    R.string.scolia_warning_missing_login
+                )
+            }
         }
 
         dialog.show()
 
         DialogHelper.styleDialogButtons(dialog)
         DialogHelper.configureDialogWindow(dialog)
+        return dialog
     }
 
     private fun showScoliaLogDialog() {

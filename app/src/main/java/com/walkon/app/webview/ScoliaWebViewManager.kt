@@ -16,6 +16,7 @@ import com.walkon.app.appContainer
 import com.walkon.app.data.ScoliaConnectionState
 import com.walkon.app.data.ScoliaRepository
 import java.io.ByteArrayInputStream
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -30,6 +31,24 @@ class ScoliaWebViewManager(
 
     val webView: WebView = WebView(context.applicationContext)
     private var isInitialized = false
+    private var pendingAutoStart: Pair<Int, Int>? = null
+    private var pendingAutoStartStartedAtMs: Long = 0L
+    private val webViewManagerScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+
+    init {
+        webViewManagerScope.launch {
+            repository.connectionState.collect { state ->
+                if (state == ScoliaConnectionState.IN_GAME) {
+                    pendingAutoStart = null
+                }
+            }
+        }
+        webViewManagerScope.launch {
+            repository.autoStartWarningResIds.collect { _ ->
+                pendingAutoStart = null
+            }
+        }
+    }
 
     fun ensureInitialized(urlToLoad: String = DEFAULT_SCOLIA_URL) {
         if (!isInitialized) {
@@ -119,6 +138,11 @@ class ScoliaWebViewManager(
                 injectScoliaHook()
                 tryAutoLogin()
                 startLocalHealthCheck()
+
+                val pending = pendingAutoStart
+                if (pending != null && repository.connectionState.value != ScoliaConnectionState.IN_GAME && System.currentTimeMillis() - pendingAutoStartStartedAtMs < AUTO_START_MAX_DURATION_MS) {
+                    injectAutoStartScript(pending.first, pending.second)
+                }
             }
 
             override fun onRenderProcessGone(
@@ -460,10 +484,18 @@ class ScoliaWebViewManager(
     }
 
     fun startAutoMatch(noBoardWarningResId: Int, missingLoginWarningResId: Int) {
+        pendingAutoStart = noBoardWarningResId to missingLoginWarningResId
+        pendingAutoStartStartedAtMs = System.currentTimeMillis()
         ensureInitialized()
-        if (repository.connectionState.value == ScoliaConnectionState.IN_GAME) {
-            return
+        webView.onResume()
+
+        val url = webView.url
+        if (url != null && url.contains("scoliadarts.com", ignoreCase = true)) {
+            injectAutoStartScript(noBoardWarningResId, missingLoginWarningResId)
         }
+    }
+
+    private fun injectAutoStartScript(noBoardWarningResId: Int, missingLoginWarningResId: Int) {
         val settings = webView.context.appContainer.settingsManager
         val hasCredentials = settings.scoliaEmail.isNotBlank() && settings.scoliaPassword.isNotBlank()
 

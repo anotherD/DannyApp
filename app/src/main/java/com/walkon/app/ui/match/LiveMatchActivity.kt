@@ -320,37 +320,30 @@ class LiveMatchActivity : BaseActivity() {
         }
     }
 
-    private fun showScoliaWarningDialog(@StringRes messageResId: Int) {
+    private fun showScoliaWarningDialog(@StringRes messageResId: Int): androidx.appcompat.app.AlertDialog {
         scoliaSoundPlayer.playWarning()
         activeScoliaWarningDialog?.dismiss()
-        val dialog = MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.scolia_warning_title)
-            .setMessage(messageResId)
-            .setPositiveButton(R.string.btn_open_scolia_browser) { _, _ ->
+        val dialog = showScoliaStatusDialog(
+            warningTitleResId = R.string.scolia_warning_title,
+            warningMessageResId = messageResId,
+            negativeButtonResId = R.string.scolia_warning_ignore,
+            cancelable = false,
+            onOpenBrowserClicked = {
                 activeScoliaWarningDialog = null
                 userIgnoredScoliaWarning = false
                 openScoliaBrowser()
-            }
-            .setNeutralButton(R.string.btn_autostart_scolia_match) { _, _ ->
+            },
+            onAutoStartClicked = {
                 activeScoliaWarningDialog = null
                 userIgnoredScoliaWarning = false
-                showMessage(R.string.scolia_autostart_started)
-                appContainer.scoliaWebViewManager.startAutoMatch(
-                    R.string.scolia_warning_no_board_online,
-                    R.string.scolia_warning_missing_login
-                )
-            }
-            .setNegativeButton(R.string.scolia_warning_ignore) { _, _ ->
+            },
+            onNegativeClicked = {
                 userIgnoredScoliaWarning = true
                 activeScoliaWarningDialog = null
             }
-            .setCancelable(false)
-            .create()
-
-        dialog.show()
-        DialogHelper.styleDialogButtons(dialog)
-        DialogHelper.configureDialogWindow(dialog)
+        )
         activeScoliaWarningDialog = dialog
+        return dialog
     }
 
     private data class AnimationParams(
@@ -1008,6 +1001,13 @@ class LiveMatchActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (viewModel.matchEngine.state.value.phase != MatchPhase.MATCH_FINISHED
+            && appContainer.scoliaRepository.connectionState.value != ScoliaConnectionState.IN_GAME
+            && !userIgnoredScoliaWarning
+            && activeScoliaWarningDialog == null
+        ) {
+            showScoliaWarningDialog(R.string.scolia_warning_not_in_game)
+        }
         previousScoliaState = null
         viewModel.onSettingsResumed()
         updateHeaderScores()

@@ -429,6 +429,7 @@
     <string name="scolia_status_connected">WebSocket-Verbindung aktiv. Starte in der Scolia Web-App ein 9999-Punkte-Spiel (1–8 Spieler), um Würfe zu erfassen.</string>
     <string name="scolia_status_in_game">WebSocket verbunden und Wurf-/Takeout-Events werden in Echtzeit empfangen.</string>
     <string name="cd_scolia_status">Scolia Verbindungsstatus</string>
+    <string name="scolia_status_dialog_title">Scolia Status</string>
     <string name="scolia_warning_title">ACHTUNG – Scolia nicht bereit</string>
     <string name="scolia_warning_not_connected">Es besteht keine aktive Verbindung zur Scolia Web-App. Würfe am Board werden aktuell nicht erfasst!</string>
     <string name="scolia_warning_no_game">Du bist in der Scolia Lobby, aber es läuft noch kein Spiel (z. B. 9999-Punkte-Spiel). Würfe am Board werden aktuell nicht erfasst!</string>
@@ -437,6 +438,7 @@
     <string name="scolia_warning_low_score">Ein Spieler im Scolia-Browser hat weniger als 200 Restpunkte. Bitte starte rechtzeitig ein neues 9999-Punkte-Spiel, damit das Spiel nicht unterbrochen wird.</string>
     <string name="scolia_warning_no_board_online">Kein Scolia-Board online gefunden. Bitte schalte dein Board ein und versuche es erneut.</string>
     <string name="scolia_warning_missing_login">Für den Autostart sind keine Scolia-Zugangsdaten hinterlegt oder der Login ist fehlgeschlagen. Bitte öffne den Scolia Browser.</string>
+    <string name="scolia_warning_not_in_game">Du befindest dich derzeit in keinem aktiven Scolia-Spiel. Bitte starte ein Spiel im Scolia Browser oder nutze den Autostart.</string>
     <string name="scolia_warning_ignore">Ignorieren</string>
 
     <!-- Order of Merit Player Detail Dialog -->
