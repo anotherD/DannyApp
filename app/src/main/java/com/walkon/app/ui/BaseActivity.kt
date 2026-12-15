@@ -420,15 +420,12 @@ abstract class BaseActivity : AppCompatActivity() {
 
         btnAutoStartMatch.setOnClickListener {
             dialog.dismiss()
-            if (onAutoStartClicked != null) {
-                onAutoStartClicked()
-            } else {
-                showMessage(R.string.scolia_autostart_started)
-                appContainer.scoliaWebViewManager.startAutoMatch(
-                    R.string.scolia_warning_no_board_online,
-                    R.string.scolia_warning_missing_login
-                )
-            }
+            onAutoStartClicked?.invoke()
+            showMessage(R.string.scolia_autostart_started)
+            appContainer.scoliaWebViewManager.startAutoMatch(
+                R.string.scolia_warning_no_board_online,
+                R.string.scolia_warning_missing_login
+            )
         }
 
         dialog.show()
