@@ -177,8 +177,8 @@ class ScoliaRepository(context: Context) {
 
         @Suppress("unused")
         @JavascriptInterface
-        fun setAutoStartStepInt(stepResId: Int?) {
-            _autoStartStepResId.value = stepResId
+        fun setAutoStartStepInt(stepResId: Int) {
+            _autoStartStepResId.value = stepResId.takeIf { it != 0 }
         }
 
         @Suppress("unused")

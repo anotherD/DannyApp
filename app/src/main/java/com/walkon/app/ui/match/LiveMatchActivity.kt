@@ -340,6 +340,9 @@ class LiveMatchActivity : BaseActivity() {
             onNegativeClicked = {
                 userIgnoredScoliaWarning = true
                 activeScoliaWarningDialog = null
+            },
+            onDialogDismissed = {
+                activeScoliaWarningDialog = null
             }
         )
         activeScoliaWarningDialog = dialog

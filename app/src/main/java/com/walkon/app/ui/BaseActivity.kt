@@ -350,7 +350,8 @@ abstract class BaseActivity : AppCompatActivity() {
         cancelable: Boolean = true,
         onOpenBrowserClicked: (() -> Unit)? = null,
         onAutoStartClicked: (() -> Unit)? = null,
-        onNegativeClicked: (() -> Unit)? = null
+        onNegativeClicked: (() -> Unit)? = null,
+        onDialogDismissed: (() -> Unit)? = null
     ): AlertDialog {
         val state = appContainer.scoliaRepository.connectionState.value
         val isBrowserActive = appContainer.scoliaRepository.isBrowserActive.value
@@ -495,10 +496,10 @@ abstract class BaseActivity : AppCompatActivity() {
         dialog.setOnDismissListener {
             observerJob?.cancel()
             observerJob = null
+            onDialogDismissed?.invoke()
         }
 
         btnAutoStartMatch.setOnClickListener {
-            onAutoStartClicked?.invoke()
             showMessage(R.string.scolia_autostart_started)
             appContainer.scoliaWebViewManager.startAutoMatch(
                 R.string.scolia_warning_no_board_online,
