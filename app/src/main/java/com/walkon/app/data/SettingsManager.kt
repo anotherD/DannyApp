@@ -77,6 +77,14 @@ class SettingsManager(context: Context) {
         get() = prefs.getString(KEY_AUTO_BACKUP_TREE_URI, null)
         set(value) { prefs.edit { putString(KEY_AUTO_BACKUP_TREE_URI, value) } }
 
+    var scoliaEmail: String
+        get() = prefs.getString(KEY_SCOLIA_EMAIL, "") ?: ""
+        set(value) { prefs.edit { putString(KEY_SCOLIA_EMAIL, value) } }
+
+    var scoliaPassword: String
+        get() = prefs.getString(KEY_SCOLIA_PASSWORD, "") ?: ""
+        set(value) { prefs.edit { putString(KEY_SCOLIA_PASSWORD, value) } }
+
     companion object {
         private const val PREFS_NAME = "walkon_settings"
         private const val KEY_DEBUG_MODE = "key_debug_mode"
@@ -96,5 +104,7 @@ class SettingsManager(context: Context) {
         private const val KEY_BOT_DELAY_TAKEOUT_MS = "key_bot_delay_takeout_ms"
         private const val KEY_AUTO_BACKUP_ENABLED = "key_auto_backup_enabled"
         private const val KEY_AUTO_BACKUP_TREE_URI = "key_auto_backup_tree_uri"
+        private const val KEY_SCOLIA_EMAIL = "key_scolia_email"
+        private const val KEY_SCOLIA_PASSWORD = "key_scolia_password"
     }
 }

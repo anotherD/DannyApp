@@ -3,6 +3,7 @@ package com.walkon.app.ui.scolia
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.webkit.CookieManager
 import android.webkit.WebView
 import android.widget.ImageView
 import androidx.activity.OnBackPressedCallback
@@ -64,7 +65,13 @@ class ScoliaBrowserActivity : BaseActivity() {
         returnExtras = intent.getBundleExtra(EXTRA_RETURN_EXTRAS)
     }
 
+    override fun onPause() {
+        CookieManager.getInstance().flush()
+        super.onPause()
+    }
+
     override fun onDestroy() {
+        CookieManager.getInstance().flush()
         appContainer.scoliaRepository.setBrowserActive(false)
         super.onDestroy()
     }

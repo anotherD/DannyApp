@@ -11,6 +11,7 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import com.walkon.app.appContainer
 import com.walkon.app.data.ScoliaRepository
 import java.io.ByteArrayInputStream
 import kotlinx.coroutines.Dispatchers
@@ -18,6 +19,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 
 class ScoliaWebViewManager(
     private val webView: WebView,
@@ -37,6 +39,8 @@ class ScoliaWebViewManager(
         // 1. JavaScript & Storage
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
+        webView.settings.databaseEnabled = true
+        webView.settings.cacheMode = WebSettings.LOAD_DEFAULT
 
         // 2. User-Agent (Desktop Chrome)
         webView.settings.userAgentString =
@@ -85,7 +89,9 @@ class ScoliaWebViewManager(
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
                 Log.d(TAG, "Webseite geladen: $url")
+                CookieManager.getInstance().flush()
                 injectScoliaHook()
+                tryAutoLogin()
                 startLocalHealthCheck()
             }
 
@@ -104,6 +110,62 @@ class ScoliaWebViewManager(
 
         // 7. URL Laden
         webView.loadUrl(urlToLoad)
+    }
+
+    private fun tryAutoLogin() {
+        val settings = webView.context.appContainer.settingsManager
+        val email = settings.scoliaEmail
+        val password = settings.scoliaPassword
+        if (email.isBlank() || password.isBlank()) {
+            return
+        }
+
+        val quotedEmail = JSONObject.quote(email)
+        val quotedPassword = JSONObject.quote(password)
+
+        val jsCode = """
+            (function() {
+                try {
+                    if (window.__scoliaAutoLoginAttempted) return;
+                    
+                    const passInput = document.querySelector('input[type="password"]');
+                    const emailInput = document.querySelector('input[type="email"], input[name*="email" i], input[type="text"]');
+                    
+                    if (!passInput || !emailInput) return;
+                    if (passInput.value && passInput.value.length > 0) return;
+                    
+                    window.__scoliaAutoLoginAttempted = true;
+                    
+                    function setInputValue(input, value) {
+                        const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+                        if (setter) {
+                            setter.call(input, value);
+                        } else {
+                            input.value = value;
+                        }
+                        input.dispatchEvent(new Event('input', { bubbles: true }));
+                        input.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                    
+                    setInputValue(emailInput, $quotedEmail);
+                    setInputValue(passInput, $quotedPassword);
+                    
+                    setTimeout(function() {
+                        const submitBtn = document.querySelector('button[type="submit"], input[type="submit"], button.btn-login, button.login-btn');
+                        if (submitBtn) {
+                            submitBtn.click();
+                        } else {
+                            const form = passInput.closest('form');
+                            if (form) {
+                                form.submit();
+                            }
+                        }
+                    }, 300);
+                } catch(e) {}
+            })();
+        """.trimIndent()
+
+        webView.evaluateJavascript(jsCode, null)
     }
 
     private var healthCheckJob: kotlinx.coroutines.Job? = null

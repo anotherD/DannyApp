@@ -504,4 +504,7 @@
     <string name="backup_import_confirm_message">Alle aktuellen Karrieren, Profile und Spielstände werden durch das ausgewählte Backup überschrieben. Die App wird danach automatisch neu gestartet.</string>
     <string name="backup_import_confirm_positive">Wiederherstellen</string>
     <string name="backup_folder_permission_error">Auf den gewählten Backup-Ordner konnte nicht dauerhaft zugegriffen werden.</string>
+    <string name="settings_section_scolia">Scolia</string>
+    <string name="settings_scolia_email_hint">Scolia E-Mail</string>
+    <string name="settings_scolia_password_hint">Scolia Passwort</string>
 </resources>

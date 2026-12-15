@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.widget.doAfterTextChanged
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.lifecycleScope
 import com.walkon.app.R
@@ -159,6 +160,19 @@ class SettingsActivity : BaseActivity() {
 
         findViewById<View>(R.id.btnBackupImport).setOnClickListener {
             importBackupLauncher.launch(arrayOf("application/zip", "application/x-zip-compressed", "*/*"))
+        }
+
+        val etScoliaEmail = findViewById<com.google.android.material.textfield.TextInputEditText>(R.id.etScoliaEmail)
+        val etScoliaPassword = findViewById<com.google.android.material.textfield.TextInputEditText>(R.id.etScoliaPassword)
+
+        etScoliaEmail.setText(settingsManager.scoliaEmail)
+        etScoliaEmail.doAfterTextChanged {
+            settingsManager.scoliaEmail = it?.toString() ?: ""
+        }
+
+        etScoliaPassword.setText(settingsManager.scoliaPassword)
+        etScoliaPassword.doAfterTextChanged {
+            settingsManager.scoliaPassword = it?.toString() ?: ""
         }
 
         val rowKeepCpuDarts = findViewById<View>(R.id.rowKeepCpuDartsInBoard)
