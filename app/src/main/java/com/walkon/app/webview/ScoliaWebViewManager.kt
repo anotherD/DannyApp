@@ -413,8 +413,10 @@ class ScoliaWebViewManager(
                     window.__scoliaBoardNameTimer = setInterval(function() {
                         try {
                             const boardInfo = document.querySelector('.styles_boardInfo__i6EQ9');
-                            let boardName = null;
+                            const calibrateBtn = document.querySelector('button[data-game-action="calibrate"], button[aria-label="Calibrate board"]');
+
                             if (boardInfo) {
+                                let boardName = null;
                                 const labels = boardInfo.querySelectorAll('.styles_label__5JPJE');
                                 labels.forEach(function(lbl) {
                                     if (lbl.textContent && lbl.textContent.trim().includes('Board-Name:')) {
@@ -434,9 +436,19 @@ class ScoliaWebViewManager(
                                         boardName = aria.replace('Join board:', '').trim();
                                     }
                                 }
+                                if (boardName) {
+                                    window.__scoliaLastKnownBoardName = boardName;
+                                }
+                            } else if (calibrateBtn) {
+                                if (!window.__scoliaLastKnownBoardName) {
+                                    window.__scoliaLastKnownBoardName = "Scolia Board";
+                                }
+                            } else {
+                                window.__scoliaLastKnownBoardName = null;
                             }
+
                             if (window.AndroidApp && window.AndroidApp.onBoardNameChanged) {
-                                window.AndroidApp.onBoardNameChanged(boardName);
+                                window.AndroidApp.onBoardNameChanged(window.__scoliaLastKnownBoardName);
                             }
                         } catch(e) {}
                     }, $BOARD_NAME_CHECK_INTERVAL_MS);
@@ -555,14 +567,12 @@ class ScoliaWebViewManager(
                                 }
 
                                 if (targetCard) {
-                                    const buttons = Array.from(targetCard.querySelectorAll('button'));
-                                    let startBtn = buttons.length >= 2 ? buttons[1] : null;
-                                    if (!startBtn) {
-                                        const loadPresetBtns = targetCard.querySelectorAll('button[id^="load-preset-"]');
-                                        if (loadPresetBtns.length > 0) {
-                                            startBtn = loadPresetBtns[loadPresetBtns.length - 1];
-                                        }
-                                    }
+                                    const presetButtons = Array.from(targetCard.querySelectorAll('button[id^="load-preset-"]'));
+                                    const startBtn = presetButtons.find(function(btn) {
+                                        const cls = btn.className || '';
+                                        const txt = (btn.textContent || '').trim().toLowerCase();
+                                        return cls.includes('Primary') || txt === 'jetzt starten' || txt === 'start now';
+                                    }) || (presetButtons.length > 0 ? presetButtons[presetButtons.length - 1] : null);
 
                                     if (startBtn) {
                                         if (startBtn.disabled) {
