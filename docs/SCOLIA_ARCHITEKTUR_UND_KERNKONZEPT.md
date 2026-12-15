@@ -16,7 +16,7 @@ Nutzung des Scolia-Kamerasystems als reiner, lokaler **Hardware-Sensor zur Wurfe
 ## 🏗️ Architektur & Funktionsweise
 
 ### 1. Scolia als reiner Hardware-Sensor (Einweg-Kommunikation)
-* Ein Android-`WebView` lädt die offizielle Scolia-Web-App (`https://game.scoliadarts.com/game`) und hält dort ein Endlos-/Trainings-Spiel aktiv (bevorzugt ein **9999-Punkte-Spiel mit 1–8 Spielern**, wodurch bis zu 79.992 Punkte bzw. ~4.000 Darts ohne Neustart geworfen werden können).
+* Ein zentral im `AppContainer` gehaltener Headless-Android-`WebView` (`ScoliaWebViewManager`) lädt die offizielle Scolia-Web-App (`https://game.scoliadarts.com/game`) im Hintergrund und hält dort ein Endlos-/Trainings-Spiel aktiv (bevorzugt ein **9999-Punkte-Spiel mit 1–8 Spielern**, wodurch bis zu 79.992 Punkte bzw. ~4.000 Darts ohne Neustart geworfen werden können).
 * Das Scolia-Kamerasystem erfasst kontinuierlich alle Würfe am Board.
 * Über einen injizierten JavaScript-Hook (`WebSocket Proxy` in `ScoliaWebViewManager.kt`) werden alle eintreffenden WebSocket-Nachrichten sowie Verbindungsstatus-Änderungen (`open`, `close`, `error`) in Echtzeit über `@JavascriptInterface` (`ScoliaRepository`) an Kotlin weitergeleitet.
 * **Vorteil:** Es müssen **keine** Bot-Würfe oder Steuerbefehle an das Scolia-Backend zurückgesendet werden. Die App verarbeitet die gesamte 501-Spiellogik, Bot-Gegner und Turnierbaum-Progression lokal in der `MatchEngine` und ist dadurch 100 % unabhängig und zukunftssicher.
@@ -45,10 +45,11 @@ Nutzung des Scolia-Kamerasystems als reiner, lokaler **Hardware-Sensor zur Wurfe
 
 ## 🛠️ Technische Umsetzung
 
-### 1. WebSocket Proxy Hook (`webview/ScoliaWebViewManager.kt`)
+### 1. WebSocket Proxy Hook, Auto-Login & Headless-Autostart (`webview/ScoliaWebViewManager.kt`)
 * Injiziert einen `Proxy` um `window.WebSocket`, der sowohl `addEventListener('message', ...)` als auch `ws.onmessage = ...` (mit Duplikat-Schutz `event.__scoliaProcessed`) abfängt und an `window.AndroidApp.onScoliaMessage(event.data)` übergibt.
-* Überwacht zusätzlich `open`, `close` und `error` Events und meldet den Verbindungszustand über `window.AndroidApp.onWebSocketStateChanged(isOpen)` an `ScoliaRepository`.
-* **WebView-Konfiguration:** JavaScript & DOM Storage aktiv, Desktop-Chrome User-Agent, Cookie-Persistenz für den einmaligen Scolia-Login sowie AdBlocker für `posthog.com`.
+* Überwacht zusätzlich `open`, `close` und `error` Events sowie den verbundenen Board-Namen im DOM (`.styles_boardInfo__i6EQ9` -> `Board-Name:`) und meldet Änderungen über `onWebSocketStateChanged` bzw. `onBoardNameChanged` an `ScoliaRepository`.
+* **WebView-Konfiguration & Cookie-Persistenz:** JavaScript, DOM Storage & WebSQL/Database aktiv, Desktop-Chrome User-Agent, sofortiges `CookieManager.getInstance().flush()` nach Seitenladen und beim Verlassen des Browsers sowie AdBlocker für `posthog.com`.
+* **Optionaler Auto-Login & „Autostart Scolia Match“:** Sind in `SettingsManager` E-Mail und Passwort hinterlegt, füllt `tryAutoLogin()` die Scolia-Loginseite (`#email`, `#password`) automatisch aus und sendet sie ab. Über **„Autostart Scolia Match“** steuert `startAutoMatch()` den Headless-WebView vollautomatisch im Hintergrund (Login-Prüfung → `/game` → Board-Beitritt mit `10 s` Online-Timeout → `X01` wählen → `9999`-Preset starten; bei fehlendem Login oder offline Board erscheint ein Warn-Dialog).
 * **WebView-Debugging:** `WebView.setWebContentsDebuggingEnabled(true)` ist ausschließlich in Debug-Builds (`FLAG_DEBUGGABLE`) aktiv (`chrome://inspect`).
 
 ### 2. Event-Verarbeitung, Status, Watchdog & Logging (`data/ScoliaRepository.kt`, `ScoliaEventParser.kt`, `ScoliaLogger.kt`, `ScoliaModels.kt`)
@@ -63,12 +64,13 @@ Nutzung des Scolia-Kamerasystems als reiner, lokaler **Hardware-Sensor zur Wurfe
 * **Automatische Checkout-Darts-Auswertung (`domain/match/MatchEngine.kt`):** Ermittelt beim Abschluss einer Aufnahme anhand vorberechneter Ziel-Kreise (`80,0 mm` Radius um Ziel-Doppel `166,0 mm` bzw. Bull `(0, 0)`) und Umstell-Kreise (`50,0 mm` Radius um äußere Single-Felder `134,5 mm`), ob ein Wurf bei möglichem 1-Dart-Finish ein echter Checkout-Versuch oder ein Umstellen auf ein Doppel war (inkl. Berücksichtigung manueller Korrekturen). Details siehe [LIVE_MATCH_UND_ENGINE.md](LIVE_MATCH_UND_ENGINE.md#33-automatische-checkout-darts-auswertung--live-statistiken).
 * **Eigenständiger Scolia-Browser (`ui/scolia/ScoliaBrowserActivity.kt`):**
   * Läuft als eigener Task (`launchMode="singleTask"`, `taskAffinity="com.walkon.app.scolia"`) und deaktiviert das automatische External-Display-Routing (`allowExternalDisplayRouting = false`), sodass der Browser bei angeschlossenem externem Monitor auf dem Smartphone-Display bleibt, während die Walk-On-App auf dem großen Monitor läuft.
-  * Über das Walk-On-Launcher-Icon in der Toolbar kehrt der User direkt zur laufenden Walk-On-Activity zurück (`moveTaskToBack(true)` bzw. `REORDER_TO_FRONT` inkl. `EXTRA_RETURN_EXTRAS`), während `WebView` und WebSocket-Session im Hintergrund weiterlaufen.
+  * Hängt die zentrale `WebView`-Instanz aus `AppContainer.scoliaWebViewManager` beim Öffnen in `scoliaWebViewContainer` ein und beim Schließen wieder aus, ohne sie zu zerstören. Über das Walk-On-Launcher-Icon in der Toolbar kehrt der User direkt zur laufenden Walk-On-Activity zurück (`moveTaskToBack(true)` bzw. `REORDER_TO_FRONT` inkl. `EXTRA_RETURN_EXTRAS`), während `WebView` und WebSocket-Session im Hintergrund weiterlaufen.
 * **Toolbar-Status-Dialog & Live-Match-Warnung (`ui/BaseActivity.kt`, `ui/match/LiveMatchActivity.kt`, `dialog_scolia_status.xml`):**
   * Das Scolia-Logo in der Top-Toolbar visualisiert die drei Verbindungszustände (Graustufen = getrennt, gedämpft = verbunden/Lobby, voll grün = Spiel läuft).
-  * Ein Klick auf das Logo öffnet den dreizeiligen Status-Dialog (**Browser**, **Login-Status**, **Spiel-Status** in Grün/Rot) samt Button **„Scolia Browser öffnen“**.
-  * Im `LiveMatchActivity` warnt ein nicht-abbrechbarer **ACHTUNG-Dialog** beim Start (`onCreate` / `onResume`) sowie bei jedem Verbindungs- oder Spielabbruch während des Matches, solange `connectionState != IN_GAME` ist.
-  * Zusätzlich löst `ScoliaRepository.lowScoreWarnings` im `LiveMatchActivity` denselben Warndialog (mit Buttons „Scolia Browser öffnen“ und „Ignorieren“) aus, sobald irgendein Spieler im aktiven Scolia-Spiel unter 200 Restpunkte (`1..199`) fällt.
+  * Ein Klick auf das Logo öffnet den vierzeiligen Status-Dialog (**Browser**, **Login-Status**, **Spiel-Status**, **Board** in Grün/Rot) samt Buttons **„Autostart Scolia Match“** (solange kein Spiel läuft) und **„Scolia Browser öffnen“**.
+  * Im `LiveMatchActivity` warnt ein nicht-abbrechbarer **ACHTUNG-Dialog** beim Start (`onCreate` / `onResume`) sowie bei jedem Verbindungs- oder Spielabbruch während des Matches (inkl. Button **„Autostart Scolia Match“**), solange `connectionState != IN_GAME` ist.
+  * Zusätzlich löst `ScoliaRepository.lowScoreWarnings` im `LiveMatchActivity` denselben Warndialog (mit Buttons „Scolia Browser öffnen“, „Autostart Scolia Match“ und „Ignorieren“) aus, sobald irgendein Spieler im aktiven Scolia-Spiel unter 200 Restpunkte (`1..199`) fällt.
+
 ---
 
 ## ✅ Verifizierte Erkenntnisse aus Board-Tests
@@ -82,7 +84,7 @@ Nutzung des Scolia-Kamerasystems als reiner, lokaler **Hardware-Sensor zur Wurfe
 ---
 
 ## 🚀 Geplante Ausbaustufen (TODOs)
-* **JS-Automatisierung für Dauerbetrieb:** Automatisches Starten eines 9999er-Spiels (1–8 Spieler) nach Login sowie automatisches Rematch/Neustart bei `GAME_ENDED_STATISTICS` per `evaluateJavascript(...)`.
+* **JS-Automatisierung für Rematch:** Automatisches Rematch/Neustart bei `GAME_ENDED_STATISTICS` per `evaluateJavascript(...)`.
 * **Erweiterte Board- & Kamera-Status-Infos:** Auswertung von `boardCurrentStateUpdate` (`Online`, `Calibrating`, `Throw`, `Takeout`) im Status-Dialog der Toolbar.
 
 ---
