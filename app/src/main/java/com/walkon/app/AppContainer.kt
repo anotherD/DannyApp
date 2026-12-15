@@ -25,6 +25,7 @@ import com.walkon.app.domain.usecase.GetTournamentSummaryUseCase
 import com.walkon.app.domain.usecase.InitializeCareerOomUseCase
 import com.walkon.app.domain.usecase.TournamentProgressionUseCase
 import com.walkon.app.domain.usecase.TournamentQualificationUseCase
+import com.walkon.app.webview.ScoliaWebViewManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -69,6 +70,13 @@ class AppContainer(context: Context) {
      * Singleton instance of Scolia repository.
      */
     val scoliaRepository: ScoliaRepository by lazy { ScoliaRepository(appContext) }
+
+    /**
+     * Singleton instance of Scolia web view manager.
+     */
+    val scoliaWebViewManager: ScoliaWebViewManager by lazy {
+        ScoliaWebViewManager(appContext, scoliaRepository)
+    }
 
     /**
      * Singleton instance of SharedPreferences settings manager.

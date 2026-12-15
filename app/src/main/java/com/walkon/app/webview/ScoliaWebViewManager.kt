@@ -1,6 +1,7 @@
 package com.walkon.app.webview
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.graphics.Bitmap
 import android.util.Log
@@ -12,6 +13,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.walkon.app.appContainer
+import com.walkon.app.data.ScoliaConnectionState
 import com.walkon.app.data.ScoliaRepository
 import java.io.ByteArrayInputStream
 import kotlinx.coroutines.Dispatchers
@@ -22,9 +24,19 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 
 class ScoliaWebViewManager(
-    private val webView: WebView,
+    context: Context,
     private val repository: ScoliaRepository,
 ) {
+
+    val webView: WebView = WebView(context.applicationContext)
+    private var isInitialized = false
+
+    fun ensureInitialized(urlToLoad: String = DEFAULT_SCOLIA_URL) {
+        if (!isInitialized) {
+            isInitialized = true
+            setupWebView(urlToLoad)
+        }
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     fun setupWebView(urlToLoad: String = "https://game.scoliadarts.com/game") {
@@ -396,6 +408,171 @@ class ScoliaWebViewManager(
                 window.WebSocket = WebSocketProxy;
                 window.WebSocket.__isHooked = true;
                 console.log("🎯 Scolia WebSocket Hook aktiv!");
+
+                if (!window.__scoliaBoardNameTimer) {
+                    window.__scoliaBoardNameTimer = setInterval(function() {
+                        try {
+                            const boardInfo = document.querySelector('.styles_boardInfo__i6EQ9');
+                            let boardName = null;
+                            if (boardInfo) {
+                                const labels = boardInfo.querySelectorAll('.styles_label__5JPJE');
+                                labels.forEach(function(lbl) {
+                                    if (lbl.textContent && lbl.textContent.trim().includes('Board-Name:')) {
+                                        const parent = lbl.parentElement;
+                                        if (parent) {
+                                            const valEl = parent.querySelector('.styles_value__AUPgg');
+                                            if (valEl && valEl.textContent) {
+                                                boardName = valEl.textContent.trim();
+                                            }
+                                        }
+                                    }
+                                });
+                                if (!boardName) {
+                                    const joinBtn = boardInfo.querySelector('button[aria-label^="Join board:"]') || document.querySelector('button[aria-label^="Join board:"]');
+                                    if (joinBtn) {
+                                        const aria = joinBtn.getAttribute('aria-label') || '';
+                                        boardName = aria.replace('Join board:', '').trim();
+                                    }
+                                }
+                            }
+                            if (window.AndroidApp && window.AndroidApp.onBoardNameChanged) {
+                                window.AndroidApp.onBoardNameChanged(boardName);
+                            }
+                        } catch(e) {}
+                    }, $BOARD_NAME_CHECK_INTERVAL_MS);
+                }
+            })();
+        """.trimIndent()
+
+        webView.evaluateJavascript(jsCode, null)
+    }
+
+    fun startAutoMatch(noBoardWarningResId: Int, missingLoginWarningResId: Int) {
+        ensureInitialized()
+        if (repository.connectionState.value == ScoliaConnectionState.IN_GAME) {
+            return
+        }
+        val settings = webView.context.appContainer.settingsManager
+        val hasCredentials = settings.scoliaEmail.isNotBlank() && settings.scoliaPassword.isNotBlank()
+
+        val jsCode = """
+            (function() {
+                try {
+                    if (window.__scoliaAutoStartTimer) {
+                        clearInterval(window.__scoliaAutoStartTimer);
+                        window.__scoliaAutoStartTimer = null;
+                    }
+
+                    const noBoardResId = $noBoardWarningResId;
+                    const missingLoginResId = $missingLoginWarningResId;
+                    const hasCredentials = $hasCredentials;
+
+                    let gamePageStartTime = null;
+                    let clickedX01Selector = false;
+
+                    window.__scoliaAutoStartTimer = setInterval(function() {
+                        try {
+                            const path = window.location.pathname;
+                            const dashboardLink = document.querySelector('a[href="/dashboard"]');
+                            const x01Selector = document.getElementById('game-setup-game-selector-X01');
+                            const boardInfo = document.querySelector('.styles_boardInfo__i6EQ9');
+                            const hasSetupForm = x01Selector || boardInfo;
+
+                            // 1. Bereits im Spiel
+                            if (dashboardLink && (path.includes('/match') || path.includes('/live') || !hasSetupForm)) {
+                                clearInterval(window.__scoliaAutoStartTimer);
+                                window.__scoliaAutoStartTimer = null;
+                                return;
+                            }
+
+                            // 2. Login-Seite (/login oder #email & #password sichtbar)
+                            const emailInput = document.getElementById('email');
+                            const passInput = document.getElementById('password');
+                            const isLoginPage = path.includes('/login') || (emailInput && passInput && emailInput.offsetParent !== null);
+                            if (isLoginPage) {
+                                if (!hasCredentials) {
+                                    clearInterval(window.__scoliaAutoStartTimer);
+                                    window.__scoliaAutoStartTimer = null;
+                                    if (window.AndroidApp && window.AndroidApp.onAutoStartFailed) {
+                                        window.AndroidApp.onAutoStartFailed(missingLoginResId);
+                                    }
+                                    return;
+                                }
+                                return;
+                            }
+
+                            // 3. Lobby (/dashboard)
+                            const gameLink = document.querySelector('a[href="/game"]');
+                            if (gameLink && !path.includes('/game')) {
+                                gameLink.click();
+                                return;
+                            }
+
+                            // 4. Board-Auswahl auf /game
+                            if (path.includes('/game')) {
+                                if (!gamePageStartTime) {
+                                    gamePageStartTime = Date.now();
+                                }
+
+                                const isBoardConnected = x01Selector || boardInfo;
+                                const joinBtn = document.querySelector('button[aria-label^="Join board:"]');
+
+                                if (!isBoardConnected) {
+                                    if (joinBtn && joinBtn.offsetParent !== null) {
+                                        joinBtn.click();
+                                    } else {
+                                        if (Date.now() - gamePageStartTime >= $BOARD_ONLINE_TIMEOUT_MS) {
+                                            clearInterval(window.__scoliaAutoStartTimer);
+                                            window.__scoliaAutoStartTimer = null;
+                                            if (window.AndroidApp && window.AndroidApp.onAutoStartFailed) {
+                                                window.AndroidApp.onAutoStartFailed(noBoardResId);
+                                            }
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                }
+
+                                // 5. X01 wählen & 9999-Preset starten
+                                const presetCards = Array.from(document.querySelectorAll('.styles_preset__58ImK'));
+                                let targetCard = presetCards.find(function(card) {
+                                    const config = card.querySelector('.styles_gameConfiguration__6fcC0');
+                                    return config && config.textContent && config.textContent.trim().startsWith('9999');
+                                });
+
+                                if (!targetCard) {
+                                    targetCard = presetCards.find(function(card) {
+                                        return card.querySelector('button[id^="load-preset-"]');
+                                    });
+                                }
+
+                                if (targetCard) {
+                                    const buttons = Array.from(targetCard.querySelectorAll('button'));
+                                    let startBtn = buttons.length >= 2 ? buttons[1] : null;
+                                    if (!startBtn) {
+                                        const loadPresetBtns = targetCard.querySelectorAll('button[id^="load-preset-"]');
+                                        if (loadPresetBtns.length > 0) {
+                                            startBtn = loadPresetBtns[loadPresetBtns.length - 1];
+                                        }
+                                    }
+
+                                    if (startBtn) {
+                                        if (startBtn.disabled) {
+                                            if (!clickedX01Selector && x01Selector) {
+                                                x01Selector.click();
+                                                clickedX01Selector = true;
+                                            }
+                                        } else {
+                                            startBtn.click();
+                                            clearInterval(window.__scoliaAutoStartTimer);
+                                            window.__scoliaAutoStartTimer = null;
+                                        }
+                                    }
+                                }
+                            }
+                        } catch(e) {}
+                    }, $AUTO_START_POLL_INTERVAL_MS);
+                } catch(e) {}
             })();
         """.trimIndent()
 
@@ -403,6 +580,7 @@ class ScoliaWebViewManager(
     }
 
     companion object {
+        const val DEFAULT_SCOLIA_URL = "https://game.scoliadarts.com/game"
         private const val TAG = "ScoliaWebViewManager"
         private const val WalkOnScoliaTag = "WalkOnScolia"
         private const val HEALTH_CHECK_INTERVAL_MS = 10_000L
@@ -410,5 +588,8 @@ class ScoliaWebViewManager(
         private const val AUTO_LOGIN_INTERVAL_MS = 300L
         private const val AUTO_LOGIN_MAX_ATTEMPTS = 50
         private const val AUTO_LOGIN_SUBMIT_DELAY_MS = 250L
+        private const val BOARD_NAME_CHECK_INTERVAL_MS = 1500L
+        private const val AUTO_START_POLL_INTERVAL_MS = 400L
+        private const val BOARD_ONLINE_TIMEOUT_MS = 10_000L
     }
 }

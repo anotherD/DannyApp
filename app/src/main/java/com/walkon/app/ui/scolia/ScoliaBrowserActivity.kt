@@ -3,14 +3,13 @@ package com.walkon.app.ui.scolia
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.webkit.CookieManager
-import android.webkit.WebView
 import android.widget.ImageView
 import androidx.activity.OnBackPressedCallback
 import com.walkon.app.R
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.MainActivity
-import com.walkon.app.webview.ScoliaWebViewManager
 
 class ScoliaBrowserActivity : BaseActivity() {
 
@@ -18,7 +17,6 @@ class ScoliaBrowserActivity : BaseActivity() {
 
     private var returnActivityClassName: String? = null
     private var returnExtras: Bundle? = null
-    private lateinit var webViewManager: ScoliaWebViewManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,7 +25,17 @@ class ScoliaBrowserActivity : BaseActivity() {
         returnActivityClassName = intent.getStringExtra(EXTRA_RETURN_ACTIVITY_CLASS)
         returnExtras = intent.getBundleExtra(EXTRA_RETURN_EXTRAS)
 
-        val webView: WebView = findViewById(R.id.scoliaWebView)
+        val container: ViewGroup = findViewById(R.id.scoliaWebViewContainer)
+        val webView = appContainer.scoliaWebViewManager.webView
+        (webView.parent as? ViewGroup)?.removeView(webView)
+        container.addView(
+            webView,
+            ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        )
+        appContainer.scoliaWebViewManager.ensureInitialized()
 
         setupToolbar(
             titleText = getString(R.string.scolia_browser),
@@ -43,13 +51,10 @@ class ScoliaBrowserActivity : BaseActivity() {
             returnToWalkOnApp()
         }
 
-        webViewManager = ScoliaWebViewManager(webView, appContainer.scoliaRepository)
-        webViewManager.setupWebView()
-
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                val currentWebView: WebView? = findViewById(R.id.scoliaWebView)
-                if (currentWebView != null && currentWebView.canGoBack()) {
+                val currentWebView = appContainer.scoliaWebViewManager.webView
+                if (currentWebView.canGoBack()) {
                     currentWebView.goBack()
                 } else {
                     returnToWalkOnApp()
@@ -72,13 +77,16 @@ class ScoliaBrowserActivity : BaseActivity() {
 
     override fun onDestroy() {
         CookieManager.getInstance().flush()
+        val container: ViewGroup? = findViewById(R.id.scoliaWebViewContainer)
+        val webView = appContainer.scoliaWebViewManager.webView
+        container?.removeView(webView)
         appContainer.scoliaRepository.setBrowserActive(false)
         super.onDestroy()
     }
 
     override fun onToolbarNavigationClicked() {
-        val currentWebView: WebView? = findViewById(R.id.scoliaWebView)
-        if (currentWebView != null && currentWebView.canGoBack()) {
+        val currentWebView = appContainer.scoliaWebViewManager.webView
+        if (currentWebView.canGoBack()) {
             currentWebView.goBack()
         } else {
             returnToWalkOnApp()

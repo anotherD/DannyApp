@@ -2,6 +2,7 @@ package com.walkon.app.data
 
 import android.content.Context
 import android.webkit.JavascriptInterface
+import androidx.annotation.StringRes
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -38,6 +39,16 @@ class ScoliaRepository(context: Context) {
 
     private val _lowScoreWarnings = MutableSharedFlow<Int>(extraBufferCapacity = 1)
     val lowScoreWarnings: SharedFlow<Int> = _lowScoreWarnings.asSharedFlow()
+
+    private val _connectedBoardName = MutableStateFlow<String?>(null)
+    val connectedBoardName: StateFlow<String?> = _connectedBoardName.asStateFlow()
+
+    private val _autoStartWarningResIds = MutableSharedFlow<Int>(extraBufferCapacity = 1)
+    val autoStartWarningResIds: SharedFlow<Int> = _autoStartWarningResIds.asSharedFlow()
+
+    fun emitAutoStartWarning(@StringRes messageResId: Int) {
+        _autoStartWarningResIds.tryEmit(messageResId)
+    }
 
     private fun updateConnectionStateWithReason(newState: ScoliaConnectionState, reason: String) {
         val oldState = _connectionState.value
@@ -142,8 +153,25 @@ class ScoliaRepository(context: Context) {
                     updateConnectionStateWithReason(ScoliaConnectionState.CONNECTED, "WebSocket opened")
                 }
             } else {
+                _connectedBoardName.value = null
                 updateConnectionStateWithReason(ScoliaConnectionState.DISCONNECTED, "WebSocket closed")
             }
+        }
+
+        @Suppress("unused")
+        @JavascriptInterface
+        fun onBoardNameChanged(boardName: String?) {
+            val normalized = boardName?.trim()?.takeIf { it.isNotEmpty() }
+            if (_connectedBoardName.value != normalized) {
+                _connectedBoardName.value = normalized
+                scoliaLogger.logInfo("Board-Status: ${normalized ?: "Kein Board verbunden"}")
+            }
+        }
+
+        @Suppress("unused")
+        @JavascriptInterface
+        fun onAutoStartFailed(messageResId: Int) {
+            emitAutoStartWarning(messageResId)
         }
     }
 
