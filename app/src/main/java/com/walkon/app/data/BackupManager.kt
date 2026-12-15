@@ -165,6 +165,9 @@ class BackupManager(
                 }
             } finally {
                 tempDirectory.deleteRecursively()
+                context.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
+                context.externalCacheDir?.listFiles()?.forEach { it.deleteRecursively() }
+                context.getSharedPreferences(DB_PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
             }
         }
     }
@@ -191,5 +194,6 @@ class BackupManager(
         private const val DATABASE_NAME = "walkon_database"
         private const val AVATAR_DIR_NAME = "profile_avatars"
         private const val TEMP_RESTORE_DIR_NAME = "backup_restore_temp"
+        private const val DB_PREFS_NAME = "app_db_prefs"
     }
 }
