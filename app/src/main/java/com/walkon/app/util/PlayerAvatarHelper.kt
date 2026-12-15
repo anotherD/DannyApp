@@ -28,7 +28,7 @@ object PlayerAvatarHelper {
 
     private const val TAG = "PlayerAvatarHelper"
     private const val TARGET_AVATAR_WIDTH = 432
-    private const val TARGET_AVATAR_HEIGHT = 600
+    private const val TARGET_AVATAR_HEIGHT = 540
 
     fun createTempCameraUri(context: Context): Pair<Uri, File> {
         val cameraDir = File(context.cacheDir, "camera").apply { mkdirs() }
