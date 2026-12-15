@@ -490,4 +490,17 @@
     <string name="qschool_winners_dialog_title">Q-School abgeschlossen</string>
     <string name="qschool_winners_dialog_message">Folgende Spieler haben eine neue 2-Jahres-Tourcard für Saison %d gewonnen:</string>
     <string name="qschool_winners_dialog_continue">Weiter</string>
+    <string name="settings_section_backup">Backup &amp; Wiederherstellung</string>
+    <string name="settings_auto_backup">Automatisches Backup</string>
+    <string name="settings_info_auto_backup">Erstellt nach jedem abgeschlossenen eigenen Match und nach jedem beendeten Turnier automatisch eine ZIP-Sicherung (Datenbank &amp; Profilbilder) im ausgewählten Backup-Ordner.\n\nHinweis: Vorhandene Backups werden nicht automatisch gelöscht.</string>
+    <string name="settings_backup_folder_label">Backup-Ordner</string>
+    <string name="settings_backup_folder_not_set">Kein Ordner ausgewählt</string>
+    <string name="settings_backup_folder_select">Ordner wählen</string>
+    <string name="settings_backup_export">Backup exportieren</string>
+    <string name="settings_backup_import">Backup wiederherstellen</string>
+    <string name="backup_export_success">Backup erfolgreich gespeichert!</string>
+    <string name="backup_import_confirm_title">Backup wiederherstellen?</string>
+    <string name="backup_import_confirm_message">Alle aktuellen Karrieren, Profile und Spielstände werden durch das ausgewählte Backup überschrieben. Die App wird danach automatisch neu gestartet.</string>
+    <string name="backup_import_confirm_positive">Wiederherstellen</string>
+    <string name="backup_folder_permission_error">Auf den gewählten Backup-Ordner konnte nicht dauerhaft zugegriffen werden.</string>
 </resources>

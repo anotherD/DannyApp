@@ -1,16 +1,24 @@
 package com.walkon.app.ui.settings
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.documentfile.provider.DocumentFile
+import androidx.lifecycle.lifecycleScope
 import com.walkon.app.R
 import com.walkon.app.ui.BaseActivity
+import com.walkon.app.ui.MainActivity
+import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.ui.profile.ProfilesActivity
 import com.walkon.app.util.DialogHelper
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.slider.Slider
+import kotlinx.coroutines.launch
 import kotlin.math.roundToLong
 
 /**
@@ -26,6 +34,73 @@ class SettingsActivity : BaseActivity() {
     private lateinit var tvBotDelayTakeoutValue: TextView
     private lateinit var cardProfiles: MaterialCardView
     private lateinit var cardPlayers: MaterialCardView
+
+    private val selectBackupFolderLauncher = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) {
+            try {
+                contentResolver.takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                )
+            } catch (e: SecurityException) {
+                appContainer.reportError("Backup-Ordner Berechtigungen", e)
+            }
+            settingsManager.autoBackupTreeUri = uri.toString()
+            settingsManager.autoBackupEnabled = true
+        } else {
+            if (settingsManager.autoBackupTreeUri.isNullOrBlank()) {
+                settingsManager.autoBackupEnabled = false
+            }
+        }
+        updateBackupFolderUi()
+    }
+
+    private val exportBackupLauncher = registerForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+        if (uri != null) {
+            val loadingOverlay = findViewById<View>(R.id.layoutSettingsLoadingOverlay)
+            UIHelper.bindLoadingOverlay(loadingOverlay, isVisible = true, message = getString(R.string.loading))
+            lifecycleScope.launch {
+                try {
+                    appContainer.backupManager.exportBackupToUri(uri)
+                    showMessage(R.string.backup_export_success)
+                } catch (e: Exception) {
+                    appContainer.reportError("Backup exportieren", e)
+                } finally {
+                    UIHelper.bindLoadingOverlay(loadingOverlay, isVisible = false)
+                }
+            }
+        }
+    }
+
+    private val importBackupLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            DialogHelper.showMessageDialog(
+                context = this,
+                title = getString(R.string.backup_import_confirm_title),
+                message = getString(R.string.backup_import_confirm_message),
+                positiveButtonText = getString(R.string.backup_import_confirm_positive),
+                negativeButtonText = getString(R.string.dialog_cancel),
+                isDestructive = true
+            ) {
+                val loadingOverlay = findViewById<View>(R.id.layoutSettingsLoadingOverlay)
+                UIHelper.bindLoadingOverlay(loadingOverlay, isVisible = true, message = getString(R.string.loading))
+                lifecycleScope.launch {
+                    try {
+                        appContainer.backupManager.importBackupFromUri(uri)
+                        val intent = Intent(this@SettingsActivity, MainActivity::class.java).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        }
+                        startActivity(intent)
+                        android.os.Process.killProcess(android.os.Process.myPid())
+                        kotlin.system.exitProcess(0)
+                    } catch (e: Exception) {
+                        UIHelper.bindLoadingOverlay(loadingOverlay, isVisible = false)
+                        appContainer.reportError("Backup wiederherstellen", e)
+                    }
+                }
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,7 +128,40 @@ class SettingsActivity : BaseActivity() {
         bindSwitchRow(R.id.rowModernMatchCard, R.string.settings_modern_match_card, R.string.settings_info_modern_match_card, settingsManager.useModernMatchCardStyle) { settingsManager.useModernMatchCardStyle = it }
         bindSwitchRow(R.id.rowAlternativeDartboardColors, R.string.settings_alternative_dartboard_colors, R.string.settings_info_alternative_dartboard_colors, settingsManager.useAlternativeDartboardColors) { settingsManager.useAlternativeDartboardColors = it }
 
-        val rowKeepCpuDarts = findViewById<android.view.View>(R.id.rowKeepCpuDartsInBoard)
+        bindSwitchRow(R.id.rowAutoBackup, R.string.settings_auto_backup, R.string.settings_info_auto_backup, settingsManager.autoBackupEnabled) { isChecked ->
+            if (isChecked) {
+                val uriStr = settingsManager.autoBackupTreeUri
+                val isValidFolder = uriStr != null && try {
+                    DocumentFile.fromTreeUri(this, Uri.parse(uriStr))?.canWrite() == true
+                } catch (_: Exception) {
+                    false
+                }
+                if (!isValidFolder) {
+                    selectBackupFolderLauncher.launch(null)
+                } else {
+                    settingsManager.autoBackupEnabled = true
+                }
+            } else {
+                settingsManager.autoBackupEnabled = false
+            }
+            updateBackupFolderUi()
+        }
+
+        updateBackupFolderUi()
+
+        findViewById<View>(R.id.btnSelectBackupFolder).setOnClickListener {
+            selectBackupFolderLauncher.launch(null)
+        }
+
+        findViewById<View>(R.id.btnBackupExport).setOnClickListener {
+            exportBackupLauncher.launch(appContainer.backupManager.createBackupFileName())
+        }
+
+        findViewById<View>(R.id.btnBackupImport).setOnClickListener {
+            importBackupLauncher.launch(arrayOf("application/zip", "application/x-zip-compressed", "*/*"))
+        }
+
+        val rowKeepCpuDarts = findViewById<View>(R.id.rowKeepCpuDartsInBoard)
         val tvKeepCpuDartsTitle = rowKeepCpuDarts.findViewById<TextView>(R.id.tvSettingTitle)
         val switchKeepCpuDarts = rowKeepCpuDarts.findViewById<MaterialSwitch>(R.id.switchSetting)
 
@@ -107,7 +215,7 @@ class SettingsActivity : BaseActivity() {
             }
         }
 
-        findViewById<android.view.View>(R.id.btnInfoBotDelayFirstDart).setOnClickListener {
+        findViewById<View>(R.id.btnInfoBotDelayFirstDart).setOnClickListener {
             DialogHelper.showMessageDialog(
                 context = this,
                 title = getString(R.string.settings_bot_delay_first_dart),
@@ -116,7 +224,7 @@ class SettingsActivity : BaseActivity() {
             )
         }
 
-        findViewById<android.view.View>(R.id.btnInfoBotDelayNextDart).setOnClickListener {
+        findViewById<View>(R.id.btnInfoBotDelayNextDart).setOnClickListener {
             DialogHelper.showMessageDialog(
                 context = this,
                 title = getString(R.string.settings_bot_delay_next_dart),
@@ -125,7 +233,7 @@ class SettingsActivity : BaseActivity() {
             )
         }
 
-        findViewById<android.view.View>(R.id.btnInfoBotDelayTakeout).setOnClickListener {
+        findViewById<View>(R.id.btnInfoBotDelayTakeout).setOnClickListener {
             DialogHelper.showMessageDialog(
                 context = this,
                 title = getString(R.string.settings_bot_delay_takeout),
@@ -145,6 +253,30 @@ class SettingsActivity : BaseActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        updateBackupFolderUi()
+    }
+
+    private fun updateBackupFolderUi() {
+        val rowAutoBackup = findViewById<View>(R.id.rowAutoBackup)
+        val switchSetting = rowAutoBackup.findViewById<MaterialSwitch>(R.id.switchSetting)
+        switchSetting.isChecked = settingsManager.autoBackupEnabled
+
+        val tvBackupFolderPath = findViewById<TextView>(R.id.tvBackupFolderPath)
+        val uriStr = settingsManager.autoBackupTreeUri
+        if (!uriStr.isNullOrBlank()) {
+            val docFile = try {
+                DocumentFile.fromTreeUri(this, Uri.parse(uriStr))
+            } catch (_: Exception) {
+                null
+            }
+            tvBackupFolderPath.text = docFile?.name ?: uriStr
+        } else {
+            tvBackupFolderPath.text = getString(R.string.settings_backup_folder_not_set)
+        }
+    }
+
     private fun bindSwitchRow(
         rowId: Int,
         titleResId: Int,
@@ -152,7 +284,7 @@ class SettingsActivity : BaseActivity() {
         initialValue: Boolean,
         onChanged: (Boolean) -> Unit
     ) {
-        val rowView = findViewById<android.view.View>(rowId)
+        val rowView = findViewById<View>(rowId)
         val tvTitle = rowView.findViewById<TextView>(R.id.tvSettingTitle)
         val switch = rowView.findViewById<MaterialSwitch>(R.id.switchSetting)
         val btnInfo = rowView.findViewById<android.widget.ImageView>(R.id.btnSettingInfo)

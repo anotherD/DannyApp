@@ -370,6 +370,100 @@
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Profiles Card -->
+            <TextView
+                style="@style/Widget.WalkOn.Text.SettingsSectionHeader"
+                android:text="@string/settings_section_backup" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/settings_card_margin_bottom"
+                style="@style/Widget.WalkOn.Card"
+                app:cardCornerRadius="@dimen/settings_card_corner_radius"
+                app:strokeWidth="@dimen/settings_card_stroke_width">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/settings_padding">
+
+                    <include
+                        android:id="@+id/rowAutoBackup"
+                        layout="@layout/include_settings_switch_row" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutBackupFolderRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="@dimen/settings_divider_margin_v">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvBackupFolderTitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_backup_folder_label"
+                                android:textSize="@dimen/settings_item_text_size" />
+
+                            <TextView
+                                android:id="@+id/tvBackupFolderPath"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textSize="@dimen/toolbar_subtitle_size"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:maxLines="2"
+                                android:ellipsize="middle"
+                                tools:text="Kein Ordner ausgewählt" />
+
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSelectBackupFolder"
+                            style="@style/Widget.WalkOn.Button.Manage"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="0dp"
+                            android:layout_marginStart="@dimen/settings_info_icon_margin"
+                            android:text="@string/settings_backup_folder_select"
+                            app:icon="@null" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/settings_divider_margin_v" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnBackupExport"
+                        style="@style/Widget.WalkOn.Button.Manage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="0dp"
+                        android:text="@string/settings_backup_export"
+                        app:icon="@null" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnBackupImport"
+                        style="@style/Widget.WalkOn.Button.Manage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/settings_divider_margin_v"
+                        android:layout_marginBottom="0dp"
+                        android:text="@string/settings_backup_import"
+                        app:icon="@null" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
             <include
                 android:id="@+id/cardProfiles"
                 layout="@layout/include_settings_nav_card" />
@@ -381,5 +475,15 @@
 
         </LinearLayout>
     </ScrollView>
+
+    <include
+        android:id="@+id/layoutSettingsLoadingOverlay"
+        layout="@layout/include_loading_overlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
