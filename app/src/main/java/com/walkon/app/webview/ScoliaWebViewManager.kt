@@ -67,6 +67,20 @@ class ScoliaWebViewManager(
                 super.onPageStarted(view, url, favicon)
                 Log.d(TAG, "Webseite startet Laden: $url")
                 injectScoliaHook()
+                webView.evaluateJavascript(
+                    """
+                    (function() {
+                        try {
+                            window.__scoliaAutoLoginAttempted = false;
+                            if (window.__scoliaAutoLoginTimer) {
+                                clearInterval(window.__scoliaAutoLoginTimer);
+                                window.__scoliaAutoLoginTimer = null;
+                            }
+                        } catch(e) {}
+                    })();
+                    """.trimIndent(),
+                    null
+                )
             }
 
             override fun shouldInterceptRequest(
@@ -127,40 +141,59 @@ class ScoliaWebViewManager(
             (function() {
                 try {
                     if (window.__scoliaAutoLoginAttempted) return;
-                    
-                    const passInput = document.querySelector('input[type="password"]');
-                    const emailInput = document.querySelector('input[type="email"], input[name*="email" i], input[type="text"]');
-                    
-                    if (!passInput || !emailInput) return;
-                    if (passInput.value && passInput.value.length > 0) return;
-                    
-                    window.__scoliaAutoLoginAttempted = true;
-                    
-                    function setInputValue(input, value) {
-                        const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-                        if (setter) {
-                            setter.call(input, value);
-                        } else {
-                            input.value = value;
-                        }
-                        input.dispatchEvent(new Event('input', { bubbles: true }));
-                        input.dispatchEvent(new Event('change', { bubbles: true }));
-                    }
-                    
-                    setInputValue(emailInput, $quotedEmail);
-                    setInputValue(passInput, $quotedPassword);
-                    
-                    setTimeout(function() {
-                        const submitBtn = document.querySelector('button[type="submit"], input[type="submit"], button.btn-login, button.login-btn');
-                        if (submitBtn) {
-                            submitBtn.click();
-                        } else {
-                            const form = passInput.closest('form');
-                            if (form) {
-                                form.submit();
+                    if (window.__scoliaAutoLoginTimer) return;
+
+                    let attempts = 0;
+                    const maxAttempts = $AUTO_LOGIN_MAX_ATTEMPTS;
+                    const intervalMs = $AUTO_LOGIN_INTERVAL_MS;
+
+                    window.__scoliaAutoLoginTimer = setInterval(function() {
+                        try {
+                            attempts++;
+                            const emailInput = document.getElementById('email');
+                            const passInput = document.getElementById('password');
+
+                            const isVisible = function(el) {
+                                return el && el.offsetParent !== null;
+                            };
+
+                            if (emailInput && passInput && isVisible(emailInput) && isVisible(passInput)) {
+                                clearInterval(window.__scoliaAutoLoginTimer);
+                                window.__scoliaAutoLoginTimer = null;
+
+                                if (window.__scoliaAutoLoginAttempted) return;
+                                window.__scoliaAutoLoginAttempted = true;
+
+                                const setInputValue = function(input, value) {
+                                    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+                                    if (setter) {
+                                        setter.call(input, value);
+                                    } else {
+                                        input.value = value;
+                                    }
+                                    ['input', 'change', 'blur'].forEach(function(eventType) {
+                                        input.dispatchEvent(new Event(eventType, { bubbles: true }));
+                                    });
+                                };
+
+                                setInputValue(emailInput, $quotedEmail);
+                                setInputValue(passInput, $quotedPassword);
+
+                                setTimeout(function() {
+                                    try {
+                                        const form = passInput.closest('form');
+                                        const submitBtn = form ? form.querySelector('button[type="submit"]') : document.querySelector('button[type="submit"]');
+                                        if (submitBtn) {
+                                            submitBtn.click();
+                                        }
+                                    } catch(e) {}
+                                }, $AUTO_LOGIN_SUBMIT_DELAY_MS);
+                            } else if (attempts >= maxAttempts) {
+                                clearInterval(window.__scoliaAutoLoginTimer);
+                                window.__scoliaAutoLoginTimer = null;
                             }
-                        }
-                    }, 300);
+                        } catch(e) {}
+                    }, intervalMs);
                 } catch(e) {}
             })();
         """.trimIndent()
@@ -374,5 +407,8 @@ class ScoliaWebViewManager(
         private const val WalkOnScoliaTag = "WalkOnScolia"
         private const val HEALTH_CHECK_INTERVAL_MS = 10_000L
         private const val HEALTH_CHECK_REPLY_TIMEOUT_MS = 3_000L
+        private const val AUTO_LOGIN_INTERVAL_MS = 300L
+        private const val AUTO_LOGIN_MAX_ATTEMPTS = 50
+        private const val AUTO_LOGIN_SUBMIT_DELAY_MS = 250L
     }
 }
