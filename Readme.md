@@ -52,7 +52,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
     - [x] User-Match Live-Ansicht (Scoreboard, Restpunkte, Legs/Sets gemäß `MatchDistance` & Double-In/Out, manuelle Eingabe über Touch-Dartboard).
     - [x] Spielsteuerung & Match-Engine (PDC-Ausbullen, Wurf-Verarbeitung, Bot-Wurf-Engine mit konfigurierbarer Verzögerung, Persistenz in Room).
     - [x] Dynamische Checkout-Vorschläge im Live-Match (in den Einstellungen konfigurierbar).
-    - [x] Scolia-Integration im Live-Match & Multi-Monitor-Betrieb (`ScoliaBrowserActivity` mit Toolbar-Umschalter, vierzeiliger Status-Dialog mit Board-Anzeige, Headless-WebView mit Cookie-Persistenz, Auto-Login über Einstellungen, **„Autostart Scolia Match“** für 9999-Spiele im Hintergrund und `ACHTUNG`-Dialog bei fehlender/abgebrochener Session sowie `< 200` Restpunkten).
+    - [x] Scolia-Integration im Live-Match & Multi-Monitor-Betrieb (`ScoliaBrowserActivity` mit Toolbar-Umschalter, einheitlicher live-reaktiver vierzeiliger Status- & Warndialog mit Board-Anzeige, Headless-WebView mit Cookie-Persistenz, Auto-Login über Einstellungen, **„Autostart Scolia Match“** mit Gelb-Fortschrittsanzeige und DOM-Match-Erkennung sowie Warnungen bei fehlender/abgebrochener Session und `< 200` Restpunkten).
     - [x] Automatische Checkout-Darts-Auswertung (geometrische Kreis-Erkennung mit `80,0 mm`-Zielkreis und `50,0 mm`-Umstellkreisen für Scolia- & Touch-Würfe inkl. Korrekturen).
     - [x] Caller-Engine im Live-Match (`CallerVoiceEngine` mit sequenzieller Warteschlange, dynamischen Asset-Callern, Match-Persistenz & Scolia-Stummschaltung).
     - [ ] Scolia-JS-Automatisierung (automatisches Rematch bei Spielende & erweiterte Board-Status-Meldungen im Status-Dialog).
