@@ -62,6 +62,8 @@ abstract class BaseActivity : AppCompatActivity() {
 
     private var displayManager: DisplayManager? = null
     private var isMovingDisplay = false
+    private var activeScoliaStatusDialog: AlertDialog? = null
+    private var activeScoliaWarningMessageResId: Int? = null
 
     private val displayListener = object : DisplayManager.DisplayListener {
         override fun onDisplayAdded(displayId: Int) {
@@ -225,10 +227,17 @@ abstract class BaseActivity : AppCompatActivity() {
                 }
                 launch {
                     appContainer.scoliaRepository.autoStartWarningResIds.collect { messageResId ->
-                        showScoliaStatusDialog(
-                            warningTitleResId = R.string.scolia_warning_title,
-                            warningMessageResId = messageResId
-                        )
+                        val openDialog = activeScoliaStatusDialog
+                        if (openDialog?.isShowing == true) {
+                            activeScoliaWarningMessageResId = messageResId
+                            openDialog.findViewById<TextView>(R.id.tvScoliaStatusDescription)?.text =
+                                getString(messageResId)
+                        } else {
+                            showScoliaStatusDialog(
+                                warningTitleResId = R.string.scolia_warning_title,
+                                warningMessageResId = messageResId
+                            )
+                        }
                     }
                 }
             }
@@ -415,11 +424,15 @@ abstract class BaseActivity : AppCompatActivity() {
 
             btnAutoStartMatch.isEnabled = stepResId == null
 
+            if (status == ScoliaConnectionState.IN_GAME && activeScoliaWarningMessageResId != R.string.scolia_warning_low_score) {
+                activeScoliaWarningMessageResId = null
+            }
+
             tvDescription.text = if (stepResId != null) {
                 getString(stepResId)
             } else {
                 getString(
-                    warningMessageResId ?: when (status) {
+                    activeScoliaWarningMessageResId ?: when (status) {
                         ScoliaConnectionState.DISCONNECTED -> R.string.scolia_status_disconnected
                         ScoliaConnectionState.CONNECTED -> R.string.scolia_status_connected
                         ScoliaConnectionState.IN_GAME -> R.string.scolia_status_in_game
@@ -428,6 +441,7 @@ abstract class BaseActivity : AppCompatActivity() {
             }
         }
 
+        activeScoliaWarningMessageResId = warningMessageResId
         updateScoliaUi(
             status = state,
             browserActive = isBrowserActive,
@@ -469,6 +483,7 @@ abstract class BaseActivity : AppCompatActivity() {
         }
 
         val dialog = builder.create()
+        activeScoliaStatusDialog = dialog
 
         var observerJob: Job? = null
         observerJob = lifecycleScope.launch {
@@ -496,10 +511,15 @@ abstract class BaseActivity : AppCompatActivity() {
         dialog.setOnDismissListener {
             observerJob?.cancel()
             observerJob = null
+            if (activeScoliaStatusDialog === dialog) {
+                activeScoliaStatusDialog = null
+                activeScoliaWarningMessageResId = null
+            }
             onDialogDismissed?.invoke()
         }
 
         btnAutoStartMatch.setOnClickListener {
+            activeScoliaWarningMessageResId = null
             showMessage(R.string.scolia_autostart_started)
             appContainer.scoliaWebViewManager.startAutoMatch(
                 R.string.scolia_warning_no_board_online,

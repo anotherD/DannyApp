@@ -50,6 +50,13 @@ class ScoliaWebViewManager(
                 pendingAutoStart = null
             }
         }
+        webViewManagerScope.launch {
+            repository.autoStartStepResId.collect { stepResId ->
+                if (stepResId == null) {
+                    pendingAutoStart = null
+                }
+            }
+        }
     }
 
     fun ensureInitialized(urlToLoad: String = DEFAULT_SCOLIA_URL) {
@@ -442,10 +449,14 @@ class ScoliaWebViewManager(
                 if (!window.__scoliaBoardNameTimer) {
                     window.__scoliaBoardNameTimer = setInterval(function() {
                         try {
+                            const path = window.location.pathname || '';
                             const boardInfo = document.querySelector('.styles_boardInfo__i6EQ9');
                             const calibrateBtn = document.querySelector('button[data-game-action="calibrate"], button[aria-label="Calibrate board"]');
+                            const isCalibrateVisible = !!(calibrateBtn && (calibrateBtn.offsetParent !== null || calibrateBtn.getClientRects().length > 0));
 
-                            if (boardInfo) {
+                            if (path.includes('/dashboard') || path.includes('/login')) {
+                                window.__scoliaLastKnownBoardName = null;
+                            } else if (boardInfo) {
                                 let boardName = null;
                                 const labels = boardInfo.querySelectorAll('.styles_label__5JPJE');
                                 labels.forEach(function(lbl) {
@@ -473,12 +484,14 @@ class ScoliaWebViewManager(
                                 if (!window.__scoliaLastKnownBoardName) {
                                     window.__scoliaLastKnownBoardName = "Scolia Board";
                                 }
-                            } else {
-                                window.__scoliaLastKnownBoardName = null;
                             }
 
                             if (window.AndroidApp && window.AndroidApp.onBoardNameChanged) {
                                 window.AndroidApp.onBoardNameChanged(window.__scoliaLastKnownBoardName);
+                            }
+
+                            if (isCalibrateVisible && window.AndroidApp && window.AndroidApp.onMatchStartedInDom) {
+                                window.AndroidApp.onMatchStartedInDom();
                             }
                         } catch(e) {}
                     }, $BOARD_NAME_CHECK_INTERVAL_MS);
@@ -538,12 +551,15 @@ class ScoliaWebViewManager(
                             const dashboardLink = document.querySelector('a[href="/dashboard"]');
                             const x01Selector = document.getElementById('game-setup-game-selector-X01');
                             const boardInfo = document.querySelector('.styles_boardInfo__i6EQ9');
-                            const hasSetupForm = x01Selector || boardInfo;
+                            const calibrateBtn = document.querySelector('button[data-game-action="calibrate"], button[aria-label="Calibrate board"]');
 
                             // 1. Bereits im Spiel
-                            if (dashboardLink && (path.includes('/match') || path.includes('/live'))) {
+                            if (calibrateBtn || (dashboardLink && (path.includes('/match') || path.includes('/live')))) {
                                 clearInterval(window.__scoliaAutoStartTimer);
                                 window.__scoliaAutoStartTimer = null;
+                                if (window.AndroidApp && window.AndroidApp.onMatchStartedInDom) {
+                                    window.AndroidApp.onMatchStartedInDom();
+                                }
                                 return;
                             }
 
@@ -629,12 +645,21 @@ class ScoliaWebViewManager(
                                                 clickedX01Selector = true;
                                             }
                                         } else {
-                                            if (window.AndroidApp && window.AndroidApp.setAutoStartStepInt) {
-                                                window.AndroidApp.setAutoStartStepInt(${R.string.scolia_autostart_step_game});
-                                            }
                                             startBtn.click();
                                             clearInterval(window.__scoliaAutoStartTimer);
                                             window.__scoliaAutoStartTimer = null;
+                                            if (window.AndroidApp && window.AndroidApp.onAutoStartCompleted) {
+                                                window.AndroidApp.onAutoStartCompleted();
+                                            }
+                                            setTimeout(function() {
+                                                try {
+                                                    const setupSelector = document.getElementById('game-setup-game-selector-X01');
+                                                    const isSetupVisible = !!(setupSelector && (setupSelector.offsetParent !== null || setupSelector.getClientRects().length > 0));
+                                                    if (!isSetupVisible && window.AndroidApp && window.AndroidApp.onMatchStartedInDom) {
+                                                        window.AndroidApp.onMatchStartedInDom();
+                                                    }
+                                                } catch(e) {}
+                                            }, $MATCH_START_VERIFY_DELAY_MS);
                                         }
                                     }
                                 }
@@ -661,5 +686,6 @@ class ScoliaWebViewManager(
         private const val AUTO_START_POLL_INTERVAL_MS = 400L
         private const val BOARD_ONLINE_TIMEOUT_MS = 10_000L
         private const val AUTO_START_MAX_DURATION_MS = 30_000L
+        private const val MATCH_START_VERIFY_DELAY_MS = 1500L
     }
 }

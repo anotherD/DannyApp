@@ -189,9 +189,24 @@ class ScoliaRepository(context: Context) {
 
         @Suppress("unused")
         @JavascriptInterface
-        fun onAutoStartFailed(messageResId: Int) {
-            emitAutoStartWarning(messageResId)
+        fun onAutoStartCompleted() {
             _autoStartStepResId.value = null
+        }
+
+        @Suppress("unused")
+        @JavascriptInterface
+        fun onMatchStartedInDom() {
+            _autoStartStepResId.value = null
+            if (_connectionState.value != ScoliaConnectionState.IN_GAME) {
+                updateConnectionStateWithReason(ScoliaConnectionState.IN_GAME, "Match active in Scolia DOM")
+            }
+        }
+
+        @Suppress("unused")
+        @JavascriptInterface
+        fun onAutoStartFailed(messageResId: Int) {
+            _autoStartStepResId.value = null
+            emitAutoStartWarning(messageResId)
         }
     }
 
