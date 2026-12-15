@@ -13,10 +13,12 @@ activityKtx = "1.13.0"
 constraintlayout = "2.2.2"
 room = "2.8.5"
 viewpager2 = "1.1.0"
+documentfile = "1.0.1"
 ksp = "2.0.21-1.0.28"
 orgJson = "20240303"
 
 [libraries]
+androidx-documentfile = { group = "androidx.documentfile", name = "documentfile", version.ref = "documentfile" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
 androidx-fragment-ktx = { module = "androidx.fragment:fragment-ktx", version.ref = "fragmentKtx" }

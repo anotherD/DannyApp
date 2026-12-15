@@ -35,7 +35,8 @@ class CompleteMatchUseCase(
     private val advanceTournamentRoundUseCase: AdvanceTournamentRoundUseCase,
     private val seasonRepository: SeasonRepository,
     private val careerRepository: CareerRepository,
-    private val random: Random = Random.Default
+    private val random: Random = Random.Default,
+    private val autoBackupTrigger: AutoBackupTrigger? = null
 ) {
 
     /**
@@ -88,6 +89,7 @@ class CompleteMatchUseCase(
             tournamentRepository.saveMatchPlayerStats(stats)
             advanceTournamentRoundUseCase.propagateWinnerOnMatchCompleted(updatedMatch)
         }
+        autoBackupTrigger?.triggerAutoBackup("match")
     }
 
     /**
@@ -98,9 +100,11 @@ class CompleteMatchUseCase(
      * @return `true` if the match was updated.
      */
     suspend fun completeWithPresetWinner(matchId: Long, userWins: Boolean): Boolean = withContext(Dispatchers.IO) {
-        tournamentRepository.runInTransaction {
+        var isUserMatch = false
+        val updated = tournamentRepository.runInTransaction {
             val match = tournamentRepository.getMatchById(matchId)
             check(!match.isCompleted) { "Match $matchId ist bereits abgeschlossen" }
+            isUserMatch = (match.player1Id == USER_ID || match.player2Id == USER_ID)
 
             val tournament = tournamentRepository.getTournamentById(match.tournamentId)
             val preset = getCareerMatchDistancePreset(tournament.seasonId)
@@ -182,6 +186,10 @@ class CompleteMatchUseCase(
             advanceTournamentRoundUseCase.propagateWinnerOnMatchCompleted(updatedMatch)
             true
         }
+        if (updated && isUserMatch) {
+            autoBackupTrigger?.triggerAutoBackup("match")
+        }
+        updated
     }
 
     /**

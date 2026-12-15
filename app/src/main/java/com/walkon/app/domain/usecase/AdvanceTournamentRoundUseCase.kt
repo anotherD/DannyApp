@@ -20,7 +20,8 @@ import kotlinx.coroutines.withContext
  */
 class AdvanceTournamentRoundUseCase(
     private val tournamentRepository: TournamentRepository,
-    private val seasonRepository: SeasonRepository
+    private val seasonRepository: SeasonRepository,
+    private val autoBackupTrigger: AutoBackupTrigger? = null
 ) {
     /** Single source of truth for group-stage standings – shared with the advance logic. */
     private val calculateGroupStandingsUseCase: CalculateGroupStandingsUseCase = CalculateGroupStandingsUseCase()
@@ -151,7 +152,8 @@ class AdvanceTournamentRoundUseCase(
      * @return `true` wenn der Rundenwechsel oder Turnierabschluss erfolgreich ausgeführt wurde, sonst `false`.
      */
     suspend operator fun invoke(tournamentId: Long): Boolean = withContext(Dispatchers.IO) {
-        tournamentRepository.runInTransaction {
+        var isTournamentCompleted = false
+        val success = tournamentRepository.runInTransaction {
             val state = evaluateTournamentState(tournamentId) 
                 ?: error("Turnier $tournamentId hat keine Matches für Rundenwechsel")
             check(state.canAdvanceRound) {
@@ -167,6 +169,7 @@ class AdvanceTournamentRoundUseCase(
             val allMatches = tournamentRepository.getMatchesListForTournament(tournamentId)
 
             if (state.isFinalRound) {
+                isTournamentCompleted = true
                 if (event.isQualifier) {
                     val finalMatches = allMatches.filter { it.round == TournamentRound.QUAL_FINAL.name }
                     check(finalMatches.isNotEmpty()) {
@@ -218,6 +221,12 @@ class AdvanceTournamentRoundUseCase(
 
             true
         }
+
+        if (success && isTournamentCompleted) {
+            autoBackupTrigger?.triggerAutoBackup("tournament")
+        }
+
+        success
     }
 
     /**

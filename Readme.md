@@ -99,11 +99,13 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - [ ] **Saison-Historie & Erfolge:** Übersicht abgeschlossener Saisons mit Titeln, besten Major-Resultaten und Karriere-Meilensteinen des Users.
 - [ ] **Optionale Non-Ranking-Events:** Integration von *Premier League*, *World Masters* und *World Series of Darts (inkl. Finals)*.
 - [ ] **Detaillierte Match- & Spieler-Statistiken:** 3-Dart-Average, Checkout-Quote, 180er-Zähler für User und detaillierte CPU-Simulation.
-- [ ] ** Weitere Spiele implemetieren **
-    - [ ] Bulls-eye Challange
-    - [ ] 121 - mit Speicher-Funktion und niedrigen start (1,21,41) Und statistik Speicherung
-- [ ] ** DB in cloud speichern **
-- [ ] ** FireBase Einrichtung **
+- [ ] **Weitere Spiele implementieren:**
+  - [ ] Bulls-eye Challenge
+  - [ ] 121 - mit Speicher-Funktion und niedrigen Start (1, 21, 41) und Statistik-Speicherung
+- [ ] **Lokales ZIP-Backup (Manuell & Automatisch):**
+  - [ ] Manueller Export und Import (`walkon_database` + `profile_avatars/`) über den Android-Dateidialog (SAF, kompatibel mit lokalem Speicher und Google Drive).
+  - [ ] Automatische Sicherung nach jedem abgeschlossenen User-Match und jedem beendeten Turnier in einen gewählten Backup-Ordner.
+  - [x] ~~DB in Cloud speichern / Firebase Einrichtung~~ *(bewusst verworfen: App ist ein rein privates Offline-Projekt mit lokalem Crash-Handler; Cloud-DB und Firebase Crashlytics wären unnötiger Overhead).*
 
 ### 2. Spielerdatenbank & CSV-Pipeline (`scripts/`)
 - [ ] **Python-Generator-Script ins Repo aufnehmen (`scripts/`):**

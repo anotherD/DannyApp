@@ -3,6 +3,7 @@ package com.walkon.app
 import android.content.Context
 import android.util.Log
 import com.walkon.app.audio.CallerVoiceEngine
+import com.walkon.app.data.BackupManager
 import com.walkon.app.data.ScoliaRepository
 import com.walkon.app.data.SettingsManager
 import com.walkon.app.data.db.AppDatabase
@@ -188,6 +189,13 @@ class AppContainer(context: Context) {
     }
 
     /**
+     * Singleton instance of BackupManager.
+     */
+    val backupManager: BackupManager by lazy {
+        BackupManager(appContext, database, settingsManager)
+    }
+
+    /**
      * Use case for generating tournament brackets.
      */
     val generateBracketUseCase: GenerateBracketUseCase by lazy {
@@ -198,7 +206,11 @@ class AppContainer(context: Context) {
      * Use case for advancing tournament rounds.
      */
     val advanceTournamentRoundUseCase: AdvanceTournamentRoundUseCase by lazy {
-        AdvanceTournamentRoundUseCase(tournamentRepository, seasonRepository)
+        AdvanceTournamentRoundUseCase(
+            tournamentRepository = tournamentRepository,
+            seasonRepository = seasonRepository,
+            autoBackupTrigger = backupManager
+        )
     }
 
     /**
@@ -206,11 +218,12 @@ class AppContainer(context: Context) {
      */
     val completeMatchUseCase: CompleteMatchUseCase by lazy {
         CompleteMatchUseCase(
-            tournamentRepository,
-            playerRepository,
-            advanceTournamentRoundUseCase,
-            seasonRepository,
-            careerRepository
+            tournamentRepository = tournamentRepository,
+            playerRepository = playerRepository,
+            advanceTournamentRoundUseCase = advanceTournamentRoundUseCase,
+            seasonRepository = seasonRepository,
+            careerRepository = careerRepository,
+            autoBackupTrigger = backupManager
         )
     }
 

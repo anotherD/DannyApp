@@ -69,6 +69,14 @@ class SettingsManager(context: Context) {
         get() = prefs.getLong(KEY_BOT_DELAY_TAKEOUT_MS, 5000L)
         set(value) { prefs.edit { putLong(KEY_BOT_DELAY_TAKEOUT_MS, value) } }
 
+    var autoBackupEnabled: Boolean
+        get() = prefs.getBoolean(KEY_AUTO_BACKUP_ENABLED, false)
+        set(value) { prefs.edit { putBoolean(KEY_AUTO_BACKUP_ENABLED, value) } }
+
+    var autoBackupTreeUri: String?
+        get() = prefs.getString(KEY_AUTO_BACKUP_TREE_URI, null)
+        set(value) { prefs.edit { putString(KEY_AUTO_BACKUP_TREE_URI, value) } }
+
     companion object {
         private const val PREFS_NAME = "walkon_settings"
         private const val KEY_DEBUG_MODE = "key_debug_mode"
@@ -86,5 +94,7 @@ class SettingsManager(context: Context) {
         private const val KEY_BOT_DELAY_FIRST_DART_MS = "key_bot_delay_first_dart_ms"
         private const val KEY_BOT_DELAY_NEXT_DART_MS = "key_bot_delay_next_dart_ms"
         private const val KEY_BOT_DELAY_TAKEOUT_MS = "key_bot_delay_takeout_ms"
+        private const val KEY_AUTO_BACKUP_ENABLED = "key_auto_backup_enabled"
+        private const val KEY_AUTO_BACKUP_TREE_URI = "key_auto_backup_tree_uri"
     }
 }
