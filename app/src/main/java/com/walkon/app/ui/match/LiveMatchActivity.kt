@@ -269,6 +269,14 @@ class LiveMatchActivity : BaseActivity() {
                     }
                 }
                 launch {
+                    appContainer.scoliaRepository.lowScoreWarnings.collect { _ ->
+                        if (viewModel.matchEngine.state.value.phase == MatchPhase.MATCH_FINISHED || userIgnoredScoliaWarning) {
+                            return@collect
+                        }
+                        showScoliaWarningDialog(R.string.scolia_warning_low_score)
+                    }
+                }
+                launch {
                     appContainer.scoliaRepository.connectionState.collect { state ->
                         if (viewModel.matchEngine.state.value.phase == MatchPhase.MATCH_FINISHED) {
                             return@collect

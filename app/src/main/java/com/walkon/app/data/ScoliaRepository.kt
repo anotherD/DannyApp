@@ -36,6 +36,9 @@ class ScoliaRepository(context: Context) {
     )
     val scoliaEvents: SharedFlow<ScoliaEvent> = _scoliaEvents.asSharedFlow()
 
+    private val _lowScoreWarnings = MutableSharedFlow<Int>(extraBufferCapacity = 1)
+    val lowScoreWarnings: SharedFlow<Int> = _lowScoreWarnings.asSharedFlow()
+
     private fun updateConnectionStateWithReason(newState: ScoliaConnectionState, reason: String) {
         val oldState = _connectionState.value
         if (oldState != newState) {
@@ -49,6 +52,9 @@ class ScoliaRepository(context: Context) {
             is ScoliaEvent.ThrowDetected -> {
                 val (sector, score, x, y, _, remainingScore) = event.dartThrow
                 scoliaLogger.logInfo("🎯 WURF ERKANNT: Sektor=$sector | Score=$score | Rest=${remainingScore ?: "-"} | Coords=[$x, $y]")
+                if (remainingScore != null && remainingScore in 1 until LOW_SCORE_WARNING_THRESHOLD) {
+                    _lowScoreWarnings.tryEmit(remainingScore)
+                }
             }
             is ScoliaEvent.PhaseChanged -> {
                 scoliaLogger.logInfo("🔄 SPIELPHASE: ${event.phase}")
@@ -65,9 +71,6 @@ class ScoliaRepository(context: Context) {
             is ScoliaEvent.GameEnded -> {
                 scoliaLogger.logInfo("🏁 SPIEL BEENDET (Match/Leg Statistik empfangen)")
             }
-            is ScoliaEvent.Pong -> {
-                // Heartbeat
-            }
             is ScoliaEvent.GenericEvent -> {
                 if (event.type !in NOISE_EVENT_TYPES) {
                     scoliaLogger.logInfo("UNKNOWN_EVENT: type=${event.type}")
@@ -75,6 +78,9 @@ class ScoliaRepository(context: Context) {
             }
             is ScoliaEvent.Unknown -> {
                 scoliaLogger.logInfo("📦 Unbekanntes Event empfangen")
+            }
+            else -> {
+                // Other events (e.g. Pong) handled elsewhere
             }
         }
 
@@ -144,6 +150,7 @@ class ScoliaRepository(context: Context) {
     val javaScriptInterface = ScoliaJavaScriptInterface()
 
     companion object {
+        private const val LOW_SCORE_WARNING_THRESHOLD = 200
         private val NOISE_EVENT_TYPES = setOf("API::COMMON::PUBLISH", "next", "ka")
     }
 }
