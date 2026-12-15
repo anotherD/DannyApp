@@ -22,10 +22,13 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.UUID
 import kotlin.coroutines.resume
+import kotlin.math.ceil
 
 object PlayerAvatarHelper {
 
     private const val TAG = "PlayerAvatarHelper"
+    private const val TARGET_AVATAR_WIDTH = 432
+    private const val TARGET_AVATAR_HEIGHT = 600
 
     fun createTempCameraUri(context: Context): Pair<Uri, File> {
         val cameraDir = File(context.cacheDir, "camera").apply { mkdirs() }
@@ -43,7 +46,8 @@ object PlayerAvatarHelper {
      * ML Kit Subject Segmentation und speichert das Ergebnis verlustfrei als PNG.
      */
     suspend fun processAndSaveAvatar(context: Context, sourceUri: Uri): Pair<String, Boolean> = withContext(Dispatchers.IO) {
-        val decodedBitmap = decodeDownscaledBitmap(context, sourceUri, maxDimension = 512)
+        val preScaleMaxDimension = maxOf(TARGET_AVATAR_WIDTH, TARGET_AVATAR_HEIGHT) * 2
+        val decodedBitmap = decodeDownscaledBitmap(context, sourceUri, maxDimension = preScaleMaxDimension)
         val degrees = getRotationDegrees(context, sourceUri)
         val rotatedBitmap = if (degrees != 0f) {
             val matrix = Matrix().apply { postRotate(degrees) }
@@ -95,11 +99,29 @@ object PlayerAvatarHelper {
 
         val finalBitmap = foregroundBitmap ?: argbBitmap
 
+        val scale = maxOf(
+            TARGET_AVATAR_WIDTH.toFloat() / finalBitmap.width.toFloat(),
+            TARGET_AVATAR_HEIGHT.toFloat() / finalBitmap.height.toFloat()
+        )
+        val scaledWidth = ceil(finalBitmap.width * scale).toInt()
+        val scaledHeight = ceil(finalBitmap.height * scale).toInt()
+        val scaledBitmap = Bitmap.createScaledBitmap(finalBitmap, scaledWidth, scaledHeight, true)
+
+        val offsetX = ((scaledBitmap.width - TARGET_AVATAR_WIDTH) / 2).coerceAtLeast(0)
+        val offsetY = ((scaledBitmap.height - TARGET_AVATAR_HEIGHT) / 2).coerceAtLeast(0)
+        val croppedAvatarBitmap = Bitmap.createBitmap(
+            scaledBitmap,
+            offsetX,
+            offsetY,
+            TARGET_AVATAR_WIDTH,
+            TARGET_AVATAR_HEIGHT
+        )
+
         val avatarDir = File(context.filesDir, "profile_avatars").apply { mkdirs() }
         val outputFile = File(avatarDir, "avatar_${UUID.randomUUID()}.png")
 
         outputFile.outputStream().use { out ->
-            finalBitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+            croppedAvatarBitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
         }
 
         outputFile.absolutePath to (foregroundBitmap != null)
