@@ -345,8 +345,9 @@
     <dimen name="info_dialog_spacing_small">7.23dp</dimen>
     <dimen name="info_dialog_spacing_medium">12.06dp</dimen>
     <dimen name="info_dialog_spacing_large">24.11dp</dimen>
-    <dimen name="player_profile_image_width">149.5dp</dimen>
-    <dimen name="player_profile_image_height">188.08dp</dimen>
+    <dimen name="player_profile_image_width">159.14dp</dimen>
+    <dimen name="player_profile_image_height">198.93dp</dimen>
+    <dimen name="player_profile_info_padding_left">12.06dp</dimen>
     <dimen name="profile_dialog_avatar_width">101.27dp</dimen>
     <dimen name="profile_dialog_avatar_height">127.8dp</dimen>
     <dimen name="player_profile_image_corner_radius">12.06dp</dimen>

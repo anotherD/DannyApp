@@ -88,7 +88,8 @@
                     android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:paddingHorizontal="@dimen/info_dialog_padding_h">
+                    android:paddingStart="@dimen/player_profile_info_padding_left"
+                    android:paddingEnd="0dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
