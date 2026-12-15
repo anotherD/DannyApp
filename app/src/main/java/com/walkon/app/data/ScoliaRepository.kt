@@ -46,6 +46,13 @@ class ScoliaRepository(context: Context) {
     private val _autoStartWarningResIds = MutableSharedFlow<Int>(extraBufferCapacity = 1)
     val autoStartWarningResIds: SharedFlow<Int> = _autoStartWarningResIds.asSharedFlow()
 
+    private val _autoStartStepResId = MutableStateFlow<Int?>(null)
+    val autoStartStepResId: StateFlow<Int?> = _autoStartStepResId.asStateFlow()
+
+    fun setAutoStartStep(@StringRes stepResId: Int?) {
+        _autoStartStepResId.value = stepResId
+    }
+
     fun emitAutoStartWarning(@StringRes messageResId: Int) {
         _autoStartWarningResIds.tryEmit(messageResId)
     }
@@ -170,8 +177,21 @@ class ScoliaRepository(context: Context) {
 
         @Suppress("unused")
         @JavascriptInterface
+        fun setAutoStartStepInt(stepResId: Int?) {
+            _autoStartStepResId.value = stepResId
+        }
+
+        @Suppress("unused")
+        @JavascriptInterface
+        fun clearAutoStartStep() {
+            _autoStartStepResId.value = null
+        }
+
+        @Suppress("unused")
+        @JavascriptInterface
         fun onAutoStartFailed(messageResId: Int) {
             emitAutoStartWarning(messageResId)
+            _autoStartStepResId.value = null
         }
     }
 

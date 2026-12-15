@@ -425,6 +425,10 @@
     <string name="scolia_value_board_disconnected">Kein Board verbunden</string>
     <string name="btn_autostart_scolia_match">Autostart Scolia Match</string>
     <string name="scolia_autostart_started">Scolia Match wird im Hintergrund gestartet…</string>
+    <string name="scolia_autostart_step_browser">Starte Scolia-Browser im Hintergrund…</string>
+    <string name="scolia_autostart_step_login">Führe Login durch…</string>
+    <string name="scolia_autostart_step_board">Suche und verbinde Scolia-Board…</string>
+    <string name="scolia_autostart_step_game">Starte 9999-Punkte-Spiel…</string>
     <string name="scolia_status_disconnected">WebSocket-Verbindung zur Scolia Web-App ist nicht aktiv. Öffne auf der Startseite den Scolia Browser und melde dich an.</string>
     <string name="scolia_status_connected">WebSocket-Verbindung aktiv. Starte in der Scolia Web-App ein 9999-Punkte-Spiel (1–8 Spieler), um Würfe zu erfassen.</string>
     <string name="scolia_status_in_game">WebSocket verbunden und Wurf-/Takeout-Events werden in Echtzeit empfangen.</string>

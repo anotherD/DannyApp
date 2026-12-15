@@ -12,6 +12,7 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import com.walkon.app.R
 import com.walkon.app.appContainer
 import com.walkon.app.data.ScoliaConnectionState
 import com.walkon.app.data.ScoliaRepository
@@ -40,6 +41,7 @@ class ScoliaWebViewManager(
             repository.connectionState.collect { state ->
                 if (state == ScoliaConnectionState.IN_GAME) {
                     pendingAutoStart = null
+                    repository.setAutoStartStep(null)
                 }
             }
         }
@@ -141,7 +143,11 @@ class ScoliaWebViewManager(
 
                 val pending = pendingAutoStart
                 if (pending != null && repository.connectionState.value != ScoliaConnectionState.IN_GAME && System.currentTimeMillis() - pendingAutoStartStartedAtMs < AUTO_START_MAX_DURATION_MS) {
+                    repository.setAutoStartStep(R.string.scolia_autostart_step_browser)
                     injectAutoStartScript(pending.first, pending.second)
+                } else if (pending != null && System.currentTimeMillis() - pendingAutoStartStartedAtMs >= AUTO_START_MAX_DURATION_MS) {
+                    pendingAutoStart = null
+                    repository.setAutoStartStep(null)
                 }
             }
 
@@ -486,6 +492,7 @@ class ScoliaWebViewManager(
     fun startAutoMatch(noBoardWarningResId: Int, missingLoginWarningResId: Int) {
         pendingAutoStart = noBoardWarningResId to missingLoginWarningResId
         pendingAutoStartStartedAtMs = System.currentTimeMillis()
+        repository.setAutoStartStep(R.string.scolia_autostart_step_browser)
         ensureInitialized()
         webView.onResume()
 
@@ -521,6 +528,9 @@ class ScoliaWebViewManager(
                             if (Date.now() - autoStartStartTime >= maxDurationMs) {
                                 clearInterval(window.__scoliaAutoStartTimer);
                                 window.__scoliaAutoStartTimer = null;
+                                if (window.AndroidApp && window.AndroidApp.clearAutoStartStep) {
+                                    window.AndroidApp.clearAutoStartStep();
+                                }
                                 return;
                             }
 
@@ -550,6 +560,9 @@ class ScoliaWebViewManager(
                                     }
                                     return;
                                 }
+                                if (window.AndroidApp && window.AndroidApp.setAutoStartStepInt) {
+                                    window.AndroidApp.setAutoStartStepInt(${R.string.scolia_autostart_step_login});
+                                }
                                 return;
                             }
 
@@ -570,6 +583,9 @@ class ScoliaWebViewManager(
                                 const joinBtn = document.querySelector('button[aria-label^="Join board:"]');
 
                                 if (!isBoardConnected) {
+                                    if (window.AndroidApp && window.AndroidApp.setAutoStartStepInt) {
+                                        window.AndroidApp.setAutoStartStepInt(${R.string.scolia_autostart_step_board});
+                                    }
                                     if (joinBtn && joinBtn.offsetParent !== null) {
                                         joinBtn.click();
                                     } else {
@@ -613,6 +629,9 @@ class ScoliaWebViewManager(
                                                 clickedX01Selector = true;
                                             }
                                         } else {
+                                            if (window.AndroidApp && window.AndroidApp.setAutoStartStepInt) {
+                                                window.AndroidApp.setAutoStartStepInt(${R.string.scolia_autostart_step_game});
+                                            }
                                             startBtn.click();
                                             clearInterval(window.__scoliaAutoStartTimer);
                                             window.__scoliaAutoStartTimer = null;

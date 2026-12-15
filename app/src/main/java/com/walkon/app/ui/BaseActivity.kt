@@ -37,7 +37,16 @@ import com.walkon.app.ui.settings.SettingsActivity
 import com.walkon.app.util.DialogHelper
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+
+data class ScoliaStatusUpdate(
+    val status: ScoliaConnectionState,
+    val browserActive: Boolean,
+    val boardName: String?,
+    val stepResId: Int?,
+)
 
 abstract class BaseActivity : AppCompatActivity() {
 
@@ -345,11 +354,6 @@ abstract class BaseActivity : AppCompatActivity() {
     ): AlertDialog {
         val state = appContainer.scoliaRepository.connectionState.value
         val isBrowserActive = appContainer.scoliaRepository.isBrowserActive.value
-        val messageResId = warningMessageResId ?: when (state) {
-            ScoliaConnectionState.DISCONNECTED -> R.string.scolia_status_disconnected
-            ScoliaConnectionState.CONNECTED -> R.string.scolia_status_connected
-            ScoliaConnectionState.IN_GAME -> R.string.scolia_status_in_game
-        }
 
         val dialogView = layoutInflater.inflate(R.layout.dialog_scolia_status, null)
         val tvBrowserStatus = dialogView.findViewById<TextView>(R.id.tvScoliaBrowserStatus)
@@ -361,30 +365,77 @@ abstract class BaseActivity : AppCompatActivity() {
 
         val activeColor = ContextCompat.getColor(this, R.color.scolia_status_text_active)
         val inactiveColor = ContextCompat.getColor(this, R.color.scolia_status_text_inactive)
+        val pendingColor = ContextCompat.getColor(this, R.color.scolia_status_text_pending)
 
-        tvBrowserStatus.text = getString(if (isBrowserActive) R.string.scolia_value_active else R.string.scolia_value_inactive)
-        tvBrowserStatus.setTextColor(if (isBrowserActive) activeColor else inactiveColor)
+        fun updateScoliaUi(
+            status: ScoliaConnectionState,
+            browserActive: Boolean,
+            currentBoardName: String?,
+            stepResId: Int?,
+        ) {
+            tvBrowserStatus.text = getString(if (browserActive) R.string.scolia_value_active else R.string.scolia_value_inactive)
+            tvBrowserStatus.setTextColor(
+                when {
+                    browserActive -> activeColor
+                    stepResId == R.string.scolia_autostart_step_browser -> pendingColor
+                    else -> inactiveColor
+                }
+            )
 
-        val isLoggedIn = state != ScoliaConnectionState.DISCONNECTED
-        tvLoginStatus.text = getString(if (isLoggedIn) R.string.scolia_value_logged_in else R.string.scolia_value_logged_out)
-        tvLoginStatus.setTextColor(if (isLoggedIn) activeColor else inactiveColor)
+            val isLoggedIn = status != ScoliaConnectionState.DISCONNECTED
+            tvLoginStatus.text = getString(if (isLoggedIn) R.string.scolia_value_logged_in else R.string.scolia_value_logged_out)
+            tvLoginStatus.setTextColor(
+                when {
+                    isLoggedIn -> activeColor
+                    stepResId == R.string.scolia_autostart_step_login -> pendingColor
+                    else -> inactiveColor
+                }
+            )
 
-        val isGameRunning = (state == ScoliaConnectionState.IN_GAME)
-        tvGameStatus.text = getString(if (isGameRunning) R.string.scolia_value_game_active else R.string.scolia_value_game_inactive)
-        tvGameStatus.setTextColor(if (isGameRunning) activeColor else inactiveColor)
+            if (currentBoardName != null) {
+                tvBoardStatus.text = getString(R.string.scolia_value_board_connected, currentBoardName)
+                tvBoardStatus.setTextColor(activeColor)
+            } else {
+                tvBoardStatus.text = getString(R.string.scolia_value_board_disconnected)
+                tvBoardStatus.setTextColor(
+                    if (stepResId == R.string.scolia_autostart_step_board) pendingColor else inactiveColor
+                )
+            }
 
-        val boardName = appContainer.scoliaRepository.connectedBoardName.value
-        if (boardName != null) {
-            tvBoardStatus.text = getString(R.string.scolia_value_board_connected, boardName)
-            tvBoardStatus.setTextColor(activeColor)
-        } else {
-            tvBoardStatus.text = getString(R.string.scolia_value_board_disconnected)
-            tvBoardStatus.setTextColor(inactiveColor)
+            val isGameRunning = status == ScoliaConnectionState.IN_GAME
+            tvGameStatus.text = getString(if (isGameRunning) R.string.scolia_value_game_active else R.string.scolia_value_game_inactive)
+            tvGameStatus.setTextColor(
+                when {
+                    isGameRunning -> activeColor
+                    stepResId == R.string.scolia_autostart_step_game -> pendingColor
+                    else -> inactiveColor
+                }
+            )
+
+            btnAutoStartMatch.isEnabled = stepResId == null
+
+            tvDescription.text = if (stepResId != null) {
+                getString(stepResId)
+            } else {
+                getString(
+                    warningMessageResId ?: when (status) {
+                        ScoliaConnectionState.DISCONNECTED -> R.string.scolia_status_disconnected
+                        ScoliaConnectionState.CONNECTED -> R.string.scolia_status_connected
+                        ScoliaConnectionState.IN_GAME -> R.string.scolia_status_in_game
+                    }
+                )
+            }
         }
+
+        updateScoliaUi(
+            status = state,
+            browserActive = isBrowserActive,
+            currentBoardName = appContainer.scoliaRepository.connectedBoardName.value,
+            stepResId = appContainer.scoliaRepository.autoStartStepResId.value,
+        )
 
         btnAutoStartMatch.visibility = if (warningMessageResId == R.string.scolia_warning_low_score || state != ScoliaConnectionState.IN_GAME) View.VISIBLE else View.GONE
 
-        tvDescription.text = getString(messageResId)
         tvDescription.setLineSpacing(0f, 1.2f)
 
         val isScoliaBrowser = this is com.walkon.app.ui.scolia.ScoliaBrowserActivity
@@ -418,8 +469,35 @@ abstract class BaseActivity : AppCompatActivity() {
 
         val dialog = builder.create()
 
+        var observerJob: Job? = null
+        observerJob = lifecycleScope.launch {
+            combine(
+                appContainer.scoliaRepository.connectionState,
+                appContainer.scoliaRepository.isBrowserActive,
+                appContainer.scoliaRepository.connectedBoardName,
+                appContainer.scoliaRepository.autoStartStepResId,
+            ) { status, browserActive, currentBoardName, stepResId ->
+                ScoliaStatusUpdate(status, browserActive, currentBoardName, stepResId)
+            }.collect { update ->
+                val status = update.status
+                val browserActive = update.browserActive
+                val currentBoardName = update.boardName
+                val stepResId = update.stepResId
+                updateScoliaUi(status, browserActive, currentBoardName, stepResId)
+                btnAutoStartMatch.visibility = if (warningMessageResId == R.string.scolia_warning_low_score || status != ScoliaConnectionState.IN_GAME) View.VISIBLE else View.GONE
+                if (warningTitleResId != null && status == ScoliaConnectionState.IN_GAME) {
+                    onAutoStartClicked?.invoke()
+                    dialog.dismiss()
+                }
+            }
+        }
+
+        dialog.setOnDismissListener {
+            observerJob?.cancel()
+            observerJob = null
+        }
+
         btnAutoStartMatch.setOnClickListener {
-            dialog.dismiss()
             onAutoStartClicked?.invoke()
             showMessage(R.string.scolia_autostart_started)
             appContainer.scoliaWebViewManager.startAutoMatch(

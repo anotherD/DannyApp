@@ -63,6 +63,7 @@
     <color name="scolia_status_in_game">@color/status_green</color>
     <color name="scolia_status_text_active">@color/status_green</color>
     <color name="scolia_status_text_inactive">@color/rot_hell</color>
+    <color name="scolia_status_text_pending">#F59E0B</color>
 
     <!-- Skill Level Colors (1 to 10) -->
     <color name="skill_level_1">#FF4FC3F7</color>
