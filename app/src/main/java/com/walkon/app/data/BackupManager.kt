@@ -18,6 +18,8 @@ import java.util.Locale
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
+import androidx.core.net.toUri
+import androidx.core.content.edit
 
 /**
  * Backup engine managing ZIP export, import, and automatic backup triggers.
@@ -167,7 +169,7 @@ class BackupManager(
                 tempDirectory.deleteRecursively()
                 context.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
                 context.externalCacheDir?.listFiles()?.forEach { it.deleteRecursively() }
-                context.getSharedPreferences(DB_PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+                context.getSharedPreferences(DB_PREFS_NAME, Context.MODE_PRIVATE).edit(commit = true) { clear() }
             }
         }
     }
@@ -177,7 +179,7 @@ class BackupManager(
         val treeUriString = settingsManager.autoBackupTreeUri ?: return
         if (treeUriString.isBlank()) return
 
-        val treeUri = Uri.parse(treeUriString)
+        val treeUri = treeUriString.toUri()
         val targetDirectory = DocumentFile.fromTreeUri(context, treeUri)
         check(targetDirectory != null && targetDirectory.canWrite()) {
             "Auto-Backup Ordner nicht beschreibbar oder nicht gefunden ($treeUriString)"

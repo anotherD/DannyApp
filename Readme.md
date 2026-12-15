@@ -40,6 +40,10 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - [x] **Saison-Abschluss & Folgesaisons (Basis):**
   - [x] Berechnung der Tourcards für Saison N+1 anhand der 2-Jahres-Order-of-Merit (Top 64 behalten Card, 2. Jahr verfällt).
   - [x] Rudimentäre Q-School-Simulation (User gewinnt garantiert bei Card-Verlust; freie CPU-Plätze nach Spielstärke mit Zufallsauswahl bei Gleichstand) sowie Saison-Zusammenfassung und Level-Anpassung beim Saisonwechsel.
+- [x] **Lokales ZIP-Backup (Manuell & Automatisch):**
+  - [x] Manueller Export und Import (`walkon_database` + `profile_avatars/`, inkl. App-Cache-Bereinigung bei Erhalt der Einstellungen) über den Android-Dateidialog (SAF, kompatibel mit lokalem Speicher und Google Drive).
+  - [x] Automatische Sicherung nach jedem abgeschlossenen User-Match und jedem beendeten Turnier in einen gewählten Backup-Ordner.
+  - [x] ~~DB in Cloud speichern / Firebase Einrichtung~~ *(bewusst verworfen: App ist ein rein privates Offline-Projekt mit lokalem Crash-Handler; Cloud-DB und Firebase Crashlytics wären unnötiger Overhead).*
 
 ### 🚧 Nächste Schritte (Kern-Funktionen)
 - [ ] **Code-Refactoring & Turnierbaum-Stabilisierung:**
@@ -102,10 +106,6 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - [ ] **Weitere Spiele implementieren:**
   - [ ] Bulls-eye Challenge
   - [ ] 121 - mit Speicher-Funktion und niedrigen Start (1, 21, 41) und Statistik-Speicherung
-- [ ] **Lokales ZIP-Backup (Manuell & Automatisch):**
-  - [ ] Manueller Export und Import (`walkon_database` + `profile_avatars/`) über den Android-Dateidialog (SAF, kompatibel mit lokalem Speicher und Google Drive).
-  - [ ] Automatische Sicherung nach jedem abgeschlossenen User-Match und jedem beendeten Turnier in einen gewählten Backup-Ordner.
-  - [x] ~~DB in Cloud speichern / Firebase Einrichtung~~ *(bewusst verworfen: App ist ein rein privates Offline-Projekt mit lokalem Crash-Handler; Cloud-DB und Firebase Crashlytics wären unnötiger Overhead).*
 
 ### 2. Spielerdatenbank & CSV-Pipeline (`scripts/`)
 - [ ] **Python-Generator-Script ins Repo aufnehmen (`scripts/`):**
