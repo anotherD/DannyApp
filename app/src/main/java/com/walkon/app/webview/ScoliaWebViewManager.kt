@@ -453,6 +453,8 @@ class ScoliaWebViewManager(
                             const boardInfo = document.querySelector('.styles_boardInfo__i6EQ9');
                             const calibrateBtn = document.querySelector('button[data-game-action="calibrate"], button[aria-label="Calibrate board"]');
                             const isCalibrateVisible = !!(calibrateBtn && (calibrateBtn.offsetParent !== null || calibrateBtn.getClientRects().length > 0));
+                            const setupSelector = document.getElementById('game-setup-game-selector-X01');
+                            const isSetupVisible = !!(setupSelector && (setupSelector.offsetParent !== null || setupSelector.getClientRects().length > 0));
 
                             if (path.includes('/dashboard') || path.includes('/login')) {
                                 window.__scoliaLastKnownBoardName = null;
@@ -490,8 +492,16 @@ class ScoliaWebViewManager(
                                 window.AndroidApp.onBoardNameChanged(window.__scoliaLastKnownBoardName);
                             }
 
-                            if (isCalibrateVisible && window.AndroidApp && window.AndroidApp.onMatchStartedInDom) {
-                                window.AndroidApp.onMatchStartedInDom();
+                            if (isCalibrateVisible && !isSetupVisible) {
+                                window.__scoliaWasInMatchDom = true;
+                                if (window.AndroidApp && window.AndroidApp.onMatchStartedInDom) {
+                                    window.AndroidApp.onMatchStartedInDom();
+                                }
+                            } else if (window.__scoliaWasInMatchDom && (!isCalibrateVisible || isSetupVisible)) {
+                                window.__scoliaWasInMatchDom = false;
+                                if (window.AndroidApp && window.AndroidApp.onMatchEndedInDom) {
+                                    window.AndroidApp.onMatchEndedInDom();
+                                }
                             }
                         } catch(e) {}
                     }, $BOARD_NAME_CHECK_INTERVAL_MS);

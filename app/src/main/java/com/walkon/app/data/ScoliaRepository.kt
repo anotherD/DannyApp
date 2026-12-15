@@ -204,6 +204,14 @@ class ScoliaRepository(context: Context) {
 
         @Suppress("unused")
         @JavascriptInterface
+        fun onMatchEndedInDom() {
+            if (_connectionState.value == ScoliaConnectionState.IN_GAME) {
+                updateConnectionStateWithReason(ScoliaConnectionState.CONNECTED, "Match ended in Scolia DOM")
+            }
+        }
+
+        @Suppress("unused")
+        @JavascriptInterface
         fun onAutoStartFailed(messageResId: Int) {
             _autoStartStepResId.value = null
             emitAutoStartWarning(messageResId)

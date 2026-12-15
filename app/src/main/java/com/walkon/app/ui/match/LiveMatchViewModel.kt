@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.walkon.app.R
 import com.walkon.app.appContainer
+import com.walkon.app.data.ScoliaConnectionState
 import com.walkon.app.data.ScoliaEvent
 import com.walkon.app.data.db.MatchPlayerStatsEntity
 import com.walkon.app.data.db.MatchThrowEntity
@@ -157,6 +158,20 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         viewModelScope.launch {
             scoliaRepository.scoliaEvents.collect { event ->
                 handleScoliaEvent(event)
+            }
+        }
+
+        viewModelScope.launch {
+            scoliaRepository.connectionState.collect { state ->
+                val matchState = matchEngine.state.value
+                if (matchState.phase == MatchPhase.BULL_OFF &&
+                    matchState.bullOffState?.currentThrowerId == USER_ID &&
+                    _currentTurnDarts.value[0] == null
+                ) {
+                    val shouldShowOverlay = state != ScoliaConnectionState.IN_GAME
+                    _isBullOffOverlayVisible.value = shouldShowOverlay
+                    _activeDartInputIndex.value = if (shouldShowOverlay) 0 else null
+                }
             }
         }
     }
@@ -495,7 +510,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                         if (matchEngine.state.value.phase == MatchPhase.BULL_OFF) {
                             val bullOffState = matchEngine.state.value.bullOffState
                             val currentThrower = bullOffState?.currentThrowerId
-                            _isBullOffOverlayVisible.value = (currentThrower == USER_ID)
+                            val isScoliaInGame = scoliaRepository.connectionState.value == ScoliaConnectionState.IN_GAME
+                            _isBullOffOverlayVisible.value = (currentThrower == USER_ID && !isScoliaInGame)
                             _bullOffRounds.value = listOf(
                                 BullOffRoundUi(
                                     roundNumber = 1,
@@ -574,9 +590,10 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             }
         } else {
             // User Throw
-            _isBullOffOverlayVisible.value = true
+            val isScoliaInGame = scoliaRepository.connectionState.value == ScoliaConnectionState.IN_GAME
+            _isBullOffOverlayVisible.value = !isScoliaInGame
             _isBotTurnActive.value = false
-            _activeDartInputIndex.value = 0
+            _activeDartInputIndex.value = if (isScoliaInGame) null else 0
             _currentTurnDarts.value = arrayOfNulls(3)
         }
     }
@@ -716,9 +733,19 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     fun openDartInputFromBoard() {
         if (_isBotTurnActive.value) return
         val state = matchEngine.state.value
-        if (state.phase != MatchPhase.IN_PROGRESS || state.activePlayerId != USER_ID) return
-        if (_currentTurnDarts.value.any { it != null }) return
-        openDartInput(0)
+        when (state.phase) {
+            MatchPhase.BULL_OFF -> {
+                if (state.bullOffState?.currentThrowerId == USER_ID && _currentTurnDarts.value[0] == null) {
+                    openDartInput(0)
+                }
+            }
+            MatchPhase.IN_PROGRESS -> {
+                if (state.activePlayerId == USER_ID && _currentTurnDarts.value.none { it != null }) {
+                    openDartInput(0)
+                }
+            }
+            else -> Unit
+        }
     }
 
     fun getDisplayRemainingScores(): Pair<Int, Int> {
