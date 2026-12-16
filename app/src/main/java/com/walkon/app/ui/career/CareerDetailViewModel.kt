@@ -41,12 +41,19 @@ class CareerDetailViewModel(
     private val _openCalendarEvent = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val openCalendarEvent: SharedFlow<Unit> = _openCalendarEvent.asSharedFlow()
 
+    private val _openStatsEvent = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val openStatsEvent: SharedFlow<Unit> = _openStatsEvent.asSharedFlow()
+
     fun requestOpenRanking(type: OrderOfMeritType) {
         _openRankingEvent.tryEmit(type)
     }
 
     fun requestOpenCalendar() {
         _openCalendarEvent.tryEmit(Unit)
+    }
+
+    fun requestOpenStats() {
+        _openStatsEvent.tryEmit(Unit)
     }
 
     init {

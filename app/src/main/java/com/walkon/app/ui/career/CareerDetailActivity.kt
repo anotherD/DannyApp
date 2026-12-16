@@ -28,6 +28,7 @@ import com.walkon.app.ui.model.TournamentUiModel
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.ui.oom.OrderOfMeritActivity
 import com.walkon.app.ui.oom.OrderOfMeritViewModel
+import com.walkon.app.ui.stats.CareerStatsActivity
 import com.walkon.app.ui.tournament.SeasonCalendarActivity
 import com.walkon.app.ui.tournament.TournamentCalendarState
 import com.walkon.app.ui.tournament.TournamentCalendarViewModel
@@ -57,6 +58,7 @@ class CareerDetailActivity : BaseActivity() {
     private lateinit var tvNoActiveTournament: TextView
     private lateinit var btnEndSeason: Button
     private lateinit var cardShortcutCalendar: MaterialCardView
+    private lateinit var cardShortcutStats: MaterialCardView
 
     private var careerId: Long = -1L
     private var careerName: String = ""
@@ -95,6 +97,7 @@ class CareerDetailActivity : BaseActivity() {
         tvNoActiveTournament = findViewById(R.id.tvNoActiveTournament)
         btnEndSeason = findViewById(R.id.btnEndSeason)
         cardShortcutCalendar = findViewById(R.id.cardShortcutCalendar)
+        cardShortcutStats = findViewById(R.id.cardShortcutStats)
 
         val simulationBackPressedCallback = object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() {
@@ -108,6 +111,7 @@ class CareerDetailActivity : BaseActivity() {
         layoutOverviewRankPc.setOnClickListener { careerViewModel.requestOpenRanking(OrderOfMeritType.PC_OOM) }
         layoutOverviewRankEt.setOnClickListener { careerViewModel.requestOpenRanking(OrderOfMeritType.ET_OOM) }
         cardShortcutCalendar.setOnClickListener { careerViewModel.requestOpenCalendar() }
+        cardShortcutStats.setOnClickListener { careerViewModel.requestOpenStats() }
         btnEndSeason.setOnClickListener {
             val intent = Intent(this, SeasonSummaryActivity::class.java).apply {
                 putExtra(SeasonSummaryActivity.EXTRA_CAREER_ID, careerId)
@@ -140,6 +144,15 @@ class CareerDetailActivity : BaseActivity() {
                         val intent = Intent(this@CareerDetailActivity, SeasonCalendarActivity::class.java).apply {
                             putExtra(SeasonCalendarActivity.EXTRA_CAREER_ID, careerId)
                             putExtra(SeasonCalendarActivity.EXTRA_CAREER_NAME, careerName)
+                        }
+                        startActivity(intent)
+                    }
+                }
+                launch {
+                    careerViewModel.openStatsEvent.collect {
+                        val intent = Intent(this@CareerDetailActivity, CareerStatsActivity::class.java).apply {
+                            putExtra(CareerStatsActivity.EXTRA_CAREER_ID, careerId)
+                            putExtra(CareerStatsActivity.EXTRA_CAREER_NAME, careerName)
                         }
                         startActivity(intent)
                     }
