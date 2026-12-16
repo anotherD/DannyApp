@@ -299,7 +299,7 @@
 
                     <TextView
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_top_checkouts_row_height"
+                        android:layout_height="@dimen/stats_table_row_five_lines_height"
                         android:background="@drawable/bg_stats_cell_even"
                         android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
