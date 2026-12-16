@@ -105,8 +105,8 @@ class GetCareerPeriodStatsUseCaseTest {
             highFinish = 80,
             checkoutAttempts = 4,
             checkoutsHit = 1,
-            setsWon = 0,
-            setsLost = 0,
+            setsWon = 1,
+            setsLost = 2,
             legsWon = 1,
             legsLost = 2,
             bestLegDarts = 18
@@ -116,7 +116,8 @@ class GetCareerPeriodStatsUseCaseTest {
             UserMatchStatsWithTimestamp(
                 stats = stats,
                 completedAt = epochMillis1 + 3600_000L,
-                durationMillis = 600_000L
+                durationMillis = 600_000L,
+                winnerId = USER_ID
             )
         )
 
@@ -136,7 +137,7 @@ class GetCareerPeriodStatsUseCaseTest {
                     isBust = false,
                     isCheckout = true,
                     isCheckoutAttempt = true,
-                    isLegStarter = false
+                    isLegStarter = true
                 ),
                 completedAt = epochMillis1 + 3600_000L
             )
@@ -147,7 +148,17 @@ class GetCareerPeriodStatsUseCaseTest {
 
         val col = result[0]
         assertEquals("2027-03-15", col.periodKey)
+        assertEquals(1, col.matchesPlayed)
+        assertEquals(1, col.matchesWon)
+        assertEquals(100, col.matchWinPercentage)
+        assertEquals(3, col.setsPlayed)
+        assertEquals(1, col.setsWon)
+        assertEquals(33, col.setWinPercentage)
         assertEquals(3, col.legsPlayed)
+        assertEquals(1, col.legsWon)
+        assertEquals(33, col.legWinPercentage)
+        assertEquals(100, col.holdPercentage)
+        assertEquals(null, col.breakPercentage)
         assertEquals(21, col.dartsThrown)
         assertEquals(25, col.checkoutPercentage)
         assertEquals(80, col.highestCheckout)

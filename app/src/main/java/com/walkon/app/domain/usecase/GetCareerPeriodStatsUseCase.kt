@@ -9,6 +9,8 @@ import java.time.YearMonth
 import java.time.ZoneId
 import kotlin.math.roundToInt
 
+private const val TOP_CHECKOUTS_LIMIT = 5
+
 enum class StatsPeriodGranularity {
     DAY,
     MONTH,
@@ -28,7 +30,17 @@ data class DoubleCheckoutCount(
 data class CareerPeriodStatsColumn(
     val periodKey: String,
     val epochStartMillis: Long,
+    val matchesPlayed: Int,
+    val matchesWon: Int,
+    val matchWinPercentage: Int?,
+    val setsPlayed: Int,
+    val setsWon: Int,
+    val setWinPercentage: Int?,
     val legsPlayed: Int,
+    val legsWon: Int,
+    val legWinPercentage: Int?,
+    val holdPercentage: Int?,
+    val breakPercentage: Int?,
     val dartsThrown: Int,
     val threeDartAverage: Double?,
     val first9Average: Double?,
@@ -54,7 +66,12 @@ data class CareerPeriodStatsColumn(
 ) {
     init {
         require(periodKey.isNotBlank()) { "periodKey must not be blank" }
+        require(matchesPlayed >= 0) { "matchesPlayed cannot be negative, got $matchesPlayed" }
+        require(matchesWon >= 0) { "matchesWon cannot be negative, got $matchesWon" }
+        require(setsPlayed >= 0) { "setsPlayed cannot be negative, got $setsPlayed" }
+        require(setsWon >= 0) { "setsWon cannot be negative, got $setsWon" }
         require(legsPlayed >= 0) { "legsPlayed cannot be negative, got $legsPlayed" }
+        require(legsWon >= 0) { "legsWon cannot be negative, got $legsWon" }
         require(dartsThrown >= 0) { "dartsThrown cannot be negative, got $dartsThrown" }
         require(checkoutsHit >= 0) { "checkoutsHit cannot be negative, got $checkoutsHit" }
         require(checkoutAttempts >= 0) { "checkoutAttempts cannot be negative, got $checkoutAttempts" }
@@ -136,9 +153,57 @@ class GetCareerPeriodStatsUseCase(
                 ?: throwsForPeriod.first().completedAt!!
             val periodInfo = getPeriodInfo(representativeTimestamp)
 
+            val matchesPlayed = statsForPeriod.size
+            val matchesWon = statsForPeriod.count { it.winnerId == userId }
+            val matchWinPercentage = if (matchesPlayed == 0) null else ((matchesWon.toDouble() / matchesPlayed) * 100.0).roundToInt()
+
+            val setsWon = statsForPeriod.sumOf { it.stats.setsWon }
+            val setsLost = statsForPeriod.sumOf { it.stats.setsLost }
+            val setsPlayed = setsWon + setsLost
+            val setWinPercentage = if (setsPlayed == 0) null else ((setsWon.toDouble() / setsPlayed) * 100.0).roundToInt()
+
             val legsWon = statsForPeriod.sumOf { it.stats.legsWon }
             val legsLost = statsForPeriod.sumOf { it.stats.legsLost }
             val legsPlayed = legsWon + legsLost
+            val legWinPercentage = if (legsPlayed == 0) null else ((legsWon.toDouble() / legsPlayed) * 100.0).roundToInt()
+
+            val legsByLegKey = throwsForPeriod.groupBy {
+                Triple(it.dartThrow.matchId, it.dartThrow.setNumber, it.dartThrow.legNumber)
+            }
+            var totalUserStarterLegs = 0
+            var wonUserStarterLegs = 0
+            var totalOpponentStarterLegs = 0
+            var wonOpponentStarterLegs = 0
+
+            for ((_, legThrows) in legsByLegKey) {
+                val legWon = legThrows.any { it.dartThrow.isCheckout }
+                val firstUserThrow = legThrows.minByOrNull { it.dartThrow.turnIndex * 10 + it.dartThrow.dartIndex }
+                if (firstUserThrow != null) {
+                    if (firstUserThrow.dartThrow.isLegStarter) {
+                        totalUserStarterLegs++
+                        if (legWon) {
+                            wonUserStarterLegs++
+                        }
+                    } else {
+                        totalOpponentStarterLegs++
+                        if (legWon) {
+                            wonOpponentStarterLegs++
+                        }
+                    }
+                }
+            }
+
+            val holdPercentage = if (totalUserStarterLegs == 0) {
+                null
+            } else {
+                ((wonUserStarterLegs.toDouble() / totalUserStarterLegs) * 100.0).roundToInt()
+            }
+
+            val breakPercentage = if (totalOpponentStarterLegs == 0) {
+                null
+            } else {
+                ((wonOpponentStarterLegs.toDouble() / totalOpponentStarterLegs) * 100.0).roundToInt()
+            }
 
             val dartsThrown = statsForPeriod.sumOf { it.stats.totalDartsThrown }
             val totalPointsScored = statsForPeriod.sumOf { it.stats.totalPointsScored }
@@ -279,7 +344,7 @@ class GetCareerPeriodStatsUseCase(
                     compareByDescending<DoubleCheckoutCount> { it.count }
                         .thenBy { it.sector }
                 )
-                .take(5)
+                .take(TOP_CHECKOUTS_LIMIT)
 
             // Checkout percentages per dart
             fun calculateCheckoutPercentForDart(targetDartIndex: Int): Int? {
@@ -302,7 +367,17 @@ class GetCareerPeriodStatsUseCase(
             CareerPeriodStatsColumn(
                 periodKey = key,
                 epochStartMillis = periodInfo.epochStartMillis,
+                matchesPlayed = matchesPlayed,
+                matchesWon = matchesWon,
+                matchWinPercentage = matchWinPercentage,
+                setsPlayed = setsPlayed,
+                setsWon = setsWon,
+                setWinPercentage = setWinPercentage,
                 legsPlayed = legsPlayed,
+                legsWon = legsWon,
+                legWinPercentage = legWinPercentage,
+                holdPercentage = holdPercentage,
+                breakPercentage = breakPercentage,
                 dartsThrown = dartsThrown,
                 threeDartAverage = threeDartAverage,
                 first9Average = first9Average,

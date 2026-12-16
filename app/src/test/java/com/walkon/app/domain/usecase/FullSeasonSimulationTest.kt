@@ -181,19 +181,6 @@ class FullSeasonSimulationTest {
             tournamentQualificationUseCase = tournamentQualificationUseCase
         )
 
-        advanceTournamentRoundUseCase = AdvanceTournamentRoundUseCase(
-            tournamentRepository = tournamentRepository,
-            seasonRepository = seasonRepository
-        )
-
-        completeMatchUseCase = CompleteMatchUseCase(
-            tournamentRepository = tournamentRepository,
-            playerRepository = playerRepository,
-            advanceTournamentRoundUseCase = advanceTournamentRoundUseCase,
-            seasonRepository = seasonRepository,
-            careerRepository = careerRepository
-        )
-
         val dummyContext = object : android.content.ContextWrapper(null) {
             override fun getApplicationContext(): android.content.Context = this
             override fun getSharedPreferences(name: String?, mode: Int): android.content.SharedPreferences {
@@ -224,6 +211,20 @@ class FullSeasonSimulationTest {
             }
         }
         val settingsManager = com.walkon.app.data.SettingsManager(dummyContext)
+
+        advanceTournamentRoundUseCase = AdvanceTournamentRoundUseCase(
+            tournamentRepository = tournamentRepository,
+            seasonRepository = seasonRepository
+        )
+
+        completeMatchUseCase = CompleteMatchUseCase(
+            tournamentRepository = tournamentRepository,
+            playerRepository = playerRepository,
+            advanceTournamentRoundUseCase = advanceTournamentRoundUseCase,
+            seasonRepository = seasonRepository,
+            careerRepository = careerRepository,
+            settingsManager = settingsManager
+        )
 
         tournamentProgressionUseCase = TournamentProgressionUseCase(
             completeMatchUseCase = completeMatchUseCase,

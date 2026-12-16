@@ -11,7 +11,8 @@ import kotlinx.coroutines.flow.Flow
 data class UserMatchStatsWithTimestamp(
     @Embedded val stats: MatchPlayerStatsEntity,
     @ColumnInfo(name = "completed_at") val completedAt: Long?,
-    @ColumnInfo(name = "duration_millis") val durationMillis: Long
+    @ColumnInfo(name = "duration_millis") val durationMillis: Long,
+    @ColumnInfo(name = "winner_id") val winnerId: Long? = null
 )
 
 data class UserThrowWithMatchTimestamp(
@@ -40,7 +41,7 @@ interface MatchStatsDao {
     suspend fun getStatsForPlayerInSeason(playerId: Long, seasonId: Long): List<MatchPlayerStatsEntity>
 
     @Query("""
-        SELECT mps.*, tm.completed_at, tm.duration_millis
+        SELECT mps.*, tm.completed_at, tm.duration_millis, tm.winner_id
         FROM match_player_stats mps
         INNER JOIN tournament_matches tm ON mps.match_id = tm.id
         INNER JOIN tournaments t ON tm.tournament_id = t.id
