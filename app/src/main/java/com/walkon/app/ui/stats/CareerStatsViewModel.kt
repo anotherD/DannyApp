@@ -63,6 +63,9 @@ class CareerStatsViewModel(
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
+    private val _isPeriodStatsLoading = MutableStateFlow(false)
+    val isPeriodStatsLoading: StateFlow<Boolean> = _isPeriodStatsLoading.asStateFlow()
+
     private val _uiEvent = MutableSharedFlow<TournamentDetailUiEvent>(extraBufferCapacity = 1)
     val uiEvent: SharedFlow<TournamentDetailUiEvent> = _uiEvent.asSharedFlow()
 
@@ -87,12 +90,15 @@ class CareerStatsViewModel(
 
     private fun loadPeriodStats(careerId: Long) {
         viewModelScope.launch {
+            _isPeriodStatsLoading.value = true
             try {
                 _dayStats.value = getCareerPeriodStatsUseCase(careerId, StatsPeriodGranularity.DAY)
                 _monthStats.value = getCareerPeriodStatsUseCase(careerId, StatsPeriodGranularity.MONTH)
                 _yearStats.value = getCareerPeriodStatsUseCase(careerId, StatsPeriodGranularity.YEAR)
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Zeitraum-Statistiken laden", e)
+            } finally {
+                _isPeriodStatsLoading.value = false
             }
         }
     }

@@ -71,358 +71,158 @@
 
                     <!-- Abschnitt: Allgemein -->
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_section_header_height"
-                        android:background="@drawable/bg_stats_section_cell"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_group_general"
-                        android:textColor="@color/rot_hell"
-                        android:textSize="@dimen/stats_table_header_text_size"
-                        android:textStyle="bold" />
+                        style="@style/Widget.WalkOn.Text.StatsSectionHeader"
+                        android:text="@string/stats_group_general" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_legs"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_legs" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_darts"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Odd"
+                        android:text="@string/stats_row_darts" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_play_duration"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_play_duration" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_highscore"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Odd"
+                        android:text="@string/stats_row_highscore" />
 
                     <!-- Abschnitt: Matches -->
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_section_header_height"
-                        android:background="@drawable/bg_stats_section_cell"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_group_matches"
-                        android:textColor="@color/rot_hell"
-                        android:textSize="@dimen/stats_table_header_text_size"
-                        android:textStyle="bold" />
+                        style="@style/Widget.WalkOn.Text.StatsSectionHeader"
+                        android:text="@string/stats_group_matches" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_matches"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_matches" />
 
                     <TextView
-                        android:layout_width="match_parent"
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Odd"
                         android:layout_height="@dimen/stats_table_row_two_lines_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
                         android:maxLines="2"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_matches_won"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        android:lineSpacingExtra="@dimen/stats_table_multiline_spacing"
+                        android:text="@string/stats_row_matches_won" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_sets"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_sets" />
 
                     <TextView
-                        android:layout_width="match_parent"
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Odd"
                         android:layout_height="@dimen/stats_table_row_two_lines_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
                         android:maxLines="2"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_sets_won"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        android:lineSpacingExtra="@dimen/stats_table_multiline_spacing"
+                        android:text="@string/stats_row_sets_won" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_legs"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_legs" />
 
                     <TextView
-                        android:layout_width="match_parent"
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Odd"
                         android:layout_height="@dimen/stats_table_row_two_lines_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
                         android:maxLines="2"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_legs_won"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        android:lineSpacingExtra="@dimen/stats_table_multiline_spacing"
+                        android:text="@string/stats_row_legs_won" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_holds"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_holds" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_breaks"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Odd"
+                        android:text="@string/stats_row_breaks" />
 
                     <!-- Abschnitt: Averages -->
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_section_header_height"
-                        android:background="@drawable/bg_stats_section_cell"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_group_averages"
-                        android:textColor="@color/rot_hell"
-                        android:textSize="@dimen/stats_table_header_text_size"
-                        android:textStyle="bold" />
+                        style="@style/Widget.WalkOn.Text.StatsSectionHeader"
+                        android:text="@string/stats_group_averages" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_avg"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_avg" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_first9"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Odd"
+                        android:text="@string/stats_row_first9" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_avg_170"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_avg_170" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_avg_100"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Odd"
+                        android:text="@string/stats_row_avg_100" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_dart1_avg"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_dart1_avg" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_dart2_avg"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Odd"
+                        android:text="@string/stats_row_dart2_avg" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_dart3_avg"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_dart3_avg" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_best_leg_avg"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Odd"
+                        android:text="@string/stats_row_best_leg_avg" />
 
                     <!-- Abschnitt: Darts / Leg -->
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_section_header_height"
-                        android:background="@drawable/bg_stats_section_cell"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_group_darts_per_leg"
-                        android:textColor="@color/rot_hell"
-                        android:textSize="@dimen/stats_table_header_text_size"
-                        android:textStyle="bold" />
+                        style="@style/Widget.WalkOn.Text.StatsSectionHeader"
+                        android:text="@string/stats_group_darts_per_leg" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_darts_per_leg"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_darts_per_leg" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_best_leg"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Odd"
+                        android:text="@string/stats_row_best_leg" />
 
                     <!-- Abschnitt: Checkouts -->
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_section_header_height"
-                        android:background="@drawable/bg_stats_section_cell"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_group_checkouts"
-                        android:textColor="@color/rot_hell"
-                        android:textSize="@dimen/stats_table_header_text_size"
-                        android:textStyle="bold" />
+                        style="@style/Widget.WalkOn.Text.StatsSectionHeader"
+                        android:text="@string/stats_group_checkouts" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_high_checkout"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_high_checkout" />
 
                     <TextView
-                        android:layout_width="match_parent"
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Odd"
                         android:layout_height="@dimen/stats_table_row_two_lines_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
                         android:maxLines="2"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_doubles"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        android:lineSpacingExtra="@dimen/stats_table_multiline_spacing"
+                        android:text="@string/stats_row_doubles" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_avg_checkout"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_avg_checkout" />
 
                     <TextView
-                        android:layout_width="match_parent"
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Odd"
                         android:layout_height="@dimen/stats_table_row_five_lines_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
                         android:maxLines="5"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_top_checkouts"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        android:text="@string/stats_row_top_checkouts" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_check_dart1"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_check_dart1" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_check_dart2"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Odd"
+                        android:text="@string/stats_row_check_dart2" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_check_dart3"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
+                        style="@style/Widget.WalkOn.Text.StatsLabel.Even"
+                        android:text="@string/stats_row_check_dart3" />
 
                 </LinearLayout>
 
@@ -439,5 +239,15 @@
         </ScrollView>
 
     </LinearLayout>
+
+    <include
+        android:id="@+id/layoutPeriodStatsLoadingOverlay"
+        layout="@layout/include_loading_overlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

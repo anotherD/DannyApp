@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.walkon.app.R
 import com.walkon.app.domain.usecase.StatsPeriodGranularity
 import com.walkon.app.ui.UIHelper
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 
@@ -29,6 +30,7 @@ class PeriodStatsFragment : Fragment(R.layout.fragment_period_stats) {
     private lateinit var rvHeader: RecyclerView
     private lateinit var rvColumns: RecyclerView
     private lateinit var scrollVertical: ScrollView
+    private lateinit var layoutPeriodStatsLoadingOverlay: View
 
     private lateinit var headerAdapter: PeriodStatsHeaderAdapter
     private lateinit var columnAdapter: PeriodStatsColumnAdapter
@@ -53,6 +55,7 @@ class PeriodStatsFragment : Fragment(R.layout.fragment_period_stats) {
         rvHeader = view.findViewById(R.id.rvPeriodStatsHeader)
         rvColumns = view.findViewById(R.id.rvPeriodStatsColumns)
         scrollVertical = view.findViewById(R.id.scrollPeriodStatsVertical)
+        layoutPeriodStatsLoadingOverlay = view.findViewById(R.id.layoutPeriodStatsLoadingOverlay)
 
         setupTable()
         observeData()
@@ -146,15 +149,24 @@ class PeriodStatsFragment : Fragment(R.layout.fragment_period_stats) {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                statsFlow.collect { columns ->
-                    if (columns.isEmpty()) {
-                        tvEmpty.visibility = View.VISIBLE
+                statsFlow.combine(viewModel.isPeriodStatsLoading) { columns, isLoading ->
+                    columns to isLoading
+                }.collect { (columns, isLoading) ->
+                    if (isLoading && columns.isEmpty()) {
+                        UIHelper.bindLoadingOverlay(layoutPeriodStatsLoadingOverlay, isVisible = true, message = getString(R.string.loading))
+                        tvEmpty.visibility = View.GONE
                         containerTable.visibility = View.GONE
                     } else {
-                        tvEmpty.visibility = View.GONE
-                        containerTable.visibility = View.VISIBLE
-                        headerAdapter.submitList(columns)
-                        columnAdapter.submitList(columns)
+                        UIHelper.bindLoadingOverlay(layoutPeriodStatsLoadingOverlay, isVisible = false)
+                        if (columns.isEmpty()) {
+                            tvEmpty.visibility = View.VISIBLE
+                            containerTable.visibility = View.GONE
+                        } else {
+                            tvEmpty.visibility = View.GONE
+                            containerTable.visibility = View.VISIBLE
+                            headerAdapter.submitList(columns)
+                            columnAdapter.submitList(columns)
+                        }
                     }
                 }
             }

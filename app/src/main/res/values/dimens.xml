@@ -439,6 +439,7 @@
     <dimen name="match_stats_score_size">36dp</dimen>
 
     <!-- ==================== Career Period Stats Table [curve=medium] ==================== -->
+    <dimen name="stats_table_multiline_spacing">3dp</dimen>
     <dimen name="stats_table_label_col_width">84dp</dimen>
     <dimen name="stats_table_value_col_width">70dp</dimen>
     <dimen name="stats_table_row_height">32dp</dimen>

@@ -59,9 +59,10 @@ class PeriodStatsColumnAdapter : ListAdapter<CareerPeriodStatsColumn, PeriodStat
         // Abschnitt Checkouts
         holder.tvValHighCheckout.text = item.highestCheckout?.toString() ?: none
         holder.tvValDoubles.text = if (item.checkoutAttempts > 0 && item.checkoutPercentage != null) {
+            val ratio = context.getString(R.string.stats_ratio_format, item.checkoutsHit, item.checkoutAttempts)
             context.getString(
                 R.string.stats_value_with_percent_format,
-                "${item.checkoutsHit}/${item.checkoutAttempts}",
+                ratio,
                 item.checkoutPercentage
             )
         } else {

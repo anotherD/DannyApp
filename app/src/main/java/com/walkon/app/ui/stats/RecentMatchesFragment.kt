@@ -23,6 +23,7 @@ class RecentMatchesFragment : Fragment(R.layout.fragment_recent_matches) {
     private lateinit var adapter: RecentMatchesAdapter
     private lateinit var rvRecentMatches: RecyclerView
     private lateinit var tvEmptyState: TextView
+    private lateinit var layoutRecentMatchesLoadingOverlay: View
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -31,6 +32,7 @@ class RecentMatchesFragment : Fragment(R.layout.fragment_recent_matches) {
 
         rvRecentMatches = view.findViewById(R.id.rvRecentMatches)
         tvEmptyState = view.findViewById(R.id.tvRecentMatchesEmpty)
+        layoutRecentMatchesLoadingOverlay = view.findViewById(R.id.layoutRecentMatchesLoadingOverlay)
 
         rvRecentMatches.layoutManager = LinearLayoutManager(requireContext())
         adapter = RecentMatchesAdapter { item ->
@@ -57,14 +59,18 @@ class RecentMatchesFragment : Fragment(R.layout.fragment_recent_matches) {
                         matches to isLoading
                     }.collect { (matches, isLoading) ->
                         if (isLoading && matches.isEmpty()) {
+                            UIHelper.bindLoadingOverlay(layoutRecentMatchesLoadingOverlay, isVisible = true, message = getString(R.string.loading))
                             tvEmptyState.visibility = View.GONE
-                            rvRecentMatches.visibility = View.GONE
-                        } else if (matches.isEmpty()) {
-                            tvEmptyState.visibility = View.VISIBLE
                             rvRecentMatches.visibility = View.GONE
                         } else {
-                            tvEmptyState.visibility = View.GONE
-                            rvRecentMatches.visibility = View.VISIBLE
+                            UIHelper.bindLoadingOverlay(layoutRecentMatchesLoadingOverlay, isVisible = false)
+                            if (matches.isEmpty()) {
+                                tvEmptyState.visibility = View.VISIBLE
+                                rvRecentMatches.visibility = View.GONE
+                            } else {
+                                tvEmptyState.visibility = View.GONE
+                                rvRecentMatches.visibility = View.VISIBLE
+                            }
                         }
                         adapter.submitList(matches)
                     }

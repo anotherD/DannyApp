@@ -352,4 +352,42 @@
         <item name="iconTint">?attr/colorPrimary</item>
         <item name="iconGravity">textStart</item>
     </style>
+
+    <style name="Widget.WalkOn.Text.StatsSectionHeader" parent="android:Widget.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/stats_table_section_header_height</item>
+        <item name="android:background">@drawable/bg_stats_section_cell</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingHorizontal">@dimen/stats_table_padding_h</item>
+        <item name="android:textColor">@color/rot_hell</item>
+        <item name="android:textSize">@dimen/stats_table_header_text_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.WalkOn.Text.StatsLabel.Even" parent="android:Widget.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/stats_table_row_height</item>
+        <item name="android:background">@drawable/bg_stats_cell_even</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingHorizontal">@dimen/stats_table_padding_h</item>
+        <item name="android:textColor">@color/grau_text_hell</item>
+        <item name="android:textSize">@dimen/stats_table_cell_text_size</item>
+    </style>
+
+    <style name="Widget.WalkOn.Text.StatsLabel.Odd" parent="Widget.WalkOn.Text.StatsLabel.Even">
+        <item name="android:background">@drawable/bg_stats_cell_odd</item>
+    </style>
+
+    <style name="Widget.WalkOn.Text.StatsValue.Even" parent="android:Widget.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/stats_table_row_height</item>
+        <item name="android:background">@drawable/bg_stats_cell_even</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/grau_text_hell</item>
+        <item name="android:textSize">@dimen/stats_table_cell_text_size</item>
+    </style>
+
+    <style name="Widget.WalkOn.Text.StatsValue.Odd" parent="Widget.WalkOn.Text.StatsValue.Even">
+        <item name="android:background">@drawable/bg_stats_cell_odd</item>
+    </style>
 </resources>
