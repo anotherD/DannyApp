@@ -532,23 +532,26 @@
     <string name="stats_tournament_season_header">%1$s (Saison %2$d)</string>
 
     <string name="stats_group_general">Allgemein</string>
-    <string name="stats_group_averages">Averages</string>
-    <string name="stats_group_checkouts">Checkouts</string>
-    <string name="stats_group_other">Sonstiges</string>
-
     <string name="stats_row_legs">Legs</string>
     <string name="stats_row_darts">Darts</string>
+    <string name="stats_row_play_duration">Spieldauer</string>
+    <string name="stats_row_highscore">Highscore</string>
+
+    <string name="stats_group_averages">Averages</string>
     <string name="stats_row_avg">3-Dart</string>
     <string name="stats_row_first9">First-9</string>
     <string name="stats_row_avg_170">Bis 170</string>
     <string name="stats_row_avg_100">Bis 100</string>
-    <string name="stats_row_darts_per_leg">Ø Darts/Leg</string>
     <string name="stats_row_dart1_avg">1st Dart</string>
     <string name="stats_row_dart2_avg">2nd Dart</string>
     <string name="stats_row_dart3_avg">3rd Dart</string>
-    <string name="stats_row_best_leg">Best Leg Darts</string>
     <string name="stats_row_best_leg_avg">Best Leg</string>
-    <string name="stats_row_highscore">Highscore</string>
+
+    <string name="stats_group_darts_per_leg">Darts / Leg</string>
+    <string name="stats_row_darts_per_leg">Ø Darts/Leg</string>
+    <string name="stats_row_best_leg">Best Leg</string>
+
+    <string name="stats_group_checkouts">Checkouts</string>
     <string name="stats_row_high_checkout">Höchstes</string>
     <string name="stats_row_doubles">Doppel</string>
     <string name="stats_row_double_pct">Doppel %</string>
@@ -557,7 +560,6 @@
     <string name="stats_row_check_dart1">1st Dart</string>
     <string name="stats_row_check_dart2">2nd Dart</string>
     <string name="stats_row_check_dart3">3rd Dart</string>
-    <string name="stats_row_play_duration">Spieldauer</string>
 
     <string name="stats_top_checkout_entry_format">%1$s (%2$d×)</string>
     <string name="stats_duration_hours_minutes_format">%1$d:%2$02d h</string>

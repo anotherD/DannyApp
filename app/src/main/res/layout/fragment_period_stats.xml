@@ -101,6 +101,26 @@
                         android:textColor="@color/grau_text_hell"
                         android:textSize="@dimen/stats_table_cell_text_size" />
 
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stats_table_row_height"
+                        android:background="@drawable/bg_stats_cell_even"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/stats_table_padding_h"
+                        android:text="@string/stats_row_play_duration"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/stats_table_cell_text_size" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stats_table_row_height"
+                        android:background="@drawable/bg_stats_cell_odd"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/stats_table_padding_h"
+                        android:text="@string/stats_row_highscore"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/stats_table_cell_text_size" />
+
                     <!-- Abschnitt: Averages -->
                     <TextView
                         android:layout_width="match_parent"
@@ -159,16 +179,6 @@
                         android:background="@drawable/bg_stats_cell_even"
                         android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_darts_per_leg"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
                         android:text="@string/stats_row_dart1_avg"
                         android:textColor="@color/grau_text_hell"
                         android:textSize="@dimen/stats_table_cell_text_size" />
@@ -176,7 +186,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
+                        android:background="@drawable/bg_stats_cell_odd"
                         android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
                         android:text="@string/stats_row_dart2_avg"
@@ -186,20 +196,10 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_dart3_avg"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
                         android:background="@drawable/bg_stats_cell_even"
                         android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_best_leg"
+                        android:text="@string/stats_row_dart3_avg"
                         android:textColor="@color/grau_text_hell"
                         android:textSize="@dimen/stats_table_cell_text_size" />
 
@@ -213,13 +213,35 @@
                         android:textColor="@color/grau_text_hell"
                         android:textSize="@dimen/stats_table_cell_text_size" />
 
+                    <!-- Abschnitt: Darts / Leg -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stats_table_section_header_height"
+                        android:background="@drawable/bg_stats_section_cell"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/stats_table_padding_h"
+                        android:text="@string/stats_group_darts_per_leg"
+                        android:textColor="@color/rot_hell"
+                        android:textSize="@dimen/stats_table_header_text_size"
+                        android:textStyle="bold" />
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/stats_table_row_height"
                         android:background="@drawable/bg_stats_cell_even"
                         android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_highscore"
+                        android:text="@string/stats_row_darts_per_leg"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/stats_table_cell_text_size" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stats_table_row_height"
+                        android:background="@drawable/bg_stats_cell_even"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/stats_table_padding_h"
+                        android:text="@string/stats_row_best_leg"
                         android:textColor="@color/grau_text_hell"
                         android:textSize="@dimen/stats_table_cell_text_size" />
 
@@ -312,28 +334,6 @@
                         android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
                         android:text="@string/stats_row_check_dart3"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
-
-                    <!-- Abschnitt: Sonstiges -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_section_header_height"
-                        android:background="@drawable/bg_stats_section_cell"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_group_other"
-                        android:textColor="@color/rot_hell"
-                        android:textSize="@dimen/stats_table_header_text_size"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_play_duration"
                         android:textColor="@color/grau_text_hell"
                         android:textSize="@dimen/stats_table_cell_text_size" />
 

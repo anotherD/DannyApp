@@ -28,6 +28,24 @@
         android:textColor="@color/grau_text_hell"
         android:textSize="@dimen/stats_table_cell_text_size" />
 
+    <TextView
+        android:id="@+id/tvValPlayDuration"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValHighscore"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
     <!-- Abschnitt: Averages -->
     <View
         android:layout_width="match_parent"
@@ -71,19 +89,10 @@
         android:textSize="@dimen/stats_table_cell_text_size" />
 
     <TextView
-        android:id="@+id/tvValDartsPerLeg"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/stats_table_row_height"
-        android:background="@drawable/bg_stats_cell_even"
-        android:gravity="center"
-        android:textColor="@color/grau_text_hell"
-        android:textSize="@dimen/stats_table_cell_text_size" />
-
-    <TextView
         android:id="@+id/tvValDart1Avg"
         android:layout_width="match_parent"
         android:layout_height="@dimen/stats_table_row_height"
-        android:background="@drawable/bg_stats_cell_odd"
+        android:background="@drawable/bg_stats_cell_even"
         android:gravity="center"
         android:textColor="@color/grau_text_hell"
         android:textSize="@dimen/stats_table_cell_text_size" />
@@ -92,22 +101,13 @@
         android:id="@+id/tvValDart2Avg"
         android:layout_width="match_parent"
         android:layout_height="@dimen/stats_table_row_height"
-        android:background="@drawable/bg_stats_cell_even"
-        android:gravity="center"
-        android:textColor="@color/grau_text_hell"
-        android:textSize="@dimen/stats_table_cell_text_size" />
-
-    <TextView
-        android:id="@+id/tvValDart3Avg"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/stats_table_row_height"
         android:background="@drawable/bg_stats_cell_odd"
         android:gravity="center"
         android:textColor="@color/grau_text_hell"
         android:textSize="@dimen/stats_table_cell_text_size" />
 
     <TextView
-        android:id="@+id/tvValBestLeg"
+        android:id="@+id/tvValDart3Avg"
         android:layout_width="match_parent"
         android:layout_height="@dimen/stats_table_row_height"
         android:background="@drawable/bg_stats_cell_even"
@@ -124,11 +124,25 @@
         android:textColor="@color/grau_text_hell"
         android:textSize="@dimen/stats_table_cell_text_size" />
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_section_header_height"
+        android:background="@drawable/bg_stats_section_cell" />
+
     <TextView
-        android:id="@+id/tvValHighscore"
+        android:id="@+id/tvValDartsPerLeg"
         android:layout_width="match_parent"
         android:layout_height="@dimen/stats_table_row_height"
         android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValBestLeg"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_odd"
         android:gravity="center"
         android:textColor="@color/grau_text_hell"
         android:textSize="@dimen/stats_table_cell_text_size" />
@@ -209,21 +223,6 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/stats_table_row_height"
         android:background="@drawable/bg_stats_cell_odd"
-        android:gravity="center"
-        android:textColor="@color/grau_text_hell"
-        android:textSize="@dimen/stats_table_cell_text_size" />
-
-    <!-- Abschnitt: Sonstiges -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/stats_table_section_header_height"
-        android:background="@drawable/bg_stats_section_cell" />
-
-    <TextView
-        android:id="@+id/tvValPlayDuration"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/stats_table_row_height"
-        android:background="@drawable/bg_stats_cell_even"
         android:gravity="center"
         android:textColor="@color/grau_text_hell"
         android:textSize="@dimen/stats_table_cell_text_size" />
