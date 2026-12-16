@@ -18,6 +18,7 @@ import com.walkon.app.domain.usecase.CalculateGroupStandingsUseCase
 import com.walkon.app.domain.usecase.CompleteMatchUseCase
 import com.walkon.app.domain.usecase.GenerateBracketUseCase
 import com.walkon.app.domain.usecase.GenerateSeasonCalendarUseCase
+import com.walkon.app.domain.usecase.GetCareerPeriodStatsUseCase
 import com.walkon.app.domain.usecase.GetOrderOfMeritUseCase
 import com.walkon.app.domain.usecase.GetPlayersUseCase
 import com.walkon.app.domain.usecase.GetSeasonSummaryUseCase
@@ -187,6 +188,15 @@ class AppContainer(context: Context) {
             tournamentRepository = tournamentRepository,
             playerRepository = playerRepository,
             careerRepository = careerRepository
+        )
+    }
+
+    /**
+     * Use case for calculating career stats grouped by time period (day, month, year).
+     */
+    val getCareerPeriodStatsUseCase: GetCareerPeriodStatsUseCase by lazy {
+        GetCareerPeriodStatsUseCase(
+            tournamentRepository = tournamentRepository
         )
     }
 

@@ -253,6 +253,19 @@ class TournamentRepository(
     }
 
     /**
+     * Ruft alle abgeschlossenen Match-Statistiken des Spielers für eine gesamte Karriere ab (inkl. Timestamp & Match-Dauer).
+     *
+     * @throws IllegalArgumentException wenn [careerId] <= 0.
+     */
+    suspend fun getCompletedUserMatchStatsForCareer(
+        careerId: Long,
+        userId: Long = USER_ID
+    ): List<UserMatchStatsWithTimestamp> {
+        require(careerId > 0L) { "Ungültige Karriere-ID: $careerId" }
+        return matchStatsDao.getCompletedUserMatchStatsForCareer(careerId, userId)
+    }
+
+    /**
      * Speichert eine Liste einzelner Dartwürfe für ein Match.
      */
     suspend fun appendMatchThrows(throws: List<MatchThrowEntity>) {
@@ -268,6 +281,19 @@ class TournamentRepository(
     suspend fun getThrowsForMatch(matchId: Long): List<MatchThrowEntity> {
         require(matchId > 0L) { "Ungültige Match-ID: $matchId" }
         return matchStatsDao.getThrowsForMatch(matchId)
+    }
+
+    /**
+     * Ruft alle geworfenen Darts des Spielers aus abgeschlossenen Matches einer Karriere ab (inkl. Match-Timestamp).
+     *
+     * @throws IllegalArgumentException wenn [careerId] <= 0.
+     */
+    suspend fun getCompletedUserThrowsForCareer(
+        careerId: Long,
+        userId: Long = USER_ID
+    ): List<UserThrowWithMatchTimestamp> {
+        require(careerId > 0L) { "Ungültige Karriere-ID: $careerId" }
+        return matchStatsDao.getCompletedUserThrowsForCareer(careerId, userId)
     }
 
     /**

@@ -556,13 +556,7 @@ class FullSeasonSimulationTest {
             matches.forEach { updateMatch(it) }
         }
 
-        override suspend fun deleteMatch(match: TournamentMatch) {
-            matches.removeIf { it.id == match.id }
-        }
-
-        override suspend fun deleteMatchesForTournament(tournamentId: Long) {
-            matches.removeIf { it.tournamentId == tournamentId }
-        }
+        override suspend fun getUserMatchHistoryRecords(careerId: Long, userId: Long): List<com.walkon.app.data.db.UserMatchHistoryRecord> = emptyList()
     }
 
     private class InMemoryTournamentParticipantDao(
@@ -627,12 +621,16 @@ class FullSeasonSimulationTest {
         override suspend fun getStatsForPlayerInSeason(playerId: Long, seasonId: Long): List<MatchPlayerStatsEntity> =
             statsList.filter { it.playerId == playerId }
 
+        override suspend fun getCompletedUserMatchStatsForCareer(careerId: Long, userId: Long): List<com.walkon.app.data.db.UserMatchStatsWithTimestamp> = emptyList()
+
         override suspend fun insertMatchThrows(throws: List<MatchThrowEntity>) {
             throwsList.addAll(throws)
         }
 
         override suspend fun getThrowsForMatch(matchId: Long): List<MatchThrowEntity> =
             throwsList.filter { it.matchId == matchId }
+
+        override suspend fun getCompletedUserThrowsForCareer(careerId: Long, userId: Long): List<com.walkon.app.data.db.UserThrowWithMatchTimestamp> = emptyList()
 
         override suspend fun deleteThrowsForMatch(matchId: Long) {
             throwsList.removeIf { it.matchId == matchId }

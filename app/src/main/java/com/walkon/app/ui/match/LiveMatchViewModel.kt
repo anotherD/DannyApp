@@ -1031,8 +1031,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 if (!match.isCompleted) {
                     tournamentRepository.updateMatch(match.copy(durationMillis = newDuration))
                 }
-            } catch (_: Exception) {
-                // Silently ignore errors during pause persistence
+            } catch (exception: Exception) {
+                getApplication<Application>().appContainer.reportError("LiveMatchViewModel pauseMatchTimer", exception)
             }
         }
     }

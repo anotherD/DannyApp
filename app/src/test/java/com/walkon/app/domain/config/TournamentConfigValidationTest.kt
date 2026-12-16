@@ -75,8 +75,7 @@ class TournamentConfigValidationTest {
             override suspend fun insertMatches(matches: List<TournamentMatch>) {}
             override suspend fun updateMatch(match: TournamentMatch) {}
             override suspend fun updateMatches(matches: List<TournamentMatch>) {}
-            override suspend fun deleteMatch(match: TournamentMatch) {}
-            override suspend fun deleteMatchesForTournament(tournamentId: Long) {}
+            override suspend fun getUserMatchHistoryRecords(careerId: Long, userId: Long): List<com.walkon.app.data.db.UserMatchHistoryRecord> = emptyList()
         }
         val dummyParticipantDao = object : TournamentParticipantDao {
             override suspend fun getParticipantsForTournament(tournamentId: Long): List<TournamentParticipant> = emptyList()
@@ -93,8 +92,10 @@ class TournamentConfigValidationTest {
             override suspend fun getStatsForMatch(matchId: Long): List<MatchPlayerStatsEntity> = emptyList()
             override fun getStatsFlowForPlayer(playerId: Long): Flow<List<MatchPlayerStatsEntity>> = kotlinx.coroutines.flow.flowOf(emptyList())
             override suspend fun getStatsForPlayerInSeason(playerId: Long, seasonId: Long): List<MatchPlayerStatsEntity> = emptyList()
+            override suspend fun getCompletedUserMatchStatsForCareer(careerId: Long, userId: Long): List<com.walkon.app.data.db.UserMatchStatsWithTimestamp> = emptyList()
             override suspend fun insertMatchThrows(throws: List<MatchThrowEntity>) {}
             override suspend fun getThrowsForMatch(matchId: Long): List<MatchThrowEntity> = emptyList()
+            override suspend fun getCompletedUserThrowsForCareer(careerId: Long, userId: Long): List<com.walkon.app.data.db.UserThrowWithMatchTimestamp> = emptyList()
             override suspend fun deleteThrowsForMatch(matchId: Long) {}
             override suspend fun deleteThrowsFromId(matchId: Long, setNumber: Int, legNumber: Int, firstThrowIdToDelete: Long) {}
         }
