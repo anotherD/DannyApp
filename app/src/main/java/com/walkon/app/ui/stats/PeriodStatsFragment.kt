@@ -1,6 +1,7 @@
 package com.walkon.app.ui.stats
 
 import android.os.Bundle
+import android.view.MotionEvent
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -16,6 +17,7 @@ import com.walkon.app.R
 import com.walkon.app.domain.usecase.StatsPeriodGranularity
 import com.walkon.app.ui.UIHelper
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 
 class PeriodStatsFragment : Fragment(R.layout.fragment_period_stats) {
 
@@ -91,6 +93,46 @@ class PeriodStatsFragment : Fragment(R.layout.fragment_period_stats) {
                 }
             }
         })
+
+        val touchListener = object : RecyclerView.OnItemTouchListener {
+            private var startX = 0f
+            private var startY = 0f
+
+            override fun onInterceptTouchEvent(rv: RecyclerView, e: MotionEvent): Boolean {
+                when (e.action) {
+                    MotionEvent.ACTION_DOWN -> {
+                        startX = e.x
+                        startY = e.y
+                        if (rv.canScrollHorizontally(-1) || rv.canScrollHorizontally(1)) {
+                            rv.parent?.requestDisallowInterceptTouchEvent(true)
+                        }
+                    }
+                    MotionEvent.ACTION_MOVE -> {
+                        val dx = e.x - startX
+                        val dy = e.y - startY
+                        if (abs(dx) > abs(dy)) {
+                            if (rv.canScrollHorizontally(-dx.toInt())) {
+                                rv.parent?.requestDisallowInterceptTouchEvent(true)
+                            } else {
+                                rv.parent?.requestDisallowInterceptTouchEvent(false)
+                            }
+                        } else if (abs(dy) > abs(dx)) {
+                            rv.parent?.requestDisallowInterceptTouchEvent(false)
+                        }
+                    }
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                        rv.parent?.requestDisallowInterceptTouchEvent(false)
+                    }
+                }
+                return false
+            }
+
+            override fun onTouchEvent(rv: RecyclerView, e: MotionEvent) {}
+            override fun onRequestDisallowInterceptTouchEvent(disallowIntercept: Boolean) {}
+        }
+
+        rvHeader.addOnItemTouchListener(touchListener)
+        rvColumns.addOnItemTouchListener(touchListener)
 
         UIHelper.attachVerticalEdgeFade(scrollVertical)
     }
