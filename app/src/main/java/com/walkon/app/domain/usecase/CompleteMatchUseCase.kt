@@ -182,11 +182,7 @@ class CompleteMatchUseCase(
             }
 
             val completedAt = resolveSimulatedCompletedAt(tournament)
-            val durationMillis = if (isUserMatch) {
-                (finalState.player1Stats.totalDartsThrown + finalState.player2Stats.totalDartsThrown) * 8_000L
-            } else {
-                0L
-            }
+            val durationMillis = calculateSimulatedDurationMillis(finalState, isUserMatch)
 
             val updatedMatch = match.copy(
                 player1Score = player1Score,
@@ -199,30 +195,7 @@ class CompleteMatchUseCase(
 
             tournamentRepository.updateMatch(updatedMatch)
 
-            if (isUserMatch && successfulThrows.isNotEmpty()) {
-                val throwEntities = successfulThrows.map { record ->
-                    MatchThrowEntity(
-                        matchId = updatedMatch.id,
-                        playerId = record.playerId,
-                        setNumber = record.setNumber,
-                        legNumber = record.legNumber,
-                        turnIndex = record.turnIndex,
-                        dartIndex = record.dartIndex,
-                        sector = record.sector,
-                        score = record.score,
-                        hitX = record.hitX,
-                        hitY = record.hitY,
-                        remainingBefore = record.remainingBefore,
-                        remainingAfter = record.remainingAfter,
-                        isBust = record.isBust,
-                        isCheckout = record.isCheckout,
-                        isCheckoutAttempt = record.isCheckoutAttempt,
-                        isLegStarter = record.isLegStarter,
-                        createdAt = completedAt
-                    )
-                }
-                tournamentRepository.appendMatchThrows(throwEntities)
-            }
+            persistSimulatedUserThrows(updatedMatch.id, isUserMatch, successfulThrows, completedAt)
 
             val p1Entity = mapToEntity(updatedMatch.id, finalState.player1Stats, finalState.player2Stats)
             val p2Entity = mapToEntity(updatedMatch.id, finalState.player2Stats, finalState.player1Stats)
@@ -291,11 +264,7 @@ class CompleteMatchUseCase(
 
             val completedAt = resolveSimulatedCompletedAt(tournament)
             val isUserMatch = (match.player1Id == USER_ID || match.player2Id == USER_ID)
-            val durationMillis = if (isUserMatch) {
-                (finalState.player1Stats.totalDartsThrown + finalState.player2Stats.totalDartsThrown) * 8_000L
-            } else {
-                0L
-            }
+            val durationMillis = calculateSimulatedDurationMillis(finalState, isUserMatch)
 
             val updatedMatch = match.copy(
                 player1Score = player1Score,
@@ -308,30 +277,7 @@ class CompleteMatchUseCase(
 
             tournamentRepository.updateMatch(updatedMatch)
 
-            if (isUserMatch && committedThrows.isNotEmpty()) {
-                val throwEntities = committedThrows.map { record ->
-                    MatchThrowEntity(
-                        matchId = updatedMatch.id,
-                        playerId = record.playerId,
-                        setNumber = record.setNumber,
-                        legNumber = record.legNumber,
-                        turnIndex = record.turnIndex,
-                        dartIndex = record.dartIndex,
-                        sector = record.sector,
-                        score = record.score,
-                        hitX = record.hitX,
-                        hitY = record.hitY,
-                        remainingBefore = record.remainingBefore,
-                        remainingAfter = record.remainingAfter,
-                        isBust = record.isBust,
-                        isCheckout = record.isCheckout,
-                        isCheckoutAttempt = record.isCheckoutAttempt,
-                        isLegStarter = record.isLegStarter,
-                        createdAt = completedAt
-                    )
-                }
-                tournamentRepository.appendMatchThrows(throwEntities)
-            }
+            persistSimulatedUserThrows(updatedMatch.id, isUserMatch, committedThrows, completedAt)
 
             val p1Entity = mapToEntity(updatedMatch.id, finalState.player1Stats, finalState.player2Stats)
             val p2Entity = mapToEntity(updatedMatch.id, finalState.player2Stats, finalState.player1Stats)
@@ -639,9 +585,50 @@ class CompleteMatchUseCase(
         return MatchDistancePreset.fromName(career.matchDistancePreset)
     }
 
+    private fun calculateSimulatedDurationMillis(finalState: MatchState, isUserMatch: Boolean): Long {
+        return if (isUserMatch) {
+            (finalState.player1Stats.totalDartsThrown + finalState.player2Stats.totalDartsThrown) * SIMULATED_MILLIS_PER_DART
+        } else {
+            0L
+        }
+    }
+
+    private suspend fun persistSimulatedUserThrows(
+        matchId: Long,
+        isUserMatch: Boolean,
+        committedThrows: List<CommittedDartRecord>,
+        completedAt: Long
+    ) {
+        if (isUserMatch && committedThrows.isNotEmpty()) {
+            val throwEntities = committedThrows.map { record ->
+                MatchThrowEntity(
+                    matchId = matchId,
+                    playerId = record.playerId,
+                    setNumber = record.setNumber,
+                    legNumber = record.legNumber,
+                    turnIndex = record.turnIndex,
+                    dartIndex = record.dartIndex,
+                    sector = record.sector,
+                    score = record.score,
+                    hitX = record.hitX,
+                    hitY = record.hitY,
+                    remainingBefore = record.remainingBefore,
+                    remainingAfter = record.remainingAfter,
+                    isBust = record.isBust,
+                    isCheckout = record.isCheckout,
+                    isCheckoutAttempt = record.isCheckoutAttempt,
+                    isLegStarter = record.isLegStarter,
+                    createdAt = completedAt
+                )
+            }
+            tournamentRepository.appendMatchThrows(throwEntities)
+        }
+    }
+
     private companion object {
         private const val MAX_PRESET_SIMULATION_ATTEMPTS = 50
         private const val FORM_BOOST_ATTEMPT_THRESHOLD = 30
         private const val BOOSTED_FORM_FACTOR = 0.5
+        private const val SIMULATED_MILLIS_PER_DART = 8_000L
     }
 }
