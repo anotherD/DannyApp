@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/stats_table_value_col_width"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- Abschnitt: Allgemein -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_section_header_height"
+        android:background="@drawable/bg_stats_section_cell" />
+
+    <TextView
+        android:id="@+id/tvValLegs"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValDarts"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <!-- Abschnitt: Averages -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_section_header_height"
+        android:background="@drawable/bg_stats_section_cell" />
+
+    <TextView
+        android:id="@+id/tvValAvg"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValFirst9"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValAvg170"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValAvg100"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValDartsPerLeg"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValDart1Avg"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValDart2Avg"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValDart3Avg"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValBestLeg"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValBestLegAvg"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValHighscore"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <!-- Abschnitt: Checkouts -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_section_header_height"
+        android:background="@drawable/bg_stats_section_cell" />
+
+    <TextView
+        android:id="@+id/tvValHighCheckout"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValDoubles"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValDoublePct"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValAvgCheckout"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValTopCheckouts"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_top_checkouts_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:maxLines="3"
+        android:paddingHorizontal="@dimen/stats_table_padding_h"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValCheckDart1"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValCheckDart2"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValCheckDart3"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <!-- Abschnitt: Sonstiges -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_section_header_height"
+        android:background="@drawable/bg_stats_section_cell" />
+
+    <TextView
+        android:id="@+id/tvValPlayDuration"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+</LinearLayout>

@@ -14,6 +14,7 @@ import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.walkon.app.R
+import com.walkon.app.domain.usecase.StatsPeriodGranularity
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.career.CareerDetailActivity
@@ -63,7 +64,10 @@ class CareerStatsActivity : BaseActivity() {
             override fun createFragment(position: Int): Fragment {
                 return when (position) {
                     0 -> RecentMatchesFragment.newInstance()
-                    else -> StatsPlaceholderFragment.newInstance(position)
+                    1 -> PeriodStatsFragment.newInstance(StatsPeriodGranularity.DAY)
+                    2 -> PeriodStatsFragment.newInstance(StatsPeriodGranularity.MONTH)
+                    3 -> PeriodStatsFragment.newInstance(StatsPeriodGranularity.YEAR)
+                    else -> error("Ungültige Tab-Position: $position")
                 }
             }
         }
@@ -81,9 +85,9 @@ class CareerStatsActivity : BaseActivity() {
             val checkedId = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
             val tabIndex = when (checkedId) {
                 R.id.chipStatsRecentMatches -> 0
-                R.id.chipStats1 -> 1
-                R.id.chipStats2 -> 2
-                R.id.chipStats3 -> 3
+                R.id.chipStatsDay -> 1
+                R.id.chipStatsMonth -> 2
+                R.id.chipStatsYear -> 3
                 else -> 0
             }
             if (statsViewModel.selectedTab.value != tabIndex) {
@@ -93,7 +97,7 @@ class CareerStatsActivity : BaseActivity() {
 
         careerViewModel.loadCareer(careerId)
         if (careerId > 0L) {
-            statsViewModel.loadRecentMatches(careerId)
+            statsViewModel.loadStats(careerId)
         }
 
         lifecycleScope.launch {
@@ -116,9 +120,9 @@ class CareerStatsActivity : BaseActivity() {
                 statsViewModel.selectedTab.collect { tabIndex ->
                     val chipId = when (tabIndex) {
                         0 -> R.id.chipStatsRecentMatches
-                        1 -> R.id.chipStats1
-                        2 -> R.id.chipStats2
-                        3 -> R.id.chipStats3
+                        1 -> R.id.chipStatsDay
+                        2 -> R.id.chipStatsMonth
+                        3 -> R.id.chipStatsYear
                         else -> R.id.chipStatsRecentMatches
                     }
                     if (chipGroupStatsTabs.checkedChipId != chipId) {
@@ -143,7 +147,7 @@ class CareerStatsActivity : BaseActivity() {
         super.onResume()
         if (careerId > 0L) {
             careerViewModel.loadCareer(careerId)
-            statsViewModel.loadRecentMatches(careerId)
+            statsViewModel.loadStats(careerId)
         }
     }
 

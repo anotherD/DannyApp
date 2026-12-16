@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tvStatsPeriodHeader"
+    android:layout_width="@dimen/stats_table_value_col_width"
+    android:layout_height="@dimen/stats_table_row_height"
+    android:background="@drawable/bg_stats_header_cell"
+    android:gravity="center"
+    android:textColor="@color/white"
+    android:textSize="@dimen/stats_table_header_text_size"
+    android:textStyle="bold" />

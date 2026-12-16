@@ -9,7 +9,9 @@ import com.walkon.app.data.db.PLACEHOLDER_OPEN_DRAW_ID
 import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.enums.TournamentEvent
+import com.walkon.app.domain.usecase.CareerPeriodStatsColumn
 import com.walkon.app.domain.usecase.QualificationHelper
+import com.walkon.app.domain.usecase.StatsPeriodGranularity
 import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.tournament.TournamentDetailMapper
 import com.walkon.app.ui.tournament.TournamentDetailUiEvent
@@ -38,6 +40,7 @@ class CareerStatsViewModel(
 
     private val appContainer = application.appContainer
     private val getUserMatchHistoryUseCase = appContainer.getUserMatchHistoryUseCase
+    private val getCareerPeriodStatsUseCase = appContainer.getCareerPeriodStatsUseCase
     private val careerRepository = appContainer.careerRepository
     private val playerRepository = appContainer.playerRepository
     private val tournamentRepository = appContainer.tournamentRepository
@@ -48,14 +51,50 @@ class CareerStatsViewModel(
     private val _recentMatches = MutableStateFlow<List<RecentMatchUiItem>>(emptyList())
     val recentMatches: StateFlow<List<RecentMatchUiItem>> = _recentMatches.asStateFlow()
 
+    private val _dayStats = MutableStateFlow<List<CareerPeriodStatsColumn>>(emptyList())
+    val dayStats: StateFlow<List<CareerPeriodStatsColumn>> = _dayStats.asStateFlow()
+
+    private val _monthStats = MutableStateFlow<List<CareerPeriodStatsColumn>>(emptyList())
+    val monthStats: StateFlow<List<CareerPeriodStatsColumn>> = _monthStats.asStateFlow()
+
+    private val _yearStats = MutableStateFlow<List<CareerPeriodStatsColumn>>(emptyList())
+    val yearStats: StateFlow<List<CareerPeriodStatsColumn>> = _yearStats.asStateFlow()
+
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
     private val _uiEvent = MutableSharedFlow<TournamentDetailUiEvent>(extraBufferCapacity = 1)
     val uiEvent: SharedFlow<TournamentDetailUiEvent> = _uiEvent.asSharedFlow()
 
+    init {
+        val restoredCareerId = savedStateHandle.get<Long>("state_career_id")
+        if (restoredCareerId != null && restoredCareerId > 0L) {
+            loadStats(restoredCareerId)
+        }
+    }
+
     fun selectTab(tabIndex: Int) {
         savedStateHandle["state_selected_tab"] = tabIndex
+    }
+
+    fun loadStats(careerId: Long) {
+        if (careerId <= 0L) return
+        savedStateHandle["state_career_id"] = careerId
+
+        loadRecentMatches(careerId)
+        loadPeriodStats(careerId)
+    }
+
+    private fun loadPeriodStats(careerId: Long) {
+        viewModelScope.launch {
+            try {
+                _dayStats.value = getCareerPeriodStatsUseCase(careerId, StatsPeriodGranularity.DAY)
+                _monthStats.value = getCareerPeriodStatsUseCase(careerId, StatsPeriodGranularity.MONTH)
+                _yearStats.value = getCareerPeriodStatsUseCase(careerId, StatsPeriodGranularity.YEAR)
+            } catch (e: Exception) {
+                getApplication<Application>().appContainer.reportError("Zeitraum-Statistiken laden", e)
+            }
+        }
     }
 
     fun loadRecentMatches(careerId: Long) {

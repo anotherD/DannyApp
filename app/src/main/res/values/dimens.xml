@@ -437,4 +437,14 @@
     <dimen name="match_stats_portrait_name_spacing">6dp</dimen>
     <dimen name="match_stats_score_padding_h">12dp</dimen>
     <dimen name="match_stats_score_size">36dp</dimen>
+
+    <!-- ==================== Career Period Stats Table [curve=medium] ==================== -->
+    <dimen name="stats_table_label_col_width">148dp</dimen>
+    <dimen name="stats_table_value_col_width">96dp</dimen>
+    <dimen name="stats_table_row_height">36dp</dimen>
+    <dimen name="stats_table_top_checkouts_row_height">64dp</dimen>
+    <dimen name="stats_table_section_header_height">32dp</dimen>
+    <dimen name="stats_table_header_text_size">13dp</dimen>
+    <dimen name="stats_table_cell_text_size">13dp</dimen>
+    <dimen name="stats_table_padding_h">10dp</dimen>
 </resources>

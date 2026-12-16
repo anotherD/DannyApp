@@ -45,25 +45,25 @@
                 android:text="@string/stats_tab_recent_matches" />
 
             <com.google.android.material.chip.Chip
-                android:id="@+id/chipStats1"
+                android:id="@+id/chipStatsDay"
                 style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/stats_tab_1" />
+                android:text="@string/stats_tab_day" />
 
             <com.google.android.material.chip.Chip
-                android:id="@+id/chipStats2"
+                android:id="@+id/chipStatsMonth"
                 style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/stats_tab_2" />
+                android:text="@string/stats_tab_month" />
 
             <com.google.android.material.chip.Chip
-                android:id="@+id/chipStats3"
+                android:id="@+id/chipStatsYear"
                 style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/stats_tab_3" />
+                android:text="@string/stats_tab_year" />
 
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
