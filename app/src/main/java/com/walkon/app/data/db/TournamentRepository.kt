@@ -138,6 +138,16 @@ class TournamentRepository(
         tournamentMatchDao.updateMatches(matches)
     }
 
+    /**
+     * Ruft alle abgeschlossenen User-Match-History-Datensätze einer Karriere ab.
+     *
+     * @throws IllegalArgumentException wenn [careerId] <= 0.
+     */
+    suspend fun getUserMatchHistoryRecords(careerId: Long): List<UserMatchHistoryRecord> {
+        require(careerId > 0L) { "Ungültige Karriere-ID: $careerId" }
+        return tournamentMatchDao.getUserMatchHistoryRecords(careerId)
+    }
+
     // --- Placements ---
 
     /**
