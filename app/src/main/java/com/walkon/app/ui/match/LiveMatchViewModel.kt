@@ -238,6 +238,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
                 when (event) {
                     is ScoliaEvent.ThrowDetected -> {
+                        recordMatchActivity(keepRunning = true)
                         val mapped = ScoliaDomainMapper.mapToDartThrowInput(event.dartThrow)
                         val hitX = mapped.hitX ?: 0f
                         val hitY = mapped.hitY ?: 0f
@@ -262,6 +263,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                     }
                     is ScoliaEvent.TakeoutFinished -> {
                         if (_currentTurnDarts.value.any { it != null } && _activeDartInputIndex.value == null) {
+                            recordMatchActivity(keepRunning = true)
                             checkAndAnnounceUserScore(_currentTurnDarts.value, isTakeoutFinished = true)
                             requestCompleteTurn()
                         }
@@ -407,7 +409,26 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     private var botTurnJob: Job? = null
 
     private var accumulatedDurationMillis: Long = 0L
-    private var sessionStartElapsedRealtime: Long? = null
+    private var lastActivityElapsedRealtime: Long? = null
+
+    private companion object {
+        private const val INACTIVITY_THRESHOLD_MILLIS = 5 * 60_000L
+        private const val INACTIVITY_CAPPED_DURATION_MILLIS = 60_000L
+    }
+
+    private fun recordMatchActivity(keepRunning: Boolean = true) {
+        val now = SystemClock.elapsedRealtime()
+        val last = lastActivityElapsedRealtime
+        if (last != null) {
+            val delta = maxOf(0L, now - last)
+            accumulatedDurationMillis += if (delta > INACTIVITY_THRESHOLD_MILLIS) {
+                INACTIVITY_CAPPED_DURATION_MILLIS
+            } else {
+                delta
+            }
+        }
+        lastActivityElapsedRealtime = if (keepRunning) now else null
+    }
 
     fun initializeMatch(matchId: Long, careerId: Long) {
         require(matchId > 0L) { "Fail-Fast: Ungültige matchId $matchId" }
@@ -427,7 +448,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 check(!match.isCompleted) { "Match $matchId ist bereits abgeschlossen" }
 
                 accumulatedDurationMillis = match.durationMillis
-                sessionStartElapsedRealtime = SystemClock.elapsedRealtime()
+                recordMatchActivity(keepRunning = true)
 
                 val resolvedCaller = callerVoiceEngine.initCallerForMatch(match.callerName)
                 if (match.callerName != resolvedCaller && resolvedCaller != null) {
@@ -786,6 +807,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     fun onDartSelected(result: DartInputResult) {
         if (_isBotTurnActive.value) return
         val currentState = matchEngine.state.value
+        if (currentState.phase == MatchPhase.IN_PROGRESS && currentState.activePlayerId == USER_ID) {
+            recordMatchActivity(keepRunning = true)
+        }
         if (currentState.phase == MatchPhase.BULL_OFF) {
             val bullOff = checkNotNull(currentState.bullOffState) { "BullOffState fehlt" }
             val currentThrower = bullOff.currentThrowerId
@@ -856,6 +880,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         if (_isBotTurnActive.value) return
         val validResults = _currentTurnDarts.value.filterNotNull()
         if (validResults.isEmpty()) return
+        recordMatchActivity(keepRunning = true)
 
         val dartInputs = validResults.map { it.toDartThrowInput() }
 
@@ -942,6 +967,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             _isBotTurnActive.value = false
             return
         }
+        recordMatchActivity(keepRunning = true)
 
         _isBotTurnActive.value = true
         _activeDartInputIndex.value = null
@@ -1002,12 +1028,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun pauseMatchTimer() {
-        val start = sessionStartElapsedRealtime ?: return
         if (currentMatchId <= 0L || matchEngine.state.value.phase == MatchPhase.MATCH_FINISHED) return
-
-        val elapsed = SystemClock.elapsedRealtime() - start
-        accumulatedDurationMillis += maxOf(0L, elapsed)
-        sessionStartElapsedRealtime = null
+        recordMatchActivity(keepRunning = false)
 
         val matchIdToUpdate = currentMatchId
         val newDuration = accumulatedDurationMillis
@@ -1025,8 +1047,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun resumeMatchTimer() {
         if (currentMatchId <= 0L || matchEngine.state.value.phase == MatchPhase.MATCH_FINISHED) return
-        if (sessionStartElapsedRealtime == null) {
-            sessionStartElapsedRealtime = SystemClock.elapsedRealtime()
+        if (lastActivityElapsedRealtime == null) {
+            lastActivityElapsedRealtime = SystemClock.elapsedRealtime()
         }
     }
 
@@ -1099,11 +1121,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             legsWonAgainstThrow = p2Stats.legsWonAgainstThrow
         )
 
-        val elapsedSinceSessionStart = sessionStartElapsedRealtime?.let { start ->
-            maxOf(0L, SystemClock.elapsedRealtime() - start)
-        } ?: 0L
-        val totalDurationMillis = accumulatedDurationMillis + elapsedSinceSessionStart
-        sessionStartElapsedRealtime = null
+        recordMatchActivity(keepRunning = false)
+        val totalDurationMillis = accumulatedDurationMillis
 
         try {
             completeMatchUseCase.completeLiveMatch(
@@ -1139,6 +1158,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     fun rewindLegToTurn(targetTurnIndex: Int) {
         if (_isBotTurnActive.value || matchEngine.state.value.phase != MatchPhase.IN_PROGRESS) return
         require(targetTurnIndex > 0) { "Ungültiger targetTurnIndex: $targetTurnIndex" }
+        recordMatchActivity(keepRunning = true)
 
         callerVoiceEngine.clearQueue()
         hasAnnouncedCurrentUserTurn = false
