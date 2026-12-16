@@ -52,8 +52,10 @@ class CompleteMatchUseCase(
         matchId: Long,
         player1Score: Int,
         player2Score: Int,
-        stats: List<MatchPlayerStatsEntity>
+        stats: List<MatchPlayerStatsEntity>,
+        durationMillis: Long = 0L
     ) = withContext(Dispatchers.IO) {
+        require(durationMillis >= 0L) { "Duration millis cannot be negative, got $durationMillis" }
         tournamentRepository.runInTransaction {
             val match = tournamentRepository.getMatchById(matchId)
             check(!match.isCompleted) { "Match $matchId ist bereits abgeschlossen" }
@@ -82,7 +84,8 @@ class CompleteMatchUseCase(
                 player2Score = player2Score,
                 winnerId = winnerId,
                 isCompleted = true,
-                completedAt = System.currentTimeMillis()
+                completedAt = System.currentTimeMillis(),
+                durationMillis = durationMillis
             )
 
             tournamentRepository.updateMatch(updatedMatch)

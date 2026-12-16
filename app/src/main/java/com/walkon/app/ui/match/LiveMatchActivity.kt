@@ -1002,6 +1002,11 @@ class LiveMatchActivity : BaseActivity() {
         handler.postDelayed(hideToolbarRunnable!!, TOOLBAR_AUTO_HIDE_DELAY_MS)
     }
 
+    override fun onStart() {
+        super.onStart()
+        viewModel.resumeMatchTimer()
+    }
+
     override fun onResume() {
         super.onResume()
         if (viewModel.matchEngine.state.value.phase != MatchPhase.MATCH_FINISHED
@@ -1018,6 +1023,11 @@ class LiveMatchActivity : BaseActivity() {
         findViewById<DartZoomView>(R.id.zoomDart1)?.invalidate()
         findViewById<DartZoomView>(R.id.zoomDart2)?.invalidate()
         findViewById<DartZoomView>(R.id.zoomDart3)?.invalidate()
+    }
+
+    override fun onStop() {
+        viewModel.pauseMatchTimer()
+        super.onStop()
     }
 
     override fun onDestroy() {

@@ -52,11 +52,14 @@ data class TournamentMatch(
     @ColumnInfo(name = "completed_at")
     val completedAt: Long? = null,
     @ColumnInfo(name = "callerName")
-    val callerName: String? = null
+    val callerName: String? = null,
+    @ColumnInfo(name = "duration_millis")
+    val durationMillis: Long = 0L
 ) {
     init {
         require(matchIndex >= 0) { "Match index cannot be negative, got $matchIndex" }
         require(player1Score >= 0) { "Player 1 score cannot be negative, got $player1Score" }
         require(player2Score >= 0) { "Player 2 score cannot be negative, got $player2Score" }
+        require(durationMillis >= 0L) { "Duration millis cannot be negative, got $durationMillis" }
     }
 }

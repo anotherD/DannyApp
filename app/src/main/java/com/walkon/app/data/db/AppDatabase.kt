@@ -27,7 +27,7 @@ import kotlinx.coroutines.sync.withLock
         MatchPlayerStatsEntity::class,
         MatchThrowEntity::class
     ],
-    version = 10,
+    version = 11,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -66,7 +66,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "walkon_database"
                 )
-                // TODO: Implement proper database migrations before production release to avoid data loss
+                .addMigrations(*DatabaseMigrations.ALL_MIGRATIONS)
                 .fallbackToDestructiveMigration(true)
                 .addCallback(DatabaseCallback(context.applicationContext))
                 .build()

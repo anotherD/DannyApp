@@ -1,6 +1,7 @@
 package com.walkon.app.ui.match
 
 import android.app.Application
+import android.os.SystemClock
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.walkon.app.R
@@ -26,6 +27,7 @@ import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.tournament.TournamentUiHelper
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -415,6 +417,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     private var opponentFormFactor: Double = 1.0
     private var botTurnJob: Job? = null
 
+    private var accumulatedDurationMillis: Long = 0L
+    private var sessionStartElapsedRealtime: Long? = null
+
     fun initializeMatch(matchId: Long, careerId: Long) {
         require(matchId > 0L) { "Fail-Fast: Ungültige matchId $matchId" }
         require(careerId > 0L) { "Fail-Fast: Ungültige careerId $careerId" }
@@ -431,6 +436,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             try {
                 val match = tournamentRepository.getMatchById(matchId)
                 check(!match.isCompleted) { "Match $matchId ist bereits abgeschlossen" }
+
+                accumulatedDurationMillis = match.durationMillis
+                sessionStartElapsedRealtime = SystemClock.elapsedRealtime()
 
                 val resolvedCaller = callerVoiceEngine.initCallerForMatch(match.callerName)
                 if (match.callerName != resolvedCaller && resolvedCaller != null) {
@@ -1007,6 +1015,35 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    fun pauseMatchTimer() {
+        val start = sessionStartElapsedRealtime ?: return
+        if (currentMatchId <= 0L || matchEngine.state.value.phase == MatchPhase.MATCH_FINISHED) return
+
+        val elapsed = SystemClock.elapsedRealtime() - start
+        accumulatedDurationMillis += maxOf(0L, elapsed)
+        sessionStartElapsedRealtime = null
+
+        val matchIdToUpdate = currentMatchId
+        val newDuration = accumulatedDurationMillis
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val match = tournamentRepository.getMatchById(matchIdToUpdate)
+                if (!match.isCompleted) {
+                    tournamentRepository.updateMatch(match.copy(durationMillis = newDuration))
+                }
+            } catch (_: Exception) {
+                // Silently ignore errors during pause persistence
+            }
+        }
+    }
+
+    fun resumeMatchTimer() {
+        if (currentMatchId <= 0L || matchEngine.state.value.phase == MatchPhase.MATCH_FINISHED) return
+        if (sessionStartElapsedRealtime == null) {
+            sessionStartElapsedRealtime = SystemClock.elapsedRealtime()
+        }
+    }
+
     private suspend fun finalizeMatch() {
         val matchState = matchEngine.state.value
         val p1Stats = matchState.player1Stats
@@ -1076,8 +1113,20 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             legsWonAgainstThrow = p2Stats.legsWonAgainstThrow
         )
 
+        val elapsedSinceSessionStart = sessionStartElapsedRealtime?.let { start ->
+            maxOf(0L, SystemClock.elapsedRealtime() - start)
+        } ?: 0L
+        val totalDurationMillis = accumulatedDurationMillis + elapsedSinceSessionStart
+        sessionStartElapsedRealtime = null
+
         try {
-            completeMatchUseCase.completeLiveMatch(currentMatchId, p1Score, p2Score, listOf(p1Entity, p2Entity))
+            completeMatchUseCase.completeLiveMatch(
+                matchId = currentMatchId,
+                player1Score = p1Score,
+                player2Score = p2Score,
+                stats = listOf(p1Entity, p2Entity),
+                durationMillis = totalDurationMillis
+            )
         } catch (exception: Exception) {
             getApplication<Application>().appContainer.reportError("LiveMatchViewModel Match-Abschluss", exception)
         }
