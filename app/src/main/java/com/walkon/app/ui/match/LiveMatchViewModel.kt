@@ -225,19 +225,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                             } else if (newState.phase == MatchPhase.IN_PROGRESS) {
                                 val starterId = matchEngine.state.value.legStarterId
                                 viewModelScope.launch {
-                                    try {
-                                        val match = tournamentRepository.getMatchById(currentMatchId)
-                                        tournamentRepository.updateMatch(match.copy(starterPlayerId = starterId))
-                                    } catch (exception: Exception) {
-                                        getApplication<Application>().appContainer.reportError("LiveMatchViewModel save starter", exception)
-                                    }
+                                    onBullOffDecided(starterId)
                                 }
-
-                                callerVoiceEngine.announceThrowFirst(getPlayerNumber(starterId))
-                                _isBullOffOverlayVisible.value = false
-                                _isBotTurnActive.value = false
-                                _activeDartInputIndex.value = null
-                                triggerBotTurnIfNeeded()
                             }
                         }
                     }
@@ -606,6 +595,22 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    private suspend fun onBullOffDecided(starterId: Long) {
+        try {
+            val match = tournamentRepository.getMatchById(currentMatchId)
+            tournamentRepository.updateMatch(match.copy(starterPlayerId = starterId))
+        } catch (exception: Exception) {
+            getApplication<Application>().appContainer.reportError("LiveMatchViewModel save starter", exception)
+        }
+
+        callerVoiceEngine.announceThrowFirst(getPlayerNumber(starterId))
+        _isBullOffOverlayVisible.value = false
+        _isBotTurnActive.value = false
+        _activeDartInputIndex.value = null
+        _currentTurnDarts.value = arrayOfNulls(3)
+        triggerBotTurnIfNeeded()
+    }
+
     private suspend fun executeCpuBullOffTurn() {
         try {
             val state = matchEngine.state.value
@@ -668,13 +673,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 handleBullOffPhase()
             } else if (newState.phase == MatchPhase.IN_PROGRESS) {
                 val starterId = matchEngine.state.value.legStarterId
-                val match = tournamentRepository.getMatchById(currentMatchId)
-                tournamentRepository.updateMatch(match.copy(starterPlayerId = starterId))
-
-                _isBullOffOverlayVisible.value = false
-                _isBotTurnActive.value = false
-                _activeDartInputIndex.value = null
-                triggerBotTurnIfNeeded()
+                onBullOffDecided(starterId)
             }
         } catch (exception: Exception) {
             if (exception is CancellationException) throw exception
@@ -826,19 +825,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 } else if (newState.phase == MatchPhase.IN_PROGRESS) {
                     val starterId = matchEngine.state.value.legStarterId
                     viewModelScope.launch {
-                        try {
-                            val match = tournamentRepository.getMatchById(currentMatchId)
-                            tournamentRepository.updateMatch(match.copy(starterPlayerId = starterId))
-                        } catch (exception: Exception) {
-                            getApplication<Application>().appContainer.reportError("LiveMatchViewModel save starter", exception)
-                        }
+                        onBullOffDecided(starterId)
                     }
-
-                    callerVoiceEngine.announceThrowFirst(getPlayerNumber(starterId))
-                    _isBullOffOverlayVisible.value = false
-                    _isBotTurnActive.value = false
-                    _activeDartInputIndex.value = null
-                    triggerBotTurnIfNeeded()
                 }
             }
         } else if (currentState.phase == MatchPhase.IN_PROGRESS) {
@@ -897,14 +885,12 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         val nextState = matchEngine.state.value
         if (nextState.phase == MatchPhase.MATCH_FINISHED) {
             callerVoiceEngine.announceGameShotMatch()
-        } else if (nextState.currentSetNumber > prevSetNumber) {
-            callerVoiceEngine.announceGameShotSet(prevSetNumber)
-            callerVoiceEngine.announceThrowFirst(getPlayerNumber(nextState.legStarterId))
-            if (!nextState.activePlayerStats.needsDoubleIn) {
-                callerVoiceEngine.announceYouRequire(nextState.activePlayerStats.remainingScore)
+        } else if (nextState.currentSetNumber > prevSetNumber || nextState.currentLegNumber > prevLegNumberInSet) {
+            if (nextState.currentSetNumber > prevSetNumber) {
+                callerVoiceEngine.announceGameShotSet(prevSetNumber)
+            } else {
+                callerVoiceEngine.announceGameShotLeg(prevLegNumberInSet)
             }
-        } else if (nextState.currentLegNumber > prevLegNumberInSet) {
-            callerVoiceEngine.announceGameShotLeg(prevLegNumberInSet)
             callerVoiceEngine.announceThrowFirst(getPlayerNumber(nextState.legStarterId))
             if (!nextState.activePlayerStats.needsDoubleIn) {
                 callerVoiceEngine.announceYouRequire(nextState.activePlayerStats.remainingScore)

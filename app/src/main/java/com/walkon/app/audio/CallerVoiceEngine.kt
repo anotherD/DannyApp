@@ -26,6 +26,8 @@ class CallerVoiceEngine(
 
     private var activeCaller: String? = null
     private var isReleased = false
+    private var assetPathIndex: Map<String, String> = emptyMap()
+    private var available180Keys: List<String> = emptyList()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val audioChannel = Channel<QueuedCall>(Channel.UNLIMITED)
@@ -58,77 +60,140 @@ class CallerVoiceEngine(
     }
 
     /**
-     * Initialisiert den aktiven Caller für ein Match.
+     * Initialisiert den aktiven Caller für ein Match und baut die Asset-Index-Map auf.
      *
      * @param savedCallerName Bereits gespeicherter Caller-Name oder null.
      * @return Der gesetzte [activeCaller].
      */
     fun initCallerForMatch(savedCallerName: String?): String? {
-        activeCaller = if (!savedCallerName.isNullOrBlank()) {
+        val resolved = if (!savedCallerName.isNullOrBlank()) {
             savedCallerName
         } else {
             getAvailableCallers().randomOrNull()
         }
-        return activeCaller
+        activeCaller = resolved
+        buildAssetPathIndex(resolved)
+        return resolved
+    }
+
+    private fun buildAssetPathIndex(caller: String?) {
+        if (caller.isNullOrBlank()) {
+            assetPathIndex = emptyMap()
+            available180Keys = emptyList()
+            return
+        }
+        val map = mutableMapOf<String, String>()
+
+        // Root "" -> caller/$caller
+        val rootFiles = context.assets.list("caller/$caller")
+        rootFiles?.forEach { file ->
+            if (file.contains('.')) {
+                val nameWithoutExt = file.substringBeforeLast('.')
+                map[nameWithoutExt] = "caller/$caller/$file"
+            }
+        }
+
+        // Subfolders: announce, game_shot, you_require
+        val subfolders = listOf("announce", "game_shot", "you_require")
+        subfolders.forEach { sub ->
+            val files = context.assets.list("caller/$caller/$sub")
+            files?.forEach { file ->
+                if (file.contains('.')) {
+                    val nameWithoutExt = file.substringBeforeLast('.')
+                    map["$sub/$nameWithoutExt"] = "caller/$caller/$sub/$file"
+                }
+            }
+        }
+
+        assetPathIndex = map
+        available180Keys = map.keys.filter { key ->
+            key == "announce/180" || key.startsWith("announce/180v") || key == "180" || key.startsWith("180v")
+        }
     }
 
     /**
      * Kündigt an, wer als Erstes wirft (Player 1 oder Player 2).
      */
     fun announceThrowFirst(playerNumber: Int, delayBeforeMs: Long = 0L) {
-        val caller = activeCaller ?: return
+        if (activeCaller == null || isReleased) return
         require(playerNumber in PLAYER_MIN..PLAYER_MAX) {
             "playerNumber muss $PLAYER_MIN oder $PLAYER_MAX sein, war: $playerNumber"
         }
-        enqueueCall("caller/$caller/tf_player$playerNumber.wav", delayBeforeMs = delayBeforeMs)
+        val tfKey = "tf_player$playerNumber"
+        val tfPath = assetPathIndex[tfKey]
+        val gameOnPath = assetPathIndex["gameon"]
+
+        if (tfPath != null) {
+            enqueueCall(tfPath, delayBeforeMs = delayBeforeMs)
+            if (gameOnPath != null) {
+                enqueueCall(gameOnPath, delayBeforeMs = PAUSE_AFTER_THROW_FIRST_MS)
+            }
+        } else if (gameOnPath != null) {
+            enqueueCall(gameOnPath, delayBeforeMs = delayBeforeMs)
+        }
     }
 
     /**
      * Kündigt den geworfenen Score an.
      */
     fun announceScore(score: Int, delayBeforeMs: Long = DEFAULT_SCORE_DELAY_MS) {
-        val caller = activeCaller ?: return
-        val fileName = if (score == SCORE_180) {
-            "180v${(1..MAX_180_VARIATION).random()}.wav"
+        if (activeCaller == null || isReleased) return
+        val path = if (score == SCORE_180) {
+            val key = available180Keys.randomOrNull() ?: "announce/180"
+            assetPathIndex[key] ?: return
         } else {
-            "$score.wav"
+            assetPathIndex["announce/$score"] ?: assetPathIndex["$score"] ?: return
         }
-        enqueueCall("caller/$caller/announce/$fileName", delayBeforeMs = delayBeforeMs)
+        enqueueCall(path, delayBeforeMs = delayBeforeMs)
     }
 
     /**
      * Kündigt die verbleibenden Restpunkte für ein Checkout an.
      */
     fun announceYouRequire(remainingScore: Int) {
-        val caller = activeCaller ?: return
+        if (activeCaller == null || isReleased) return
         if (remainingScore !in MIN_CHECKOUT_SCORE..MAX_CHECKOUT_SCORE || remainingScore in CheckoutTableLoader.BOGEY_SCORES) {
             return
         }
-        enqueueCall("caller/$caller/you_require/$remainingScore.wav")
+        val numberPath = assetPathIndex["you_require/$remainingScore"]
+            ?: assetPathIndex["announce/$remainingScore"]
+            ?: assetPathIndex["$remainingScore"]
+            ?: return
+
+        val yrPath = assetPathIndex["you_require/yr"]
+        if (yrPath != null) {
+            enqueueCall(yrPath)
+            enqueueCall(numberPath)
+        } else {
+            enqueueCall(numberPath)
+        }
     }
 
     /**
      * Kündigt den Gewinn eines Legs an.
      */
     fun announceGameShotLeg(legNumberInSet: Int) {
-        val caller = activeCaller ?: return
-        enqueueCall("caller/$caller/game_shot/gl_$legNumberInSet.wav", delayAfterMs = GAME_SHOT_DELAY_AFTER_MS)
+        if (activeCaller == null || isReleased) return
+        val path = assetPathIndex["game_shot/gl_$legNumberInSet"] ?: assetPathIndex["game_shot/gameshot"] ?: return
+        enqueueCall(path, delayAfterMs = GAME_SHOT_DELAY_AFTER_MS)
     }
 
     /**
      * Kündigt den Gewinn eines Sets an.
      */
     fun announceGameShotSet(setNumber: Int) {
-        val caller = activeCaller ?: return
-        enqueueCall("caller/$caller/game_shot/gls_$setNumber.wav", delayAfterMs = GAME_SHOT_DELAY_AFTER_MS)
+        if (activeCaller == null || isReleased) return
+        val path = assetPathIndex["game_shot/gls_$setNumber"] ?: assetPathIndex["game_shot/gameshot"] ?: return
+        enqueueCall(path, delayAfterMs = GAME_SHOT_DELAY_AFTER_MS)
     }
 
     /**
      * Kündigt den Gewinn des Matches an.
      */
     fun announceGameShotMatch() {
-        val caller = activeCaller ?: return
-        enqueueCall("caller/$caller/game_shot/gsm.wav")
+        if (activeCaller == null || isReleased) return
+        val path = assetPathIndex["game_shot/gsm"] ?: assetPathIndex["game_shot/gameshot"] ?: return
+        enqueueCall(path)
     }
 
     /**
@@ -239,9 +304,9 @@ class CallerVoiceEngine(
 
     private companion object {
         private const val SCORE_180 = 180
-        private const val MAX_180_VARIATION = 3
         private const val DEFAULT_SCORE_DELAY_MS = 200L
         private const val GAME_SHOT_DELAY_AFTER_MS = 500L
+        private const val PAUSE_AFTER_THROW_FIRST_MS = 200L
         private const val MIN_CHECKOUT_SCORE = 2
         private const val MAX_CHECKOUT_SCORE = 170
         private const val PLAYER_MIN = 1
