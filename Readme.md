@@ -44,6 +44,8 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
   - [x] Manueller Export und Import (`walkon_database` + `profile_avatars/`, inkl. App-Cache-Bereinigung bei Erhalt der Einstellungen) über den Android-Dateidialog (SAF, kompatibel mit lokalem Speicher und Google Drive).
   - [x] Automatische Sicherung nach jedem abgeschlossenen User-Match und jedem beendeten Turnier in einen gewählten Backup-Ordner.
   - [x] ~~DB in Cloud speichern / Firebase Einrichtung~~ *(bewusst verworfen: App ist ein rein privates Offline-Projekt mit lokalem Crash-Handler; Cloud-DB und Firebase Crashlytics wären unnötiger Overhead).*
+- [x] **Spieler-Detailansicht:** Klick auf einen Spielernamen (in Turnieren, Ranglisten oder Spielerliste) öffnet die Detailseite mit Karriere-Stats und Erfolgen.
+- [x] **Match-Detailansicht:** Klick auf ein abgeschlossenes Match (in Rundenliste oder Turnierbaum) öffnet den scrollbaren 5-Kachel-Statistik-Dialog (`MatchStatsDialog`).
 
 ### 🚧 Nächste Schritte (Kern-Funktionen)
 - [ ] **Code-Refactoring & Turnierbaum-Stabilisierung:**
@@ -80,8 +82,6 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
     - [x] Einheitliches Chip-Auswahl-Verhalten angleichen: Runden-Chips (aktuell Rahmen = Auswahl, Hintergrund = Status) und Ranglisten-Chips (Hintergrund = Auswahl) auf einen konsistenten Android-Standard bringen.
     - [ ] Material 3 Expressive Motion: Taktilen Spring-/Jump-Effekt (`SpringAnimation` zentral in `UIHelper`) gezielt für primäre Buttons, FABs und Filter-Chips einbauen (nicht für scrollbare Listen-Kacheln).
     - [x] Toasts durch einheitliche UI-Hinweise (z. B. Material `Snackbar` oder eigene Status-Banner) ersetzen.
-- [ ] **Spieler-Detailansicht:** Klick auf einen Spielernamen (in Turnieren, Ranglisten oder Spielerliste) öffnet die Detailseite mit Karriere-Stats und Erfolgen.
-- [x] **Match-Detailansicht:** Klick auf ein abgeschlossenes Match (in Rundenliste oder Turnierbaum) öffnet den scrollbaren 5-Kachel-Statistik-Dialog (`MatchStatsDialog`).
 - [ ] Entwicklungs-Hinweis zu DB-Fallbacks aus INSTRUCTIONS.md entfernen, sobald Produktiv-Migrationen greifen
 
 ---
