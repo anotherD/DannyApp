@@ -77,7 +77,7 @@
                         android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
                         android:text="@string/stats_group_general"
-                        android:textColor="@color/white"
+                        android:textColor="@color/rot_hell"
                         android:textSize="@dimen/stats_table_header_text_size"
                         android:textStyle="bold" />
 
@@ -109,7 +109,7 @@
                         android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
                         android:text="@string/stats_group_averages"
-                        android:textColor="@color/white"
+                        android:textColor="@color/rot_hell"
                         android:textSize="@dimen/stats_table_header_text_size"
                         android:textStyle="bold" />
 
@@ -231,7 +231,7 @@
                         android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
                         android:text="@string/stats_group_checkouts"
-                        android:textColor="@color/white"
+                        android:textColor="@color/rot_hell"
                         android:textSize="@dimen/stats_table_header_text_size"
                         android:textStyle="bold" />
 
@@ -323,7 +323,7 @@
                         android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
                         android:text="@string/stats_group_other"
-                        android:textColor="@color/white"
+                        android:textColor="@color/rot_hell"
                         android:textSize="@dimen/stats_table_header_text_size"
                         android:textStyle="bold" />
 
