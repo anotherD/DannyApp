@@ -121,6 +121,101 @@
                         android:textColor="@color/grau_text_hell"
                         android:textSize="@dimen/stats_table_cell_text_size" />
 
+                    <!-- Abschnitt: Matches -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stats_table_section_header_height"
+                        android:background="@drawable/bg_stats_section_cell"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/stats_table_padding_h"
+                        android:text="@string/stats_group_matches"
+                        android:textColor="@color/rot_hell"
+                        android:textSize="@dimen/stats_table_header_text_size"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stats_table_row_height"
+                        android:background="@drawable/bg_stats_cell_even"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/stats_table_padding_h"
+                        android:text="@string/stats_row_matches"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/stats_table_cell_text_size" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stats_table_row_two_lines_height"
+                        android:background="@drawable/bg_stats_cell_odd"
+                        android:gravity="center_vertical"
+                        android:maxLines="2"
+                        android:paddingHorizontal="@dimen/stats_table_padding_h"
+                        android:text="@string/stats_row_matches_won"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/stats_table_cell_text_size" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stats_table_row_height"
+                        android:background="@drawable/bg_stats_cell_even"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/stats_table_padding_h"
+                        android:text="@string/stats_row_sets"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/stats_table_cell_text_size" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stats_table_row_two_lines_height"
+                        android:background="@drawable/bg_stats_cell_odd"
+                        android:gravity="center_vertical"
+                        android:maxLines="2"
+                        android:paddingHorizontal="@dimen/stats_table_padding_h"
+                        android:text="@string/stats_row_sets_won"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/stats_table_cell_text_size" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stats_table_row_height"
+                        android:background="@drawable/bg_stats_cell_even"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/stats_table_padding_h"
+                        android:text="@string/stats_row_legs"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/stats_table_cell_text_size" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stats_table_row_two_lines_height"
+                        android:background="@drawable/bg_stats_cell_odd"
+                        android:gravity="center_vertical"
+                        android:maxLines="2"
+                        android:paddingHorizontal="@dimen/stats_table_padding_h"
+                        android:text="@string/stats_row_legs_won"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/stats_table_cell_text_size" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stats_table_row_height"
+                        android:background="@drawable/bg_stats_cell_even"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/stats_table_padding_h"
+                        android:text="@string/stats_row_holds"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/stats_table_cell_text_size" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stats_table_row_height"
+                        android:background="@drawable/bg_stats_cell_odd"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/stats_table_padding_h"
+                        android:text="@string/stats_row_breaks"
+                        android:textColor="@color/grau_text_hell"
+                        android:textSize="@dimen/stats_table_cell_text_size" />
+
                     <!-- Abschnitt: Averages -->
                     <TextView
                         android:layout_width="match_parent"
@@ -269,9 +364,10 @@
 
                     <TextView
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
+                        android:layout_height="@dimen/stats_table_row_two_lines_height"
                         android:background="@drawable/bg_stats_cell_odd"
                         android:gravity="center_vertical"
+                        android:maxLines="2"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
                         android:text="@string/stats_row_doubles"
                         android:textColor="@color/grau_text_hell"
@@ -283,16 +379,6 @@
                         android:background="@drawable/bg_stats_cell_even"
                         android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
-                        android:text="@string/stats_row_double_pct"
-                        android:textColor="@color/grau_text_hell"
-                        android:textSize="@dimen/stats_table_cell_text_size" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_odd"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="@dimen/stats_table_padding_h"
                         android:text="@string/stats_row_avg_checkout"
                         android:textColor="@color/grau_text_hell"
                         android:textSize="@dimen/stats_table_cell_text_size" />
@@ -300,8 +386,9 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/stats_table_row_five_lines_height"
-                        android:background="@drawable/bg_stats_cell_even"
+                        android:background="@drawable/bg_stats_cell_odd"
                         android:gravity="center_vertical"
+                        android:maxLines="5"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
                         android:text="@string/stats_row_top_checkouts"
                         android:textColor="@color/grau_text_hell"
@@ -310,7 +397,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_odd"
+                        android:background="@drawable/bg_stats_cell_even"
                         android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
                         android:text="@string/stats_row_check_dart1"
@@ -320,7 +407,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_even"
+                        android:background="@drawable/bg_stats_cell_odd"
                         android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
                         android:text="@string/stats_row_check_dart2"
@@ -330,7 +417,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/stats_table_row_height"
-                        android:background="@drawable/bg_stats_cell_odd"
+                        android:background="@drawable/bg_stats_cell_even"
                         android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/stats_table_padding_h"
                         android:text="@string/stats_row_check_dart3"

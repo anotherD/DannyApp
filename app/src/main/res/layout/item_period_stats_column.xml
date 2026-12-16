@@ -46,6 +46,87 @@
         android:textColor="@color/grau_text_hell"
         android:textSize="@dimen/stats_table_cell_text_size" />
 
+    <!-- Abschnitt: Matches -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_section_header_height"
+        android:background="@drawable/bg_stats_section_cell" />
+
+    <TextView
+        android:id="@+id/tvValMatches"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValMatchesWon"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_two_lines_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:maxLines="2"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValSets"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValSetsWon"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_two_lines_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:maxLines="2"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValMatchesLegs"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValLegsWon"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_two_lines_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:maxLines="2"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValHolds"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_even"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
+    <TextView
+        android:id="@+id/tvValBreaks"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stats_table_row_height"
+        android:background="@drawable/bg_stats_cell_odd"
+        android:gravity="center"
+        android:textColor="@color/grau_text_hell"
+        android:textSize="@dimen/stats_table_cell_text_size" />
+
     <!-- Abschnitt: Averages -->
     <View
         android:layout_width="match_parent"
@@ -165,18 +246,10 @@
     <TextView
         android:id="@+id/tvValDoubles"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/stats_table_row_height"
+        android:layout_height="@dimen/stats_table_row_two_lines_height"
         android:background="@drawable/bg_stats_cell_odd"
         android:gravity="center"
-        android:textColor="@color/grau_text_hell"
-        android:textSize="@dimen/stats_table_cell_text_size" />
-
-    <TextView
-        android:id="@+id/tvValDoublePct"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/stats_table_row_height"
-        android:background="@drawable/bg_stats_cell_even"
-        android:gravity="center"
+        android:maxLines="2"
         android:textColor="@color/grau_text_hell"
         android:textSize="@dimen/stats_table_cell_text_size" />
 
@@ -184,7 +257,7 @@
         android:id="@+id/tvValAvgCheckout"
         android:layout_width="match_parent"
         android:layout_height="@dimen/stats_table_row_height"
-        android:background="@drawable/bg_stats_cell_odd"
+        android:background="@drawable/bg_stats_cell_even"
         android:gravity="center"
         android:textColor="@color/grau_text_hell"
         android:textSize="@dimen/stats_table_cell_text_size" />
@@ -193,7 +266,7 @@
         android:id="@+id/tvValTopCheckouts"
         android:layout_width="match_parent"
         android:layout_height="@dimen/stats_table_row_five_lines_height"
-        android:background="@drawable/bg_stats_cell_even"
+        android:background="@drawable/bg_stats_cell_odd"
         android:gravity="center"
         android:maxLines="5"
         android:paddingHorizontal="@dimen/stats_table_padding_h"
@@ -204,7 +277,7 @@
         android:id="@+id/tvValCheckDart1"
         android:layout_width="match_parent"
         android:layout_height="@dimen/stats_table_row_height"
-        android:background="@drawable/bg_stats_cell_odd"
+        android:background="@drawable/bg_stats_cell_even"
         android:gravity="center"
         android:textColor="@color/grau_text_hell"
         android:textSize="@dimen/stats_table_cell_text_size" />
@@ -213,7 +286,7 @@
         android:id="@+id/tvValCheckDart2"
         android:layout_width="match_parent"
         android:layout_height="@dimen/stats_table_row_height"
-        android:background="@drawable/bg_stats_cell_even"
+        android:background="@drawable/bg_stats_cell_odd"
         android:gravity="center"
         android:textColor="@color/grau_text_hell"
         android:textSize="@dimen/stats_table_cell_text_size" />
@@ -222,7 +295,7 @@
         android:id="@+id/tvValCheckDart3"
         android:layout_width="match_parent"
         android:layout_height="@dimen/stats_table_row_height"
-        android:background="@drawable/bg_stats_cell_odd"
+        android:background="@drawable/bg_stats_cell_even"
         android:gravity="center"
         android:textColor="@color/grau_text_hell"
         android:textSize="@dimen/stats_table_cell_text_size" />

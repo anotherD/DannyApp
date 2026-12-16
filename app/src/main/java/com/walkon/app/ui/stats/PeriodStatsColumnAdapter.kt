@@ -29,6 +29,16 @@ class PeriodStatsColumnAdapter : ListAdapter<CareerPeriodStatsColumn, PeriodStat
         holder.tvValLegs.text = item.legsPlayed.toString()
         holder.tvValDarts.text = item.dartsThrown.toString()
 
+        // Abschnitt Matches
+        holder.tvValMatches.text = if (item.matchesPlayed > 0) item.matchesPlayed.toString() else none
+        holder.tvValMatchesWon.text = formatCountWithPercent(item.matchesPlayed, item.matchesWon, item.matchWinPercentage, context, none)
+        holder.tvValSets.text = if (item.setsPlayed > 0) item.setsPlayed.toString() else none
+        holder.tvValSetsWon.text = formatCountWithPercent(item.setsPlayed, item.setsWon, item.setWinPercentage, context, none)
+        holder.tvValMatchesLegs.text = if (item.legsPlayed > 0) item.legsPlayed.toString() else none
+        holder.tvValLegsWon.text = formatCountWithPercent(item.legsPlayed, item.legsWon, item.legWinPercentage, context, none)
+        holder.tvValHolds.text = formatPercent(item.holdPercentage, context, none)
+        holder.tvValBreaks.text = formatPercent(item.breakPercentage, context, none)
+
         // Abschnitt Averages
         holder.tvValAvg.text = formatAvg(item.threeDartAverage, none)
         holder.tvValFirst9.text = formatAvg(item.first9Average, none)
@@ -48,9 +58,12 @@ class PeriodStatsColumnAdapter : ListAdapter<CareerPeriodStatsColumn, PeriodStat
 
         // Abschnitt Checkouts
         holder.tvValHighCheckout.text = item.highestCheckout?.toString() ?: none
-        holder.tvValDoubles.text = context.getString(R.string.stats_ratio_format, item.checkoutsHit, item.checkoutAttempts)
-        holder.tvValDoublePct.text = if (item.checkoutPercentage != null) {
-            context.getString(R.string.stats_percent_format, item.checkoutPercentage)
+        holder.tvValDoubles.text = if (item.checkoutAttempts > 0 && item.checkoutPercentage != null) {
+            context.getString(
+                R.string.stats_value_with_percent_format,
+                "${item.checkoutsHit}/${item.checkoutAttempts}",
+                item.checkoutPercentage
+            )
         } else {
             none
         }
@@ -88,6 +101,22 @@ class PeriodStatsColumnAdapter : ListAdapter<CareerPeriodStatsColumn, PeriodStat
         return if (value != null) String.format(Locale.US, "%.1f", value) else noneText
     }
 
+    private fun formatCountWithPercent(total: Int, won: Int, percentage: Int?, context: Context, noneText: String): String {
+        return if (total > 0 && percentage != null) {
+            context.getString(R.string.stats_value_with_percent_format, won.toString(), percentage)
+        } else {
+            noneText
+        }
+    }
+
+    private fun formatPercent(percentage: Int?, context: Context, noneText: String): String {
+        return if (percentage != null) {
+            context.getString(R.string.stats_percent_format, percentage)
+        } else {
+            noneText
+        }
+    }
+
     private fun formatTopCheckouts(item: CareerPeriodStatsColumn, context: Context, noneText: String): String {
         if (item.topCheckoutDoubles.isEmpty()) return noneText
         return item.topCheckoutDoubles.joinToString("\n") { entry ->
@@ -111,6 +140,14 @@ class PeriodStatsColumnAdapter : ListAdapter<CareerPeriodStatsColumn, PeriodStat
     class ColumnViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val tvValLegs: TextView = itemView.findViewById(R.id.tvValLegs)
         val tvValDarts: TextView = itemView.findViewById(R.id.tvValDarts)
+        val tvValMatches: TextView = itemView.findViewById(R.id.tvValMatches)
+        val tvValMatchesWon: TextView = itemView.findViewById(R.id.tvValMatchesWon)
+        val tvValSets: TextView = itemView.findViewById(R.id.tvValSets)
+        val tvValSetsWon: TextView = itemView.findViewById(R.id.tvValSetsWon)
+        val tvValMatchesLegs: TextView = itemView.findViewById(R.id.tvValMatchesLegs)
+        val tvValLegsWon: TextView = itemView.findViewById(R.id.tvValLegsWon)
+        val tvValHolds: TextView = itemView.findViewById(R.id.tvValHolds)
+        val tvValBreaks: TextView = itemView.findViewById(R.id.tvValBreaks)
         val tvValAvg: TextView = itemView.findViewById(R.id.tvValAvg)
         val tvValFirst9: TextView = itemView.findViewById(R.id.tvValFirst9)
         val tvValAvg170: TextView = itemView.findViewById(R.id.tvValAvg170)
@@ -124,7 +161,6 @@ class PeriodStatsColumnAdapter : ListAdapter<CareerPeriodStatsColumn, PeriodStat
         val tvValHighscore: TextView = itemView.findViewById(R.id.tvValHighscore)
         val tvValHighCheckout: TextView = itemView.findViewById(R.id.tvValHighCheckout)
         val tvValDoubles: TextView = itemView.findViewById(R.id.tvValDoubles)
-        val tvValDoublePct: TextView = itemView.findViewById(R.id.tvValDoublePct)
         val tvValAvgCheckout: TextView = itemView.findViewById(R.id.tvValAvgCheckout)
         val tvValTopCheckouts: TextView = itemView.findViewById(R.id.tvValTopCheckouts)
         val tvValCheckDart1: TextView = itemView.findViewById(R.id.tvValCheckDart1)

@@ -537,6 +537,15 @@
     <string name="stats_row_play_duration">Spieldauer</string>
     <string name="stats_row_highscore">Highscore</string>
 
+    <string name="stats_group_matches">Matches</string>
+    <string name="stats_row_matches">Matches</string>
+    <string name="stats_row_matches_won">Siege</string>
+    <string name="stats_row_sets">Sets</string>
+    <string name="stats_row_sets_won">Sets won</string>
+    <string name="stats_row_legs_won">Legs won</string>
+    <string name="stats_row_holds">Holds</string>
+    <string name="stats_row_breaks">Breaks</string>
+
     <string name="stats_group_averages">Averages</string>
     <string name="stats_row_avg">3-Dart</string>
     <string name="stats_row_first9">First-9</string>
@@ -554,7 +563,6 @@
     <string name="stats_group_checkouts">Checkouts</string>
     <string name="stats_row_high_checkout">Höchstes</string>
     <string name="stats_row_doubles">Doppel</string>
-    <string name="stats_row_double_pct">Doppel %</string>
     <string name="stats_row_avg_checkout">Ø Checkout</string>
     <string name="stats_row_top_checkouts">Top 5 Checkouts</string>
     <string name="stats_row_check_dart1">1st Dart</string>
@@ -566,4 +574,5 @@
     <string name="stats_duration_minutes_format">%1$d min</string>
     <string name="stats_ratio_format">%1$d/%2$d</string>
     <string name="stats_percent_format">%1$d%%</string>
+    <string name="stats_value_with_percent_format">%1$s\n%2$d%%</string>
 </resources>
