@@ -253,6 +253,7 @@ class AppContainer(context: Context) {
             advanceTournamentRoundUseCase = advanceTournamentRoundUseCase,
             seasonRepository = seasonRepository,
             careerRepository = careerRepository,
+            settingsManager = settingsManager,
             autoBackupTrigger = backupManager
         )
     }

@@ -1,10 +1,13 @@
 package com.walkon.app.domain.usecase
 
+import com.walkon.app.data.SettingsManager
 import com.walkon.app.data.db.Career
 import com.walkon.app.data.db.CareerRepository
 import com.walkon.app.data.db.MatchPlayerStatsEntity
+import com.walkon.app.data.db.MatchThrowEntity
 import com.walkon.app.data.db.PlayerRepository
 import com.walkon.app.data.db.SeasonRepository
+import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.data.db.USER_ID
@@ -14,6 +17,7 @@ import com.walkon.app.domain.enums.SkillLevel
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.match.BotThrowGenerator
+import com.walkon.app.domain.match.CommittedDartRecord
 import com.walkon.app.domain.match.MatchEngine
 import com.walkon.app.domain.match.MatchPhase
 import com.walkon.app.domain.match.MatchState
@@ -22,6 +26,8 @@ import com.walkon.app.domain.model.MatchDistance
 import com.walkon.app.domain.strategy.TournamentRuleStrategyRegistry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.random.Random
 
 /**
@@ -35,6 +41,7 @@ class CompleteMatchUseCase(
     private val advanceTournamentRoundUseCase: AdvanceTournamentRoundUseCase,
     private val seasonRepository: SeasonRepository,
     private val careerRepository: CareerRepository,
+    private val settingsManager: SettingsManager,
     private val random: Random = Random.Default,
     private val autoBackupTrigger: AutoBackupTrigger? = null
 ) {
@@ -126,6 +133,7 @@ class CompleteMatchUseCase(
             val skill2 = getPlayerSkill(match.player2Id)
 
             var successfulState: MatchState? = null
+            var successfulThrows: List<CommittedDartRecord> = emptyList()
             var attempt = 0
 
             while (attempt < MAX_PRESET_SIMULATION_ATTEMPTS) {
@@ -138,7 +146,7 @@ class CompleteMatchUseCase(
 
                 val starterId = if (random.nextBoolean()) match.player1Id else match.player2Id
 
-                val finalState = simulateMatchWithEngine(
+                val (finalState, committedThrows) = simulateMatchWithEngine(
                     match = match,
                     matchDistance = matchDistance,
                     careerLevel = career.level,
@@ -151,6 +159,7 @@ class CompleteMatchUseCase(
                 )
 
                 successfulState = finalState
+                successfulThrows = committedThrows
                 if (finalState.winnerId == targetWinnerId) {
                     break
                 }
@@ -172,15 +181,48 @@ class CompleteMatchUseCase(
                 )
             }
 
+            val completedAt = resolveSimulatedCompletedAt(tournament)
+            val durationMillis = if (isUserMatch) {
+                (finalState.player1Stats.totalDartsThrown + finalState.player2Stats.totalDartsThrown) * 8_000L
+            } else {
+                0L
+            }
+
             val updatedMatch = match.copy(
                 player1Score = player1Score,
                 player2Score = player2Score,
                 winnerId = winnerId,
                 isCompleted = true,
-                completedAt = System.currentTimeMillis()
+                completedAt = completedAt,
+                durationMillis = durationMillis
             )
 
             tournamentRepository.updateMatch(updatedMatch)
+
+            if (isUserMatch && successfulThrows.isNotEmpty()) {
+                val throwEntities = successfulThrows.map { record ->
+                    MatchThrowEntity(
+                        matchId = updatedMatch.id,
+                        playerId = record.playerId,
+                        setNumber = record.setNumber,
+                        legNumber = record.legNumber,
+                        turnIndex = record.turnIndex,
+                        dartIndex = record.dartIndex,
+                        sector = record.sector,
+                        score = record.score,
+                        hitX = record.hitX,
+                        hitY = record.hitY,
+                        remainingBefore = record.remainingBefore,
+                        remainingAfter = record.remainingAfter,
+                        isBust = record.isBust,
+                        isCheckout = record.isCheckout,
+                        isCheckoutAttempt = record.isCheckoutAttempt,
+                        isLegStarter = record.isLegStarter,
+                        createdAt = completedAt
+                    )
+                }
+                tournamentRepository.appendMatchThrows(throwEntities)
+            }
 
             val p1Entity = mapToEntity(updatedMatch.id, finalState.player1Stats, finalState.player2Stats)
             val p2Entity = mapToEntity(updatedMatch.id, finalState.player2Stats, finalState.player1Stats)
@@ -230,7 +272,7 @@ class CompleteMatchUseCase(
             val form2 = BotThrowGenerator.rollDailyFormFactor(random)
             val starterId = if (random.nextBoolean()) match.player1Id else match.player2Id
 
-            val finalState = simulateMatchWithEngine(
+            val (finalState, committedThrows) = simulateMatchWithEngine(
                 match = match,
                 matchDistance = matchDistance,
                 careerLevel = career.level,
@@ -247,15 +289,49 @@ class CompleteMatchUseCase(
             val player1Score = if (isLegFormat) finalState.player1Stats.legsWon else finalState.player1Stats.setsWon
             val player2Score = if (isLegFormat) finalState.player2Stats.legsWon else finalState.player2Stats.setsWon
 
+            val completedAt = resolveSimulatedCompletedAt(tournament)
+            val isUserMatch = (match.player1Id == USER_ID || match.player2Id == USER_ID)
+            val durationMillis = if (isUserMatch) {
+                (finalState.player1Stats.totalDartsThrown + finalState.player2Stats.totalDartsThrown) * 8_000L
+            } else {
+                0L
+            }
+
             val updatedMatch = match.copy(
                 player1Score = player1Score,
                 player2Score = player2Score,
                 winnerId = winnerId,
                 isCompleted = true,
-                completedAt = System.currentTimeMillis()
+                completedAt = completedAt,
+                durationMillis = durationMillis
             )
 
             tournamentRepository.updateMatch(updatedMatch)
+
+            if (isUserMatch && committedThrows.isNotEmpty()) {
+                val throwEntities = committedThrows.map { record ->
+                    MatchThrowEntity(
+                        matchId = updatedMatch.id,
+                        playerId = record.playerId,
+                        setNumber = record.setNumber,
+                        legNumber = record.legNumber,
+                        turnIndex = record.turnIndex,
+                        dartIndex = record.dartIndex,
+                        sector = record.sector,
+                        score = record.score,
+                        hitX = record.hitX,
+                        hitY = record.hitY,
+                        remainingBefore = record.remainingBefore,
+                        remainingAfter = record.remainingAfter,
+                        isBust = record.isBust,
+                        isCheckout = record.isCheckout,
+                        isCheckoutAttempt = record.isCheckoutAttempt,
+                        isLegStarter = record.isLegStarter,
+                        createdAt = completedAt
+                    )
+                }
+                tournamentRepository.appendMatchThrows(throwEntities)
+            }
 
             val p1Entity = mapToEntity(updatedMatch.id, finalState.player1Stats, finalState.player2Stats)
             val p2Entity = mapToEntity(updatedMatch.id, finalState.player2Stats, finalState.player1Stats)
@@ -323,6 +399,8 @@ class CompleteMatchUseCase(
             val statsToInsert = mutableListOf<MatchPlayerStatsEntity>()
             var matchesSimulatedCount = 0
 
+            val completedAt = resolveSimulatedCompletedAt(tournament)
+
             for (match in activeRoundMatches) {
                 if (!match.isCompleted) {
                     if (stopAtUserMatch &&
@@ -341,7 +419,7 @@ class CompleteMatchUseCase(
                         val form2 = BotThrowGenerator.rollDailyFormFactor(random)
                         val starterId = if (random.nextBoolean()) match.player1Id else match.player2Id
 
-                        val finalState = simulateMatchWithEngine(
+                        val (finalState, _) = simulateMatchWithEngine(
                             match = match,
                             matchDistance = matchDistance,
                             careerLevel = career.level,
@@ -363,7 +441,7 @@ class CompleteMatchUseCase(
                             player2Score = player2Score,
                             winnerId = winnerId,
                             isCompleted = true,
-                            completedAt = System.currentTimeMillis()
+                            completedAt = completedAt
                         )
 
                         val matchIdxInList = allMatches.indexOfFirst { it.id == match.id }
@@ -436,6 +514,18 @@ class CompleteMatchUseCase(
         result
     }
 
+    private fun resolveSimulatedCompletedAt(tournament: Tournament): Long {
+        return if (settingsManager.debugMode && tournament.endDateEpochDay > 0L) {
+            LocalDate.ofEpochDay(tournament.endDateEpochDay)
+                .atTime(20, 0)
+                .atZone(ZoneId.systemDefault())
+                .toInstant()
+                .toEpochMilli()
+        } else {
+            System.currentTimeMillis()
+        }
+    }
+
     private fun simulateMatchWithEngine(
         match: TournamentMatch,
         matchDistance: MatchDistance,
@@ -446,7 +536,7 @@ class CompleteMatchUseCase(
         form2: Double,
         starterId: Long,
         random: Random
-    ): MatchState {
+    ): Pair<MatchState, List<CommittedDartRecord>> {
         val engine = MatchEngine()
         engine.startMatchWithStarter(
             player1Id = match.player1Id,
@@ -454,6 +544,8 @@ class CompleteMatchUseCase(
             starterPlayerId = starterId,
             matchDistance = matchDistance
         )
+
+        val allThrows = mutableListOf<CommittedDartRecord>()
 
         while (engine.state.value.phase == MatchPhase.IN_PROGRESS) {
             val state = engine.state.value
@@ -473,9 +565,10 @@ class CompleteMatchUseCase(
                 isMatchDart = isMatchDart,
                 random = random
             )
-            engine.commitTurn(plan.darts, plan.checkoutDartsInTurn)
+            val turnThrows = engine.commitTurn(plan.darts, plan.checkoutDartsInTurn)
+            allThrows.addAll(turnThrows)
         }
-        return engine.state.value
+        return Pair(engine.state.value, allThrows)
     }
 
     private fun mapToEntity(
