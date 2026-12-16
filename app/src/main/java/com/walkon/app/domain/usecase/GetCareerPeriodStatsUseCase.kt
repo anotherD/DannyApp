@@ -279,7 +279,7 @@ class GetCareerPeriodStatsUseCase(
                     compareByDescending<DoubleCheckoutCount> { it.count }
                         .thenBy { it.sector }
                 )
-                .take(3)
+                .take(5)
 
             // Checkout percentages per dart
             fun calculateCheckoutPercentForDart(targetDartIndex: Int): Int? {

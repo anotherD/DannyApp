@@ -556,7 +556,7 @@
     <string name="stats_row_doubles">Doppel</string>
     <string name="stats_row_double_pct">Doppel %</string>
     <string name="stats_row_avg_checkout">Ø Checkout</string>
-    <string name="stats_row_top_checkouts">Top Checkouts</string>
+    <string name="stats_row_top_checkouts">Top 5 Checkouts</string>
     <string name="stats_row_check_dart1">1st Dart</string>
     <string name="stats_row_check_dart2">2nd Dart</string>
     <string name="stats_row_check_dart3">3rd Dart</string>

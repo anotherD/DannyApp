@@ -195,7 +195,7 @@
         android:layout_height="@dimen/stats_table_top_checkouts_row_height"
         android:background="@drawable/bg_stats_cell_even"
         android:gravity="center"
-        android:maxLines="3"
+        android:maxLines="5"
         android:paddingHorizontal="@dimen/stats_table_padding_h"
         android:textColor="@color/grau_text_hell"
         android:textSize="@dimen/stats_table_cell_text_size" />
