@@ -3,15 +3,163 @@ package com.walkon.app.ui.stats
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
+import com.walkon.app.appContainer
+import com.walkon.app.data.db.PLACEHOLDER_OPEN_DRAW_ID
+import com.walkon.app.domain.enums.MatchDistancePreset
+import com.walkon.app.domain.enums.MatchFormatType
+import com.walkon.app.domain.enums.TournamentEvent
+import com.walkon.app.domain.usecase.QualificationHelper
+import com.walkon.app.ui.model.MatchUiModel
+import com.walkon.app.ui.tournament.TournamentDetailMapper
+import com.walkon.app.ui.tournament.TournamentDetailUiEvent
+import com.walkon.app.ui.tournament.TournamentUiHelper
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+data class RecentMatchUiItem(
+    val matchUiModel: MatchUiModel,
+    val tournamentId: Long,
+    val tournamentName: String,
+    val event: TournamentEvent,
+    val seasonNumber: Int,
+    val showTournamentHeader: Boolean
+)
 
 class CareerStatsViewModel(
     application: Application,
     private val savedStateHandle: SavedStateHandle
 ) : AndroidViewModel(application) {
+
+    private val appContainer = application.appContainer
+    private val getUserMatchHistoryUseCase = appContainer.getUserMatchHistoryUseCase
+    private val careerRepository = appContainer.careerRepository
+    private val playerRepository = appContainer.playerRepository
+    private val tournamentRepository = appContainer.tournamentRepository
+    private val seasonRepository = appContainer.seasonRepository
+
     val selectedTab: StateFlow<Int> = savedStateHandle.getStateFlow("state_selected_tab", 0)
+
+    private val _recentMatches = MutableStateFlow<List<RecentMatchUiItem>>(emptyList())
+    val recentMatches: StateFlow<List<RecentMatchUiItem>> = _recentMatches.asStateFlow()
+
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
+
+    private val _uiEvent = MutableSharedFlow<TournamentDetailUiEvent>(extraBufferCapacity = 1)
+    val uiEvent: SharedFlow<TournamentDetailUiEvent> = _uiEvent.asSharedFlow()
 
     fun selectTab(tabIndex: Int) {
         savedStateHandle["state_selected_tab"] = tabIndex
+    }
+
+    fun loadRecentMatches(careerId: Long) {
+        if (careerId <= 0L) return
+        savedStateHandle["state_career_id"] = careerId
+
+        viewModelScope.launch {
+            _isLoading.value = true
+            try {
+                val historyItems = getUserMatchHistoryUseCase(careerId)
+                val filteredHistory = historyItems.filterNot { item ->
+                    item.match.player1Id == PLACEHOLDER_OPEN_DRAW_ID || item.match.player2Id == PLACEHOLDER_OPEN_DRAW_ID
+                }
+                val careerWithProfile = careerRepository.getCareerById(careerId)
+                val allPlayersMap = playerRepository.getAllPlayersList().associateBy { it.id }
+
+                var lastTournamentId: Long? = null
+                val uiItems = filteredHistory.map { historyItem ->
+                    val showHeader = lastTournamentId == null || historyItem.match.tournamentId != lastTournamentId
+                    lastTournamentId = historyItem.match.tournamentId
+
+                    val matchUiModel = TournamentDetailMapper.createMatchUiModel(
+                        context = getApplication(),
+                        match = historyItem.match,
+                        careerWithProfile = careerWithProfile,
+                        allPlayersMap = allPlayersMap,
+                        roundKey = historyItem.match.round,
+                        event = historyItem.event
+                    )
+
+                    RecentMatchUiItem(
+                        matchUiModel = matchUiModel,
+                        tournamentId = historyItem.match.tournamentId,
+                        tournamentName = historyItem.tournamentName,
+                        event = historyItem.event,
+                        seasonNumber = historyItem.seasonNumber,
+                        showTournamentHeader = showHeader
+                    )
+                }
+                _recentMatches.value = uiItems
+            } catch (e: Exception) {
+                getApplication<Application>().appContainer.reportError("Letzte Spiele laden", e)
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+
+    fun onMatchClicked(item: RecentMatchUiItem) {
+        if (!item.matchUiModel.isCompleted ||
+            item.matchUiModel.match.player1Id == PLACEHOLDER_OPEN_DRAW_ID ||
+            item.matchUiModel.match.player2Id == PLACEHOLDER_OPEN_DRAW_ID
+        ) {
+            return
+        }
+
+        viewModelScope.launch {
+            try {
+                val careerId = checkNotNull(savedStateHandle.get<Long>("state_career_id")) {
+                    "Keine Karriere-ID im SavedStateHandle gefunden"
+                }
+                val statsList = tournamentRepository.getStatsForMatch(item.matchUiModel.match.id)
+                val player1Stats = requireNotNull(statsList.find { it.playerId == item.matchUiModel.match.player1Id }) {
+                    "Match-Statistik für Spieler 1 (${item.matchUiModel.match.player1Id}) in Match ${item.matchUiModel.match.id} nicht gefunden"
+                }
+                val player2Stats = requireNotNull(statsList.find { it.playerId == item.matchUiModel.match.player2Id }) {
+                    "Match-Statistik für Spieler 2 (${item.matchUiModel.match.player2Id}) in Match ${item.matchUiModel.match.id} nicht gefunden"
+                }
+
+                val tournament = tournamentRepository.getTournamentById(item.tournamentId)
+                val careerWithProfile = careerRepository.getCareerById(careerId)
+
+                val totalQualifierRounds = if (item.event.isQualifier) {
+                    val allMatches = tournamentRepository.getMatchesListForTournament(tournament.id)
+                    QualificationHelper.getRoundSequenceKeys(item.event, allMatches).size
+                } else {
+                    null
+                }
+
+                val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
+                val preset = MatchDistancePreset.fromName(careerWithProfile.career.matchDistancePreset)
+                val matchDistance = item.event.getMatchDistanceByRoundKey(
+                    roundKey = item.matchUiModel.match.round,
+                    preset = preset,
+                    totalQualifierRounds = totalQualifierRounds,
+                    eventRulesOverride = eventRules
+                )
+                val isSetFormat = matchDistance.format != MatchFormatType.LEGS
+
+                _uiEvent.emit(
+                    TournamentDetailUiEvent.ShowMatchStatsDialog(
+                        player1Stats = player1Stats,
+                        player2Stats = player2Stats,
+                        player1Ui = item.matchUiModel.player1,
+                        player2Ui = item.matchUiModel.player2,
+                        winnerId = item.matchUiModel.match.winnerId,
+                        isSetFormat = isSetFormat,
+                        tournamentName = item.tournamentName,
+                        roundDisplayName = TournamentUiHelper.getDisplayRoundName(item.matchUiModel.match.round, getApplication())
+                    )
+                )
+            } catch (e: Exception) {
+                getApplication<Application>().appContainer.reportError("Match-Statistiken laden", e)
+            }
+        }
     }
 }

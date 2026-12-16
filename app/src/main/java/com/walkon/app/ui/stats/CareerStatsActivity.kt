@@ -61,7 +61,10 @@ class CareerStatsActivity : BaseActivity() {
             override fun getItemCount(): Int = 4
 
             override fun createFragment(position: Int): Fragment {
-                return StatsPlaceholderFragment.newInstance(position)
+                return when (position) {
+                    0 -> RecentMatchesFragment.newInstance()
+                    else -> StatsPlaceholderFragment.newInstance(position)
+                }
             }
         }
 
@@ -89,6 +92,9 @@ class CareerStatsActivity : BaseActivity() {
         }
 
         careerViewModel.loadCareer(careerId)
+        if (careerId > 0L) {
+            statsViewModel.loadRecentMatches(careerId)
+        }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -137,6 +143,7 @@ class CareerStatsActivity : BaseActivity() {
         super.onResume()
         if (careerId > 0L) {
             careerViewModel.loadCareer(careerId)
+            statsViewModel.loadRecentMatches(careerId)
         }
     }
 
