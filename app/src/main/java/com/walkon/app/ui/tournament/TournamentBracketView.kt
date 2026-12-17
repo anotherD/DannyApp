@@ -12,8 +12,10 @@ import android.view.MotionEvent
 import android.view.VelocityTracker
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.OverScroller
+import android.widget.ScrollView
 import android.widget.TextView
 import com.google.android.material.chip.Chip
 import androidx.core.content.ContextCompat
@@ -894,6 +896,12 @@ class TournamentBracketView @JvmOverloads constructor(
                 val dx = abs(event.x - downX)
                 val dy = abs(event.y - downY)
                 if (dx > touchSlop || dy > touchSlop) {
+                    if (dy > touchSlop && dy >= dx) {
+                        val direction = (downY - event.y).toInt()
+                        if (canChildScrollVertically(downX, downY, direction)) {
+                            return false
+                        }
+                    }
                     isBeingDragged = true
                     dragDirection = if (dx > dy) 1 else 2
                     parent?.requestDisallowInterceptTouchEvent(true)
@@ -902,6 +910,35 @@ class TournamentBracketView @JvmOverloads constructor(
             }
         }
         return super.onInterceptTouchEvent(event)
+    }
+
+    private fun findScrollViewRecursive(view: View): ScrollView? {
+        if (view is ScrollView) return view
+        if (view is ViewGroup) {
+            for (i in 0 until view.childCount) {
+                val found = findScrollViewRecursive(view.getChildAt(i))
+                if (found != null) return found
+            }
+        }
+        return null
+    }
+
+    private fun canChildScrollVertically(x: Float, y: Float, direction: Int): Boolean {
+        for (roundViews in matchViews) {
+            for (childView in roundViews) {
+                if (x >= childView.left && x <= childView.right &&
+                    y >= childView.top && y <= childView.bottom) {
+                    if (childView.canScrollVertically(direction)) {
+                        return true
+                    }
+                    val scrollView = childView.findViewById<ScrollView>(R.id.scrollBracketOpenDraw) ?: findScrollViewRecursive(childView)
+                    if (scrollView != null && scrollView.canScrollVertically(direction)) {
+                        return true
+                    }
+                }
+            }
+        }
+        return false
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
