@@ -389,4 +389,54 @@ object TournamentDetailMapper {
             )
         }
     }
+
+    /**
+     * Sortiert bei Turnieren mit offener Auslosung (UK_OPEN, EUROPEAN_OPEN) die Rundenmatches
+     * für die Turnierbaum-Ansicht (Bracket), sodass jedes Match direkt neben seinem ausgelosten
+     * Ziel-Match in der Folgerunde steht und die Verbindungslinien kreuzungsfrei verlaufen.
+     */
+    fun orderOpenDrawRoundsForBracket(
+        event: TournamentEvent,
+        allRoundsMatches: List<List<MatchUiModel>>
+    ): List<List<MatchUiModel>> {
+        if (event != TournamentEvent.UK_OPEN && event != TournamentEvent.EUROPEAN_OPEN) {
+            return allRoundsMatches
+        }
+
+        val result = allRoundsMatches.map { it.toList() }.toMutableList()
+
+        for (roundIdx in result.lastIndex - 1 downTo 0) {
+            val currentList = result[roundIdx]
+            val nextList = result[roundIdx + 1]
+            if (currentList.isEmpty() || nextList.isEmpty()) {
+                continue
+            }
+
+            val byWinnerId = currentList.mapNotNull { model ->
+                model.winnerId?.takeIf { it > 0L || it == USER_ID }?.let { it to model }
+            }.toMap()
+
+            val orderedCurrent = mutableListOf<MatchUiModel>()
+            for (nextMatch in nextList) {
+                val p1Match = byWinnerId[nextMatch.match.player1Id]
+                if (p1Match != null && p1Match !in orderedCurrent) {
+                    orderedCurrent.add(p1Match)
+                }
+                val p2Match = byWinnerId[nextMatch.match.player2Id]
+                if (p2Match != null && p2Match !in orderedCurrent) {
+                    orderedCurrent.add(p2Match)
+                }
+            }
+
+            for (matchModel in currentList) {
+                if (matchModel !in orderedCurrent) {
+                    orderedCurrent.add(matchModel)
+                }
+            }
+
+            result[roundIdx] = orderedCurrent
+        }
+
+        return result
+    }
 }

@@ -20,7 +20,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import com.walkon.app.R
 import com.walkon.app.data.db.USER_ID
-import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.RoundStatus
@@ -47,7 +46,6 @@ class TournamentBracketView @JvmOverloads constructor(
 
     private var grandSlamGroupStandings: Map<String, List<GrandSlamGroupItem>> = emptyMap()
     private var openEntrantsGroups: List<EntrantGroupInfo> = emptyList()
-    private var event: TournamentEvent? = null
     private var prevRoundDisplayName: String = ""
     private var isOpenDrawInfoVisible: Boolean = false
     private var openDrawInfoMap: Map<Int, Pair<String, List<EntrantGroupInfo>>> = emptyMap()
@@ -164,19 +162,17 @@ class TournamentBracketView @JvmOverloads constructor(
         prevRoundDisplayName: String = "",
         openEntrantsGroups: List<EntrantGroupInfo> = emptyList(),
         isOpenDrawInfoVisible: Boolean = false,
-        openDrawInfoMap: Map<Int, Pair<String, List<EntrantGroupInfo>>> = emptyMap(),
-        event: TournamentEvent? = null
+        openDrawInfoMap: Map<Int, Pair<String, List<EntrantGroupInfo>>> = emptyMap()
     ) {
         val roundsChanged = (this.roundsMatches != roundsMatches)
         val standingsChanged = (this.grandSlamGroupStandings != grandSlamGroupStandings)
-        val openDrawChanged = (this.openEntrantsGroups != openEntrantsGroups || this.prevRoundDisplayName != prevRoundDisplayName || this.isOpenDrawInfoVisible != isOpenDrawInfoVisible || this.openDrawInfoMap != openDrawInfoMap || this.event != event)
+        val openDrawChanged = (this.openEntrantsGroups != openEntrantsGroups || this.prevRoundDisplayName != prevRoundDisplayName || this.isOpenDrawInfoVisible != isOpenDrawInfoVisible || this.openDrawInfoMap != openDrawInfoMap)
         
         this.grandSlamGroupStandings = grandSlamGroupStandings
         this.prevRoundDisplayName = prevRoundDisplayName
         this.openEntrantsGroups = openEntrantsGroups
         this.isOpenDrawInfoVisible = isOpenDrawInfoVisible
         this.openDrawInfoMap = openDrawInfoMap
-        this.event = event
 
         if (roundsChanged || standingsChanged || openDrawChanged) {
             this.roundsMatches = roundsMatches
@@ -724,12 +720,6 @@ class TournamentBracketView @JvmOverloads constructor(
                 val roundMatchesR = roundsMatches.getOrNull(roundIdx) ?: continue
                 val roundMatchesNext = roundsMatches.getOrNull(roundIdx + 1) ?: continue
                 if (roundMatchesNext.isEmpty()) continue
-
-                val nextRoundKey = roundMatchesNext.firstOrNull()?.match?.round
-                val nextRound = nextRoundKey?.let { runCatching { TournamentRound.valueOf(it) }.getOrNull() }
-                if (nextRound != null && event?.isOpenDrawRound(nextRound) == true) {
-                    continue
-                }
 
                 val currentRoundKey = roundMatchesR.firstOrNull()?.match?.round
 
