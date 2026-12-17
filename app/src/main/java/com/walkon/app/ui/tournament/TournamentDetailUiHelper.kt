@@ -2,12 +2,14 @@ package com.walkon.app.ui.tournament
 
 import android.content.Context
 import android.graphics.Typeface
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.annotation.DimenRes
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSmoothScroller
@@ -44,6 +46,8 @@ object TournamentDetailUiHelper {
         groups: List<EntrantGroupInfo>,
         isPreliminary: Boolean = false,
         columns: Int = 2,
+        @DimenRes groupTitleTextSizeResId: Int? = null,
+        @DimenRes playerTextSizeResId: Int? = null,
         onPlayerClick: ((Long) -> Unit)? = null
     ) {
         require(columns in 1..2) { "columns muss 1 oder 2 sein, war: $columns" }
@@ -55,6 +59,9 @@ object TournamentDetailUiHelper {
             val divider = groupView.findViewById<View>(R.id.dividerEntrantGroup)
 
             tvGroupTitle.text = group.title
+            if (groupTitleTextSizeResId != null) {
+                tvGroupTitle.setTextSize(TypedValue.COMPLEX_UNIT_PX, context.resources.getDimension(groupTitleTextSizeResId))
+            }
             if (groupIndex == 0) {
                 divider.visibility = View.GONE
             } else {
@@ -66,6 +73,14 @@ object TournamentDetailUiHelper {
                 val rowView = LayoutInflater.from(context).inflate(R.layout.item_entrant_row, container, false)
                 val tvPlayerLeft = rowView.findViewById<TextView>(R.id.tvEntrantPlayerLeft)
                 val tvPlayerRight = rowView.findViewById<TextView>(R.id.tvEntrantPlayerRight)
+
+                if (playerTextSizeResId != null) {
+                    val playerTextSizePx = context.resources.getDimension(playerTextSizeResId)
+                    tvPlayerLeft.setTextSize(TypedValue.COMPLEX_UNIT_PX, playerTextSizePx)
+                    if (columns == 2) {
+                        tvPlayerRight.setTextSize(TypedValue.COMPLEX_UNIT_PX, playerTextSizePx)
+                    }
+                }
 
                 if (columns == 1) {
                     (tvPlayerLeft.layoutParams as? ViewGroup.MarginLayoutParams)?.marginEnd = 0
