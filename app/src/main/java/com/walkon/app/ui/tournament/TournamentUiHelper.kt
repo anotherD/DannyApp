@@ -148,9 +148,9 @@ object TournamentUiHelper {
         }
 
         val colorRes = when (model.status) {
-            TournamentStatus.COMPLETED -> R.color.status_completed
-            TournamentStatus.ACTIVE -> R.color.status_active
-            TournamentStatus.PLANNED -> R.color.status_planned
+            TournamentStatus.COMPLETED -> R.color.tournament_badge_completed
+            TournamentStatus.ACTIVE -> R.color.tournament_badge_active
+            TournamentStatus.PLANNED -> R.color.tournament_badge_planned
         }
 
         return StatusBadgeInfo(text, colorRes)

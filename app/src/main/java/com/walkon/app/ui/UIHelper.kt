@@ -645,9 +645,9 @@ object UIHelper {
             selectedBgColorRes
         } else {
             when (status) {
-                RoundStatus.COMPLETED -> R.color.status_completed
-                RoundStatus.ACTIVE -> R.color.status_active
-                RoundStatus.PENDING, null -> R.color.anthrazit_container_niedrig
+                RoundStatus.COMPLETED -> R.color.round_pill_completed
+                RoundStatus.ACTIVE -> R.color.round_pill_active
+                RoundStatus.PENDING, null -> R.color.round_pill_pending
             }
         }
         chip.chipBackgroundColor = ColorStateList.valueOf(ContextCompat.getColor(context, bgRes))

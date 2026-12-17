@@ -309,7 +309,7 @@ class TournamentDetailActivity : BaseActivity() {
 
                 TournamentUiHelper.bindTournamentHeader(
                     this, cardTournamentHeader,
-                    state.tournament, getString(R.string.tournament_status_planned), R.color.status_planned
+                    state.tournament, getString(R.string.tournament_status_planned), R.color.tournament_badge_planned
                 )
 
                 tvPreviewPrizeFund.text = state.totalPrizeFundText
@@ -344,7 +344,7 @@ class TournamentDetailActivity : BaseActivity() {
 
                 TournamentUiHelper.bindTournamentHeader(
                     this, cardTournamentHeader,
-                    state.tournament, state.activeRoundDisplayName, R.color.status_active
+                    state.tournament, state.activeRoundDisplayName, R.color.tournament_badge_active
                 )
 
                 currentEvent = state.event
@@ -422,7 +422,7 @@ class TournamentDetailActivity : BaseActivity() {
 
                 TournamentUiHelper.bindTournamentHeader(
                     this, cardTournamentHeader,
-                    state.tournament, getString(R.string.tournament_status_completed), R.color.status_completed
+                    state.tournament, getString(R.string.tournament_status_completed), R.color.tournament_badge_completed
                 )
 
                 currentEvent = state.event

@@ -59,9 +59,16 @@
     <color name="badge_et_qualifier">#5C1414</color>  <!-- rgb(92 20 20) -->
     <color name="badge_european_tour">#B71C1C</color> <!-- rgb(183 28 28) -->
     <color name="badge_players_championship">#383838</color>
-    <color name="status_active">@color/rot_haupt</color>
-    <color name="status_completed">#383838</color>
-    <color name="status_planned">@color/rot_container_dunkel</color>
+
+    <!-- Saisonkalender Turnier-Status-Badges -->
+    <color name="tournament_badge_active">@color/rot_haupt</color>
+    <color name="tournament_badge_completed">@color/grau_rahmen_dunkel</color>
+    <color name="tournament_badge_planned">@color/rot_container_dunkel</color>
+
+    <!-- Turnier Runden- & Gruppen-Pillen -->
+    <color name="round_pill_active">@color/rot_haupt</color>
+    <color name="round_pill_completed">@color/grau_rahmen_dunkel</color>
+    <color name="round_pill_pending">@color/anthrazit_container_niedrig</color>
 
     <!-- Scolia Status Colors -->
     <color name="scolia_status_disconnected">@color/grau_text_mittel</color>
