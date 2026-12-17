@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -42,8 +43,10 @@ object TournamentDetailUiHelper {
         container: LinearLayout,
         groups: List<EntrantGroupInfo>,
         isPreliminary: Boolean = false,
+        columns: Int = 2,
         onPlayerClick: ((Long) -> Unit)? = null
     ) {
+        require(columns in 1..2) { "columns muss 1 oder 2 sein, war: $columns" }
         container.visibility = View.VISIBLE
         container.removeAllViews()
         groups.forEachIndexed { groupIndex, group ->
@@ -59,10 +62,16 @@ object TournamentDetailUiHelper {
             }
             container.addView(groupView)
 
-            group.players.chunked(2).forEach { rowPlayers ->
+            group.players.chunked(columns).forEach { rowPlayers ->
                 val rowView = LayoutInflater.from(context).inflate(R.layout.item_entrant_row, container, false)
                 val tvPlayerLeft = rowView.findViewById<TextView>(R.id.tvEntrantPlayerLeft)
                 val tvPlayerRight = rowView.findViewById<TextView>(R.id.tvEntrantPlayerRight)
+
+                if (columns == 1) {
+                    (tvPlayerLeft.layoutParams as? ViewGroup.MarginLayoutParams)?.marginEnd = 0
+                    tvPlayerRight.visibility = View.GONE
+                    tvPlayerRight.setOnClickListener(null)
+                }
 
                 if (rowPlayers.isNotEmpty()) {
                     val leftPlayer = rowPlayers[0]
@@ -89,32 +98,35 @@ object TournamentDetailUiHelper {
                 } else {
                     tvPlayerLeft.setOnClickListener(null)
                 }
-                if (rowPlayers.size > 1) {
-                    val rightPlayer = rowPlayers[1]
-                    tvPlayerRight.alpha = if (isPreliminary) 0.72f else 1.0f
-                    UIHelper.bindSmartPlayerName(tvPlayerRight, rightPlayer)
-                    if (rightPlayer.id == USER_ID) {
-                        tvPlayerRight.setTextColor(ContextCompat.getColor(context, R.color.rot_sehr_hell))
-                        tvPlayerRight.setTypeface(null, Typeface.BOLD)
-                    } else {
-                        tvPlayerRight.setTextColor(
-                            MaterialColors.getColor(
-                                tvPlayerRight,
-                                com.google.android.material.R.attr.colorOnSurfaceVariant,
-                                ContextCompat.getColor(context, R.color.grau_text_gedaempft)
+
+                if (columns == 2) {
+                    if (rowPlayers.size > 1) {
+                        val rightPlayer = rowPlayers[1]
+                        tvPlayerRight.alpha = if (isPreliminary) 0.72f else 1.0f
+                        UIHelper.bindSmartPlayerName(tvPlayerRight, rightPlayer)
+                        if (rightPlayer.id == USER_ID) {
+                            tvPlayerRight.setTextColor(ContextCompat.getColor(context, R.color.rot_sehr_hell))
+                            tvPlayerRight.setTypeface(null, Typeface.BOLD)
+                        } else {
+                            tvPlayerRight.setTextColor(
+                                MaterialColors.getColor(
+                                    tvPlayerRight,
+                                    com.google.android.material.R.attr.colorOnSurfaceVariant,
+                                    ContextCompat.getColor(context, R.color.grau_text_gedaempft)
+                                )
                             )
-                        )
-                        tvPlayerRight.setTypeface(null, Typeface.NORMAL)
-                    }
-                    tvPlayerRight.visibility = View.VISIBLE
-                    if (onPlayerClick != null && (rightPlayer.id > 0L || rightPlayer.id == USER_ID)) {
-                        tvPlayerRight.setOnClickListener { onPlayerClick(rightPlayer.id) }
+                            tvPlayerRight.setTypeface(null, Typeface.NORMAL)
+                        }
+                        tvPlayerRight.visibility = View.VISIBLE
+                        if (onPlayerClick != null && (rightPlayer.id > 0L || rightPlayer.id == USER_ID)) {
+                            tvPlayerRight.setOnClickListener { onPlayerClick(rightPlayer.id) }
+                        } else {
+                            tvPlayerRight.setOnClickListener(null)
+                        }
                     } else {
+                        tvPlayerRight.visibility = View.INVISIBLE
                         tvPlayerRight.setOnClickListener(null)
                     }
-                } else {
-                    tvPlayerRight.visibility = View.INVISIBLE
-                    tvPlayerRight.setOnClickListener(null)
                 }
 
                 container.addView(rowView)

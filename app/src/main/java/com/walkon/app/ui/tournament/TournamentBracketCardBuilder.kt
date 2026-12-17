@@ -39,7 +39,7 @@ object TournamentBracketCardBuilder {
         tvInfo.text = context.getString(R.string.draw_after_round_info, prevRoundName)
 
         val layoutEntrants = view.findViewById<LinearLayout>(R.id.layoutBracketOpenDrawEntrants)
-        TournamentDetailUiHelper.renderOpenDrawEntrants(context, layoutEntrants, groups)
+        TournamentDetailUiHelper.renderOpenDrawEntrants(context, layoutEntrants, groups, columns = 1)
 
         return view
     }
