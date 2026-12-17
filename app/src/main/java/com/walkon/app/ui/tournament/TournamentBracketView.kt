@@ -79,20 +79,25 @@ class TournamentBracketView @JvmOverloads constructor(
     private val columnWidthPx: Float get() = resources.getDimension(R.dimen.bracket_column_width)
     private val columnStepXPx: Float get() = resources.getDimension(R.dimen.bracket_column_step)
 
+    private fun getFullSideColumns(): Float {
+        return if (width > 0) floor((width - columnWidthPx) / (2f * columnStepXPx)).coerceAtLeast(0f) else 0f
+    }
+
     private fun getEffectiveLayoutFocus(focus: Float): Float {
-        val fullLeftColumns = if (width > 0) floor((width - columnWidthPx) / (2f * columnStepXPx)).coerceAtLeast(0f) else 0f
-        return (focus - fullLeftColumns).coerceAtLeast(0f)
+        val (minFocus, maxFocus) = getHorizontalFocusBounds()
+        val displayFocus = focus.coerceIn(minFocus, maxFocus)
+        return (displayFocus - getFullSideColumns()).coerceAtLeast(0f)
     }
 
     private fun getHorizontalFocusBounds(): Pair<Float, Float> {
         if (width <= 0 || roundsMatches.isEmpty()) return Pair(0f, 0f)
-        val halfSpan = ((width - columnWidthPx) / (2f * columnStepXPx)).coerceAtLeast(0f)
+        val sideColumns = getFullSideColumns()
         val maxIndex = (roundsMatches.size - 1).coerceAtLeast(0).toFloat()
-        return if (maxIndex <= 2f * halfSpan) {
+        return if (maxIndex <= 2f * sideColumns) {
             val center = maxIndex / 2f
             Pair(center, center)
         } else {
-            Pair(halfSpan, maxIndex - halfSpan)
+            Pair(sideColumns, maxIndex - sideColumns)
         }
     }
 
@@ -954,8 +959,7 @@ class TournamentBracketView @JvmOverloads constructor(
                             val (minFocus, maxFocus) = getHorizontalFocusBounds()
                             if (maxFocus > minFocus) {
                                 val deltaFocus = -dx / stepX
-                                val maxIndex = (roundsMatches.size - 1).coerceAtLeast(0).toFloat()
-                                focusedRoundFloat = (focusedRoundFloat + deltaFocus).coerceIn(0f, maxIndex)
+                                focusedRoundFloat = (focusedRoundFloat + deltaFocus).coerceIn(minFocus, maxFocus)
                                 requestLayout()
                                 invalidate()
                             }
