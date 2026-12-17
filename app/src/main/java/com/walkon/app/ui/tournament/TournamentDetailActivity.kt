@@ -44,8 +44,8 @@ class TournamentDetailActivity : BaseActivity() {
 
     // Floating Action Buttons (FABs)
     private lateinit var layoutFabContainer: View
-    private lateinit var fabFocusUserMatch: FloatingActionButton
-    private lateinit var fabToggleBracketView: FloatingActionButton
+    private lateinit var fabLocateUser: FloatingActionButton
+    private lateinit var fabToggleView: FloatingActionButton
 
     // Common Header Card
     private lateinit var cardTournamentHeader: MaterialCardView
@@ -167,8 +167,8 @@ class TournamentDetailActivity : BaseActivity() {
 
         // FABs
         layoutFabContainer = findViewById(R.id.layoutFabContainer)
-        fabFocusUserMatch = findViewById(R.id.fabFocusUserMatch)
-        fabToggleBracketView = findViewById(R.id.fabToggleBracketView)
+        fabLocateUser = findViewById(R.id.fabLocateUser)
+        fabToggleView = findViewById(R.id.fabToggleView)
     }
 
     private fun setupAdapters() {
@@ -229,11 +229,11 @@ class TournamentDetailActivity : BaseActivity() {
             showPrizeMoneyDialog()
         }
 
-        fabFocusUserMatch.setOnClickListener {
+        fabLocateUser.setOnClickListener {
             onFocusUserMatchClicked()
         }
 
-        fabToggleBracketView.setOnClickListener {
+        fabToggleView.setOnClickListener {
             onToggleBracketViewClicked()
         }
     }
@@ -797,11 +797,11 @@ class TournamentDetailActivity : BaseActivity() {
 
     private fun updateBracketFabIcon() {
         if (settingsManager.isBracketViewEnabled) {
-            fabToggleBracketView.setImageResource(R.drawable.ic_view_list)
-            fabToggleBracketView.contentDescription = getString(R.string.cd_show_list_view)
+            fabToggleView.setImageResource(R.drawable.ic_view_list)
+            fabToggleView.contentDescription = getString(R.string.cd_show_list_view)
         } else {
-            fabToggleBracketView.setImageResource(R.drawable.ic_bracket_tree)
-            fabToggleBracketView.contentDescription = getString(R.string.cd_show_bracket_view)
+            fabToggleView.setImageResource(R.drawable.ic_bracket_tree)
+            fabToggleView.contentDescription = getString(R.string.cd_show_bracket_view)
         }
     }
 
@@ -824,8 +824,8 @@ class TournamentDetailActivity : BaseActivity() {
 
     private fun updateUserMatchFocusFab(allRoundsMatches: List<List<MatchUiModel>>) {
         val hasAnyUserMatch = allRoundsMatches.flatten().any { it.isUserMatch || it.match.player1Id == USER_ID || it.match.player2Id == USER_ID }
-        fabFocusUserMatch.isEnabled = hasAnyUserMatch
-        fabFocusUserMatch.alpha = if (hasAnyUserMatch) 1.0f else 0.38f
+        fabLocateUser.isEnabled = hasAnyUserMatch
+        fabLocateUser.alpha = if (hasAnyUserMatch) 1.0f else 0.38f
     }
 
     companion object {

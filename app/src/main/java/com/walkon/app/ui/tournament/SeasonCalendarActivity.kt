@@ -35,7 +35,7 @@ class SeasonCalendarActivity : BaseActivity() {
     private lateinit var adapter: TournamentCalendarAdapter
     private lateinit var rvTournaments: RecyclerView
     private lateinit var tvEmptyTournaments: TextView
-    private lateinit var fabFocusCurrentTournament: FloatingActionButton
+    private lateinit var fabScrollToActive: FloatingActionButton
 
     private lateinit var chipFilterMajor: Chip
     private lateinit var chipFilterEt: Chip
@@ -69,7 +69,7 @@ class SeasonCalendarActivity : BaseActivity() {
         tvCareerSimulationProgress = findViewById(R.id.tvOverlayMessage)
         rvTournaments = findViewById(R.id.rvTournaments)
         tvEmptyTournaments = findViewById(R.id.tvEmptyTournaments)
-        fabFocusCurrentTournament = findViewById(R.id.fabFocusCurrentTournament)
+        fabScrollToActive = findViewById(R.id.fabScrollToActive)
 
         chipFilterMajor = findViewById(R.id.chipFilterMajor)
         chipFilterEt = findViewById(R.id.chipFilterEt)
@@ -85,7 +85,7 @@ class SeasonCalendarActivity : BaseActivity() {
         chipFilterEt.setOnCheckedChangeListener(chipCheckedChangeListener)
         chipFilterPc.setOnCheckedChangeListener(chipCheckedChangeListener)
 
-        fabFocusCurrentTournament.setOnClickListener {
+        fabScrollToActive.setOnClickListener {
             val targetIndex = findTargetTournamentIndex(adapter.currentList)
             if (targetIndex != -1) {
                 TournamentDetailUiHelper.scrollToMatchCentered(rvTournaments, targetIndex)
@@ -153,7 +153,7 @@ class SeasonCalendarActivity : BaseActivity() {
                                 tvEmptyTournaments.text = getString(R.string.loading)
                                 tvEmptyTournaments.visibility = View.VISIBLE
                                 rvTournaments.visibility = View.GONE
-                                fabFocusCurrentTournament.visibility = View.GONE
+                                fabScrollToActive.visibility = View.GONE
                             }
                             is TournamentCalendarState.Success -> {
                                 allTournaments = state.tournaments
@@ -163,7 +163,7 @@ class SeasonCalendarActivity : BaseActivity() {
                                 tvEmptyTournaments.text = state.message
                                 tvEmptyTournaments.visibility = View.VISIBLE
                                 rvTournaments.visibility = View.GONE
-                                fabFocusCurrentTournament.visibility = View.GONE
+                                fabScrollToActive.visibility = View.GONE
                             }
                         }
                     }
@@ -221,11 +221,11 @@ class SeasonCalendarActivity : BaseActivity() {
             }
             tvEmptyTournaments.visibility = View.VISIBLE
             rvTournaments.visibility = View.GONE
-            fabFocusCurrentTournament.visibility = View.GONE
+            fabScrollToActive.visibility = View.GONE
         } else {
             tvEmptyTournaments.visibility = View.GONE
             rvTournaments.visibility = View.VISIBLE
-            fabFocusCurrentTournament.visibility = if (targetIndex != -1) View.VISIBLE else View.GONE
+            fabScrollToActive.visibility = if (targetIndex != -1) View.VISIBLE else View.GONE
         }
     }
 

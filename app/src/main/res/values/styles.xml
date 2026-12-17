@@ -391,4 +391,9 @@
     <style name="Widget.WalkOn.Text.StatsValue.Odd" parent="Widget.WalkOn.Text.StatsValue.Even">
         <item name="android:background">@drawable/bg_stats_cell_odd</item>
     </style>
+
+    <style name="Widget.WalkOn.FloatingActionButton" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="backgroundTint">@color/fab_tournament_background</item>
+        <item name="tint">@color/fab_tournament_icon</item>
+    </style>
 </resources>
