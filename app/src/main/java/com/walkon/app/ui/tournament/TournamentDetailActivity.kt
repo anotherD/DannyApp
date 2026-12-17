@@ -522,14 +522,13 @@ class TournamentDetailActivity : BaseActivity() {
             setupQualifierBoardFilterChips(event, allRoundsMatches, scrollBoardPills, chipGroupBoards) { filteredRounds ->
                 bracketView.setRoundHeaders(availableRoundDisplayNames, roundStatuses)
                 bracketView.setRounds(
-                    filteredRounds,
+                    TournamentDetailMapper.orderOpenDrawRoundsForBracket(event, filteredRounds),
                     selectedRoundIndex,
                     grandSlamGroupStandings,
                     prevRoundDisplayName,
                     openEntrantsGroups,
                     isOpenDrawInfoVisible,
-                    openDrawInfoMap,
-                    event = event
+                    openDrawInfoMap
                 )
                 bracketView.selectRound(selectedRoundIndex)
             }
@@ -749,7 +748,7 @@ class TournamentDetailActivity : BaseActivity() {
                         setupQualifierBoardFilterChips(event, allRoundsMatches, scrollBoardPills, chipGroupBoards) { filteredRounds ->
                             bracketView.setRoundHeaders(availableRoundDisplayNames, roundStatuses)
                             bracketView.setRounds(
-                                filteredRounds,
+                                TournamentDetailMapper.orderOpenDrawRoundsForBracket(event, filteredRounds),
                                 targetLocation.roundIndex,
                                 when (state) {
                                     is TournamentDetailState.Active -> state.grandSlamGroupStandings
@@ -771,8 +770,7 @@ class TournamentDetailActivity : BaseActivity() {
                                 when (state) {
                                     is TournamentDetailState.Active -> state.openDrawInfoMap
                                     else -> emptyMap()
-                                },
-                                event = event
+                                }
                             )
                         }
                     }
