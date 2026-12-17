@@ -1,6 +1,7 @@
 package com.walkon.app.domain.usecase
 
 import com.walkon.app.data.db.TournamentMatch
+import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.model.GroupStandingEntry
 import kotlin.random.Random
@@ -37,7 +38,7 @@ class CalculateGroupStandingsUseCase {
         for ((groupLetter, matches) in matchesByGroup) {
             // All player IDs that appear in the group, even if they have not played yet.
             val playerIds = matches.flatMap { listOf(it.player1Id, it.player2Id) }
-                .filter { it != 0L }
+                .filter { it > 0L || it == USER_ID }
                 .distinct()
 
             // Mutable stats per player.

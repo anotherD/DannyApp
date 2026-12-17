@@ -239,6 +239,9 @@ object TournamentDetailMapper {
             val groupLetter = groupChar.toString()
             val entries = standingsByGroup[groupLetter] ?: return@mapNotNull null
             val items = entries.map { entry ->
+                require(entry.playerId > 0L || entry.playerId == USER_ID) {
+                    "Ungültige Spieler-ID ${entry.playerId} in Grand-Slam-Gruppentabelle (Gruppe $groupLetter)"
+                }
                 val playerSeed = seededPlayerMap[entry.playerId]
                 val playerUiInfo = UIHelper.resolvePlayerUiInfo(
                     playerId = entry.playerId,
