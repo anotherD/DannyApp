@@ -9,14 +9,6 @@
       "hostCity": "Milton Keynes"
     },
     {
-      "slotKey": "WORLD_MASTERS",
-      "date": "28.01.2027-31.01.2027",
-      "name": "World Masters",
-      "hostCountry": "ENG",
-      "type": "WORLD_MASTERS",
-      "hostCity": "Milton Keynes"
-    },
-    {
       "slotKey": "QUAL_ET_1",
       "date": "27.01.2027",
       "name": "Baltic Sea Darts Open Qualifier",
@@ -24,6 +16,14 @@
       "type": "QUALIFIER_ET",
       "hostCity": "Milton Keynes",
       "date_source": "https://de.wikipedia.org/wiki/Qualifikationsturniere_f%C3%BCr_die_European_Darts_Tour_2027"
+    },
+    {
+      "slotKey": "WORLD_MASTERS",
+      "date": "28.01.2027-31.01.2027",
+      "name": "World Masters",
+      "hostCountry": "ENG",
+      "type": "WORLD_MASTERS",
+      "hostCity": "Milton Keynes"
     },
     {
       "slotKey": "PC_1",
@@ -629,15 +629,6 @@
       "date_source": "https://de.wikipedia.org/wiki/PDC_Pro_Tour_2027"
     },
     {
-      "slotKey": "QUAL_GRAND_SLAM",
-      "date": "21.10.2027",
-      "name": "Grand Slam Qualifier",
-      "hostCountry": "NLD",
-      "type": "QUALIFIER_GRAND_SLAM",
-      "hostCity": "Maastricht",
-      "date_source": "https://darts-oche.com/pdc-calendar.html"
-    },
-    {
       "slotKey": "EUROPEAN_CHAMPIONSHIP",
       "date": "26.10.2027-31.10.2027",
       "name": "European Championship",
@@ -645,6 +636,16 @@
       "type": "EUROPEAN_CHAMPIONSHIP",
       "hostCity": "Dortmund",
       "date_source": "https://www.pdc.tv/news/2026/september/25/european-open-historic-french-event-headline-2027-pdc-calendar/"
+    },
+    {
+      "comment": "Eigentlich am 21.10.2027. Dann gibt es aber Probleme mit qualifikationslogik, weil in der App dann der EM Sieger/Finalist aus 2026 genommen würden, oder eine extra Logik implementiert werden müsste",
+      "slotKey": "QUAL_GRAND_SLAM",
+      "date": "5.11.2027",
+      "name": "Grand Slam Qualifier",
+      "hostCountry": "NLD",
+      "type": "QUALIFIER_GRAND_SLAM",
+      "hostCity": "Maastricht",
+      "date_source": "https://darts-oche.com/pdc-calendar.html"
     },
     {
       "slotKey": "GRAND_SLAM_OF_DARTS",
