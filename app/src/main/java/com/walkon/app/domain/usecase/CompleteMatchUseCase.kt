@@ -114,6 +114,7 @@ class CompleteMatchUseCase(
         val updated = tournamentRepository.runInTransaction {
             val match = tournamentRepository.getMatchById(matchId)
             check(!match.isCompleted) { "Match $matchId ist bereits abgeschlossen" }
+            require(hasRealPlayers(match)) { "Match ${match.id} enthält unaufgelöste Platzhalter-IDs" }
             isUserMatch = (match.player1Id == USER_ID || match.player2Id == USER_ID)
 
             val tournament = tournamentRepository.getTournamentById(match.tournamentId)
@@ -183,6 +184,8 @@ class CompleteMatchUseCase(
 
             val completedAt = resolveSimulatedCompletedAt(tournament)
             val durationMillis = calculateSimulatedDurationMillis(finalState, isUserMatch)
+
+            check(targetWinnerId > 0L || targetWinnerId == USER_ID)
 
             val updatedMatch = match.copy(
                 player1Score = player1Score,
