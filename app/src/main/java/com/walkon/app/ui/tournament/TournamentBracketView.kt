@@ -176,8 +176,7 @@ class TournamentBracketView @JvmOverloads constructor(
 
             val targetRound = initialRoundIndex.coerceIn(0, (roundsMatches.size - 1).coerceAtLeast(0))
             selectedRoundIndex = targetRound
-            val (minFocus, maxFocus) = getHorizontalFocusBounds()
-            focusedRoundFloat = targetRound.toFloat().coerceIn(minFocus, maxFocus)
+            focusedRoundFloat = targetRound.toFloat()
             if (roundsChanged) {
                 scrollYOffset = 0f
             }
@@ -200,8 +199,7 @@ class TournamentBracketView @JvmOverloads constructor(
         updateHeaderStyles()
 
         val startFocus = focusedRoundFloat
-        val (minFocus, maxFocus) = getHorizontalFocusBounds()
-        val targetFocus = targetIndex.toFloat().coerceIn(minFocus, maxFocus)
+        val targetFocus = targetIndex.toFloat()
 
         val targetMaxScrollY = computeMaxScrollYForFocus(targetFocus)
         val currentMaxScrollY = maxScrollYForCurrentFocus()
@@ -256,8 +254,7 @@ class TournamentBracketView @JvmOverloads constructor(
         if (targetTileIndex == -1) return
 
         val startFocusedRound = focusedRoundFloat
-        val (minFocus, maxFocus) = getHorizontalFocusBounds()
-        val targetFocusedRound = clampedRoundIndex.toFloat().coerceIn(minFocus, maxFocus)
+        val targetFocusedRound = clampedRoundIndex.toFloat()
         val startScrollY = scrollYOffset
 
         selectedRoundIndex = clampedRoundIndex
@@ -629,7 +626,7 @@ class TournamentBracketView @JvmOverloads constructor(
         if (viewWidth <= 0 || viewHeight <= 0) return
 
         val (minFocus, maxFocus) = getHorizontalFocusBounds()
-        focusedRoundFloat = focusedRoundFloat.coerceIn(minFocus, maxFocus)
+        val displayFocus = focusedRoundFloat.coerceIn(minFocus, maxFocus)
 
         val columnWidth = columnWidthPx.toInt()
         val columnStepX = columnStepXPx
@@ -638,7 +635,7 @@ class TournamentBracketView @JvmOverloads constructor(
 
         for (roundIndex in headerViews.indices) {
             val headerView = headerViews[roundIndex]
-            val columnCenterX = centerX + (roundIndex - focusedRoundFloat) * columnStepX
+            val columnCenterX = centerX + (roundIndex - displayFocus) * columnStepX
             val measuredW = headerView.measuredWidth
             val measuredH = headerView.measuredHeight
             val hLeft = (columnCenterX - measuredW / 2f).toInt()
@@ -649,7 +646,7 @@ class TournamentBracketView @JvmOverloads constructor(
         }
 
         groupTableHeaderView?.let { headerView ->
-            val columnCenterX = centerX + (0 - focusedRoundFloat) * columnStepX
+            val columnCenterX = centerX + (0 - displayFocus) * columnStepX
             val measuredW = headerView.measuredWidth
             val hLeft = (columnCenterX - measuredW / 2f).toInt()
             val hRight = hLeft + measuredW
@@ -664,7 +661,7 @@ class TournamentBracketView @JvmOverloads constructor(
         val effectiveFocus = getEffectiveLayoutFocus(focusedRoundFloat)
 
         for (roundIndex in matchViews.indices) {
-            val columnCenterX = centerX + (roundIndex - focusedRoundFloat) * columnStepX
+            val columnCenterX = centerX + (roundIndex - displayFocus) * columnStepX
             val childLeft = (columnCenterX - columnWidth / 2f).toInt()
             val childRight = childLeft + columnWidth
 
@@ -943,6 +940,10 @@ class TournamentBracketView @JvmOverloads constructor(
                         isBeingDragged = true
                         dragDirection = if (totalDx > totalDy) 1 else 2
                         parent?.requestDisallowInterceptTouchEvent(true)
+                        if (dragDirection == 1) {
+                            val (minFocus, maxFocus) = getHorizontalFocusBounds()
+                            focusedRoundFloat = focusedRoundFloat.coerceIn(minFocus, maxFocus)
+                        }
                     }
                 }
 
@@ -950,11 +951,14 @@ class TournamentBracketView @JvmOverloads constructor(
                     if (dragDirection == 1) {
                         val stepX = columnStepXPx
                         if (stepX > 0f) {
-                            val deltaFocus = -dx / stepX
                             val (minFocus, maxFocus) = getHorizontalFocusBounds()
-                            focusedRoundFloat = (focusedRoundFloat + deltaFocus).coerceIn(minFocus, maxFocus)
-                            requestLayout()
-                            invalidate()
+                            if (maxFocus > minFocus) {
+                                val deltaFocus = -dx / stepX
+                                val maxIndex = (roundsMatches.size - 1).coerceAtLeast(0).toFloat()
+                                focusedRoundFloat = (focusedRoundFloat + deltaFocus).coerceIn(0f, maxIndex)
+                                requestLayout()
+                                invalidate()
+                            }
                         }
                     } else if (dragDirection == 2) {
                         val maxScroll = maxScrollYForCurrentFocus()
