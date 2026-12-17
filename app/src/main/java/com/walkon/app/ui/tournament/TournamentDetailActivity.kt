@@ -135,8 +135,6 @@ class TournamentDetailActivity : BaseActivity() {
         super.onResume()
         viewModel.onSettingsResumed()
         renderState(viewModel.uiState.value)
-        if (::roundPagerAdapter.isInitialized) roundPagerAdapter.refreshStyles()
-        if (::bracketView.isInitialized) bracketView.refreshStyles()
     }
 
     private fun initViews() {

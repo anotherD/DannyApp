@@ -44,13 +44,6 @@ class RecentMatchesFragment : Fragment(R.layout.fragment_recent_matches) {
         observeData()
     }
 
-    override fun onResume() {
-        super.onResume()
-        if (::adapter.isInitialized && adapter.itemCount > 0) {
-            adapter.notifyItemRangeChanged(0, adapter.itemCount)
-        }
-    }
-
     private fun observeData() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {

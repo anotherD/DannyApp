@@ -258,9 +258,6 @@ class SeasonCalendarActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
         calendarViewModel.refreshSettings()
-        if (::adapter.isInitialized && adapter.itemCount > 0) {
-            adapter.notifyItemRangeChanged(0, adapter.itemCount)
-        }
     }
 
     companion object {

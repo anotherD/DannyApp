@@ -303,21 +303,7 @@ class TournamentBracketView @JvmOverloads constructor(
         }
     }
 
-    /**
-     * Aktualisiert die Kachel-Farbschemata ohne Neuaufbau.
-     */
-    fun refreshStyles() {
-        for (roundIndex in matchViews.indices) {
-            val views = matchViews[roundIndex]
-            val models = roundsMatches.getOrNull(roundIndex) ?: continue
-            for (matchIndex in views.indices) {
-                val item = models.getOrNull(matchIndex) ?: continue
-                bindMatchView(views[matchIndex], item)
-            }
-        }
-        updateHeaderStyles()
-        invalidate()
-    }
+
 
     private fun rebuildViews() {
         for (list in matchViews) {

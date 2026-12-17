@@ -488,7 +488,6 @@ object UIHelper {
     ) {
         val context = card.context
         val match = item.match
-        val useModern = context.appContainer.settingsManager.useModernMatchCardStyle
 
         val colorTextHell = ContextCompat.getColor(context, R.color.grau_text_hell)
         val colorTextGedaempft = ContextCompat.getColor(context, R.color.grau_text_gedaempft)
@@ -506,24 +505,15 @@ object UIHelper {
             scoreDivider?.visibility = View.VISIBLE
         }
 
-        val cardBg = if (useModern) {
-            if (item.isUserMatch) {
-                ContextCompat.getColor(context, R.color.rot_container_dunkel)
-            } else {
-                ContextCompat.getColor(context, R.color.anthrazit_flaeche)
-            }
-        } else {
-            ContextCompat.getColor(context, if (!item.isCompleted) R.color.surface_grau_heller else R.color.anthrazit_flaeche)
+        val cardBg = when {
+            item.isUserMatch -> ContextCompat.getColor(context, R.color.rot_container_dunkel)
+            !item.isCompleted -> ContextCompat.getColor(context, R.color.surface_grau_heller)
+            else -> ContextCompat.getColor(context, R.color.anthrazit_flaeche)
         }
 
         val cardStrokeColor = ContextCompat.getColor(
             context,
             if (item.isUserMatch) R.color.rot_haupt else R.color.grau_rahmen_dunkel
-        )
-
-        val badgeStrokeColor = ContextCompat.getColor(
-            context,
-            if (item.isUserMatch) R.color.rot_haupt else R.color.grau_rahmen
         )
         val badgeStrokeWidth = context.resources.getDimensionPixelSize(R.dimen.match_card_stroke_width)
 
@@ -599,8 +589,8 @@ object UIHelper {
 
                     player2Name.setTypeface(null, Typeface.NORMAL)
                     player2Score.setTypeface(null, Typeface.NORMAL)
-                    player2Name.setTextColor(if (useModern) colorTextGedaempft else colorTextHell)
-                    player2Score.setTextColor(if (useModern) colorTextGedaempft else colorTextHell)
+                    player2Name.setTextColor(colorTextGedaempft)
+                    player2Score.setTextColor(colorTextGedaempft)
                 }
                 match.player2Id -> {
                     player2Name.setTypeface(null, Typeface.BOLD)
@@ -610,8 +600,8 @@ object UIHelper {
 
                     player1Name.setTypeface(null, Typeface.NORMAL)
                     player1Score.setTypeface(null, Typeface.NORMAL)
-                    player1Name.setTextColor(if (useModern) colorTextGedaempft else colorTextHell)
-                    player1Score.setTextColor(if (useModern) colorTextGedaempft else colorTextHell)
+                    player1Name.setTextColor(colorTextGedaempft)
+                    player1Score.setTextColor(colorTextGedaempft)
                 }
                 else -> {
                     player1Name.setTypeface(null, Typeface.NORMAL)

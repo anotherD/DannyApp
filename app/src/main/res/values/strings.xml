@@ -208,7 +208,6 @@
     <string name="settings_section_developer">Entwickler</string>
     <string name="settings_live_scores">Live Scores</string>
     <string name="settings_show_next_match">Schnelle Turniersteuerung</string>
-    <string name="settings_modern_match_card">Moderne Match-Kacheln</string>
     <string name="settings_alternative_dartboard_colors">Dartboard 2-farbig</string>
     <string name="settings_cpu_throw_animation">CPU-Wurf Animation</string>
     <string name="settings_keep_cpu_darts">CPU-Darts bleiben</string>
@@ -393,7 +392,6 @@
     <string name="settings_info_auto_advance_round">Schaltet automatisch in die nächste Turnierrunde weiter (bzw. schließt das Turnier nach dem Finale ab), sobald alle Matches der aktuellen Runde beendet sind.</string>
     <string name="settings_info_live_scores">Aktualisiert die Restpunkte im Live-Match sofort nach jedem einzelnen Dart statt erst nach Abschluss der kompletten 3-Dart-Aufnahme.</string>
     <string name="settings_info_show_next_match">Zeigt in der Karriere-Übersicht und im Saisonkalender direkt an der aktiven Turnier-Kachel den aktuellen Fortschritts-Button (Turnier starten, CPU simulieren, Match starten/fortsetzen, Nächste Runde) sowie eine Vorschau deines nächsten Matches an.</string>
-    <string name="settings_info_modern_match_card">Hebt eigene Matches farblich hervor und blendet Verlierer in abgeschlossenen Partien leicht ab. Deaktiviert wird das klassische kontrastreiche Kacheldesign verwendet.</string>
     <string name="settings_info_alternative_dartboard_colors">Stellt das Dartboard im Live-Match in einem reduzierten, zweifarbigen Anthrazit-Grau-Design mit roten Treffermarkierungen dar.</string>
     <string name="settings_info_cpu_throw_animation">Zeigt bei Würfen des CPU-Gegners im Live-Match einen animierten Dart, der ins Dartboard fliegt. Hinweis: Damit die Flugbahn sichtbar ist, muss unter „Bot-Verzögerung“ für „Erster Dart“ bzw. „Folgedarts“ mindestens 0,4 s eingestellt sein – bei kürzeren Zeiten wird die Animation übersprungen.</string>
     <string name="settings_info_keep_cpu_darts">Lässt die geworfenen Darts des CPU-Gegners nach dem Einschlag ohne zusätzliche Treffermarkierung auf dem Board stecken, bis die Pfeile herausgezogen werden. Bei Deaktivierung verschwindet der Dart direkt nach dem Einschlag und es bleibt nur der Trefferpunkt sichtbar (wirkt nur bei aktiver CPU-Wurf Animation).</string>
