@@ -206,6 +206,8 @@
                          action_button_*, tournament_card_sim_* -->
 
     <!-- ==================== Turnieransicht -> Turnierbaum [curve=none] ==================== -->
+    <dimen name="bracket_column_width">202dp</dimen>
+    <dimen name="bracket_column_step">216dp</dimen>
     <dimen name="bracket_gs_group_header_height">20dp</dimen>
     <dimen name="bracket_tile_height">68dp</dimen>
     <dimen name="bracket_slot_height">76dp</dimen>
