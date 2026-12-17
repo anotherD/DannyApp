@@ -640,7 +640,7 @@
     {
       "comment": "Eigentlich am 21.10.2027. Dann gibt es aber Probleme mit qualifikationslogik, weil in der App dann der EM Sieger/Finalist aus 2026 genommen würden, oder eine extra Logik implementiert werden müsste",
       "slotKey": "QUAL_GRAND_SLAM",
-      "date": "5.11.2027",
+      "date": "05.11.2027",
       "name": "Grand Slam Qualifier",
       "hostCountry": "NLD",
       "type": "QUALIFIER_GRAND_SLAM",
