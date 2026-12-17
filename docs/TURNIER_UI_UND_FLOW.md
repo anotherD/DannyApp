@@ -81,7 +81,7 @@ Jeder Simulations-Button hängt an genau einer Einstellung in `SettingsManager`:
     * **Header-Runden-Pillen:** Einheitliche Pillen (`8dp` Eckenradius, `2dp` weißer Rahmen bei Auswahl, `1dp` dunkler Rahmen unselektiert), die sich beim Tippen oder horizontalen Wischen flüssig in der Bildschirmmitte zentrieren.
     * **1:1-Vorrunden-Ausrichtung (`QUAL_PRELIM` → `QUAL_R1`, European Tour `L48` → `L32`):** Vorrunden-Kacheln stehen unabhängig von der fokussierten Runde immer exakt auf derselben vertikalen Höhe links vor ihrem zugehörigen Ziel-Match in der Folgerunde (gerade 1:1-Verbindungslinie, Lücken zwischen nicht belegten Runde-1-Matches bleiben erhalten, kein vertikales Springen beim Rundenwechsel).
     * **Grand Slam of Darts (Gruppenphase → K.o.-Runde):** In der Gruppenphase werden die 16 Gruppentabellen (`A–P`) angezeigt; je zwei benachbarte Gruppen (`A+B`, `C+D`, …, `O+P`) führen mit 2:1-Verbindungslinien zu ihrem Achtelfinal-Match (`L16`).
-    * **Offene Auslosungen (`UK Open` & `European Open`):** Zwischen Runden mit freier Neu-Auslosung (`R1_160`, `R2_128`, `R3_96`) werden keine Verbindungslinien gezeichnet; erst ab dem festen 64er-Turnierbaum (`L64` bis `F`) werden reguläre 2:1-Baumlinien dargestellt.
+    * **Offene Auslosungen (`UK Open` & `European Open`):** Solange die Folgerunde noch nicht ausgelost ist, wird eine Info-Karte angezeigt; sobald die Paarungen gelost wurden, ordnet die Turnierbaum-Ansicht alle vorherigen Runden rückwärts passend zu den ausgelosten Ziel-Matches an, sodass alle 1:1- und 2:1-Verbindungslinien kreuzungsfrei verlaufen.
 * **Sonderformate:** Im Grand Slam of Darts werden in der Gruppenphase kompakte Gruppentabellen mit dem Gruppennamen als vertikalem Streifen links sowie einem gemeinsamen Spaltenkopf (`Sp`, `Diff`, `Pkt`) oberhalb der Gruppen-Spalte angezeigt; bei Qualifiern lassen sich einzelne Boards (`Board 1..K` oder `Alle`) über einheitlich gestylte, mittig zentrierte Filter-Pillen filtern.
 
 ---
@@ -97,5 +97,5 @@ Jeder Simulations-Button hängt an genau einer Einstellung in `SettingsManager`:
 
 ## ⚙️ 5. Einstellungen & Spieler-Verwaltung
 
-* **Einstellungen:** Zentrale Schalter für Gameplay (*Automatische Simulation*, *Automatisch zur nächsten Runde*, *Live Scores*, *Nächstes Match direkt anzeigen*), Design (*Modernes Match-Kachel-Design*, *Minimales Dartboard-Design*), Bot-Verzögerung und Entwickler (*Debug-Modus*).
+* **Einstellungen:** Zentrale Schalter für Gameplay (*Automatische Simulation*, *Automatisch zur nächsten Runde*, *Live Scores*, *Schnelle Turniersteuerung*), Design (*Dartboard 2-farbig*, *CPU-Wurf Animation*, *CPU-Darts bleiben*), Bot-Verzögerung und Entwickler (*Debug-Modus*).
 * **Spieler-Übersicht:** Liste aller hinterlegten Profis mit Landesflagge, Tourcard-Symbolen und farbkodierter Spielstärke (`L1–L10`). Umschaltbare Sortierung nach Spielstärke oder Name (per Button oder horizontaler Wischgeste).
