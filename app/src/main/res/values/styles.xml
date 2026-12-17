@@ -395,5 +395,8 @@
     <style name="Widget.WalkOn.FloatingActionButton" parent="Widget.Material3.FloatingActionButton.Primary">
         <item name="backgroundTint">@color/fab_tournament_background</item>
         <item name="tint">@color/fab_tournament_icon</item>
+        <item name="fabCustomSize">@dimen/bottom_fab_bar_size</item>
+        <item name="maxImageSize">@dimen/bottom_fab_bar_icon_size</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Material3.Corner.Full</item>
     </style>
 </resources>

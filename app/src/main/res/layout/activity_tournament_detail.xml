@@ -293,12 +293,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/bottom_fab_bar_spacing"
             android:contentDescription="@string/cd_focus_user_match"
-            android:src="@drawable/ic_my_location"
-            app:backgroundTint="@color/fab_tournament_background"
-            app:fabCustomSize="@dimen/bottom_fab_bar_size"
-            app:maxImageSize="@dimen/bottom_fab_bar_icon_size"
-            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
-            app:tint="@color/fab_tournament_icon" />
+            android:src="@drawable/ic_my_location" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fabToggleView"
@@ -306,12 +301,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:contentDescription="@string/cd_show_bracket_view"
-            android:src="@drawable/ic_bracket_tree"
-            app:backgroundTint="@color/fab_tournament_background"
-            app:fabCustomSize="@dimen/bottom_fab_bar_size"
-            app:maxImageSize="@dimen/bottom_fab_bar_icon_size"
-            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
-            app:tint="@color/fab_tournament_icon" />
+            android:src="@drawable/ic_bracket_tree" />
     </LinearLayout>
 
     <!-- Simulating Overlay -->

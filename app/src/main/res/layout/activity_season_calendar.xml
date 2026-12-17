@@ -98,14 +98,9 @@
         android:contentDescription="@string/cd_focus_current_tournament"
         android:src="@drawable/ic_my_location"
         android:visibility="gone"
-        app:backgroundTint="@color/fab_tournament_background"
-        app:fabCustomSize="@dimen/bottom_fab_bar_size"
-        app:maxImageSize="@dimen/bottom_fab_bar_icon_size"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
-        app:tint="@color/fab_tournament_icon"
         tools:visibility="visible" />
 
     <!-- Simulating Overlay -->

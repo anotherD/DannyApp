@@ -122,8 +122,7 @@
     <color name="bull_off_wire">@color/dartboard_wire</color>
 
     <!-- FAB Colors -->
-    <color name="text_hell">@color/grau_text_hell</color>
     <color name="fab_tournament_background">@color/rot_haupt</color>
-    <color name="fab_tournament_icon">@color/text_hell</color>
+    <color name="fab_tournament_icon">@color/grau_text_hell</color>
 
 </resources>
