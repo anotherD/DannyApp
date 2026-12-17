@@ -217,7 +217,7 @@
     <dimen name="bracket_card_margin_v">4dp</dimen>
     <dimen name="bracket_card_margin_h">2dp</dimen>
     <dimen name="bracket_card_corner_radius">6dp</dimen>
-    <dimen name="bracket_card_elevation">2dp</dimen>
+    <dimen name="bracket_card_elevation">0dp</dimen>
     <dimen name="bracket_card_stroke_width">1dp</dimen>
     <dimen name="bracket_sidebar_width">20dp</dimen>
     <dimen name="bracket_sidebar_text_size">11dp</dimen>
