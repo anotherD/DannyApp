@@ -528,7 +528,8 @@ class TournamentDetailActivity : BaseActivity() {
                     prevRoundDisplayName,
                     openEntrantsGroups,
                     isOpenDrawInfoVisible,
-                    openDrawInfoMap
+                    openDrawInfoMap,
+                    event = event
                 )
                 bracketView.selectRound(selectedRoundIndex)
             }
@@ -770,7 +771,8 @@ class TournamentDetailActivity : BaseActivity() {
                                 when (state) {
                                     is TournamentDetailState.Active -> state.openDrawInfoMap
                                     else -> emptyMap()
-                                }
+                                },
+                                event = event
                             )
                         }
                     }
