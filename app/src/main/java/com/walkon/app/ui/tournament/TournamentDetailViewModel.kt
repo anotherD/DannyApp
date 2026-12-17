@@ -335,7 +335,7 @@ class TournamentDetailViewModel(
             seasonNumber = seasonNumber,
             matchDistancePreset = preset,
             participantGroups = participantData.participantGroups,
-            isParticipantsFrozen = participantData.isParticipantsFrozen,
+            isParticipantsFrozen = participantData.isParticipantsFrozen || (isNextPlanned && event.qualifierEventForMain == null),
             openQualifierSlotsText = participantData.openQualifierSlotsText
         )
     }
