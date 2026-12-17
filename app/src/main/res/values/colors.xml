@@ -6,11 +6,17 @@
     <color name="status_green">#FF4CAF50</color>
 
     <!-- Rottöne (Primär & Akzente) -->
-    <color name="rot_sehr_hell">#FFFFDAD6</color>
-    <color name="rot_hell">#FFEF5350</color>
-    <color name="rot_haupt">#FFD32F2F</color>
-    <color name="rot_dunkel">#FF8E0000</color>
-    <color name="rot_container_dunkel">#FF5C1919</color>
+    <color name="rot_sehr_hell">#FFFFDAD6</color> <!--rgb(255 218 214) -->
+    <color name="rot_hell">#FFD00F30</color>  <!-- rgb(211 0 48) -->
+    <color name="rot_haupt">#FF8E0030</color> <!-- rgb(142 0 36) -->
+    <color name="rot_dunkel">#FF5C0016</color> <!-- rgb(92 00 22) -->
+    <color name="rot_container_dunkel">#FF5C0016</color> <!-- rgb(92 0 25) -->
+
+<!--    <color name="rot_sehr_hell">#FFFFDAD6</color> &lt;!&ndash;rgb(255 218 214) &ndash;&gt;-->
+<!--    <color name="rot_hell">#FFEF5350</color>   &lt;!&ndash; rgb(239 83 80) &ndash;&gt;-->
+<!--    <color name="rot_haupt">#FFD32F2F</color>  &lt;!&ndash; rgb(211 47 47) &ndash;&gt;-->
+<!--    <color name="rot_dunkel">#FF8E0000</color> &lt;!&ndash; rgb(142 0 0) &ndash;&gt;-->
+<!--    <color name="rot_container_dunkel">#FF5C1919</color> &lt;!&ndash; rgb(92 25 25) &ndash;&gt;-->
 
     <!-- Reine Anthrazit- & Grautöne (ohne Blaustich) -->
     <color name="anthrazit_tief">#FF0D0D0D</color>
@@ -50,12 +56,12 @@
     <color name="warning_banner_stroke">#D49B1A</color>
     <color name="badge_major">#D49B1A</color>
     <color name="badge_major_qualifier">#6E520A</color>
-    <color name="badge_et_qualifier">#5C1414</color>
-    <color name="badge_european_tour">#B71C1C</color>
+    <color name="badge_et_qualifier">#5C1414</color>  <!-- rgb(92 20 20) -->
+    <color name="badge_european_tour">#B71C1C</color> <!-- rgb(183 28 28) -->
     <color name="badge_players_championship">#383838</color>
-    <color name="status_active">#C62828</color>
+    <color name="status_active">@color/rot_haupt</color>
     <color name="status_completed">#383838</color>
-    <color name="status_planned">#5C1414</color>
+    <color name="status_planned">@color/rot_container_dunkel</color>
 
     <!-- Scolia Status Colors -->
     <color name="scolia_status_disconnected">@color/grau_text_mittel</color>
@@ -78,7 +84,7 @@
     <color name="skill_level_10">#FFFFD700</color>
 
     <!-- Dartboard Colors -->
-    <color name="dartboard_red">#FFD32F2F</color>
+    <color name="dartboard_red">@color/rot_haupt</color>
     <color name="dartboard_green">#FF2E7D32</color>
     <color name="dartboard_creme">#FFE0D8C8</color>
     <color name="dartboard_dark_single">#FF1C1C1C</color>
