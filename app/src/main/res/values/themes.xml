@@ -4,5 +4,6 @@
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.WalkOn.MaterialAlertDialog</item>
         <item name="alertDialogTheme">@style/ThemeOverlay.WalkOn.MaterialAlertDialog</item>
         <item name="textInputStyle">@style/Widget.WalkOn.TextInputLayout</item>
+        <item name="elevationOverlayEnabled">false</item>
     </style>
 </resources>
