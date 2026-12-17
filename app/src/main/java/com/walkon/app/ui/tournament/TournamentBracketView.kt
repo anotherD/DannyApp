@@ -983,10 +983,35 @@ class TournamentBracketView @JvmOverloads constructor(
                         val numRounds = roundsMatches.size
                         if (numRounds > 0) {
                             val currentFocus = focusedRoundFloat
+                            val (minFocus, maxFocus) = getHorizontalFocusBounds()
                             val targetRound = when {
-                                vx < -minFlingVelocity -> ceil(currentFocus).toInt().coerceAtMost(numRounds - 1)
-                                vx > minFlingVelocity -> floor(currentFocus).toInt().coerceAtLeast(0)
-                                else -> currentFocus.roundToInt().coerceIn(0, numRounds - 1)
+                                vx > minFlingVelocity -> {
+                                    if (currentFocus <= minFocus + 0.01f) {
+                                        (selectedRoundIndex - 1).coerceAtLeast(0)
+                                    } else {
+                                        floor(currentFocus).toInt().coerceAtLeast(0)
+                                    }
+                                }
+                                vx < -minFlingVelocity -> {
+                                    if (currentFocus >= maxFocus - 0.01f) {
+                                        (selectedRoundIndex + 1).coerceAtMost(numRounds - 1)
+                                    } else {
+                                        ceil(currentFocus).toInt().coerceAtMost(numRounds - 1)
+                                    }
+                                }
+                                else -> {
+                                    when {
+                                        currentFocus <= minFocus + 0.01f && (event.x - downX > columnStepXPx * 0.25f) -> {
+                                            (selectedRoundIndex - 1).coerceAtLeast(0)
+                                        }
+                                        currentFocus >= maxFocus - 0.01f && (downX - event.x > columnStepXPx * 0.25f) -> {
+                                            (selectedRoundIndex + 1).coerceAtMost(numRounds - 1)
+                                        }
+                                        else -> {
+                                            currentFocus.roundToInt().coerceIn(0, numRounds - 1)
+                                        }
+                                    }
+                                }
                             }
                             val previousRoundIndex = selectedRoundIndex
                             selectRound(targetRound)
