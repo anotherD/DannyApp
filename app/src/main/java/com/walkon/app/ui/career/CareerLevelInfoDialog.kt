@@ -28,9 +28,9 @@ object CareerLevelInfoDialog {
         val scrollView = dialogView.findViewById<ScrollView>(R.id.scrollLevelTable)
         val tableContainer = dialogView.findViewById<LinearLayout>(R.id.layoutLevelTableContainer)
 
-        UIHelper.attachVerticalEdgeFade(scrollView, R.color.anthrazit_container_hoch)
+        UIHelper.attachVerticalEdgeFade(scrollView, R.color.dialog_bg)
 
-        val highlightColor = ContextCompat.getColor(context, R.color.rot_hell)
+        val highlightColor = ContextCompat.getColor(context, R.color.text_highlight)
 
         CareerLevel.entries.forEach { careerLevel ->
             val rowView = inflater.inflate(R.layout.item_level_info_row, tableContainer, false)

@@ -54,7 +54,7 @@ class SettingsPlayerAdapter(
         )
 
         holder.tvPlayerSkill.text = context.getString(R.string.player_skill_short_format, player.skill)
-        holder.tvPlayerSkill.background?.mutate()?.setTint(ContextCompat.getColor(context, R.color.anthrazit_container))
+        holder.tvPlayerSkill.background?.mutate()?.setTint(ContextCompat.getColor(context, R.color.card_bg_elevated))
 
         val skillColor = getSkillColor(context, player.skill)
         holder.tvPlayerSkill.setTextColor(skillColor)

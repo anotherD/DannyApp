@@ -92,9 +92,9 @@ object TournamentDialogs {
         }
 
         rvPrizeMoney.adapter = PrizeMoneyAdapter().apply { submitList(prizeMoneyItems) }
-        UIHelper.attachVerticalEdgeFade(rvPrizeMoney, R.color.anthrazit_container_hoch)
+        UIHelper.attachVerticalEdgeFade(rvPrizeMoney, R.color.dialog_bg)
 
-        UIHelper.attachVerticalEdgeFade(scrollTabParticipants, R.color.anthrazit_container_hoch)
+        UIHelper.attachVerticalEdgeFade(scrollTabParticipants, R.color.dialog_bg)
 
         if (event != null) {
             tvRules.visibility = View.VISIBLE

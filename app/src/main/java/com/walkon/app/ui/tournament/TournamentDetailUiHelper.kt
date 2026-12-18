@@ -93,14 +93,14 @@ object TournamentDetailUiHelper {
                     tvPlayerLeft.alpha = if (isPreliminary) 0.72f else 1.0f
                     UIHelper.bindSmartPlayerName(tvPlayerLeft, leftPlayer)
                     if (leftPlayer.id == USER_ID) {
-                        tvPlayerLeft.setTextColor(ContextCompat.getColor(context, R.color.rot_sehr_hell))
+                        tvPlayerLeft.setTextColor(ContextCompat.getColor(context, R.color.text_accent))
                         tvPlayerLeft.setTypeface(null, Typeface.BOLD)
                     } else {
                         tvPlayerLeft.setTextColor(
                             MaterialColors.getColor(
                                 tvPlayerLeft,
                                 com.google.android.material.R.attr.colorOnSurfaceVariant,
-                                ContextCompat.getColor(context, R.color.grau_text_gedaempft)
+                                ContextCompat.getColor(context, R.color.text_secondary)
                             )
                         )
                         tvPlayerLeft.setTypeface(null, Typeface.NORMAL)
@@ -120,14 +120,14 @@ object TournamentDetailUiHelper {
                         tvPlayerRight.alpha = if (isPreliminary) 0.72f else 1.0f
                         UIHelper.bindSmartPlayerName(tvPlayerRight, rightPlayer)
                         if (rightPlayer.id == USER_ID) {
-                            tvPlayerRight.setTextColor(ContextCompat.getColor(context, R.color.rot_sehr_hell))
+                            tvPlayerRight.setTextColor(ContextCompat.getColor(context, R.color.text_accent))
                             tvPlayerRight.setTypeface(null, Typeface.BOLD)
                         } else {
                             tvPlayerRight.setTextColor(
                                 MaterialColors.getColor(
                                     tvPlayerRight,
                                     com.google.android.material.R.attr.colorOnSurfaceVariant,
-                                    ContextCompat.getColor(context, R.color.grau_text_gedaempft)
+                                    ContextCompat.getColor(context, R.color.text_secondary)
                                 )
                             )
                             tvPlayerRight.setTypeface(null, Typeface.NORMAL)

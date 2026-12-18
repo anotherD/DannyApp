@@ -78,7 +78,7 @@ object MatchStatsDialog {
         }
 
         val scrollMatchStats = dialogView.findViewById<ScrollView>(R.id.scrollMatchStats)
-        UIHelper.attachVerticalEdgeFade(scrollMatchStats, R.color.anthrazit_container_hoch)
+        UIHelper.attachVerticalEdgeFade(scrollMatchStats, R.color.dialog_bg)
 
         val inflater = LayoutInflater.from(context)
 

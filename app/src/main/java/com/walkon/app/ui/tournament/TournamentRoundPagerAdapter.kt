@@ -56,7 +56,7 @@ class TournamentRoundPagerAdapter(
             rvMatches.layoutManager = LinearLayoutManager(itemView.context)
             rvMatches.adapter = matchesAdapter
             UIHelper.attachVerticalEdgeFade(rvMatches)
-            UIHelper.attachVerticalEdgeFade(scrollOpenDrawEntrants, R.color.anthrazit_flaeche)
+            UIHelper.attachVerticalEdgeFade(scrollOpenDrawEntrants, R.color.card_bg)
         }
     }
 

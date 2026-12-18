@@ -124,12 +124,12 @@ class TournamentBracketView @JvmOverloads constructor(
 
     private val density: Float = resources.displayMetrics.density
     private val linePaintDefault = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.grau_rahmen_dunkel)
+        color = ContextCompat.getColor(context, R.color.bracket_line_default)
         strokeWidth = resources.getDimension(R.dimen.bracket_line_width_default)
         style = Paint.Style.STROKE
     }
     private val linePaintHighlight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.rot_haupt)
+        color = ContextCompat.getColor(context, R.color.bracket_line_user)
         strokeWidth = resources.getDimension(R.dimen.bracket_line_width_highlight)
         style = Paint.Style.STROKE
     }
@@ -830,7 +830,7 @@ class TournamentBracketView @JvmOverloads constructor(
 
         val fadingEdgeLength = resources.getDimensionPixelSize(R.dimen.fading_edge_length).toFloat()
         val maxScroll = maxScrollYForCurrentFocus()
-        val backgroundColor = ContextCompat.getColor(context, R.color.anthrazit_hintergrund)
+        val backgroundColor = ContextCompat.getColor(context, R.color.screen_bg)
         val transparentColor = ColorUtils.setAlphaComponent(backgroundColor, 0)
         val midColor = ColorUtils.setAlphaComponent(backgroundColor, 150)
 

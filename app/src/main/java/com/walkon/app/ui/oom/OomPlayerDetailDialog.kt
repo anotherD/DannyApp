@@ -97,7 +97,7 @@ object OomPlayerDetailDialog {
         val tvRankingLabelEt = dialogView.findViewById<TextView>(R.id.tvRankingLabelEt)
         val tvProfileStatsTitle = dialogView.findViewById<TextView>(R.id.tvProfileStatsTitle)
 
-        UIHelper.attachVerticalEdgeFade(scrollProfile, R.color.anthrazit_container_hoch)
+        UIHelper.attachVerticalEdgeFade(scrollProfile, R.color.dialog_bg)
 
         UIHelper.bindSmartPlayerName(
             tvPlayerName,
@@ -188,8 +188,8 @@ object OomPlayerDetailDialog {
         val containerPrizes = dialogView.findViewById<LinearLayout>(R.id.layoutOomDetailContainer)
         val tvPrizesEmpty = dialogView.findViewById<TextView>(R.id.tvOomDetailEmpty)
 
-        UIHelper.attachVerticalEdgeFade(scrollProfile, R.color.anthrazit_container_hoch)
-        UIHelper.attachVerticalEdgeFade(scrollPrizes, R.color.anthrazit_container_hoch)
+        UIHelper.attachVerticalEdgeFade(scrollProfile, R.color.dialog_bg)
+        UIHelper.attachVerticalEdgeFade(scrollPrizes, R.color.dialog_bg)
 
         UIHelper.bindSmartPlayerName(
             tvPlayerName,

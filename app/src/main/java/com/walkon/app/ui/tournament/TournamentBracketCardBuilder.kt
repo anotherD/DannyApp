@@ -33,7 +33,7 @@ object TournamentBracketCardBuilder {
     ): View {
         val view = LayoutInflater.from(context).inflate(R.layout.card_bracket_open_draw, parent, false)
         val scrollView = view.findViewById<ScrollView>(R.id.scrollBracketOpenDraw)
-        UIHelper.attachVerticalEdgeFade(scrollView, R.color.anthrazit_flaeche)
+        UIHelper.attachVerticalEdgeFade(scrollView, R.color.dialog_card_bg)
 
         val tvInfo = view.findViewById<TextView>(R.id.tvBracketOpenDrawInfo)
         tvInfo.text = context.getString(R.string.draw_after_round_info, prevRoundName)
@@ -126,7 +126,7 @@ object TournamentBracketCardBuilder {
             val item = displayItems.getOrNull(i)
 
             if (item != null && item.player.id == USER_ID) {
-                row.rowLayout.setBackgroundColor(ContextCompat.getColor(context, R.color.rot_container_dunkel))
+                row.rowLayout.setBackgroundColor(ContextCompat.getColor(context, R.color.match_card_user))
             } else {
                 row.rowLayout.background = null
             }
@@ -134,32 +134,32 @@ object TournamentBracketCardBuilder {
             row.tvRank.text = context.getString(R.string.group_table_rank_format, i + 1)
             row.tvRank.setTypeface(null, if (i == 0) Typeface.BOLD else Typeface.NORMAL)
             row.tvRank.setTextColor(
-                if (item != null && item.player.id == USER_ID) ContextCompat.getColor(context, R.color.rot_sehr_hell)
+                if (item != null && item.player.id == USER_ID) ContextCompat.getColor(context, R.color.text_accent)
                 else if (i == 0) ContextCompat.getColor(context, R.color.white)
-                else ContextCompat.getColor(context, R.color.grau_text_gedaempft)
+                else ContextCompat.getColor(context, R.color.text_secondary)
             )
 
             row.tvName.setTypeface(null, if (i == 0) Typeface.BOLD else Typeface.NORMAL)
             if (item != null) {
                 UIHelper.bindSmartPlayerName(row.tvName, item.player)
                 if (item.player.id == USER_ID) {
-                    row.tvName.setTextColor(ContextCompat.getColor(context, R.color.rot_sehr_hell))
+                    row.tvName.setTextColor(ContextCompat.getColor(context, R.color.text_accent))
                 } else if (i != 0) {
-                    row.tvName.setTextColor(ContextCompat.getColor(context, R.color.grau_text_gedaempft))
+                    row.tvName.setTextColor(ContextCompat.getColor(context, R.color.text_secondary))
                 } else {
                     row.tvName.setTextColor(ContextCompat.getColor(context, R.color.white))
                 }
             } else {
                 row.tvName.text = "-"
-                row.tvName.setTextColor(ContextCompat.getColor(context, R.color.grau_text_gedaempft))
+                row.tvName.setTextColor(ContextCompat.getColor(context, R.color.text_secondary))
             }
 
             val statsTextColor = if (item != null && item.player.id == USER_ID) {
-                ContextCompat.getColor(context, R.color.rot_sehr_hell)
+                ContextCompat.getColor(context, R.color.text_accent)
             } else if (i == 0) {
                 ContextCompat.getColor(context, R.color.white)
             } else {
-                ContextCompat.getColor(context, R.color.grau_text_gedaempft)
+                ContextCompat.getColor(context, R.color.text_secondary)
             }
 
             row.tvPlayed.text = item?.played?.toString() ?: "0"

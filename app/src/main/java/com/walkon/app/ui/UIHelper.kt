@@ -153,8 +153,8 @@ object UIHelper {
         val actualDuration = if ((isError || duration == Snackbar.LENGTH_INDEFINITE)) Snackbar.LENGTH_INDEFINITE else duration
         val snackbar = Snackbar.make(anchorView, message, actualDuration)
         val context = anchorView.context
-        val bgColorRes = if (isError) R.color.rot_container_dunkel else R.color.anthrazit_container_hoch
-        val textColorRes = if (isError) R.color.rot_sehr_hell else R.color.grau_text_hell
+        val bgColorRes = if (isError) R.color.match_card_user else R.color.dialog_bg
+        val textColorRes = if (isError) R.color.text_accent else R.color.text_primary
 
         snackbar.setBackgroundTint(ContextCompat.getColor(context, bgColorRes))
         snackbar.setTextColor(ContextCompat.getColor(context, textColorRes))
@@ -486,8 +486,8 @@ object UIHelper {
         val context = card.context
         val match = item.match
 
-        val colorTextHell = ContextCompat.getColor(context, R.color.grau_text_hell)
-        val colorTextGedaempft = ContextCompat.getColor(context, R.color.grau_text_gedaempft)
+        val colorTextHell = ContextCompat.getColor(context, R.color.text_primary)
+        val colorTextGedaempft = ContextCompat.getColor(context, R.color.text_secondary)
 
         val isByeMatch = match.player1Id == PLACEHOLDER_OPEN_DRAW_ID || match.player2Id == PLACEHOLDER_OPEN_DRAW_ID
         if (isByeMatch) {
@@ -656,7 +656,7 @@ object UIHelper {
         } else {
             chip.chipStrokeColor = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.chip_stroke_default))
             chip.chipStrokeWidth = chip.resources.getDimension(R.dimen.chip_stroke_width_default)
-            val textColorRes = if (status == RoundStatus.ACTIVE) R.color.white else R.color.grau_text_gedaempft
+            val textColorRes = if (status == RoundStatus.ACTIVE) R.color.white else R.color.text_secondary
             chip.setTextColor(ContextCompat.getColor(context, textColorRes))
         }
     }
@@ -714,7 +714,7 @@ object UIHelper {
      *
      * Idempotent: Mehrfache Aufrufe für dieselbe View haben keine Auswirkung.
      */
-    fun attachVerticalEdgeFade(scrollableView: View, @ColorRes fadeColorRes: Int = R.color.anthrazit_hintergrund) {
+    fun attachVerticalEdgeFade(scrollableView: View, @ColorRes fadeColorRes: Int = R.color.screen_bg) {
         // Idempotenz-Check
         if (scrollableView.getTag(TAG_EDGE_FADE_ATTACHED) == true) return
         scrollableView.setTag(TAG_EDGE_FADE_ATTACHED, true)

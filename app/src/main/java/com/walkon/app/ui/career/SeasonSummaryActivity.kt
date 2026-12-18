@@ -333,7 +333,7 @@ class SeasonSummaryActivity : BaseActivity() {
                                 val tvNone = TextView(this@SeasonSummaryActivity).apply {
                                     text = "-"
                                     setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.summary_body_size))
-                                    setTextColor(ContextCompat.getColor(this@SeasonSummaryActivity, R.color.grau_text_gedaempft))
+                                    setTextColor(ContextCompat.getColor(this@SeasonSummaryActivity, R.color.text_secondary))
                                 }
                                 layoutMajorWinnersList.addView(tvNone)
                             } else {

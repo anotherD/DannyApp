@@ -313,7 +313,7 @@ class CareerDetailActivity : BaseActivity() {
                 val scrollView = dialogView.findViewById<ScrollView>(R.id.scrollQSchoolWinners)
                 val container = dialogView.findViewById<LinearLayout>(R.id.layoutQSchoolWinnersContainer)
 
-                UIHelper.attachVerticalEdgeFade(scrollView, R.color.anthrazit_container_hoch)
+                UIHelper.attachVerticalEdgeFade(scrollView, R.color.dialog_bg)
                 tvQSchoolWinnersMessage.text = getString(R.string.qschool_winners_dialog_message, seasonNumber)
 
                 TournamentDetailUiHelper.renderOpenDrawEntrants(

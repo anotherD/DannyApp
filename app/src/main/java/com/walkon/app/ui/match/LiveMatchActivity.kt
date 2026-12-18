@@ -528,8 +528,8 @@ class LiveMatchActivity : BaseActivity() {
         val ivStarterDartLeft = findViewById<ImageView>(R.id.ivStarterDartLeft)
         val ivStarterDartRight = findViewById<ImageView>(R.id.ivStarterDartRight)
 
-        val colorTextActive = ContextCompat.getColor(this, R.color.grau_text_hell)
-        val colorTextInactive = ContextCompat.getColor(this, R.color.grau_text_gedaempft)
+        val colorTextActive = ContextCompat.getColor(this, R.color.text_primary)
+        val colorTextInactive = ContextCompat.getColor(this, R.color.text_secondary)
 
         if (isActiveP1) {
             containerP1.setBackgroundResource(R.drawable.bg_live_match_player_active)
@@ -799,7 +799,7 @@ class LiveMatchActivity : BaseActivity() {
                 card.setBackgroundResource(R.drawable.bg_dart_card_anthracite)
                 if (suggestedToken != null) {
                     tvScore.text = suggestedToken
-                    tvScore.setTextColor(ContextCompat.getColor(this, R.color.grau_text_gedaempft))
+                    tvScore.setTextColor(ContextCompat.getColor(this, R.color.text_secondary))
                     tvSector.text = ""
                 } else {
                     tvScore.text = getString(R.string.live_match_dart_placeholder)

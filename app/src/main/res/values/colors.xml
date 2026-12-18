@@ -213,30 +213,4 @@
     <color name="fab_tournament_icon">@color/grau_950</color>
 
 
-    <!-- ================================================================= -->
-    <!-- ÜBERGANGS-ALIASE (werden schrittweise abgelöst)                   -->
-    <!-- ================================================================= -->
-
-    <color name="anthrazit_tief">@color/grau_050</color>
-    <color name="anthrazit_hintergrund">@color/grau_100</color>
-    <color name="anthrazit_flaeche">@color/grau_150</color>
-    <color name="anthrazit_container_niedrig">@color/grau_200</color>
-    <color name="anthrazit_container">@color/grau_250</color>
-    <color name="anthrazit_container_hoch">@color/grau_300</color>
-    <color name="anthrazit_variante">@color/grau_350</color>
-    <color name="anthrazit_container_hoechst">@color/grau_450</color>
-    <color name="anthrazit_sekundaer">@color/grau_500</color>
-    <color name="grau_rahmen_dunkel">@color/grau_550</color>
-    <color name="grau_rahmen">@color/grau_650</color>
-    <color name="eingabe_hint">@color/grau_700</color>
-    <color name="grau_text_mittel">@color/grau_750</color>
-    <color name="grau_text_gedaempft">@color/grau_800</color>
-    <color name="grau_sekundaer">@color/grau_850</color>
-    <color name="grau_text_hell">@color/grau_950</color>
-    <color name="rot_dunkel">@color/rot_100</color>
-    <color name="rot_container_dunkel">@color/rot_100</color>
-    <color name="rot_haupt">@color/rot_400</color>
-    <color name="rot_hell">@color/rot_700</color>
-    <color name="rot_sehr_hell">@color/rot_900</color>
-
 </resources>

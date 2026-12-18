@@ -55,7 +55,7 @@ enum class AppScreen(
 
         val builder = SpannableStringBuilder()
         val sizePx = context.resources.getDimensionPixelSize(R.dimen.toolbar_breadcrumb_icon_size)
-        val tintColor = ContextCompat.getColor(context, R.color.grau_text_gedaempft)
+        val tintColor = ContextCompat.getColor(context, R.color.text_secondary)
 
         for ((index, screen) in ancestors.withIndex()) {
             if (index > 0) {

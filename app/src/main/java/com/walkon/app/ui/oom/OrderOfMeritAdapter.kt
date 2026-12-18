@@ -49,11 +49,11 @@ class OrderOfMeritAdapter(
         holder.card.setOnClickListener { onItemClick(entry) }
 
         if (entry.isUser) {
-            holder.card.setCardBackgroundColor(context.getColor(R.color.rot_container_dunkel))
-            holder.tvPlayerName.setTextColor(context.getColor(R.color.rot_sehr_hell))
+            holder.card.setCardBackgroundColor(context.getColor(R.color.match_card_user))
+            holder.tvPlayerName.setTextColor(context.getColor(R.color.text_accent))
         } else {
-            holder.card.setCardBackgroundColor(context.getColor(R.color.anthrazit_flaeche))
-            holder.tvPlayerName.setTextColor(context.getColor(R.color.grau_text_hell))
+            holder.card.setCardBackgroundColor(context.getColor(R.color.card_bg))
+            holder.tvPlayerName.setTextColor(context.getColor(R.color.text_primary))
         }
     }
 
