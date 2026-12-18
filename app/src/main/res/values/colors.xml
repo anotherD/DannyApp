@@ -1,109 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- System-Basis -->
+    <!-- ================================================================= -->
+    <!-- SCHICHT 1: REINE BASIS-FARBPALETTE & SONDERFARBEN                 -->
+    <!-- ================================================================= -->
+
+    <!-- Graustufen-Skala (von dunkel nach hell) -->
     <color name="black">#FF000000</color>
+    <color name="grau_050">#FF0D0D0D</color>
+    <color name="grau_100">#FF121212</color>
+    <color name="grau_150">#FF181818</color>
+    <color name="grau_200">#FF1C1C1C</color>
+    <color name="grau_250">#FF222222</color>
+    <color name="grau_300">#FF2A2A2A</color>
+    <color name="grau_350">#FF2C2C2C</color>
+    <color name="grau_400">#FF2E2E2E</color>
+    <color name="grau_450">#FF333333</color>
+    <color name="grau_500">#FF373737</color>
+    <color name="grau_550">#FF383838</color>
+    <color name="grau_600">#FF4A4A4A</color>
+    <color name="grau_650">#FF616161</color>
+    <color name="grau_700">#FF757575</color>
+    <color name="grau_750">#FF9E9E9E</color>
+    <color name="grau_800">#FFBDBDBD</color>
+    <color name="grau_850">#FFC4C4C4</color>
+    <color name="grau_900">#FFCCCCCC</color>
+    <color name="grau_950">#FFF5F5F5</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Rot-Skala (von dunkel nach hell) -->
+    <color name="rot_100">#FF5C0016</color>
+    <color name="rot_200">#FF5C1414</color>
+    <color name="rot_400">#FF8E0030</color>
+    <color name="rot_500">#FFB71C1C</color>
+    <color name="rot_700">#FFD00F30</color>
+    <color name="rot_900">#FFFFDAD6</color>
+
+    <!-- Sonderfarben & Akzente -->
     <color name="status_green">#FF4CAF50</color>
-
-    <!-- Rottöne (Primär & Akzente) -->
-    <color name="rot_sehr_hell">#FFFFDAD6</color> <!--rgb(255 218 214) -->
-    <color name="rot_hell">#FFD00F30</color>  <!-- rgb(211 0 48) -->
-    <color name="rot_haupt">#FF8E0030</color> <!-- rgb(142 0 36) -->
-    <color name="rot_dunkel">#FF5C0016</color> <!-- rgb(92 00 22) -->
-    <color name="rot_container_dunkel">#FF5C0016</color> <!-- rgb(92 0 25) -->
-
-<!--    <color name="rot_sehr_hell">#FFFFDAD6</color> &lt;!&ndash;rgb(255 218 214) &ndash;&gt;-->
-<!--    <color name="rot_hell">#FFEF5350</color>   &lt;!&ndash; rgb(239 83 80) &ndash;&gt;-->
-<!--    <color name="rot_haupt">#FFD32F2F</color>  &lt;!&ndash; rgb(211 47 47) &ndash;&gt;-->
-<!--    <color name="rot_dunkel">#FF8E0000</color> &lt;!&ndash; rgb(142 0 0) &ndash;&gt;-->
-<!--    <color name="rot_container_dunkel">#FF5C1919</color> &lt;!&ndash; rgb(92 25 25) &ndash;&gt;-->
-
-    <!-- Reine Anthrazit- & Grautöne -->
-    <color name="anthrazit_tief">#FF0D0D0D</color>
-    <color name="anthrazit_hintergrund">#FF121212</color>
-    <color name="anthrazit_flaeche">#FF181818</color>
-    <color name="anthrazit_container_niedrig">#FF1C1C1C</color>
-    <color name="anthrazit_container">#FF222222</color>
-    <color name="anthrazit_container_hoch">#FF2A2A2A</color>
-    <color name="anthrazit_variante">#FF2C2C2C</color>
-    <color name="anthrazit_container_hoechst">#FF333333</color>
-    <color name="anthrazit_sekundaer">#FF373737</color>
-
-    <!-- Spezifische Oberflächen -->
     <color name="overlay_scrim">#80000000</color>
 
-    <!-- Text- & Rahmen grau (reines Neutral-Grau) -->
-    <color name="grau_rahmen_dunkel">#FF383838</color>
-    <color name="grau_rahmen">#FF616161</color>
-    <color name="grau_text_mittel">#FF9E9E9E</color>
-    <color name="grau_text_gedaempft">#FFBDBDBD</color>
-    <color name="grau_sekundaer">#FFC4C4C4</color>
-    <color name="grau_text_hell">#FFF5F5F5</color>
-
-    <color name="eingabe_hint">#FF757575</color>
+    <color name="warning_banner_bg">#2E2410</color>
+    <color name="warning_banner_stroke">#D49B1A</color>
 
     <color name="app_title_text_color">#FFFFFDF5</color>
     <color name="app_title_shadow_color">#CCFFB300</color>
     <color name="app_subtitle_text_color">#F5B041</color>
     <color name="app_subtitle_line_color">#CCF5B041</color>
 
-    <!-- Selektions-Chips (Pillen) -->
-    <color name="chip_stroke_selected">@color/white</color>
-    <color name="chip_stroke_default">@color/grau_text_gedaempft</color>
-    <!-- Turnier Runden- & Gruppen-Pillen. Weitere Hintergrundfarben siehe usage of UIHelper.styleSelectionChip -->
-    <color name="round_pill_completed">@color/surface_completed</color>
-    <color name="round_pill_active">@color/rot_haupt</color>
-    <color name="round_pill_pending">@color/surface_pending</color>
-
-    <!-- Badge & Status Colors -->
-    <color name="warning_banner_bg">#2E2410</color>
-    <color name="warning_banner_stroke">#D49B1A</color>
-    <color name="badge_major">#D49B1A</color>
-    <color name="badge_major_qualifier">#6E520A</color>
-    <color name="badge_et_qualifier">#5C1414</color>  <!-- rgb(92 20 20) -->
-    <color name="badge_european_tour">#B71C1C</color> <!-- rgb(183 28 28) -->
-    <color name="badge_players_championship">#383838</color>
-
-    <!-- Saisonkalender Turnier-Status-Badges -->
-    <color name="tournament_badge_completed">@color/grau_rahmen_dunkel</color>
-    <color name="tournament_badge_active">@color/anthrazit_container_niedrig</color>
-    <color name="tournament_badge_planned">@color/anthrazit_container_niedrig</color>
-
-    <!-- Turnierkacheln/header Match-Kacheln -->
-    <color name="surface_completed">#FF222222</color>
-    <color name="surface_pending">@color/anthrazit_flaeche</color>
-    <color name="stroke_completed">@color/grau_rahmen_dunkel</color>
-
-    <!-- Turnierkacheln & Turnier-Header (Hintergrund & Rahmen) -->
-    <color name="tournament_card_completed">@color/surface_completed</color>
-    <color name="tournament_card_stroke_completed">@color/grau_rahmen_dunkel</color>
-    <color name="tournament_card_planned">@color/surface_pending</color>
-    <color name="tournament_card_stroke_planned">@color/grau_rahmen_dunkel</color>
-    <color name="tournament_card_major">#FF262012</color>
-    <color name="tournament_card_stroke_major">@color/badge_major</color>
-    <color name="tournament_card_stroke_major_qualifier">@color/badge_major_qualifier</color>
-    <color name="tournament_card_european_tour">#FF261414</color>
-    <color name="tournament_card_stroke_european_tour">@color/badge_european_tour</color>
-    <color name="tournament_card_stroke_et_qualifier">@color/badge_et_qualifier</color>
-    <color name="tournament_card_players_championship">#FF2E2E2E</color>
-    <color name="tournament_card_stroke_players_championship">@color/grau_rahmen</color>
-
-    <!-- Match-Kacheln (Liste, Turnierbaum & Letzte Spiele) -->
-    <color name="match_card_completed">@color/surface_completed</color>
-    <color name="match_card_user">@color/rot_container_dunkel</color>
-    <color name="match_card_pending">@color/surface_pending</color>
-    <color name="match_card_stroke_user">@color/rot_haupt</color>
-    <color name="match_card_stroke_default">@color/grau_rahmen_dunkel</color>
-
-    <!-- Scolia Status Colors -->
-    <color name="scolia_status_disconnected">@color/grau_text_mittel</color>
-    <color name="scolia_status_connected">#FFFFB300</color>
-    <color name="scolia_status_in_game">@color/status_green</color>
-    <color name="scolia_status_text_active">@color/status_green</color>
-    <color name="scolia_status_text_inactive">@color/rot_hell</color>
-    <color name="scolia_status_text_pending">#F59E0B</color>
-
-    <!-- Skill Level Colors (1 to 10) -->
+    <!-- Skill Level Colors (1 bis 10) -->
     <color name="skill_level_1">#FF4FC3F7</color>
     <color name="skill_level_2">#FF26A69A</color>
     <color name="skill_level_3">#FF66BB6A</color>
@@ -115,52 +59,138 @@
     <color name="skill_level_9">#FFAB47BC</color>
     <color name="skill_level_10">#FFFFD700</color>
 
-    <!-- Dartboard Colors -->
-    <color name="dartboard_red">@color/rot_haupt</color>
-    <color name="dartboard_green">#FF2E7D32</color>
-    <color name="dartboard_creme">#FFE0D8C8</color>
-    <color name="dartboard_dark_single">#FF1C1C1C</color>
-    <color name="dartboard_wire">#FFCCCCCC</color>
-    <color name="dartboard_hit_glow">#80FFD700</color>
-    <color name="dartboard_hit_core">#FFFFD700</color>
-    <color name="dartboard_hit_center">@color/black</color>
-    <color name="dartboard_numbers">@color/white</color>
-    <color name="dartboard_border">@color/anthrazit_tief</color>
-
-    <color name="dartboard_alt_red">@color/grau_rahmen</color>
-    <color name="dartboard_alt_green">@color/anthrazit_hintergrund</color>
-    <color name="dartboard_alt_creme">@color/grau_rahmen</color>
-    <color name="dartboard_alt_dark_single">@color/anthrazit_hintergrund</color>
-    <color name="dartboard_alt_wire">@color/grau_rahmen_dunkel</color>
-    <color name="dartboard_alt_hit_glow">@color/rot_haupt</color>
-    <color name="dartboard_alt_hit_core">@color/rot_hell</color>
-    <color name="dartboard_alt_hit_center">@color/black</color>
-    <color name="dartboard_alt_numbers">@color/grau_rahmen</color>
-    <color name="dartboard_alt_border">@color/anthrazit_tief</color>
-
-    <!-- Stylized 2D Dart Colors -->
-    <color name="dart_flight_primary">#FFD32F2F</color>
-    <color name="dart_flight_secondary">#FFB71C1C</color>
-    <color name="dart_shaft">#FF212121</color>
-    <color name="dart_barrel">#FFD0D0D0</color>
-    <color name="dart_barrel_grip">#FF757575</color>
-    <color name="dart_point">#FFEEEEEE</color>
-
-    <!-- Bull-Off Hit Colors -->
-    <color name="bull_off_hit_red">@color/dartboard_red</color>
-    <color name="bull_off_hit_green">@color/dartboard_green</color>
-    <color name="bull_off_gray_dark">#FF2A2A2A</color>
-    <color name="bull_off_gray_light">#FF4A4A4A</color>
-    <color name="bull_off_wire">@color/dartboard_wire</color>
-
     <!-- Debug Checkout Target Colors -->
     <color name="dartboard_debug_target_fill">#334CAF50</color>
     <color name="dartboard_debug_target_stroke">#CC4CAF50</color>
     <color name="dartboard_debug_setup_fill">#33FF9800</color>
     <color name="dartboard_debug_setup_stroke">#CCFF9800</color>
 
+
+    <!-- ================================================================= -->
+    <!-- SCHICHT 2: SEMANTISCHE TOKENS                                     -->
+    <!-- ================================================================= -->
+
+    <!-- Selektions-Chips (Pillen) & Runden-Pillen -->
+    <color name="chip_stroke_selected">@color/white</color>
+    <color name="chip_stroke_default">@color/grau_800</color>
+    <!-- Turnier Runden- & Gruppen-Pillen. Weitere Hintergrundfarben siehe usage of UIHelper.styleSelectionChip -->
+    <color name="round_pill_completed">@color/surface_completed</color>
+    <color name="round_pill_active">@color/rot_400</color>
+    <color name="round_pill_pending">@color/surface_pending</color>
+
+    <!-- Badges & Status Colors -->
+    <color name="badge_major">#D49B1A</color>
+    <color name="badge_major_qualifier">#6E520A</color>
+    <color name="badge_et_qualifier">@color/rot_200</color>
+    <color name="badge_european_tour">@color/rot_500</color>
+    <color name="badge_players_championship">@color/grau_550</color>
+
+    <!-- Saisonkalender Turnier-Status-Badges -->
+    <color name="tournament_badge_completed">@color/grau_550</color>
+    <color name="tournament_badge_active">@color/grau_200</color>
+    <color name="tournament_badge_planned">@color/grau_200</color>
+
+    <!-- Turnierkacheln/header & Match-Kacheln -->
+    <color name="surface_completed">@color/grau_250</color>
+    <color name="surface_pending">@color/grau_150</color>
+    <color name="stroke_completed">@color/grau_550</color>
+
+    <!-- Turnierkacheln & Turnier-Header (Hintergrund & Rahmen) -->
+    <color name="tournament_card_completed">@color/surface_completed</color>
+    <color name="tournament_card_stroke_completed">@color/grau_550</color>
+    <color name="tournament_card_planned">@color/surface_pending</color>
+    <color name="tournament_card_stroke_planned">@color/grau_550</color>
+    <color name="tournament_card_major">#FF262012</color>
+    <color name="tournament_card_stroke_major">@color/badge_major</color>
+    <color name="tournament_card_stroke_major_qualifier">@color/badge_major_qualifier</color>
+    <color name="tournament_card_european_tour">@color/rot_100</color>
+    <color name="tournament_card_stroke_european_tour">@color/badge_european_tour</color>
+    <color name="tournament_card_stroke_et_qualifier">@color/badge_et_qualifier</color>
+    <color name="tournament_card_players_championship">@color/grau_400</color>
+    <color name="tournament_card_stroke_players_championship">@color/grau_650</color>
+
+    <!-- Match-Kacheln (Liste, Turnierbaum & Letzte Spiele) -->
+    <color name="match_card_completed">@color/surface_completed</color>
+    <color name="match_card_user">@color/rot_100</color>
+    <color name="match_card_pending">@color/surface_pending</color>
+    <color name="match_card_stroke_user">@color/rot_400</color>
+    <color name="match_card_stroke_default">@color/grau_550</color>
+
+    <!-- Scolia Status Colors -->
+    <color name="scolia_status_disconnected">@color/grau_750</color>
+    <color name="scolia_status_connected">#FFFFB300</color>
+    <color name="scolia_status_in_game">@color/status_green</color>
+    <color name="scolia_status_text_active">@color/status_green</color>
+    <color name="scolia_status_text_inactive">@color/rot_700</color>
+    <color name="scolia_status_text_pending">#F59E0B</color>
+
+    <!-- Dartboard Semantische Farben -->
+    <color name="dartboard_red">@color/rot_700</color>
+    <color name="dartboard_green">#FF2E7D32</color>
+    <color name="dartboard_creme">#FFE0D8C8</color>
+    <color name="dartboard_dark_single">@color/grau_200</color>
+    <color name="dartboard_wire">@color/grau_900</color>
+    <color name="dartboard_hit_glow">#80FFD700</color>
+    <color name="dartboard_hit_core">#FFFFD700</color>
+    <color name="dartboard_hit_center">@color/black</color>
+    <color name="dartboard_numbers">@color/rot_500</color>
+    <color name="dartboard_border">@color/grau_050</color>
+
+    <color name="dartboard_alt_red">@color/grau_650</color>
+    <color name="dartboard_alt_green">@color/grau_100</color>
+    <color name="dartboard_alt_creme">@color/grau_650</color>
+    <color name="dartboard_alt_dark_single">@color/grau_100</color>
+    <color name="dartboard_alt_wire">@color/grau_550</color>
+    <color name="dartboard_alt_hit_glow">@color/rot_400</color>
+    <color name="dartboard_alt_hit_core">@color/rot_700</color>
+    <color name="dartboard_alt_hit_center">@color/black</color>
+    <color name="dartboard_alt_numbers">@color/rot_400</color>
+    <color name="dartboard_alt_border">@color/grau_050</color>
+
+    <!-- Stylized 2D Dart Colors -->
+    <color name="dart_flight_primary">@color/rot_700</color>
+    <color name="dart_flight_secondary">@color/rot_500</color>
+    <color name="dart_shaft">@color/grau_250</color>
+    <color name="dart_barrel">@color/grau_900</color>
+    <color name="dart_barrel_grip">@color/grau_700</color>
+    <color name="dart_point">@color/grau_950</color>
+
+    <!-- Bull-Off Hit Colors -->
+    <color name="bull_off_hit_red">@color/dartboard_red</color>
+    <color name="bull_off_hit_green">@color/dartboard_green</color>
+    <color name="bull_off_gray_dark">@color/grau_300</color>
+    <color name="bull_off_gray_light">@color/grau_600</color>
+    <color name="bull_off_wire">@color/dartboard_wire</color>
+
     <!-- FAB Colors -->
-    <color name="fab_tournament_background">@color/rot_haupt</color>
-    <color name="fab_tournament_icon">@color/grau_text_hell</color>
+    <color name="fab_tournament_background">@color/rot_400</color>
+    <color name="fab_tournament_icon">@color/grau_950</color>
+
+
+    <!-- ================================================================= -->
+    <!-- ÜBERGANGS-ALIASE (werden schrittweise abgelöst)                   -->
+    <!-- ================================================================= -->
+
+    <color name="anthrazit_tief">@color/grau_050</color>
+    <color name="anthrazit_hintergrund">@color/grau_100</color>
+    <color name="anthrazit_flaeche">@color/grau_150</color>
+    <color name="anthrazit_container_niedrig">@color/grau_200</color>
+    <color name="anthrazit_container">@color/grau_250</color>
+    <color name="anthrazit_container_hoch">@color/grau_300</color>
+    <color name="anthrazit_variante">@color/grau_350</color>
+    <color name="anthrazit_container_hoechst">@color/grau_450</color>
+    <color name="anthrazit_sekundaer">@color/grau_500</color>
+    <color name="grau_rahmen_dunkel">@color/grau_550</color>
+    <color name="grau_rahmen">@color/grau_650</color>
+    <color name="eingabe_hint">@color/grau_700</color>
+    <color name="grau_text_mittel">@color/grau_750</color>
+    <color name="grau_text_gedaempft">@color/grau_800</color>
+    <color name="grau_sekundaer">@color/grau_850</color>
+    <color name="grau_text_hell">@color/grau_950</color>
+    <color name="rot_dunkel">@color/rot_100</color>
+    <color name="rot_container_dunkel">@color/rot_100</color>
+    <color name="rot_haupt">@color/rot_400</color>
+    <color name="rot_hell">@color/rot_700</color>
+    <color name="rot_sehr_hell">@color/rot_900</color>
 
 </resources>
