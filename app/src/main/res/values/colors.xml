@@ -182,16 +182,16 @@
     <color name="dartboard_numbers">@color/rot_500</color>
     <color name="dartboard_border">@color/grau_050</color>
 
-    <color name="dartboard_alt_red">@color/grau_650</color>
-    <color name="dartboard_alt_green">@color/grau_200</color>
+    <color name="dartboard_alt_red">@color/rot_500</color>
+    <color name="dartboard_alt_green">@color/dartboard_green</color>
     <color name="dartboard_alt_creme">@color/grau_650</color>
-    <color name="dartboard_alt_dark_single">@color/grau_150</color>
+    <color name="dartboard_alt_dark_single">@color/dartboard_dark_single</color>
     <color name="dartboard_alt_wire">@color/grau_550</color>
     <color name="dartboard_alt_hit_glow">@color/rot_400</color>
     <color name="dartboard_alt_hit_core">@color/rot_700</color>
-    <color name="dartboard_alt_hit_center">@color/black</color>
-    <color name="dartboard_alt_numbers">@color/rot_400</color>
-    <color name="dartboard_alt_border">@color/grau_050</color>
+    <color name="dartboard_alt_hit_center">@color/dartboard_hit_center</color>
+    <color name="dartboard_alt_numbers">@color/dartboard_numbers</color>
+    <color name="dartboard_alt_border">@color/dartboard_border</color>
 
     <!-- Stylized 2D Dart Colors -->
     <color name="dart_flight_primary">@color/rot_700</color>
