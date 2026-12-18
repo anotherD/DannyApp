@@ -219,7 +219,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/info_dialog_spacing_medium"
-                    app:cardBackgroundColor="@color/dialog_card_elevated_bg">
+                    app:cardBackgroundColor="@color/dialog_card_bg">
 
                     <LinearLayout
                         android:layout_width="match_parent"

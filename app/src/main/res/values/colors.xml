@@ -74,12 +74,12 @@
     <color name="screen_bg">@color/grau_100</color>
     <color name="toolbar_bg">@color/black</color>
     <color name="card_bg">@color/grau_150</color>
-    <color name="card_bg_elevated">@color/grau_250</color>
+    <color name="card_bg_elevated">@color/grau_350</color>  <!--dunkle Kachel   grau_150  -->
     <color name="card_stroke">@color/grau_550</color>
     <color name="card_stroke_strong">@color/grau_650</color>
     <color name="dialog_bg">@color/grau_250</color>
-    <color name="dialog_card_bg">@color/grau_150</color>
-    <color name="dialog_card_elevated_bg">@color/grau_300</color>
+    <color name="dialog_card_bg">@color/grau_250</color>
+    <color name="dialog_card_elevated_bg">@color/grau_400</color>
     <color name="dialog_card_stroke">@color/grau_550</color>
     <color name="stats_table_header_bg">@color/grau_300</color>
     <color name="stats_table_section_bg">@color/grau_200</color>
