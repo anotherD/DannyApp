@@ -2,11 +2,12 @@ package com.walkon.app.ui.match
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import androidx.core.content.ContextCompat
+import com.walkon.app.R
 import com.walkon.app.domain.match.DartThrowInput
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -60,21 +61,21 @@ class InputDartboardView @JvmOverloads constructor(
 
     private val targetFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = Color.parseColor("#334CAF50")
+        color = ContextCompat.getColor(context, R.color.dartboard_debug_target_fill)
     }
     private val targetStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1.5f.dpToPx()
-        color = Color.parseColor("#CC4CAF50")
+        color = ContextCompat.getColor(context, R.color.dartboard_debug_target_stroke)
     }
     private val setupFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = Color.parseColor("#33FF9800")
+        color = ContextCompat.getColor(context, R.color.dartboard_debug_setup_fill)
     }
     private val setupStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1.5f.dpToPx()
-        color = Color.parseColor("#CCFF9800")
+        color = ContextCompat.getColor(context, R.color.dartboard_debug_setup_stroke)
     }
 
     var isBullOffMode: Boolean = false

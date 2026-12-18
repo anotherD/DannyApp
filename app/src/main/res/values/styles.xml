@@ -59,7 +59,7 @@
     </style>
 
     <style name="Theme.WalkOn.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">#121212</item>
+        <item name="windowSplashScreenBackground">@color/anthrazit_hintergrund</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_walkon_icon</item>
         <item name="windowSplashScreenAnimationDuration">11750</item>
         <item name="postSplashScreenTheme">@style/Theme.WalkOn</item>
