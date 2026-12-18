@@ -506,9 +506,9 @@ object UIHelper {
         }
 
         val cardBg = when {
-            item.isUserMatch -> ContextCompat.getColor(context, R.color.rot_container_dunkel)
-            !item.isCompleted -> ContextCompat.getColor(context, R.color.surface_grau_heller)
-            else -> ContextCompat.getColor(context, R.color.anthrazit_flaeche)
+            item.isUserMatch -> ContextCompat.getColor(context, R.color.match_card_user)
+            !item.isCompleted -> ContextCompat.getColor(context, R.color.match_card_pending)
+            else -> ContextCompat.getColor(context, R.color.match_card_completed)
         }
 
         val cardStrokeColor = ContextCompat.getColor(
