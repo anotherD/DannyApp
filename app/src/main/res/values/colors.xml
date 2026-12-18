@@ -18,7 +18,7 @@
 <!--    <color name="rot_dunkel">#FF8E0000</color> &lt;!&ndash; rgb(142 0 0) &ndash;&gt;-->
 <!--    <color name="rot_container_dunkel">#FF5C1919</color> &lt;!&ndash; rgb(92 25 25) &ndash;&gt;-->
 
-    <!-- Reine Anthrazit- & Grautöne (ohne Blaustich) -->
+    <!-- Reine Anthrazit- & Grautöne -->
     <color name="anthrazit_tief">#FF0D0D0D</color>
     <color name="anthrazit_hintergrund">#FF121212</color>
     <color name="anthrazit_flaeche">#FF181818</color>
@@ -30,10 +30,6 @@
     <color name="anthrazit_sekundaer">#FF373737</color>
 
     <!-- Spezifische Oberflächen -->
-    <color name="surface_grau_heller">#FF222222</color>
-    <color name="surface_karte_aktiv">#FF2E2E2E</color>
-    <color name="surface_major_tint">#FF262012</color>
-    <color name="surface_et_tint">#FF261414</color>
     <color name="overlay_scrim">#80000000</color>
 
     <!-- Text- & Rahmen grau (reines Neutral-Grau) -->
@@ -51,6 +47,14 @@
     <color name="app_subtitle_text_color">#F5B041</color>
     <color name="app_subtitle_line_color">#CCF5B041</color>
 
+    <!-- Selektions-Chips (Pillen) -->
+    <color name="chip_stroke_selected">@color/white</color>
+    <color name="chip_stroke_default">@color/grau_text_gedaempft</color>
+    <!-- Turnier Runden- & Gruppen-Pillen. Weitere Hintergrundfarben siehe usage of UIHelper.styleSelectionChip -->
+    <color name="round_pill_completed">@color/surface_completed</color>
+    <color name="round_pill_active">@color/rot_haupt</color>
+    <color name="round_pill_pending">@color/surface_pending</color>
+
     <!-- Badge & Status Colors -->
     <color name="warning_banner_bg">#2E2410</color>
     <color name="warning_banner_stroke">#D49B1A</color>
@@ -60,34 +64,34 @@
     <color name="badge_european_tour">#B71C1C</color> <!-- rgb(183 28 28) -->
     <color name="badge_players_championship">#383838</color>
 
-    <!-- Turnierkacheln & Turnier-Header (Hintergrund & Rahmen) -->
-    <color name="tournament_card_completed">@color/anthrazit_container_niedrig</color>
-    <color name="tournament_card_stroke_completed">@color/grau_rahmen_dunkel</color>
-    <color name="tournament_card_major">@color/surface_major_tint</color>
-    <color name="tournament_card_stroke_major">@color/badge_major</color>
-    <color name="tournament_card_stroke_major_qualifier">@color/badge_major_qualifier</color>
-    <color name="tournament_card_european_tour">@color/surface_et_tint</color>
-    <color name="tournament_card_stroke_european_tour">@color/badge_european_tour</color>
-    <color name="tournament_card_stroke_et_qualifier">@color/badge_et_qualifier</color>
-    <color name="tournament_card_players_championship">@color/surface_karte_aktiv</color>
-    <color name="tournament_card_stroke_players_championship">@color/grau_rahmen</color>
-    <color name="tournament_card_planned">@color/anthrazit_flaeche</color>
-    <color name="tournament_card_stroke_planned">@color/grau_rahmen_dunkel</color>
-
     <!-- Saisonkalender Turnier-Status-Badges -->
     <color name="tournament_badge_completed">@color/grau_rahmen_dunkel</color>
     <color name="tournament_badge_active">@color/anthrazit_container_niedrig</color>
     <color name="tournament_badge_planned">@color/anthrazit_container_niedrig</color>
 
-    <!-- Turnier Runden- & Gruppen-Pillen -->
-    <color name="round_pill_completed">@color/grau_rahmen_dunkel</color>
-    <color name="round_pill_active">@color/rot_haupt</color>
-    <color name="round_pill_pending">@color/anthrazit_container_niedrig</color>
+    <!-- Turnierkacheln/header Match-Kacheln -->
+    <color name="surface_completed">#FF222222</color>
+    <color name="surface_pending">@color/anthrazit_flaeche</color>
+    <color name="stroke_completed">@color/grau_rahmen_dunkel</color>
+
+    <!-- Turnierkacheln & Turnier-Header (Hintergrund & Rahmen) -->
+    <color name="tournament_card_completed">@color/surface_completed</color>
+    <color name="tournament_card_stroke_completed">@color/grau_rahmen_dunkel</color>
+    <color name="tournament_card_planned">@color/surface_pending</color>
+    <color name="tournament_card_stroke_planned">@color/grau_rahmen_dunkel</color>
+    <color name="tournament_card_major">#FF262012</color>
+    <color name="tournament_card_stroke_major">@color/badge_major</color>
+    <color name="tournament_card_stroke_major_qualifier">@color/badge_major_qualifier</color>
+    <color name="tournament_card_european_tour">#FF261414</color>
+    <color name="tournament_card_stroke_european_tour">@color/badge_european_tour</color>
+    <color name="tournament_card_stroke_et_qualifier">@color/badge_et_qualifier</color>
+    <color name="tournament_card_players_championship">#FF2E2E2E</color>
+    <color name="tournament_card_stroke_players_championship">@color/grau_rahmen</color>
 
     <!-- Match-Kacheln (Liste, Turnierbaum & Letzte Spiele) -->
-    <color name="match_card_completed">@color/anthrazit_flaeche</color>
+    <color name="match_card_completed">@color/surface_completed</color>
     <color name="match_card_user">@color/rot_container_dunkel</color>
-    <color name="match_card_pending">@color/surface_grau_heller</color>
+    <color name="match_card_pending">@color/surface_pending</color>
     <color name="match_card_stroke_user">@color/rot_haupt</color>
     <color name="match_card_stroke_default">@color/grau_rahmen_dunkel</color>
 

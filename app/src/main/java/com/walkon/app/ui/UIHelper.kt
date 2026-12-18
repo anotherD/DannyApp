@@ -650,11 +650,11 @@ object UIHelper {
         chip.chipBackgroundColor = ColorStateList.valueOf(ContextCompat.getColor(context, bgRes))
 
         if (isSelected) {
-            chip.chipStrokeColor = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.white))
+            chip.chipStrokeColor = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.chip_stroke_selected))
             chip.chipStrokeWidth = chip.resources.getDimension(R.dimen.chip_stroke_width_selected)
             chip.setTextColor(ContextCompat.getColor(context, R.color.white))
         } else {
-            chip.chipStrokeColor = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.grau_rahmen_dunkel))
+            chip.chipStrokeColor = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.chip_stroke_default))
             chip.chipStrokeWidth = chip.resources.getDimension(R.dimen.chip_stroke_width_default)
             val textColorRes = if (status == RoundStatus.ACTIVE) R.color.white else R.color.grau_text_gedaempft
             chip.setTextColor(ContextCompat.getColor(context, textColorRes))
