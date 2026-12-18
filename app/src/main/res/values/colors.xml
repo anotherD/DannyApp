@@ -70,6 +70,52 @@
     <!-- SCHICHT 2: SEMANTISCHE TOKENS                                     -->
     <!-- ================================================================= -->
 
+    <!-- Hintergründe & Kacheln -->
+    <color name="screen_bg">@color/grau_100</color>
+    <color name="toolbar_bg">@color/black</color>
+    <color name="card_bg">@color/grau_150</color>
+    <color name="card_bg_elevated">@color/grau_250</color>
+    <color name="card_stroke">@color/grau_550</color>
+    <color name="card_stroke_strong">@color/grau_650</color>
+    <color name="dialog_bg">@color/grau_250</color>
+    <color name="dialog_card_bg">@color/grau_150</color>
+    <color name="dialog_card_elevated_bg">@color/grau_300</color>
+    <color name="dialog_card_stroke">@color/grau_550</color>
+    <color name="stats_table_header_bg">@color/grau_300</color>
+    <color name="stats_table_section_bg">@color/grau_200</color>
+    <color name="stats_table_row_even_bg">@color/grau_150</color>
+    <color name="stats_table_row_odd_bg">@color/grau_250</color>
+    <color name="stats_table_grid_stroke">@color/grau_550</color>
+
+    <!-- Schriftfarben -->
+    <color name="text_primary">@color/grau_950</color>
+    <color name="text_secondary">@color/grau_800</color>
+    <color name="text_muted">@color/grau_750</color>
+    <color name="text_hint">@color/grau_700</color>
+    <color name="text_accent">@color/rot_900</color>
+    <color name="text_highlight">@color/rot_700</color>
+
+    <!-- Buttons, Inputs, Live-Match & Turnierbaum -->
+    <color name="button_primary_bg">@color/rot_400</color>
+    <color name="button_primary_stroke">@color/rot_700</color>
+    <color name="button_secondary_bg">@color/grau_250</color>
+    <color name="button_secondary_stroke">@color/grau_650</color>
+    <color name="input_stroke_default">@color/grau_650</color>
+    <color name="input_stroke_focused">@color/rot_400</color>
+
+    <color name="bracket_line_default">@color/grau_550</color>
+    <color name="bracket_line_user">@color/rot_400</color>
+
+    <color name="live_match_player_active_start">@color/grau_250</color>
+    <color name="live_match_player_active_end">@color/rot_100</color>
+    <color name="live_match_player_active_stroke">@color/rot_400</color>
+    <color name="live_match_player_inactive_bg">@color/grau_150</color>
+    <color name="live_match_player_inactive_stroke">@color/grau_550</color>
+    <color name="live_match_dart_card_empty_bg">@color/grau_250</color>
+    <color name="live_match_dart_card_empty_stroke">@color/rot_400</color>
+    <color name="live_match_dart_card_hit_bg">@color/rot_400</color>
+    <color name="live_match_dart_card_hit_edge">@color/rot_100</color>
+
     <!-- Selektions-Chips (Pillen) & Runden-Pillen -->
     <color name="chip_stroke_selected">@color/white</color>
     <color name="chip_stroke_default">@color/grau_800</color>
