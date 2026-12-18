@@ -25,7 +25,7 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="?attr/colorOnSurface"
+                android:textColor="@color/text_primary"
                 android:textSize="@dimen/dialog_title_size"
                 android:textStyle="bold"
                 tools:text="Luke Humphries" />
@@ -107,14 +107,14 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="@string/oom_tab_oom"
-                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="@dimen/player_profile_ranking_label_size" />
 
                             <TextView
                                 android:id="@+id/tvRankingValueOom"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:textColor="?attr/colorOnSurface"
+                                android:textColor="@color/text_primary"
                                 android:textSize="@dimen/player_profile_ranking_value_size"
                                 android:textStyle="bold"
                                 tools:text="#1 (£1.000.000)" />
@@ -132,14 +132,14 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="@string/oom_tab_pt"
-                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="@dimen/player_profile_ranking_label_size" />
 
                             <TextView
                                 android:id="@+id/tvRankingValuePt"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:textColor="?attr/colorOnSurface"
+                                android:textColor="@color/text_primary"
                                 android:textSize="@dimen/player_profile_ranking_value_size"
                                 android:textStyle="bold"
                                 tools:text="#2 (£250.000)" />
@@ -157,14 +157,14 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="@string/oom_tab_pc"
-                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="@dimen/player_profile_ranking_label_size" />
 
                             <TextView
                                 android:id="@+id/tvRankingValuePc"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:textColor="?attr/colorOnSurface"
+                                android:textColor="@color/text_primary"
                                 android:textSize="@dimen/player_profile_ranking_value_size"
                                 android:textStyle="bold"
                                 tools:text="#3 (£100.000)" />
@@ -181,14 +181,14 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="@string/oom_tab_et"
-                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="@dimen/player_profile_ranking_label_size" />
 
                             <TextView
                                 android:id="@+id/tvRankingValueEt"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:textColor="?attr/colorOnSurface"
+                                android:textColor="@color/text_primary"
                                 android:textSize="@dimen/player_profile_ranking_value_size"
                                 android:textStyle="bold"
                                 tools:text="#4 (£50.000)" />
@@ -231,7 +231,7 @@
                             android:id="@+id/tvProfileStatsTitle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textColor="?attr/colorOnSurface"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/info_dialog_header_size"
                             android:textStyle="bold"
                             tools:text="Saison-Statistiken (Saison 1)" />
@@ -329,7 +329,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/oom_player_detail_empty"
-                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textColor="@color/text_secondary"
                         android:textSize="@dimen/info_dialog_body_size"
                         android:visibility="gone" />
 

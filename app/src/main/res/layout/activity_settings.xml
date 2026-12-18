@@ -193,13 +193,13 @@
                                 android:contentDescription="@string/cd_setting_info"
                                 android:focusable="true"
                                 android:src="@drawable/ic_info"
-                                app:tint="?attr/colorOnSurfaceVariant" />
+                                app:tint="@color/text_secondary" />
 
                             <TextView
                                 android:id="@+id/tvBotDelayFirstDartValue"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="?attr/colorPrimary"
+                                android:textColor="@color/button_primary_bg"
                                 android:textSize="@dimen/settings_item_text_size"
                                 android:textStyle="bold"
                                 tools:text="3.0 s" />
@@ -251,13 +251,13 @@
                                 android:contentDescription="@string/cd_setting_info"
                                 android:focusable="true"
                                 android:src="@drawable/ic_info"
-                                app:tint="?attr/colorOnSurfaceVariant" />
+                                app:tint="@color/text_secondary" />
 
                             <TextView
                                 android:id="@+id/tvBotDelayNextDartValue"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="?attr/colorPrimary"
+                                android:textColor="@color/button_primary_bg"
                                 android:textSize="@dimen/settings_item_text_size"
                                 android:textStyle="bold"
                                 tools:text="1.0 s" />
@@ -309,13 +309,13 @@
                                 android:contentDescription="@string/cd_setting_info"
                                 android:focusable="true"
                                 android:src="@drawable/ic_info"
-                                app:tint="?attr/colorOnSurfaceVariant" />
+                                app:tint="@color/text_secondary" />
 
                             <TextView
                                 android:id="@+id/tvBotDelayTakeoutValue"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="?attr/colorPrimary"
+                                android:textColor="@color/button_primary_bg"
                                 android:textSize="@dimen/settings_item_text_size"
                                 android:textStyle="bold"
                                 tools:text="5.0 s" />
@@ -409,7 +409,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:textSize="@dimen/toolbar_subtitle_size"
-                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textColor="@color/text_secondary"
                                 android:maxLines="2"
                                 android:ellipsize="middle"
                                 tools:text="Kein Ordner ausgewählt" />

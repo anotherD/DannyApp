@@ -14,7 +14,7 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:textSize="@dimen/info_dialog_sub_size"
-        android:textColor="?attr/colorOnSurfaceVariant" />
+        android:textColor="@color/text_secondary" />
 
     <TextView
         android:id="@+id/tvEntrantPlayerRight"
@@ -24,6 +24,6 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:textSize="@dimen/info_dialog_sub_size"
-        android:textColor="?attr/colorOnSurfaceVariant" />
+        android:textColor="@color/text_secondary" />
 
 </LinearLayout>

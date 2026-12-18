@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:textSize="@dimen/info_dialog_header_size"
         android:textStyle="bold"
-        android:textColor="?attr/colorOnSurface" />
+        android:textColor="@color/text_primary" />
 
     <TextView
         android:id="@+id/tvDistanceCategoryNote"
@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/info_dialog_spacing_tiny"
         android:textSize="@dimen/info_dialog_note_size"
-        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textColor="@color/text_secondary"
         android:visibility="gone" />
 
 </LinearLayout>

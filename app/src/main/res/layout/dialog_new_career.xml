@@ -73,7 +73,7 @@
             android:clickable="true"
             android:focusable="true"
             android:contentDescription="@string/career_level_info_title"
-            app:tint="?attr/colorOnSurfaceVariant" />
+            app:tint="@color/text_secondary" />
 
     </LinearLayout>
 
@@ -108,7 +108,7 @@
             android:clickable="true"
             android:focusable="true"
             android:contentDescription="@string/match_distance_info_title"
-            app:tint="?attr/colorOnSurfaceVariant" />
+            app:tint="@color/text_secondary" />
 
     </LinearLayout>
 

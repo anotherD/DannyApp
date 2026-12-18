@@ -6,7 +6,7 @@
     android:minHeight="@dimen/dialog_input_min_height"
     android:gravity="center_vertical"
     android:paddingHorizontal="@dimen/dialog_button_pad_h"
-    android:textColor="?attr/colorOnSurface"
+    android:textColor="@color/text_primary"
     android:textSize="@dimen/dialog_input_text_size"
     android:maxLines="1"
     android:ellipsize="end" />

@@ -14,7 +14,7 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:textSize="@dimen/info_dialog_sub_size"
-        android:textColor="?attr/colorOnSurfaceVariant" />
+        android:textColor="@color/text_secondary" />
 
     <TextView
         android:id="@+id/tvDistanceOriginal"
@@ -24,7 +24,7 @@
         android:fontFeatureSettings="tnum"
         android:gravity="center"
         android:maxLines="1"
-        android:textColor="?attr/colorOnSurface"
+        android:textColor="@color/text_primary"
         android:textSize="@dimen/info_dialog_sub_size" />
 
     <TextView
@@ -35,7 +35,7 @@
         android:fontFeatureSettings="tnum"
         android:gravity="center"
         android:maxLines="1"
-        android:textColor="?attr/colorOnSurface"
+        android:textColor="@color/text_primary"
         android:textSize="@dimen/info_dialog_sub_size" />
 
     <TextView
@@ -46,7 +46,7 @@
         android:fontFeatureSettings="tnum"
         android:gravity="center"
         android:maxLines="1"
-        android:textColor="?attr/colorOnSurface"
+        android:textColor="@color/text_primary"
         android:textSize="@dimen/info_dialog_sub_size" />
 
     <TextView
@@ -57,7 +57,7 @@
         android:fontFeatureSettings="tnum"
         android:gravity="center"
         android:maxLines="1"
-        android:textColor="?attr/colorOnSurface"
+        android:textColor="@color/text_primary"
         android:textSize="@dimen/info_dialog_sub_size" />
 
 </LinearLayout>

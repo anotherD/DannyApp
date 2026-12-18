@@ -20,7 +20,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/tournament_spacing_small"
-            android:textColor="?attr/colorOnSurface"
+            android:textColor="@color/text_primary"
             android:textSize="@dimen/tournament_card_title_size"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/tvTournamentStatus"
@@ -58,7 +58,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/tournament_spacing_small"
-            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textColor="@color/text_secondary"
             android:textSize="@dimen/tournament_card_details_size"
             app:layout_constraintEnd_toStartOf="@id/btnSimulateCompleteTournament"
             app:layout_goneMarginEnd="0dp"
@@ -100,7 +100,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/tournament_spacing_tiny"
                 android:text="@string/tournament_next_match_header"
-                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textColor="@color/text_secondary"
                 android:textSize="@dimen/tournament_card_details_size"
                 android:textStyle="bold" />
 

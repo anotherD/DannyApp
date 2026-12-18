@@ -60,7 +60,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/info_dialog_spacing_tiny"
             android:text="@string/profile_avatar_hint"
-            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textColor="@color/text_secondary"
             android:textSize="@dimen/info_dialog_note_size" />
 
     </LinearLayout>

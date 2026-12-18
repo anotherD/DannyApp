@@ -31,6 +31,6 @@
         android:contentDescription="@string/career_level_info_title"
         android:focusable="true"
         android:src="@drawable/ic_info"
-        app:tint="?attr/colorOnSurfaceVariant" />
+        app:tint="@color/text_secondary" />
 
 </LinearLayout>

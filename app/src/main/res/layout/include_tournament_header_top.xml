@@ -9,7 +9,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/tour_hero_spacing_small"
-        android:textColor="?attr/colorOnSurface"
+        android:textColor="@color/text_primary"
         android:textSize="@dimen/tour_hero_title_size"
         android:textStyle="bold"
         app:layout_constraintEnd_toStartOf="@id/btnHeaderPrizeInfo"
@@ -31,7 +31,7 @@
         app:layout_constraintBottom_toBottomOf="@id/tvHeaderStatusBadge"
         app:layout_constraintEnd_toStartOf="@id/tvHeaderStatusBadge"
         app:layout_constraintTop_toTopOf="@id/tvHeaderStatusBadge"
-        app:tint="?attr/colorOnSurfaceVariant" />
+        app:tint="@color/text_secondary" />
 
     <TextView
         android:id="@+id/tvHeaderStatusBadge"
@@ -67,7 +67,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/tour_hero_spacing_small"
-        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textColor="@color/text_secondary"
         android:textSize="@dimen/tour_hero_body_size"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvHeaderTitle"

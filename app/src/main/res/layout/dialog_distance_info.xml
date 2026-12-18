@@ -12,7 +12,7 @@
         android:paddingHorizontal="@dimen/info_dialog_padding_h"
         android:paddingVertical="@dimen/info_dialog_padding_v"
         android:text="@string/match_distance_info_description"
-        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textColor="@color/text_secondary"
         android:textSize="@dimen/info_dialog_body_size" />
 
     <TextView
@@ -22,7 +22,7 @@
         android:paddingHorizontal="@dimen/info_dialog_padding_h"
         android:paddingBottom="@dimen/info_dialog_spacing_small"
         android:text="@string/match_distance_legend"
-        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textColor="@color/text_secondary"
         android:textSize="@dimen/info_dialog_note_size" />
 
     <LinearLayout
@@ -46,7 +46,7 @@
             android:gravity="center"
             android:maxLines="1"
             android:text="@string/match_distance_col_original"
-            android:textColor="?attr/colorOnSurface"
+            android:textColor="@color/text_primary"
             android:textSize="@dimen/info_dialog_sub_size"
             android:textStyle="bold" />
 
@@ -56,7 +56,7 @@
             android:gravity="center"
             android:maxLines="1"
             android:text="@string/match_distance_col_shortened"
-            android:textColor="?attr/colorOnSurface"
+            android:textColor="@color/text_primary"
             android:textSize="@dimen/info_dialog_sub_size"
             android:textStyle="bold" />
 
@@ -66,7 +66,7 @@
             android:gravity="center"
             android:maxLines="1"
             android:text="@string/match_distance_col_compact"
-            android:textColor="?attr/colorOnSurface"
+            android:textColor="@color/text_primary"
             android:textSize="@dimen/info_dialog_sub_size"
             android:textStyle="bold" />
 
@@ -76,7 +76,7 @@
             android:gravity="center"
             android:maxLines="1"
             android:text="@string/match_distance_col_rapid"
-            android:textColor="?attr/colorOnSurface"
+            android:textColor="@color/text_primary"
             android:textSize="@dimen/info_dialog_sub_size"
             android:textStyle="bold" />
 

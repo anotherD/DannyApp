@@ -11,7 +11,7 @@
         android:paddingHorizontal="@dimen/info_dialog_padding_h"
         android:paddingVertical="@dimen/info_dialog_padding_v"
         android:text="@string/career_level_info_description"
-        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textColor="@color/text_secondary"
         android:textSize="@dimen/info_dialog_body_size" />
 
     <LinearLayout
@@ -29,7 +29,7 @@
             android:layout_weight="1"
             android:maxLines="1"
             android:text="@string/career_level_info_col_level"
-            android:textColor="?attr/colorOnSurface"
+            android:textColor="@color/text_primary"
             android:textSize="@dimen/info_dialog_sub_size"
             android:textStyle="bold" />
 
@@ -39,7 +39,7 @@
             android:gravity="end"
             android:maxLines="1"
             android:text="@string/career_level_info_col_avg"
-            android:textColor="?attr/colorOnSurface"
+            android:textColor="@color/text_primary"
             android:textSize="@dimen/info_dialog_sub_size"
             android:textStyle="bold" />
 

@@ -45,7 +45,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/summary_row_spacing"
                 android:text="@string/season_summary_section_personal"
-                android:textColor="?attr/colorPrimary"
+                android:textColor="@color/button_primary_bg"
                 android:textSize="@dimen/summary_section_header_size"
                 android:textStyle="bold" />
 
@@ -123,7 +123,7 @@
                             android:layout_height="wrap_content"
                             android:gravity="center"
                             android:text="@string/season_summary_matches_label"
-                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textColor="@color/text_secondary"
                             android:textSize="@dimen/summary_label_size" />
 
                         <TextView
@@ -132,7 +132,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/summary_item_spacing_tiny"
                             android:gravity="center"
-                            android:textColor="?attr/colorOnSurface"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/summary_body_size"
                             android:textStyle="bold"
                             tools:text="15 Siege • 5 Niederlagen (10 Turniere)" />
@@ -151,7 +151,7 @@
                             android:layout_height="wrap_content"
                             android:gravity="center"
                             android:text="@string/season_summary_best_result_label"
-                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textColor="@color/text_secondary"
                             android:textSize="@dimen/summary_label_size" />
 
                         <TextView
@@ -160,7 +160,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/summary_item_spacing_tiny"
                             android:gravity="center"
-                            android:textColor="?attr/colorOnSurface"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/summary_body_size"
                             android:textStyle="bold"
                             tools:text="World Championship (Sieger)" />
@@ -179,7 +179,7 @@
                             android:layout_height="wrap_content"
                             android:gravity="center"
                             android:text="@string/season_summary_highest_prize_label"
-                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textColor="@color/text_secondary"
                             android:textSize="@dimen/summary_label_size" />
 
                         <TextView
@@ -188,7 +188,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/summary_item_spacing_tiny"
                             android:gravity="center"
-                            android:textColor="?attr/colorOnSurface"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/summary_body_size"
                             android:textStyle="bold"
                             tools:text="£500,000 (World Championship, Sieger)" />
@@ -207,7 +207,7 @@
                             android:layout_height="wrap_content"
                             android:gravity="center"
                             android:text="@string/season_summary_tour_card_label"
-                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textColor="@color/text_secondary"
                             android:textSize="@dimen/summary_label_size" />
 
                         <TextView
@@ -216,7 +216,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/summary_item_spacing_tiny"
                             android:gravity="center"
-                            android:textColor="?attr/colorOnSurface"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/summary_body_size"
                             android:textStyle="bold"
                             tools:text="Tourcard über Top 64 OOM gehalten" />
@@ -232,7 +232,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/summary_row_spacing"
                 android:text="@string/season_summary_section_highlights"
-                android:textColor="?attr/colorPrimary"
+                android:textColor="@color/button_primary_bg"
                 android:textSize="@dimen/summary_section_header_size"
                 android:textStyle="bold" />
 
@@ -262,7 +262,7 @@
                             android:layout_height="wrap_content"
                             android:gravity="center"
                             android:text="@string/season_summary_world_champion_label"
-                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textColor="@color/text_secondary"
                             android:textSize="@dimen/summary_label_size" />
 
                         <TextView
@@ -272,7 +272,7 @@
                             android:layout_marginTop="@dimen/summary_item_spacing_tiny"
                             android:gravity="center"
                             android:maxLines="1"
-                            android:textColor="?attr/colorOnSurface"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/summary_body_size"
                             android:textStyle="bold"
                             tools:text="🇩🇪 Maximilian von Mustermann" />
@@ -292,7 +292,7 @@
                             android:layout_height="wrap_content"
                             android:gravity="center"
                             android:text="@string/season_summary_oom_leader_label"
-                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textColor="@color/text_secondary"
                             android:textSize="@dimen/summary_label_size" />
 
                         <TextView
@@ -302,7 +302,7 @@
                             android:layout_marginTop="@dimen/summary_item_spacing_tiny"
                             android:gravity="center"
                             android:maxLines="1"
-                            android:textColor="?attr/colorOnSurface"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/summary_body_size"
                             android:textStyle="bold"
                             tools:text="🇳🇱 Michael van Gerwen" />
@@ -313,7 +313,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/summary_item_spacing_tiny"
                             android:gravity="center"
-                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textColor="@color/text_secondary"
                             android:textSize="@dimen/summary_sub_size"
                             android:textStyle="italic"
                             tools:text="£450,000 (+£50,000 Vorsprung)" />
@@ -333,7 +333,7 @@
                             android:layout_height="wrap_content"
                             android:gravity="center"
                             android:text="@string/season_summary_top_climber_label"
-                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textColor="@color/text_secondary"
                             android:textSize="@dimen/summary_label_size" />
 
                         <TextView
@@ -343,7 +343,7 @@
                             android:layout_marginTop="@dimen/summary_item_spacing_tiny"
                             android:gravity="center"
                             android:maxLines="1"
-                            android:textColor="?attr/colorOnSurface"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/summary_body_size"
                             android:textStyle="bold"
                             tools:text="🏴󠁧󠁢󠁥󠁮󠁧󠁿 Luke Humphries" />
@@ -354,7 +354,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/summary_item_spacing_tiny"
                             android:gravity="center"
-                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textColor="@color/text_secondary"
                             android:textSize="@dimen/summary_sub_size"
                             android:textStyle="italic"
                             tools:text="Platz 15 (+15 Plätze), +£50,000" />
@@ -372,7 +372,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/summary_item_spacing_small"
                         android:text="@string/season_summary_major_winners_label"
-                        android:textColor="?attr/colorOnSurface"
+                        android:textColor="@color/text_primary"
                         android:textSize="@dimen/summary_body_size"
                         android:textStyle="bold" />
 
@@ -393,7 +393,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/summary_item_spacing_small"
                         android:text="@string/season_summary_relegated_label"
-                        android:textColor="?attr/colorOnSurface"
+                        android:textColor="@color/text_primary"
                         android:textSize="@dimen/summary_body_size"
                         android:textStyle="bold" />
 
@@ -402,7 +402,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/season_summary_relegated_none"
-                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textColor="@color/text_secondary"
                         android:textSize="@dimen/summary_sub_size"
                         android:visibility="gone" />
 

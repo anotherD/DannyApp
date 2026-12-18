@@ -38,7 +38,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/career_card_sub_spacing"
                 android:textSize="@dimen/career_card_body_size"
-                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textColor="@color/text_secondary"
                 tools:text="🇩🇪 Maximilian von Mustermann"/>
 
             <TextView

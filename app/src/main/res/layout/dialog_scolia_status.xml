@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:text="@string/scolia_label_browser"
             android:textSize="@dimen/dialog_message_text_size"
-            android:textColor="?attr/colorOnSurface" />
+            android:textColor="@color/text_primary" />
 
         <TextView
             android:id="@+id/tvScoliaBrowserStatus"
@@ -40,7 +40,7 @@
             android:layout_height="wrap_content"
             android:text="@string/scolia_label_login"
             android:textSize="@dimen/dialog_message_text_size"
-            android:textColor="?attr/colorOnSurface" />
+            android:textColor="@color/text_primary" />
 
         <TextView
             android:id="@+id/tvScoliaLoginStatus"
@@ -63,7 +63,7 @@
             android:layout_height="wrap_content"
             android:text="@string/scolia_label_board"
             android:textSize="@dimen/dialog_message_text_size"
-            android:textColor="?attr/colorOnSurface" />
+            android:textColor="@color/text_primary" />
 
         <TextView
             android:id="@+id/tvScoliaBoardStatus"
@@ -86,7 +86,7 @@
             android:layout_height="wrap_content"
             android:text="@string/scolia_label_game"
             android:textSize="@dimen/dialog_message_text_size"
-            android:textColor="?attr/colorOnSurface" />
+            android:textColor="@color/text_primary" />
 
         <TextView
             android:id="@+id/tvScoliaGameStatus"
@@ -108,7 +108,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="@dimen/dialog_message_text_size"
-        android:textColor="?attr/colorOnSurfaceVariant" />
+        android:textColor="@color/text_secondary" />
 
     <Button
         android:id="@+id/btnScoliaAutoStartMatch"

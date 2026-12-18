@@ -66,7 +66,7 @@
                         android:ellipsize="end"
                         android:gravity="center"
                         android:maxLines="1"
-                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textColor="@color/text_secondary"
                         android:textSize="@dimen/overview_hero_meta_size"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
@@ -111,7 +111,7 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintWidth_percent="0.55"
-                            app:tint="?attr/colorOnSurface" />
+                            app:tint="@color/text_primary" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -263,7 +263,7 @@
                     android:gravity="center"
                     android:maxLines="2"
                     android:text="@string/no_active_or_next_tournament"
-                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textColor="@color/text_secondary"
                     android:textSize="@dimen/overview_season_end_text_size"
                     android:visibility="gone"
                     tools:visibility="visible" />
