@@ -42,7 +42,7 @@
             android:id="@+id/tvPrizeMoney"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/button_primary_bg"
+            android:textColor="@color/text_brand"
             android:textSize="@dimen/info_dialog_body_size"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"

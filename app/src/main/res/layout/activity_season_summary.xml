@@ -45,7 +45,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/summary_row_spacing"
                 android:text="@string/season_summary_section_personal"
-                android:textColor="@color/button_primary_bg"
+                android:textColor="@color/text_brand"
                 android:textSize="@dimen/summary_section_header_size"
                 android:textStyle="bold" />
 
@@ -232,7 +232,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/summary_row_spacing"
                 android:text="@string/season_summary_section_highlights"
-                android:textColor="@color/button_primary_bg"
+                android:textColor="@color/text_brand"
                 android:textSize="@dimen/summary_section_header_size"
                 android:textStyle="bold" />
 

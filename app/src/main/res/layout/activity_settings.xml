@@ -199,7 +199,7 @@
                                 android:id="@+id/tvBotDelayFirstDartValue"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/button_primary_bg"
+                                android:textColor="@color/text_brand"
                                 android:textSize="@dimen/settings_item_text_size"
                                 android:textStyle="bold"
                                 tools:text="3.0 s" />
@@ -257,7 +257,7 @@
                                 android:id="@+id/tvBotDelayNextDartValue"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/button_primary_bg"
+                                android:textColor="@color/text_brand"
                                 android:textSize="@dimen/settings_item_text_size"
                                 android:textStyle="bold"
                                 tools:text="1.0 s" />
@@ -315,7 +315,7 @@
                                 android:id="@+id/tvBotDelayTakeoutValue"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/button_primary_bg"
+                                android:textColor="@color/text_brand"
                                 android:textSize="@dimen/settings_item_text_size"
                                 android:textStyle="bold"
                                 tools:text="5.0 s" />
