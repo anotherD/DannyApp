@@ -46,7 +46,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/tournament_spacing_small"
-            android:background="@drawable/bg_major_badge"
+            android:background="@drawable/bg_tournament_type_badge"
             android:textColor="@color/white"
             android:textSize="@dimen/tournament_card_badge_size"
             app:layout_constraintStart_toStartOf="parent"
