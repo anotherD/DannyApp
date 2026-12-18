@@ -36,20 +36,6 @@
     <color name="surface_et_tint">#FF261414</color>
     <color name="overlay_scrim">#80000000</color>
 
-    <!-- Turnierkacheln & Turnier-Header (Hintergrund & Rahmen) -->
-    <color name="tournament_card_completed">@color/anthrazit_container_niedrig</color>
-    <color name="tournament_card_planned">@color/anthrazit_flaeche</color>
-    <color name="tournament_card_major">@color/surface_major_tint</color>
-    <color name="tournament_card_european_tour">@color/surface_et_tint</color>
-    <color name="tournament_card_players_championship">@color/surface_karte_aktiv</color>
-    <color name="tournament_card_stroke_completed">@color/grau_rahmen_dunkel</color>
-    <color name="tournament_card_stroke_planned">@color/grau_rahmen_dunkel</color>
-    <color name="tournament_card_stroke_major">@color/badge_major</color>
-    <color name="tournament_card_stroke_major_qualifier">@color/badge_major_qualifier</color>
-    <color name="tournament_card_stroke_european_tour">@color/badge_european_tour</color>
-    <color name="tournament_card_stroke_et_qualifier">@color/badge_et_qualifier</color>
-    <color name="tournament_card_stroke_players_championship">@color/grau_rahmen</color>
-
     <!-- Text- & Rahmen grau (reines Neutral-Grau) -->
     <color name="grau_rahmen_dunkel">#FF383838</color>
     <color name="grau_rahmen">#FF616161</color>
@@ -73,6 +59,20 @@
     <color name="badge_et_qualifier">#5C1414</color>  <!-- rgb(92 20 20) -->
     <color name="badge_european_tour">#B71C1C</color> <!-- rgb(183 28 28) -->
     <color name="badge_players_championship">#383838</color>
+
+    <!-- Turnierkacheln & Turnier-Header (Hintergrund & Rahmen) -->
+    <color name="tournament_card_completed">@color/anthrazit_container_niedrig</color>
+    <color name="tournament_card_stroke_completed">@color/grau_rahmen_dunkel</color>
+    <color name="tournament_card_major">@color/surface_major_tint</color>
+    <color name="tournament_card_stroke_major">@color/badge_major</color>
+    <color name="tournament_card_stroke_major_qualifier">@color/badge_major_qualifier</color>
+    <color name="tournament_card_european_tour">@color/surface_et_tint</color>
+    <color name="tournament_card_stroke_european_tour">@color/badge_european_tour</color>
+    <color name="tournament_card_stroke_et_qualifier">@color/badge_et_qualifier</color>
+    <color name="tournament_card_players_championship">@color/surface_karte_aktiv</color>
+    <color name="tournament_card_stroke_players_championship">@color/grau_rahmen</color>
+    <color name="tournament_card_planned">@color/anthrazit_flaeche</color>
+    <color name="tournament_card_stroke_planned">@color/grau_rahmen_dunkel</color>
 
     <!-- Saisonkalender Turnier-Status-Badges -->
     <color name="tournament_badge_completed">@color/grau_rahmen_dunkel</color>
