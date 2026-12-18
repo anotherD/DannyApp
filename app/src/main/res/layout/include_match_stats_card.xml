@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/match_stats_card_margin_bottom"
-    app:cardBackgroundColor="@color/anthrazit_container">
+    app:cardBackgroundColor="@color/dialog_card_bg">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,7 +18,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:textColor="@color/rot_hell"
+            android:textColor="@color/text_highlight"
             android:textSize="@dimen/match_stats_section_title_size"
             android:textStyle="bold" />
 

@@ -4,7 +4,7 @@
     android:id="@+id/crashRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/anthrazit_hintergrund"
+    android:background="@color/screen_bg"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
     android:paddingHorizontal="@dimen/screen_margin_h"
@@ -18,7 +18,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/crash_item_spacing"
         android:text="@string/crash_title"
-        android:textColor="@color/rot_haupt"
+        android:textColor="@color/text_highlight"
         android:textSize="@dimen/crash_title_size"
         android:textStyle="bold" />
 
@@ -28,7 +28,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/crash_section_spacing"
         android:text="@string/crash_subtitle"
-        android:textColor="@color/grau_text_hell"
+        android:textColor="@color/text_primary"
         android:textSize="@dimen/crash_subtitle_size" />
 
     <ScrollView
@@ -49,7 +49,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/crash_section_spacing"
-                android:background="@color/anthrazit_container"
+                android:background="@color/card_bg_elevated"
                 android:orientation="vertical"
                 android:padding="@dimen/crash_box_padding">
 
@@ -57,7 +57,7 @@
                     android:id="@+id/tvCrashErrorMessage"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/grau_text_hell"
+                    android:textColor="@color/text_primary"
                     android:textSize="@dimen/crash_message_size"
                     android:textStyle="bold"
                     tools:text="Unbekannter Fehler" />
@@ -67,7 +67,7 @@
                 android:id="@+id/scrollCrashStacktrace"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/anthrazit_tief"
+                android:background="@color/toolbar_bg"
                 android:padding="@dimen/dialog_padding">
 
                 <TextView
@@ -75,7 +75,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="monospace"
-                    android:textColor="@color/grau_text_gedaempft"
+                    android:textColor="@color/text_secondary"
                     android:textSize="@dimen/crash_stacktrace_size"
                     tools:text="java.lang.RuntimeException: Unerwarteter Fehler" />
             </HorizontalScrollView>
@@ -95,7 +95,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/crash_item_spacing"
             android:text="@string/crash_copy_button"
-            android:textColor="@color/grau_text_hell" />
+            android:textColor="@color/text_primary" />
 
         <Button
             android:id="@+id/btnCrashRestart"

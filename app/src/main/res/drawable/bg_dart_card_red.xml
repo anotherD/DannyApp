@@ -3,7 +3,7 @@
     <!-- 1. Basis-Fläche -->
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/rot_haupt" />
+            <solid android:color="@color/live_match_dart_card_hit_bg" />
             <corners android:radius="@dimen/live_match_dart_card_corner_radius" />
         </shape>
     </item>
@@ -16,7 +16,7 @@
                 android:centerColor="@android:color/transparent"
                 android:centerY="0.16"
                 android:endColor="@android:color/transparent"
-                android:startColor="@color/rot_dunkel" />
+                android:startColor="@color/live_match_dart_card_hit_edge" />
             <corners android:radius="@dimen/live_match_dart_card_corner_radius" />
         </shape>
     </item>
@@ -29,7 +29,7 @@
                 android:centerColor="@android:color/transparent"
                 android:centerY="0.16"
                 android:endColor="@android:color/transparent"
-                android:startColor="@color/rot_dunkel" />
+                android:startColor="@color/live_match_dart_card_hit_edge" />
             <corners android:radius="@dimen/live_match_dart_card_corner_radius" />
         </shape>
     </item>
@@ -42,7 +42,7 @@
                 android:centerColor="@android:color/transparent"
                 android:centerX="0.14"
                 android:endColor="@android:color/transparent"
-                android:startColor="@color/rot_dunkel" />
+                android:startColor="@color/live_match_dart_card_hit_edge" />
             <corners android:radius="@dimen/live_match_dart_card_corner_radius" />
         </shape>
     </item>
@@ -55,7 +55,7 @@
                 android:centerColor="@android:color/transparent"
                 android:centerX="0.14"
                 android:endColor="@android:color/transparent"
-                android:startColor="@color/rot_dunkel" />
+                android:startColor="@color/live_match_dart_card_hit_edge" />
             <corners android:radius="@dimen/live_match_dart_card_corner_radius" />
         </shape>
     </item>

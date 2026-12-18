@@ -13,7 +13,7 @@
         android:layout_weight="1"
         android:gravity="start"
         android:textSize="@dimen/match_stats_row_text_size"
-        android:textColor="@color/grau_text_hell"
+        android:textColor="@color/text_primary"
         android:maxLines="1" />
 
     <TextView
@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:textSize="@dimen/match_stats_row_text_size"
-        android:textColor="@color/grau_text_gedaempft"
+        android:textColor="@color/text_secondary"
         android:maxLines="1" />
 
     <TextView
@@ -32,7 +32,7 @@
         android:layout_weight="1"
         android:gravity="end"
         android:textSize="@dimen/match_stats_row_text_size"
-        android:textColor="@color/grau_text_hell"
+        android:textColor="@color/text_primary"
         android:maxLines="1" />
 
 </LinearLayout>

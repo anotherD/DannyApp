@@ -12,7 +12,7 @@
         android:layout_height="@dimen/live_match_history_circle_size"
         android:background="@drawable/bg_history_round_circle"
         android:gravity="center"
-        android:textColor="@color/grau_text_gedaempft"
+        android:textColor="@color/text_secondary"
         android:textSize="@dimen/live_match_history_round_size"
         android:visibility="gone" />
 
@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:gravity="center"
-        android:textColor="@color/grau_text_hell"
+        android:textColor="@color/text_primary"
         android:textSize="@dimen/live_match_history_score_size"
         android:textStyle="bold" />
 
@@ -32,7 +32,7 @@
         android:layout_height="@dimen/live_match_history_circle_size"
         android:background="@drawable/bg_history_round_circle"
         android:gravity="center"
-        android:textColor="@color/grau_text_gedaempft"
+        android:textColor="@color/text_secondary"
         android:textSize="@dimen/live_match_history_round_size"
         android:visibility="gone" />
 </LinearLayout>

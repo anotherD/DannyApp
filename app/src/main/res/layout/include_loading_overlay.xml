@@ -46,7 +46,7 @@
             android:layout_marginTop="@dimen/loading_overlay_ticker_margin_top"
             android:gravity="center"
             android:maxLines="1"
-            android:textColor="@color/grau_text_gedaempft"
+            android:textColor="@color/text_secondary"
             android:textSize="@dimen/loading_overlay_ticker_size"
             android:visibility="gone" />
     </LinearLayout>

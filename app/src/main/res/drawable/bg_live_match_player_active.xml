@@ -4,9 +4,9 @@
     <corners android:radius="@dimen/live_match_header_card_radius" />
     <stroke
         android:width="@dimen/live_match_header_stroke_active"
-        android:color="@color/rot_haupt" />
+        android:color="@color/live_match_player_active_stroke" />
     <gradient
         android:angle="270"
-        android:startColor="@color/anthrazit_container"
-        android:endColor="@color/rot_container_dunkel" />
+        android:startColor="@color/live_match_player_active_start"
+        android:endColor="@color/live_match_player_active_end" />
 </shape>

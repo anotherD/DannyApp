@@ -31,7 +31,7 @@
                 android:gravity="center"
                 android:rotation="-90"
                 android:maxLines="1"
-                android:textColor="@color/grau_text_gedaempft"
+                android:textColor="@color/text_secondary"
                 android:textSize="@dimen/bracket_sidebar_text_size"
                 tools:text="#1" />
         </FrameLayout>
@@ -39,7 +39,7 @@
         <View
             android:layout_width="@dimen/bracket_divider_thickness"
             android:layout_height="match_parent"
-            android:background="@color/grau_rahmen_dunkel" />
+            android:background="@color/card_stroke" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="0dp"
@@ -56,7 +56,7 @@
                 android:layout_marginEnd="@dimen/bracket_match_name_margin_end"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="@color/grau_text_hell"
+                android:textColor="@color/text_primary"
                 android:textSize="@dimen/bracket_match_text_size"
                 app:layout_constraintBottom_toTopOf="@id/dividerBracketMatch"
                 app:layout_constraintEnd_toStartOf="@id/tvPlayer1Score"
@@ -70,7 +70,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="end"
                 android:maxLines="1"
-                android:textColor="@color/grau_text_hell"
+                android:textColor="@color/text_primary"
                 android:textSize="@dimen/bracket_match_text_size"
                 app:layout_constraintBottom_toTopOf="@id/dividerBracketMatch"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -82,7 +82,7 @@
                 android:id="@+id/dividerBracketMatch"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/bracket_divider_thickness"
-                android:background="@color/grau_rahmen_dunkel"
+                android:background="@color/card_stroke"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -96,7 +96,7 @@
                 android:layout_marginEnd="@dimen/bracket_match_name_margin_end"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="@color/grau_text_hell"
+                android:textColor="@color/text_primary"
                 android:textSize="@dimen/bracket_match_text_size"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/tvPlayer2Score"
@@ -110,7 +110,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="end"
                 android:maxLines="1"
-                android:textColor="@color/grau_text_hell"
+                android:textColor="@color/text_primary"
                 android:textSize="@dimen/bracket_match_text_size"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"

@@ -5,7 +5,7 @@
     android:id="@+id/liveMatchRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/anthrazit_hintergrund"
+    android:background="@color/screen_bg"
     tools:context=".ui.match.LiveMatchActivity">
 
     <!-- Info Banner: Tournament Name + Round & Distance -->
@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="@color/grau_text_gedaempft"
+            android:textColor="@color/text_secondary"
             android:textSize="@dimen/live_match_info_banner_text_size"
             app:layout_constrainedWidth="true"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -44,7 +44,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:maxLines="1"
-            android:textColor="@color/grau_text_gedaempft"
+            android:textColor="@color/text_secondary"
             android:textSize="@dimen/live_match_info_banner_text_size"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -84,7 +84,7 @@
                 android:gravity="center"
                 android:paddingHorizontal="@dimen/live_match_header_name_padding_h"
                 android:singleLine="true"
-                android:textColor="@color/grau_text_hell"
+                android:textColor="@color/text_primary"
                 android:textSize="@dimen/live_match_header_name_size"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -97,7 +97,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:textColor="@color/grau_text_hell"
+                android:textColor="@color/text_primary"
                 android:textSize="@dimen/live_match_header_score_size"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -116,7 +116,7 @@
                 app:layout_constraintBottom_toBottomOf="@id/tvPlayer1Score"
                 app:layout_constraintStart_toEndOf="@id/tvPlayer1Score"
                 app:layout_constraintTop_toTopOf="@id/tvPlayer1Score"
-                app:tint="@color/rot_hell" />
+                app:tint="@color/text_highlight" />
 
             <ImageView
                 android:id="@+id/ivStarterDartLeft"
@@ -148,7 +148,7 @@
                 android:gravity="center"
                 android:paddingHorizontal="@dimen/live_match_header_name_padding_h"
                 android:singleLine="true"
-                android:textColor="@color/grau_text_gedaempft"
+                android:textColor="@color/text_secondary"
                 android:textSize="@dimen/live_match_header_name_size"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -161,7 +161,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:textColor="@color/grau_text_gedaempft"
+                android:textColor="@color/text_secondary"
                 android:textSize="@dimen/live_match_header_score_size"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -179,7 +179,7 @@
                 app:layout_constraintBottom_toBottomOf="@id/tvPlayer2Score"
                 app:layout_constraintEnd_toStartOf="@id/tvPlayer2Score"
                 app:layout_constraintTop_toTopOf="@id/tvPlayer2Score"
-                app:tint="@color/rot_hell" />
+                app:tint="@color/text_highlight" />
 
             <ImageView
                 android:id="@+id/ivStarterDartRight"
@@ -228,7 +228,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="@string/live_match_legs_label"
-                android:textColor="@color/grau_text_gedaempft"
+                android:textColor="@color/text_secondary"
                 android:textSize="@dimen/live_match_legs_sets_label_size" />
 
             <TextView
@@ -236,7 +236,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:textColor="@color/grau_text_hell"
+                android:textColor="@color/text_primary"
                 android:textSize="@dimen/live_match_legs_sets_value_size"
                 android:textStyle="bold"
                 tools:text="2" />
@@ -255,7 +255,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/live_match_sets_label"
-                    android:textColor="@color/grau_text_gedaempft"
+                    android:textColor="@color/text_secondary"
                     android:textSize="@dimen/live_match_legs_sets_label_size" />
 
                 <TextView
@@ -263,7 +263,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="@color/grau_text_hell"
+                    android:textColor="@color/text_primary"
                     android:textSize="@dimen/live_match_legs_sets_value_size"
                     android:textStyle="bold"
                     tools:text="1" />
@@ -285,7 +285,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/live_match_average_label"
-                    android:textColor="@color/grau_text_gedaempft"
+                    android:textColor="@color/text_secondary"
                     android:textSize="@dimen/live_match_stat_label_size" />
 
                 <TextView
@@ -293,7 +293,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="@color/grau_text_hell"
+                    android:textColor="@color/text_primary"
                     android:textSize="@dimen/live_match_stat_value_size"
                     tools:text="123.40" />
 
@@ -304,7 +304,7 @@
                     android:layout_marginTop="@dimen/live_match_history_item_padding_v"
                     android:gravity="center"
                     android:text="@string/live_match_first9_label"
-                    android:textColor="@color/grau_text_gedaempft"
+                    android:textColor="@color/text_secondary"
                     android:textSize="@dimen/live_match_stat_label_size" />
 
                 <TextView
@@ -312,7 +312,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="@color/grau_text_hell"
+                    android:textColor="@color/text_primary"
                     android:textSize="@dimen/live_match_stat_value_size"
                     tools:text="65.07" />
 
@@ -323,7 +323,7 @@
                     android:layout_marginTop="@dimen/live_match_history_item_padding_v"
                     android:gravity="center"
                     android:text="@string/live_match_checkout_label"
-                    android:textColor="@color/grau_text_gedaempft"
+                    android:textColor="@color/text_secondary"
                     android:textSize="@dimen/live_match_stat_label_size" />
 
                 <TextView
@@ -331,7 +331,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="@color/grau_text_hell"
+                    android:textColor="@color/text_primary"
                     android:textSize="@dimen/live_match_stat_value_size"
                     tools:text="3/16" />
 
@@ -342,7 +342,7 @@
                     android:layout_marginTop="@dimen/live_match_history_item_padding_v"
                     android:gravity="center"
                     android:text="@string/live_match_checkout_percent_label"
-                    android:textColor="@color/grau_text_gedaempft"
+                    android:textColor="@color/text_secondary"
                     android:textSize="@dimen/live_match_stat_label_size" />
 
                 <TextView
@@ -350,7 +350,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="@color/grau_text_hell"
+                    android:textColor="@color/text_primary"
                     android:textSize="@dimen/live_match_stat_value_size"
                     tools:text="19 %" />
             </LinearLayout>
@@ -429,7 +429,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center"
-                            android:textColor="@color/grau_text_hell"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/live_match_dart_score_size"
                             android:textStyle="bold"
                             tools:text="60" />
@@ -439,7 +439,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center"
-                            android:textColor="@color/grau_text_hell"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/live_match_dart_sector_size"
                             tools:text="T20" />
                     </LinearLayout>
@@ -460,7 +460,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center"
-                            android:textColor="@color/grau_text_hell"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/live_match_dart_score_size"
                             android:textStyle="bold"
                             tools:text="60" />
@@ -470,7 +470,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center"
-                            android:textColor="@color/grau_text_hell"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/live_match_dart_sector_size"
                             tools:text="T20" />
                     </LinearLayout>
@@ -490,7 +490,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center"
-                            android:textColor="@color/grau_text_hell"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/live_match_dart_score_size"
                             android:textStyle="bold"
                             tools:text="57" />
@@ -500,7 +500,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center"
-                            android:textColor="@color/grau_text_hell"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/live_match_dart_sector_size"
                             tools:text="T19" />
                     </LinearLayout>
@@ -513,7 +513,7 @@
                         android:gravity="center"
                         android:maxLines="1"
                         android:text="@string/live_match_bull_off_label"
-                        android:textColor="@color/grau_text_hell"
+                        android:textColor="@color/text_primary"
                         android:textSize="@dimen/live_match_dart_score_size"
                         android:textStyle="bold"
                         android:visibility="gone" />
@@ -578,7 +578,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="@string/live_match_legs_label"
-                android:textColor="@color/grau_text_gedaempft"
+                android:textColor="@color/text_secondary"
                 android:textSize="@dimen/live_match_legs_sets_label_size" />
 
             <TextView
@@ -586,7 +586,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:textColor="@color/grau_text_hell"
+                android:textColor="@color/text_primary"
                 android:textSize="@dimen/live_match_legs_sets_value_size"
                 android:textStyle="bold"
                 tools:text="1" />
@@ -605,7 +605,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/live_match_sets_label"
-                    android:textColor="@color/grau_text_gedaempft"
+                    android:textColor="@color/text_secondary"
                     android:textSize="@dimen/live_match_legs_sets_label_size" />
 
                 <TextView
@@ -613,7 +613,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="@color/grau_text_hell"
+                    android:textColor="@color/text_primary"
                     android:textSize="@dimen/live_match_legs_sets_value_size"
                     android:textStyle="bold"
                     tools:text="0" />
@@ -635,7 +635,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/live_match_average_label"
-                    android:textColor="@color/grau_text_gedaempft"
+                    android:textColor="@color/text_secondary"
                     android:textSize="@dimen/live_match_stat_label_size" />
 
                 <TextView
@@ -643,7 +643,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="@color/grau_text_hell"
+                    android:textColor="@color/text_primary"
                     android:textSize="@dimen/live_match_stat_value_size"
                     tools:text="51.70" />
 
@@ -654,7 +654,7 @@
                     android:layout_marginTop="@dimen/live_match_history_item_padding_v"
                     android:gravity="center"
                     android:text="@string/live_match_first9_label"
-                    android:textColor="@color/grau_text_gedaempft"
+                    android:textColor="@color/text_secondary"
                     android:textSize="@dimen/live_match_stat_label_size" />
 
                 <TextView
@@ -662,7 +662,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="@color/grau_text_hell"
+                    android:textColor="@color/text_primary"
                     android:textSize="@dimen/live_match_stat_value_size"
                     tools:text="65.07" />
 
@@ -673,7 +673,7 @@
                     android:layout_marginTop="@dimen/live_match_history_item_padding_v"
                     android:gravity="center"
                     android:text="@string/live_match_checkout_label"
-                    android:textColor="@color/grau_text_gedaempft"
+                    android:textColor="@color/text_secondary"
                     android:textSize="@dimen/live_match_stat_label_size" />
 
                 <TextView
@@ -681,7 +681,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="@color/grau_text_hell"
+                    android:textColor="@color/text_primary"
                     android:textSize="@dimen/live_match_stat_value_size"
                     tools:text="1/12" />
 
@@ -692,7 +692,7 @@
                     android:layout_marginTop="@dimen/live_match_history_item_padding_v"
                     android:gravity="center"
                     android:text="@string/live_match_checkout_percent_label"
-                    android:textColor="@color/grau_text_gedaempft"
+                    android:textColor="@color/text_secondary"
                     android:textSize="@dimen/live_match_stat_label_size" />
 
                 <TextView
@@ -700,7 +700,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="@color/grau_text_hell"
+                    android:textColor="@color/text_primary"
                     android:textSize="@dimen/live_match_stat_value_size"
                     tools:text="8 %" />
             </LinearLayout>

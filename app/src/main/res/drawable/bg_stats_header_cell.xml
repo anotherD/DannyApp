@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
-        <color android:color="@color/grau_rahmen_dunkel" />
+        <color android:color="@color/stats_table_grid_stroke" />
     </item>
     <item
         android:bottom="1dp"
         android:right="1dp">
-        <color android:color="@color/anthrazit_container_hoch" />
+        <color android:color="@color/stats_table_header_bg" />
     </item>
 </layer-list>

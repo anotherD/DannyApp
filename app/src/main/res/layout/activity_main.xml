@@ -125,7 +125,7 @@
                     android:includeFontPadding="false"
                     android:letterSpacing="0.12"
                     android:maxLines="1"
-                    android:shadowColor="@color/anthrazit_hintergrund"
+                    android:shadowColor="@color/screen_bg"
                     android:shadowDx="0"
                     android:shadowDy="2"
                     android:shadowRadius="8"

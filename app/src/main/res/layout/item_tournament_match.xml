@@ -26,7 +26,7 @@
             android:id="@+id/tvBoardHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/rot_hell"
+            android:textColor="@color/text_highlight"
             android:textSize="@dimen/match_card_badge_size"
             android:textStyle="bold"
             tools:text="Board 1" />
@@ -139,7 +139,7 @@
         android:paddingHorizontal="@dimen/match_card_badge_pad_h"
         android:paddingTop="@dimen/match_badge_padding_v"
         android:paddingBottom="@dimen/match_badge_padding_v"
-        android:textColor="@color/grau_text_gedaempft"
+        android:textColor="@color/text_secondary"
         android:textSize="@dimen/match_card_badge_size"
         app:layout_constraintEnd_toEndOf="@id/cardMatch"
         app:layout_constraintStart_toStartOf="@id/cardMatch"

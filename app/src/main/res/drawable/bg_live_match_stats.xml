@@ -5,7 +5,7 @@
         android:bottom="@dimen/live_match_stats_padding_v"
         android:top="@dimen/live_match_stats_padding_v">
         <shape android:shape="rectangle">
-            <solid android:color="@color/anthrazit_container_niedrig" />
+            <solid android:color="@color/stats_table_section_bg" />
         </shape>
     </item>
 
@@ -16,8 +16,8 @@
         <shape android:shape="rectangle">
             <gradient
                 android:angle="270"
-                android:startColor="@color/anthrazit_hintergrund"
-                android:endColor="@color/anthrazit_container_niedrig" />
+                android:startColor="@color/screen_bg"
+                android:endColor="@color/stats_table_section_bg" />
         </shape>
     </item>
 
@@ -28,8 +28,8 @@
         <shape android:shape="rectangle">
             <gradient
                 android:angle="270"
-                android:startColor="@color/anthrazit_container_niedrig"
-                android:endColor="@color/anthrazit_hintergrund" />
+                android:startColor="@color/stats_table_section_bg"
+                android:endColor="@color/screen_bg" />
         </shape>
     </item>
 </layer-list>
