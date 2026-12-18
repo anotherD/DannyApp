@@ -156,7 +156,11 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
             }
 
             val winnerName: String? = summary.winnerId?.let { winnerId ->
-                if (winnerId == USER_ID) getApplication<Application>().getString(R.string.player_name_you) else allPlayers[winnerId]?.name ?: getApplication<Application>().getString(R.string.player_name_unknown)
+                UIHelper.resolvePlayerUiInfo(
+                    playerId = winnerId,
+                    player = allPlayers[winnerId],
+                    careerWithProfile = careerWithProfile
+                ).name
             }
 
             val qualifierWinners: List<PlayerUiInfo>? = if (summary.qualifierWinnerIds.isNotEmpty()) {

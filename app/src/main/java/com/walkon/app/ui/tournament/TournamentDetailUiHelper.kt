@@ -307,16 +307,20 @@ object TournamentDetailUiHelper {
         return when {
             sizeCurr == sizeNext * 2 -> matchIndex / 2
             sizeCurr == sizeNext -> {
-                if (matchItem?.isCompleted == true && (matchItem.winnerId ?: 0L) > 0L) {
+                if (matchItem?.isCompleted == true && matchItem.winnerId != null) {
                     val idx = roundMatchesNext.indexOfFirst { it.player1.id == matchItem.winnerId || it.player2.id == matchItem.winnerId }
                     if (idx >= 0) {
                         return idx
+                    } else if (isOpenDrawRound) {
+                        return -1
                     }
                 }
                 val isL48Round = matchItem?.match?.round == TournamentRound.L48.name || roundMatchesR.firstOrNull()?.match?.round == TournamentRound.L48.name
                 if (isL48Round) {
                     val targetIdx = AdvanceTournamentRoundUseCase.resolveNextRoundSlot(TournamentEvent.EUROPEAN_TOUR, TournamentRound.L48, matchIndex).first
                     if (targetIdx >= 0) targetIdx else matchIndex
+                } else if (isOpenDrawRound) {
+                    -1
                 } else {
                     matchIndex
                 }

@@ -167,7 +167,6 @@
     <string name="tournament_placeholder_top16_seed">Top 16 Seed #%d</string>
     <string name="tournament_review_not_qualified">Nicht qualifiziert</string>
     <string name="tournament_not_found">Turnier nicht gefunden.</string>
-    <string name="player_name_you">Du</string>
     <string name="player_name_unknown">Unbekannt</string>
     <string name="tournament_match_group_index_format">Gruppe %1$s • #%2$s-%3$d</string>
     <string name="tournament_match_index_format">#%1$s-%2$d</string>
