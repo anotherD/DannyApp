@@ -25,6 +25,7 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
     private lateinit var adapter: OrderOfMeritAdapter
     private lateinit var rvOom: RecyclerView
     private lateinit var tvEmptyOom: TextView
+    private lateinit var layoutOomLoadingOverlay: View
 
     private lateinit var cardStickyUserTop: MaterialCardView
     private lateinit var tvStickyRankTop: TextView
@@ -51,6 +52,7 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
 
         rvOom = view.findViewById(R.id.rvOrderOfMerit)
         tvEmptyOom = view.findViewById(R.id.tvEmptyOom)
+        layoutOomLoadingOverlay = view.findViewById(R.id.layoutOomLoadingOverlay)
 
         cardStickyUserTop = view.findViewById(R.id.cardStickyUserTop)
         tvStickyRankTop = cardStickyUserTop.findViewById(R.id.tvStickyRank)
@@ -194,7 +196,13 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
                 flow.combine(viewModel.isLoading) { entries, isLoading ->
                     entries to isLoading
                 }.collect { (entries, isLoading) ->
-                    if (isLoading && entries.isEmpty()) {
+                    val showLoading = isLoading && entries.isEmpty()
+                    UIHelper.bindLoadingOverlay(
+                        layoutOomLoadingOverlay,
+                        isVisible = showLoading,
+                        message = getString(R.string.loading)
+                    )
+                    if (showLoading) {
                         tvEmptyOom.visibility = View.GONE
                         rvOom.visibility = View.GONE
                         hideAllStickyViews()

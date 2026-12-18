@@ -6,7 +6,6 @@ import android.view.View
 import android.widget.Button
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
-import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.lifecycle.Lifecycle
@@ -39,8 +38,6 @@ import kotlinx.coroutines.launch
 class TournamentDetailActivity : BaseActivity() {
 
     private val viewModel: TournamentDetailViewModel by viewModels()
-
-    private lateinit var pbLoading: ProgressBar
 
     // Floating Action Buttons (FABs)
     private lateinit var layoutFabContainer: View
@@ -138,9 +135,7 @@ class TournamentDetailActivity : BaseActivity() {
     }
 
     private fun initViews() {
-        pbLoading = findViewById(R.id.pbLoading)
         layoutSimulatingOverlay = findViewById(R.id.layoutSimulatingOverlay)
-        layoutSimulatingOverlay.findViewById<TextView>(R.id.tvOverlayMessage).setText(R.string.simulating_tournament)
 
         // Common Header Card
         cardTournamentHeader = findViewById(R.id.cardTournamentHeader)
@@ -286,14 +281,20 @@ class TournamentDetailActivity : BaseActivity() {
         updateFabState(state)
         when (state) {
             is TournamentDetailState.Loading -> {
-                pbLoading.visibility = View.VISIBLE
+                UIHelper.bindLoadingOverlay(
+                    layoutSimulatingOverlay,
+                    isVisible = true,
+                    message = getString(R.string.loading)
+                )
                 cardTournamentHeader.visibility = View.GONE
                 layoutHeroActionRow.visibility = View.GONE
                 layoutTournamentContent.visibility = View.GONE
             }
 
             is TournamentDetailState.Preview -> {
-                pbLoading.visibility = View.GONE
+                if (viewModel.simulationOverlayState.value == null) {
+                    UIHelper.bindLoadingOverlay(layoutSimulatingOverlay, isVisible = false)
+                }
                 cardTournamentHeader.visibility = View.VISIBLE
                 tvPreviewPrizeFund.visibility = View.VISIBLE
                 tvReviewWinnerLabel.visibility = View.GONE
@@ -328,7 +329,9 @@ class TournamentDetailActivity : BaseActivity() {
             }
 
             is TournamentDetailState.Active -> {
-                pbLoading.visibility = View.GONE
+                if (viewModel.simulationOverlayState.value == null) {
+                    UIHelper.bindLoadingOverlay(layoutSimulatingOverlay, isVisible = false)
+                }
                 cardTournamentHeader.visibility = View.VISIBLE
                 tvPreviewPrizeFund.visibility = View.GONE
                 tvReviewWinnerLabel.visibility = View.GONE
@@ -409,7 +412,9 @@ class TournamentDetailActivity : BaseActivity() {
             }
 
             is TournamentDetailState.Review -> {
-                pbLoading.visibility = View.GONE
+                if (viewModel.simulationOverlayState.value == null) {
+                    UIHelper.bindLoadingOverlay(layoutSimulatingOverlay, isVisible = false)
+                }
                 cardTournamentHeader.visibility = View.VISIBLE
                 tvPreviewPrizeFund.visibility = View.GONE
                 layoutHeroActionRow.visibility = View.GONE
@@ -478,7 +483,9 @@ class TournamentDetailActivity : BaseActivity() {
             }
 
             is TournamentDetailState.Error -> {
-                pbLoading.visibility = View.GONE
+                if (viewModel.simulationOverlayState.value == null) {
+                    UIHelper.bindLoadingOverlay(layoutSimulatingOverlay, isVisible = false)
+                }
                 cardTournamentHeader.visibility = View.GONE
                 layoutHeroActionRow.visibility = View.GONE
                 layoutTournamentContent.visibility = View.GONE

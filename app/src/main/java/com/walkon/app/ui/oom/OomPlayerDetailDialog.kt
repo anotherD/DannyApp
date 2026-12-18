@@ -40,13 +40,36 @@ object OomPlayerDetailDialog {
         initialType: OrderOfMeritType = OrderOfMeritType.OOM
     ) {
         if (careerId <= 0L || (playerId <= 0L && playerId != USER_ID)) return
+        val dialogView = LayoutInflater.from(activity).inflate(R.layout.dialog_oom_player_detail, null)
+        val layoutLoadingOverlay = dialogView.findViewById<View>(R.id.layoutPlayerDetailLoadingOverlay)
+        if (layoutLoadingOverlay != null) {
+            UIHelper.bindLoadingOverlay(layoutLoadingOverlay, isVisible = true, message = activity.getString(R.string.loading))
+        }
+
+        val dialog = MaterialAlertDialogBuilder(activity)
+            .setView(dialogView)
+            .setPositiveButton(R.string.dialog_close, null)
+            .create()
+
+        dialog.setOnShowListener {
+            DialogHelper.styleDialogButtons(dialog)
+        }
+        dialog.show()
+        DialogHelper.configureDialogWindow(dialog)
+
         activity.lifecycleScope.launch {
             try {
                 val breakdown = activity.appContainer.getOrderOfMeritUseCase.getPlayerBreakdown(careerId, playerId, initialType)
-                if (!activity.isFinishing && !activity.isDestroyed) {
-                    show(activity, breakdown)
+                if (!activity.isFinishing && !activity.isDestroyed && dialog.isShowing) {
+                    populateDialogContent(activity, dialogView, breakdown)
+                    if (layoutLoadingOverlay != null) {
+                        UIHelper.bindLoadingOverlay(layoutLoadingOverlay, isVisible = false)
+                    }
                 }
             } catch (e: Exception) {
+                if (dialog.isShowing) {
+                    dialog.dismiss()
+                }
                 activity.appContainer.reportError("Spieler-Details laden", e)
             }
         }
@@ -54,6 +77,11 @@ object OomPlayerDetailDialog {
 
     fun showStaticProfile(context: Context, player: Player) {
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_oom_player_detail, null)
+        val layoutLoadingOverlay = dialogView.findViewById<View>(R.id.layoutPlayerDetailLoadingOverlay)
+        if (layoutLoadingOverlay != null) {
+            UIHelper.bindLoadingOverlay(layoutLoadingOverlay, isVisible = false)
+        }
+
         val tvPlayerName = dialogView.findViewById<TextView>(R.id.tvOomDetailPlayerName)
         val chipGroupTabs = dialogView.findViewById<ChipGroup>(R.id.chipGroupOomDetailTabs)
         val scrollProfile = dialogView.findViewById<ScrollView>(R.id.scrollOomTabProfile)
@@ -117,6 +145,30 @@ object OomPlayerDetailDialog {
 
     fun show(context: Context, breakdown: OrderOfMeritPlayerBreakdown) {
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_oom_player_detail, null)
+        val layoutLoadingOverlay = dialogView.findViewById<View>(R.id.layoutPlayerDetailLoadingOverlay)
+        if (layoutLoadingOverlay != null) {
+            UIHelper.bindLoadingOverlay(layoutLoadingOverlay, isVisible = false)
+        }
+
+        populateDialogContent(context, dialogView, breakdown)
+
+        val dialog = MaterialAlertDialogBuilder(context)
+            .setView(dialogView)
+            .setPositiveButton(R.string.dialog_close, null)
+            .create()
+
+        dialog.setOnShowListener {
+            DialogHelper.styleDialogButtons(dialog)
+        }
+        dialog.show()
+        DialogHelper.configureDialogWindow(dialog)
+    }
+
+    private fun populateDialogContent(
+        context: Context,
+        dialogView: View,
+        breakdown: OrderOfMeritPlayerBreakdown
+    ) {
         val tvPlayerName = dialogView.findViewById<TextView>(R.id.tvOomDetailPlayerName)
 
         val chipGroupTabs = dialogView.findViewById<ChipGroup>(R.id.chipGroupOomDetailTabs)
@@ -283,17 +335,6 @@ object OomPlayerDetailDialog {
         chipZeroPrize.setOnCheckedChangeListener(chipCheckedChangeListener)
 
         renderResults()
-
-        val dialog = MaterialAlertDialogBuilder(context)
-            .setView(dialogView)
-            .setPositiveButton(R.string.dialog_close, null)
-            .create()
-
-        dialog.setOnShowListener {
-            DialogHelper.styleDialogButtons(dialog)
-        }
-        dialog.show()
-        DialogHelper.configureDialogWindow(dialog)
     }
 
     private fun bindProfileRankings(

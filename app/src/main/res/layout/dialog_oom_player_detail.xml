@@ -1,337 +1,350 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:paddingTop="@dimen/dialog_padding">
+    android:layout_height="wrap_content">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="@dimen/info_dialog_padding_h"
-        android:paddingBottom="@dimen/info_dialog_spacing_medium">
-
-        <TextView
-            android:id="@+id/tvOomDetailPlayerName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="?attr/colorOnSurface"
-            android:textSize="@dimen/dialog_title_size"
-            android:textStyle="bold"
-            tools:text="Luke Humphries" />
-
-    </LinearLayout>
-
-    <com.google.android.material.chip.ChipGroup
-        android:id="@+id/chipGroupOomDetailTabs"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:paddingBottom="@dimen/chip_group_pad_v"
-        app:checkedChip="@id/chipOomTabProfile"
-        app:chipSpacingHorizontal="@dimen/chip_spacing"
-        app:selectionRequired="true"
-        app:singleLine="true"
-        app:singleSelection="true">
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipOomTabProfile"
-            style="@style/Widget.WalkOn.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:checked="true"
-            android:text="@string/oom_player_detail_tab_profile" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipOomTabPrizes"
-            style="@style/Widget.WalkOn.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/oom_player_detail_tab_prizes" />
-
-    </com.google.android.material.chip.ChipGroup>
-
-    <com.google.android.material.divider.MaterialDivider
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/info_dialog_padding_h" />
-
-    <!-- Tab 1: Profil -->
-    <ScrollView
-        android:id="@+id/scrollOomTabProfile"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:fillViewport="true"
-        android:visibility="visible">
+        android:paddingTop="@dimen/dialog_padding">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/info_dialog_padding_h"
-            android:paddingVertical="@dimen/info_dialog_padding_v">
+            android:paddingBottom="@dimen/info_dialog_spacing_medium">
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvOomDetailPlayerName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:id="@+id/layoutProfileRankings"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:paddingStart="@dimen/player_profile_info_padding_left"
-                    android:paddingEnd="0dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="@dimen/player_profile_ranking_spacing"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvRankingLabelOom"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/oom_tab_oom"
-                            android:textColor="?attr/colorOnSurfaceVariant"
-                            android:textSize="@dimen/player_profile_ranking_label_size" />
-
-                        <TextView
-                            android:id="@+id/tvRankingValueOom"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="?attr/colorOnSurface"
-                            android:textSize="@dimen/player_profile_ranking_value_size"
-                            android:textStyle="bold"
-                            tools:text="#1 (£1.000.000)" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="@dimen/player_profile_ranking_spacing"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvRankingLabelPt"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/oom_tab_pt"
-                            android:textColor="?attr/colorOnSurfaceVariant"
-                            android:textSize="@dimen/player_profile_ranking_label_size" />
-
-                        <TextView
-                            android:id="@+id/tvRankingValuePt"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="?attr/colorOnSurface"
-                            android:textSize="@dimen/player_profile_ranking_value_size"
-                            android:textStyle="bold"
-                            tools:text="#2 (£250.000)" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="@dimen/player_profile_ranking_spacing"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvRankingLabelPc"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/oom_tab_pc"
-                            android:textColor="?attr/colorOnSurfaceVariant"
-                            android:textSize="@dimen/player_profile_ranking_label_size" />
-
-                        <TextView
-                            android:id="@+id/tvRankingValuePc"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="?attr/colorOnSurface"
-                            android:textSize="@dimen/player_profile_ranking_value_size"
-                            android:textStyle="bold"
-                            tools:text="#3 (£100.000)" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvRankingLabelEt"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/oom_tab_et"
-                            android:textColor="?attr/colorOnSurfaceVariant"
-                            android:textSize="@dimen/player_profile_ranking_label_size" />
-
-                        <TextView
-                            android:id="@+id/tvRankingValueEt"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="?attr/colorOnSurface"
-                            android:textSize="@dimen/player_profile_ranking_value_size"
-                            android:textStyle="bold"
-                            tools:text="#4 (£50.000)" />
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-                <com.google.android.material.card.MaterialCardView
-                    style="@style/Widget.WalkOn.Card.Compact"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:cardCornerRadius="@dimen/player_profile_image_corner_radius">
-
-                    <ImageView
-                        android:id="@+id/ivPlayerProfileImage"
-                        android:layout_width="@dimen/player_profile_image_width"
-                        android:layout_height="@dimen/player_profile_image_height"
-                        android:contentDescription="@string/cd_player_portrait"
-                        android:scaleType="matrix" />
-
-                </com.google.android.material.card.MaterialCardView>
-
-            </LinearLayout>
-
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.WalkOn.Card.Compact"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/info_dialog_spacing_medium"
-                app:cardBackgroundColor="@color/anthrazit_container">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/info_dialog_padding_h">
-
-                    <TextView
-                        android:id="@+id/tvProfileStatsTitle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textSize="@dimen/info_dialog_header_size"
-                        android:textStyle="bold"
-                        tools:text="Saison-Statistiken (Saison 1)" />
-
-                    <LinearLayout
-                        android:id="@+id/layoutProfileStatsRows"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/info_dialog_spacing_small"
-                        android:orientation="vertical" />
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-        </LinearLayout>
-
-    </ScrollView>
-
-    <!-- Tab 2: Preisgelder -->
-    <LinearLayout
-        android:id="@+id/layoutOomTabPrizes"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:visibility="gone">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="@dimen/info_dialog_padding_h"
-            android:paddingTop="@dimen/info_dialog_padding_v">
-
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.WalkOn.TextInputLayout.Dropdown"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/oom_player_detail_ranking_hint">
-
-                <AutoCompleteTextView
-                    android:id="@+id/actvOomDetailRanking"
-                    style="@style/Widget.WalkOn.AutoCompleteTextView.Dropdown"
-                    android:hint="@string/oom_player_detail_ranking_hint" />
-
-            </com.google.android.material.textfield.TextInputLayout>
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="@dimen/dialog_title_size"
+                android:textStyle="bold"
+                tools:text="Luke Humphries" />
 
         </LinearLayout>
 
         <com.google.android.material.chip.ChipGroup
-            android:id="@+id/chipGroupOomDetailFilters"
+            android:id="@+id/chipGroupOomDetailTabs"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:paddingTop="@dimen/chip_group_pad_v"
             android:paddingBottom="@dimen/chip_group_pad_v"
+            app:checkedChip="@id/chipOomTabProfile"
             app:chipSpacingHorizontal="@dimen/chip_spacing"
+            app:selectionRequired="true"
             app:singleLine="true"
-            app:singleSelection="false">
+            app:singleSelection="true">
 
             <com.google.android.material.chip.Chip
-                android:id="@+id/chipOomFilterQualifiers"
+                android:id="@+id/chipOomTabProfile"
                 style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:checked="false"
-                android:text="@string/oom_player_detail_filter_qualifiers" />
+                android:checked="true"
+                android:text="@string/oom_player_detail_tab_profile" />
 
             <com.google.android.material.chip.Chip
-                android:id="@+id/chipOomFilterZeroPrize"
+                android:id="@+id/chipOomTabPrizes"
                 style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:checked="false"
-                android:text="@string/oom_player_detail_filter_zero_prize" />
+                android:text="@string/oom_player_detail_tab_prizes" />
 
         </com.google.android.material.chip.ChipGroup>
 
-        <ScrollView
-            android:id="@+id/scrollOomPlayerDetail"
+        <com.google.android.material.divider.MaterialDivider
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fillViewport="true">
+            android:layout_marginHorizontal="@dimen/info_dialog_padding_h" />
+
+        <!-- Tab 1: Profil -->
+        <ScrollView
+            android:id="@+id/scrollOomTabProfile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fillViewport="true"
+            android:visibility="visible">
 
             <LinearLayout
-                android:id="@+id/layoutOomDetailContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:paddingHorizontal="@dimen/info_dialog_padding_h"
                 android:paddingVertical="@dimen/info_dialog_padding_v">
 
-                <TextView
-                    android:id="@+id/tvOomDetailEmpty"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/oom_player_detail_empty"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:textSize="@dimen/info_dialog_body_size"
-                    android:visibility="gone" />
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/layoutProfileRankings"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/player_profile_info_padding_left"
+                        android:paddingEnd="0dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/player_profile_ranking_spacing"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvRankingLabelOom"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/oom_tab_oom"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textSize="@dimen/player_profile_ranking_label_size" />
+
+                            <TextView
+                                android:id="@+id/tvRankingValueOom"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="@dimen/player_profile_ranking_value_size"
+                                android:textStyle="bold"
+                                tools:text="#1 (£1.000.000)" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/player_profile_ranking_spacing"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvRankingLabelPt"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/oom_tab_pt"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textSize="@dimen/player_profile_ranking_label_size" />
+
+                            <TextView
+                                android:id="@+id/tvRankingValuePt"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="@dimen/player_profile_ranking_value_size"
+                                android:textStyle="bold"
+                                tools:text="#2 (£250.000)" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/player_profile_ranking_spacing"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvRankingLabelPc"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/oom_tab_pc"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textSize="@dimen/player_profile_ranking_label_size" />
+
+                            <TextView
+                                android:id="@+id/tvRankingValuePc"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="@dimen/player_profile_ranking_value_size"
+                                android:textStyle="bold"
+                                tools:text="#3 (£100.000)" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvRankingLabelEt"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/oom_tab_et"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textSize="@dimen/player_profile_ranking_label_size" />
+
+                            <TextView
+                                android:id="@+id/tvRankingValueEt"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="@dimen/player_profile_ranking_value_size"
+                                android:textStyle="bold"
+                                tools:text="#4 (£50.000)" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/Widget.WalkOn.Card.Compact"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="@dimen/player_profile_image_corner_radius">
+
+                        <ImageView
+                            android:id="@+id/ivPlayerProfileImage"
+                            android:layout_width="@dimen/player_profile_image_width"
+                            android:layout_height="@dimen/player_profile_image_height"
+                            android:contentDescription="@string/cd_player_portrait"
+                            android:scaleType="matrix" />
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.WalkOn.Card.Compact"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/info_dialog_spacing_medium"
+                    app:cardBackgroundColor="@color/anthrazit_container">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/info_dialog_padding_h">
+
+                        <TextView
+                            android:id="@+id/tvProfileStatsTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="@dimen/info_dialog_header_size"
+                            android:textStyle="bold"
+                            tools:text="Saison-Statistiken (Saison 1)" />
+
+                        <LinearLayout
+                            android:id="@+id/layoutProfileStatsRows"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/info_dialog_spacing_small"
+                            android:orientation="vertical" />
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
 
             </LinearLayout>
 
         </ScrollView>
 
+        <!-- Tab 2: Preisgelder -->
+        <LinearLayout
+            android:id="@+id/layoutOomTabPrizes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/info_dialog_padding_h"
+                android:paddingTop="@dimen/info_dialog_padding_v">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.WalkOn.TextInputLayout.Dropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/oom_player_detail_ranking_hint">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/actvOomDetailRanking"
+                        style="@style/Widget.WalkOn.AutoCompleteTextView.Dropdown"
+                        android:hint="@string/oom_player_detail_ranking_hint" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupOomDetailFilters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:paddingTop="@dimen/chip_group_pad_v"
+                android:paddingBottom="@dimen/chip_group_pad_v"
+                app:chipSpacingHorizontal="@dimen/chip_spacing"
+                app:singleLine="true"
+                app:singleSelection="false">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipOomFilterQualifiers"
+                    style="@style/Widget.WalkOn.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="false"
+                    android:text="@string/oom_player_detail_filter_qualifiers" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipOomFilterZeroPrize"
+                    style="@style/Widget.WalkOn.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="false"
+                    android:text="@string/oom_player_detail_filter_zero_prize" />
+
+            </com.google.android.material.chip.ChipGroup>
+
+            <ScrollView
+                android:id="@+id/scrollOomPlayerDetail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:id="@+id/layoutOomDetailContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="@dimen/info_dialog_padding_h"
+                    android:paddingVertical="@dimen/info_dialog_padding_v">
+
+                    <TextView
+                        android:id="@+id/tvOomDetailEmpty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/oom_player_detail_empty"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textSize="@dimen/info_dialog_body_size"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+            </ScrollView>
+
+        </LinearLayout>
+
     </LinearLayout>
 
-</LinearLayout>
+    <include
+        android:id="@+id/layoutPlayerDetailLoadingOverlay"
+        layout="@layout/include_loading_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+</FrameLayout>
