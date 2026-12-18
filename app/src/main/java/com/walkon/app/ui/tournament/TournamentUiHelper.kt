@@ -259,8 +259,8 @@ object TournamentUiHelper {
             model.status == TournamentStatus.COMPLETED -> {
                 innerLayout?.alpha = 0.65f
                 if (cardView != null) {
-                    cardView.setCardBackgroundColor(ContextCompat.getColor(context, R.color.anthrazit_container_niedrig))
-                    cardView.strokeColor = ContextCompat.getColor(context, R.color.grau_rahmen_dunkel)
+                    cardView.setCardBackgroundColor(ContextCompat.getColor(context, R.color.tournament_card_completed))
+                    cardView.strokeColor = ContextCompat.getColor(context, R.color.tournament_card_stroke_completed)
                     cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_card_stroke_thin)
                 }
             }
@@ -273,8 +273,8 @@ object TournamentUiHelper {
             else -> {
                 innerLayout?.alpha = 1.0f
                 if (cardView != null) {
-                    cardView.setCardBackgroundColor(ContextCompat.getColor(context, R.color.anthrazit_flaeche))
-                    cardView.strokeColor = ContextCompat.getColor(context, R.color.grau_rahmen_dunkel)
+                    cardView.setCardBackgroundColor(ContextCompat.getColor(context, R.color.tournament_card_planned))
+                    cardView.strokeColor = ContextCompat.getColor(context, R.color.tournament_card_stroke_planned)
                     cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_card_stroke_thin)
                 }
             }
@@ -389,11 +389,11 @@ object TournamentUiHelper {
         val isMajorQualifier = isQualifier && !isEtQualifier
 
         val (strokeColorRes, bgColorRes) = when {
-            isMajor -> R.color.badge_major to R.color.surface_major_tint
-            isMajorQualifier -> R.color.badge_major_qualifier to R.color.surface_major_tint
-            isEuropeanTour -> R.color.badge_european_tour to R.color.surface_et_tint
-            isEtQualifier -> R.color.badge_et_qualifier to R.color.surface_et_tint
-            else -> R.color.grau_rahmen to R.color.surface_karte_aktiv
+            isMajor -> R.color.tournament_card_stroke_major to R.color.tournament_card_major
+            isMajorQualifier -> R.color.tournament_card_stroke_major_qualifier to R.color.tournament_card_major
+            isEuropeanTour -> R.color.tournament_card_stroke_european_tour to R.color.tournament_card_european_tour
+            isEtQualifier -> R.color.tournament_card_stroke_et_qualifier to R.color.tournament_card_european_tour
+            else -> R.color.tournament_card_stroke_players_championship to R.color.tournament_card_players_championship
         }
         if (strokeWidthResId != null) {
             card.strokeWidth = context.resources.getDimensionPixelSize(strokeWidthResId)
