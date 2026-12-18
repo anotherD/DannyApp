@@ -14,6 +14,8 @@
     <dimen name="action_button_icon_size">25.82dp</dimen>
     <dimen name="action_button_icon_padding">10.33dp</dimen>
     <dimen name="action_button_elevation">5.16dp</dimen>
+    <dimen name="action_button_corner_radius">15.49dp</dimen>
+    <dimen name="action_button_highlight_width">1.94dp</dimen>
 
     <dimen name="loading_overlay_text_size">20.66dp</dimen>
     <dimen name="loading_overlay_spacing">25.82dp</dimen>

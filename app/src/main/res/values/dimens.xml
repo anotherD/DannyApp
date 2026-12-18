@@ -13,6 +13,8 @@
     <dimen name="action_button_icon_size">20dp</dimen>
     <dimen name="action_button_icon_padding">8dp</dimen>
     <dimen name="action_button_elevation">4dp</dimen>
+    <dimen name="action_button_corner_radius">12dp</dimen>
+    <dimen name="action_button_highlight_width">1.5dp</dimen>
 
     <dimen name="loading_overlay_text_size">16dp</dimen>
     <dimen name="loading_overlay_spacing">20dp</dimen>
