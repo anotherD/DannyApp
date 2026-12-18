@@ -513,7 +513,7 @@ object UIHelper {
 
         val cardStrokeColor = ContextCompat.getColor(
             context,
-            if (item.isUserMatch) R.color.rot_haupt else R.color.grau_rahmen_dunkel
+            if (item.isUserMatch) R.color.match_card_stroke_user else R.color.match_card_stroke_default
         )
         val badgeStrokeWidth = context.resources.getDimensionPixelSize(R.dimen.match_card_stroke_width)
 

@@ -88,6 +88,8 @@
     <color name="match_card_completed">@color/anthrazit_flaeche</color>
     <color name="match_card_user">@color/rot_container_dunkel</color>
     <color name="match_card_pending">@color/surface_grau_heller</color>
+    <color name="match_card_stroke_user">@color/rot_haupt</color>
+    <color name="match_card_stroke_default">@color/grau_rahmen_dunkel</color>
 
     <!-- Scolia Status Colors -->
     <color name="scolia_status_disconnected">@color/grau_text_mittel</color>
