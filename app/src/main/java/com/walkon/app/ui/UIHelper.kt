@@ -25,6 +25,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.inputmethod.InputMethodManager
+import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.HorizontalScrollView
 import android.widget.ImageView
@@ -962,6 +963,21 @@ object UIHelper {
                 autoCompleteTextView.showDropDown()
             }
         }
+    }
+
+    /**
+     * Erstellt einen ArrayAdapter für Dialog-Auswahloptionen mit dem skalierten Custom-Layout item_dialog_option.xml.
+     */
+    fun createDialogOptionsAdapter(context: Context, items: Array<CharSequence>): ArrayAdapter<CharSequence> {
+        return ArrayAdapter(context, R.layout.item_dialog_option, android.R.id.text1, items)
+    }
+
+    fun createDialogOptionsAdapter(context: Context, items: Array<String>): ArrayAdapter<CharSequence> {
+        return ArrayAdapter(context, R.layout.item_dialog_option, android.R.id.text1, items as Array<CharSequence>)
+    }
+
+    fun createDialogOptionsAdapter(context: Context, items: List<String>): ArrayAdapter<CharSequence> {
+        return ArrayAdapter(context, R.layout.item_dialog_option, android.R.id.text1, items)
     }
 }
 

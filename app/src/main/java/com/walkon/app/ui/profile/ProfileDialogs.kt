@@ -243,7 +243,7 @@ object ProfileDialogs {
             }
             val pickerDialog = MaterialAlertDialogBuilder(context)
                 .setTitle(R.string.profile_avatar_title)
-                .setItems(options.toTypedArray()) { _, choiceIndex ->
+                .setAdapter(UIHelper.createDialogOptionsAdapter(context, options)) { _, choiceIndex ->
                     when (choiceIndex) {
                         0 -> imagePicker.launchCamera(context) { uri -> handleSelectedImage(uri) }
                         1 -> imagePicker.launchGallery { uri -> handleSelectedImage(uri) }

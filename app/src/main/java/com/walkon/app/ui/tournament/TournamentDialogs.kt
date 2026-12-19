@@ -245,7 +245,7 @@ object TournamentDialogs {
 
         val dialog = MaterialAlertDialogBuilder(context)
             .setTitle(context.getString(R.string.user_match_control_title))
-            .setItems(options) { _, which ->
+            .setAdapter(UIHelper.createDialogOptionsAdapter(context, options)) { _, which ->
                 val selectedOption = options[which]
                 when (selectedOption) {
                     setWinnerOption -> onSetWinner(matchModel)
@@ -281,7 +281,7 @@ object TournamentDialogs {
 
         val dialog = MaterialAlertDialogBuilder(context)
             .setTitle(context.getString(R.string.user_match_set_winner_title))
-            .setItems(choices) { _, which ->
+            .setAdapter(UIHelper.createDialogOptionsAdapter(context, choices)) { _, which ->
                 val userWins = (which == 0)
                 onSetWinner(matchModel.match.id, userWins)
             }

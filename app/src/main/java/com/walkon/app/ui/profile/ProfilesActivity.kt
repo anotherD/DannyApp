@@ -56,7 +56,7 @@ class ProfilesActivity : BaseActivity() {
                 )
                 val dialog = MaterialAlertDialogBuilder(this)
                     .setTitle(getString(R.string.profile_options_title))
-                    .setItems(options) { _, choiceIndex ->
+                    .setAdapter(UIHelper.createDialogOptionsAdapter(this, options)) { _, choiceIndex ->
                         when (choiceIndex) {
                             0 -> showEditProfileDialog(profile)
                             1 -> showDeleteProfileDialog(profile)

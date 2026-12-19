@@ -71,7 +71,7 @@ class CareersActivity : BaseActivity() {
                 )
                 val dialog = MaterialAlertDialogBuilder(this)
                     .setTitle(getString(R.string.career_options_title))
-                    .setItems(options) { _, choiceIndex ->
+                    .setAdapter(UIHelper.createDialogOptionsAdapter(this, options)) { _, choiceIndex ->
                         when (choiceIndex) {
                             0 -> showEditCareerNameDialog(careerWithProfile.career)
                             1 -> showDeleteCareerDialog(careerWithProfile.career)
