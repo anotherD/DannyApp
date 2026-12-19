@@ -336,6 +336,7 @@
     <dimen name="dialog_input_min_height">74.54dp</dimen>
     <dimen name="dialog_checkbox_text_padding">13.55dp</dimen>
     <dimen name="dialog_dropdown_item_padding_v">13.55dp</dimen>
+    <dimen name="dialog_item_spacing">13.55dp</dimen>
 
     <dimen name="info_dialog_padding_h">30.49dp</dimen>
     <dimen name="info_dialog_padding_v">16.94dp</dimen>
