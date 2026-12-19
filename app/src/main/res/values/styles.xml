@@ -70,7 +70,7 @@
         <item name="boxStrokeWidthFocused">@dimen/dialog_box_stroke_width_focused</item>
         <item name="hintTextAppearance">@style/TextAppearance.WalkOn.TextInputHint</item>
         <item name="android:textColorHint">@color/text_hint</item>
-        <item name="hintTextColor">@color/text_hint</item>
+        <item name="hintTextColor">@color/input_stroke_focused</item>
     </style>
 
     <style name="Widget.WalkOn.TextInputEditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
@@ -87,7 +87,7 @@
         <item name="boxStrokeWidthFocused">@dimen/dialog_box_stroke_width_focused</item>
         <item name="hintTextAppearance">@style/TextAppearance.WalkOn.TextInputHint</item>
         <item name="android:textColorHint">@color/text_hint</item>
-        <item name="hintTextColor">@color/text_hint</item>
+        <item name="hintTextColor">@color/input_stroke_focused</item>
     </style>
 
     <style name="Widget.WalkOn.AutoCompleteTextView.Dropdown" parent="Widget.Material3.AutoCompleteTextView.OutlinedBox">
