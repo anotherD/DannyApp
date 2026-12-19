@@ -172,12 +172,12 @@
     <!-- Live Match -->
     <color name="live_match_player_active_start">@color/grau_250</color>
     <color name="live_match_player_active_end">@color/rot_200</color>
-    <color name="live_match_player_active_stroke">@color/rot_400</color>
+    <color name="live_match_player_active_stroke">@color/rot_500</color>
     <color name="live_match_player_inactive_bg">@color/grau_150</color>
     <color name="live_match_player_inactive_stroke">@color/grau_550</color>
     <color name="live_match_dart_card_empty_bg">@color/grau_250</color>
-    <color name="live_match_dart_card_empty_stroke">@color/rot_400</color>
-    <color name="live_match_dart_card_hit_bg">@color/rot_400</color>
+    <color name="live_match_dart_card_empty_stroke">@color/rot_500</color>
+    <color name="live_match_dart_card_hit_bg">@color/rot_500</color>
     <color name="live_match_dart_card_hit_edge">@color/rot_200</color>
     <color name="live_match_stats_bg">@color/grau_300</color>
 

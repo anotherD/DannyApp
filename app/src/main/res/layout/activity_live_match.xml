@@ -420,7 +420,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_dart_card_red"
+                        android:background="@drawable/bg_live_match_dart_card_red"
                         android:orientation="vertical"
                         android:paddingVertical="@dimen/live_match_card_padding_v">
 
@@ -451,7 +451,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_dart_card_red"
+                        android:background="@drawable/bg_live_match_dart_card_red"
                         android:orientation="vertical"
                         android:paddingVertical="@dimen/live_match_card_padding_v">
 
@@ -481,7 +481,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_dart_card_red"
+                        android:background="@drawable/bg_live_match_dart_card_red"
                         android:orientation="vertical"
                         android:paddingVertical="@dimen/live_match_card_padding_v">
 

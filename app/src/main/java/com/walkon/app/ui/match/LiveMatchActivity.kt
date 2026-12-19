@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
@@ -25,9 +24,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.transition.TransitionManager
-import com.google.android.material.chip.Chip
-import com.google.android.material.chip.ChipGroup
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
 import com.walkon.app.data.ScoliaConnectionState
 import com.walkon.app.data.db.USER_ID
@@ -807,7 +803,7 @@ class LiveMatchActivity : BaseActivity() {
                     tvSector.text = ""
                 }
             } else {
-                card.setBackgroundResource(R.drawable.bg_dart_card_red)
+                card.setBackgroundResource(R.drawable.bg_live_match_dart_card_red)
                 tvScore.text = dart.score.toString()
                 tvScore.setTextColor(ContextCompat.getColor(this, R.color.white))
                 // Bull-Off-Sonderfall: 0 Punkte werden als "Miss" angezeigt
