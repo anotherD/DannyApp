@@ -968,10 +968,6 @@ object UIHelper {
     /**
      * Erstellt einen ArrayAdapter für Dialog-Auswahloptionen mit dem skalierten Custom-Layout item_dialog_option.xml.
      */
-    fun createDialogOptionsAdapter(context: Context, items: Array<CharSequence>): ArrayAdapter<CharSequence> {
-        return ArrayAdapter(context, R.layout.item_dialog_option, android.R.id.text1, items)
-    }
-
     fun createDialogOptionsAdapter(context: Context, items: Array<String>): ArrayAdapter<CharSequence> {
         return ArrayAdapter(context, R.layout.item_dialog_option, android.R.id.text1, items as Array<CharSequence>)
     }
