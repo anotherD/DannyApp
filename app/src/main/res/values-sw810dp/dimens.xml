@@ -433,6 +433,7 @@
     <!-- ==================== Match Stats Dialog [curve=medium] ==================== -->
     <dimen name="match_stats_dialog_max_height">813.13dp</dimen>
     <dimen name="match_stats_card_margin_bottom">16.94dp</dimen>
+    <dimen name="match_stats_section_title_margin_bottom">6.78dp</dimen>
     <dimen name="match_stats_card_padding">20.33dp</dimen>
     <dimen name="match_stats_section_title_size">22.02dp</dimen>
     <dimen name="match_stats_header_player_size">23.72dp</dimen>

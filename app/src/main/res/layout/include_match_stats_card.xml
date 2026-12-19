@@ -1,33 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    style="@style/Widget.WalkOn.Card.Compact"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/match_stats_card_margin_bottom"
-    app:cardBackgroundColor="@color/dialog_card_bg">
+    android:orientation="vertical">
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/tvStatsCardTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/match_stats_card_padding">
+        android:layout_marginBottom="@dimen/match_stats_section_title_margin_bottom"
+        android:gravity="center"
+        android:textColor="@color/text_section_headline"
+        android:textSize="@dimen/match_stats_section_title_size"
+        android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/tvStatsCardTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:textColor="@color/text_section_headline"
-            android:textSize="@dimen/match_stats_section_title_size"
-            android:textStyle="bold" />
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.WalkOn.Card.Compact"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/dialog_card_bg">
 
         <LinearLayout
-            android:id="@+id/containerStatsCardRows"
+            android:id="@+id/layoutStatsCardRows"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" />
+            android:orientation="vertical"
+            android:padding="@dimen/match_stats_card_padding" />
 
-    </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
-</com.google.android.material.card.MaterialCardView>
+</LinearLayout>
