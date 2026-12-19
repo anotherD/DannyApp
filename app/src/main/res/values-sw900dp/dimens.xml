@@ -156,7 +156,7 @@
     <dimen name="tour_hero_body_size">25.4dp</dimen>
     <dimen name="tour_hero_highlight_size">29.03dp</dimen>
     <dimen name="tour_hero_icon_size">43.54dp</dimen>
-    <dimen name="tour_hero_stroke_width">6.25dp</dimen> <!-- [curve=linear] passend zu tournament_card_stroke_active -->
+    <dimen name="tour_hero_stroke_width">4.54dp</dimen>
     <dimen name="tour_hero_elevation">7.26dp</dimen>
     <dimen name="tour_hero_spacing_tiny">5.44dp</dimen>
     <dimen name="tour_hero_spacing_small">10.88dp</dimen>

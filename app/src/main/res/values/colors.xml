@@ -97,7 +97,7 @@
     <color name="text_highlight">@color/rot_700</color>  <!-- gut lesbar, OOM-Preisgeld, playerstats-Preisgelder -->
     <color name="text_brand">@color/rot_400</color>
 
-    <!-- Buttons, Inputs, Live-Match & Turnierbaum -->
+    <!-- Buttons, Inputs & Turnierbaum -->
     <color name="button_primary_bg">@color/rot_400</color>
     <color name="button_primary_bg_top">@color/rot_700</color>
     <color name="button_primary_bg_bottom">@color/rot_200</color>
@@ -113,16 +113,6 @@
 
     <color name="bracket_line_default">@color/grau_550</color>
     <color name="bracket_line_user">@color/rot_400</color>
-
-    <color name="live_match_player_active_start">@color/grau_250</color>
-    <color name="live_match_player_active_end">@color/rot_200</color>
-    <color name="live_match_player_active_stroke">@color/rot_400</color>
-    <color name="live_match_player_inactive_bg">@color/grau_150</color>
-    <color name="live_match_player_inactive_stroke">@color/grau_550</color>
-    <color name="live_match_dart_card_empty_bg">@color/grau_250</color>
-    <color name="live_match_dart_card_empty_stroke">@color/rot_400</color>
-    <color name="live_match_dart_card_hit_bg">@color/rot_400</color>
-    <color name="live_match_dart_card_hit_edge">@color/rot_200</color>
 
     <!-- Selektions-Chips (Pillen) & Runden-Pillen -->
     <color name="chip_stroke_selected">@color/white</color>
@@ -178,6 +168,18 @@
     <color name="scolia_status_text_inactive">@color/rot_700</color>
     <color name="scolia_status_text_pending">#F59E0B</color>
 
+    <!-- Live Match -->
+    <color name="live_match_player_active_start">@color/grau_250</color>
+    <color name="live_match_player_active_end">@color/rot_200</color>
+    <color name="live_match_player_active_stroke">@color/rot_400</color>
+    <color name="live_match_player_inactive_bg">@color/grau_150</color>
+    <color name="live_match_player_inactive_stroke">@color/grau_550</color>
+    <color name="live_match_dart_card_empty_bg">@color/grau_250</color>
+    <color name="live_match_dart_card_empty_stroke">@color/rot_400</color>
+    <color name="live_match_dart_card_hit_bg">@color/rot_400</color>
+    <color name="live_match_dart_card_hit_edge">@color/rot_200</color>
+    <color name="live_match_stats_bg">@color/grau_300</color>
+
     <!-- Dartboard Semantische Farben -->
     <color name="dartboard_red">@color/rot_700</color>
     <color name="dartboard_green">#FF2E7D32</color>
@@ -187,7 +189,7 @@
     <color name="dartboard_hit_glow">#80FFD700</color>
     <color name="dartboard_hit_core">#FFFFD700</color>
     <color name="dartboard_hit_center">@color/black</color>
-    <color name="dartboard_numbers">@color/rot_500</color>
+    <color name="dartboard_numbers">@color/rot_400</color>
     <color name="dartboard_border">@color/grau_050</color>
 
     <color name="dartboard_alt_red">@color/rot_500</color>
