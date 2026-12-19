@@ -28,12 +28,13 @@
     <color name="white">#FFFFFFFF</color>
 
     <!-- Rot-Skala (von dunkel nach hell) -->
-    <color name="rot_100">#FF5C0016</color>
-    <color name="rot_200">#FF5C1414</color>
-    <color name="rot_400">#FF8E0030</color>
-    <color name="rot_500">#FFB71C1C</color>
-    <color name="rot_700">#FFD00F30</color>
-    <color name="rot_900">#FFFFDAD6</color>
+    <color name="rot_100">#FF260012</color> <!-- ET hintergrund  -->
+    <color name="rot_200">#FF5C0A16</color> <!-- rot_container_dunkel #FF 5C1919 FAST-->
+    <color name="rot_400">#FF8E0020</color> <!-- rot_dunkel   #FF 8E0000  GELICH -->
+    <color name="rot_500">#FFB7101C</color> <!-- rot_haupt    #FF D32F2F -->
+    <color name="rot_700">#FFD00F30</color> <!-- rot_hell     #FF EF5350  !! -->
+    <color name="rot_800">#FFEF4050</color> <!-- rot_hell     #FF EF5350  !! -->
+    <color name="rot_900">#FFFFCAD6</color> <!--rot_sehr_hell #FF FFDAD6  GLEICH -->
 
     <!-- Sonderfarben & Akzente -->
     <color name="status_green">#FF4CAF50</color>
@@ -74,7 +75,7 @@
     <color name="screen_bg">@color/grau_100</color>
     <color name="toolbar_bg">@color/black</color>
     <color name="card_bg">@color/grau_150</color>
-    <color name="card_bg_elevated">@color/grau_350</color>  <!--dunkle Kachel   grau_150  -->
+    <color name="card_bg_elevated">@color/grau_350</color>
     <color name="card_stroke">@color/grau_550</color>
     <color name="card_stroke_strong">@color/grau_650</color>
     <color name="dialog_bg">@color/grau_250</color>
@@ -93,13 +94,13 @@
     <color name="text_muted">@color/grau_750</color>
     <color name="text_hint">@color/grau_700</color>
     <color name="text_accent">@color/rot_900</color>
-    <color name="text_highlight">@color/rot_700</color>
+    <color name="text_highlight">@color/rot_700</color>  <!-- gut lesbar, OOM-Preisgeld, playerstats-Preisgelder -->
     <color name="text_brand">@color/rot_400</color>
 
     <!-- Buttons, Inputs, Live-Match & Turnierbaum -->
     <color name="button_primary_bg">@color/rot_400</color>
     <color name="button_primary_bg_top">@color/rot_700</color>
-    <color name="button_primary_bg_bottom">@color/rot_100</color>
+    <color name="button_primary_bg_bottom">@color/rot_200</color>
     <color name="button_primary_highlight">@color/rot_900</color>
     <color name="button_primary_stroke">@color/rot_700</color>
     <color name="button_secondary_bg">@color/grau_250</color>
@@ -114,14 +115,14 @@
     <color name="bracket_line_user">@color/rot_400</color>
 
     <color name="live_match_player_active_start">@color/grau_250</color>
-    <color name="live_match_player_active_end">@color/rot_100</color>
+    <color name="live_match_player_active_end">@color/rot_200</color>
     <color name="live_match_player_active_stroke">@color/rot_400</color>
     <color name="live_match_player_inactive_bg">@color/grau_150</color>
     <color name="live_match_player_inactive_stroke">@color/grau_550</color>
     <color name="live_match_dart_card_empty_bg">@color/grau_250</color>
     <color name="live_match_dart_card_empty_stroke">@color/rot_400</color>
     <color name="live_match_dart_card_hit_bg">@color/rot_400</color>
-    <color name="live_match_dart_card_hit_edge">@color/rot_100</color>
+    <color name="live_match_dart_card_hit_edge">@color/rot_200</color>
 
     <!-- Selektions-Chips (Pillen) & Runden-Pillen -->
     <color name="chip_stroke_selected">@color/white</color>
@@ -164,7 +165,7 @@
 
     <!-- Match-Kacheln (Liste, Turnierbaum & Letzte Spiele) -->
     <color name="match_card_completed">@color/surface_completed</color>
-    <color name="match_card_user">@color/rot_100</color>
+    <color name="match_card_user">@color/rot_200</color>
     <color name="match_card_pending">@color/surface_pending</color>
     <color name="match_card_stroke_user">@color/rot_400</color>
     <color name="match_card_stroke_default">@color/grau_550</color>

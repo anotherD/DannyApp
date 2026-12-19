@@ -131,7 +131,7 @@
                     android:shadowRadius="8"
                     android:text="@string/app_subtitle"
                     android:textAllCaps="true"
-                    android:textColor="@color/text_highlight"
+                    android:textColor="@color/text_brand"
                     android:textStyle="bold"
                     app:autoSizeMaxTextSize="300dp"
                     app:autoSizeMinTextSize="12dp"
