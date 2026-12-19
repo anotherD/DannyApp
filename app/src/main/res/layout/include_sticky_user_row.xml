@@ -45,7 +45,7 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:includeFontPadding="false"
-        android:textColor="@color/badge_major"
+        android:textColor="@color/text_highlight"
         android:textSize="@dimen/oom_money_text_size"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
