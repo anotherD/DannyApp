@@ -242,16 +242,8 @@ class DartboardRenderer(private val context: Context) {
         }
 
         // 9. Zahlen im Zahlenring
-        paintNumberText.textSize = rDouble * 0.15f
-        val rNumbers = rNumRing - (rNumRing - rDouble) / 2f
-        val textYOffset = (paintNumberText.descent() + paintNumberText.ascent()) / 2f
-
-        for (i in 0..19) {
-            val angleRad = Math.toRadians((-90.0 + i * 18.0))
-            val nx = cx + rNumbers * cos(angleRad).toFloat()
-            val ny = cy + rNumbers * sin(angleRad).toFloat() - textYOffset
-            canvas.drawText(SECTORS[i].toString(), nx, ny, paintNumberText)
-        }
+        // 9. Zahlen im Zahlenring
+        drawNumberRing(canvas, cx, cy, rDouble, rNumRing, paintNumberText)
 
         // 10. Trefferpunkte auf dem Hauptboard
         if (!isZoomView) {
@@ -264,6 +256,48 @@ class DartboardRenderer(private val context: Context) {
 
         if (isZoomView) {
             paintWire.strokeWidth = originalStrokeWidth
+        }
+    }
+
+    fun drawNumberRing(
+        canvas: Canvas,
+        centerX: Float,
+        centerY: Float,
+        rDouble: Float,
+        rNumRing: Float,
+        numberPaint: Paint
+    ) {
+        // Zahlen-Schriftgröße proportional zum Double-Radius (Faktor 0.15f gemäß Standard)
+        numberPaint.textSize = rDouble * 0.15f
+        val numbersRadius = rNumRing - (rNumRing - rDouble) / 2f
+        val textVerticalOffset = -((numberPaint.descent() + numberPaint.ascent()) / 2f)
+
+        for (sectorIndex in 0..19) {
+            val midAngle = -90f + sectorIndex * 18f
+            var normalizedAngle = (midAngle + 180f) % 360f
+            if (normalizedAngle < 0f) {
+                normalizedAngle += 360f
+            }
+            normalizedAngle -= 180f
+
+            val angleRadians = Math.toRadians(normalizedAngle.toDouble())
+            // Obere Hälfte inklusive 6 (rechts) und 11 (links): sin(rad) <= 1e-3
+            val rotationDeg = if (sin(angleRadians) <= 1e-3) {
+                normalizedAngle + 90f
+            } else {
+                normalizedAngle - 90f
+            }
+
+            val midAngleRadians = Math.toRadians(midAngle.toDouble())
+            val numberX = centerX + numbersRadius * cos(midAngleRadians).toFloat()
+            val numberY = centerY + numbersRadius * sin(midAngleRadians).toFloat()
+            val numberString = SECTORS[sectorIndex].toString()
+
+            canvas.save()
+            canvas.translate(numberX, numberY)
+            canvas.rotate(rotationDeg)
+            canvas.drawText(numberString, 0f, textVerticalOffset, numberPaint)
+            canvas.restore()
         }
     }
 
