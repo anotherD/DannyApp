@@ -102,7 +102,7 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginBottom">@dimen/settings_section_header_margin</item>
-        <item name="android:textColor">@color/text_highlight</item>
+        <item name="android:textColor">@color/text_section_headline</item>
         <item name="android:textSize">@dimen/settings_section_header_size</item>
         <item name="android:textStyle">bold</item>
     </style>
@@ -365,7 +365,7 @@
         <item name="android:background">@drawable/bg_stats_section_cell</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:paddingHorizontal">@dimen/stats_table_padding_h</item>
-        <item name="android:textColor">@color/text_highlight</item>
+        <item name="android:textColor">@color/text_section_headline</item>
         <item name="android:textSize">@dimen/stats_table_header_text_size</item>
         <item name="android:textStyle">bold</item>
     </style>

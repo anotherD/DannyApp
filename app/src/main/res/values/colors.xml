@@ -96,6 +96,7 @@
     <color name="text_accent">@color/rot_900</color>
     <color name="text_highlight">@color/rot_700</color>  <!-- gut lesbar, OOM-Preisgeld, playerstats-Preisgelder -->
     <color name="text_brand">@color/rot_400</color>
+    <color name="text_section_headline">@color/rot_500</color>
 
     <!-- Buttons, Inputs & Turnierbaum -->
     <color name="button_primary_bg">@color/rot_400</color>
