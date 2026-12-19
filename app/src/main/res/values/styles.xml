@@ -190,7 +190,7 @@
 
     <style name="Widget.WalkOn.Card.Tournament" parent="Widget.WalkOn.Card">
         <item name="cardCornerRadius">@dimen/tournament_card_corner_radius</item>
-        <item name="strokeWidth">@dimen/tournament_card_stroke_thin</item>
+        <item name="strokeWidth">@dimen/tournament_card_stroke_default</item>
     </style>
 
     <style name="Widget.WalkOn.Card.Summary" parent="Widget.WalkOn.Card">

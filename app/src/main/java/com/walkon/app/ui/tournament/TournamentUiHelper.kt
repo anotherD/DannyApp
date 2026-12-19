@@ -21,7 +21,6 @@ import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.model.TournamentAdvanceAction
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.TournamentStatus
-import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.model.TournamentUiModel
 import com.google.android.material.button.MaterialButton
@@ -261,7 +260,7 @@ object TournamentUiHelper {
                 if (cardView != null) {
                     cardView.setCardBackgroundColor(ContextCompat.getColor(context, R.color.tournament_card_completed))
                     cardView.strokeColor = ContextCompat.getColor(context, R.color.tournament_card_stroke_completed)
-                    cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_card_stroke_thin)
+                    cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_card_stroke_default)
                 }
             }
             isHighlighted -> {
@@ -275,7 +274,7 @@ object TournamentUiHelper {
                 if (cardView != null) {
                     cardView.setCardBackgroundColor(ContextCompat.getColor(context, R.color.tournament_card_planned))
                     cardView.strokeColor = ContextCompat.getColor(context, R.color.tournament_card_stroke_planned)
-                    cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_card_stroke_thin)
+                    cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_card_stroke_default)
                 }
             }
         }
@@ -380,7 +379,7 @@ object TournamentUiHelper {
         context: Context,
         card: MaterialCardView,
         event: TournamentEvent,
-        @DimenRes strokeWidthResId: Int? = R.dimen.tournament_card_stroke_thick
+        @DimenRes strokeWidthResId: Int? = R.dimen.tournament_card_stroke_active
     ) {
         val isMajor = event.isMajor
         val isQualifier = event.isQualifier
@@ -395,6 +394,8 @@ object TournamentUiHelper {
             isEtQualifier -> R.color.tournament_card_stroke_et_qualifier to R.color.tournament_card_european_tour
             else -> R.color.tournament_card_stroke_players_championship to R.color.tournament_card_players_championship
         }
+        // beim hero wird hier immer null übergeben, es greift also tour_hero_stroke_width
+        // bei kalender immer default(tournament_card_stroke_thick), der bind wird aber nur bei aktiven aufgerufen
         if (strokeWidthResId != null) {
             card.strokeWidth = context.resources.getDimensionPixelSize(strokeWidthResId)
         }

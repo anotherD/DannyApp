@@ -122,8 +122,8 @@
     <dimen name="badge_text_size">11.88dp</dimen>
     <dimen name="tournament_list_max_width">437.73dp</dimen><!-- [curve=medium] -->
     <dimen name="tournament_card_corner_radius">12.96dp</dimen>
-    <dimen name="tournament_card_stroke_thin">1.08dp</dimen>
-    <dimen name="tournament_card_stroke_thick">2.7dp</dimen>
+    <dimen name="tournament_card_stroke_default">1.08dp</dimen>
+    <dimen name="tournament_card_stroke_active">2.7dp</dimen>
     <dimen name="tournament_card_elevation_active">17.28dp</dimen>
     <dimen name="tournament_card_margin_bottom">8.64dp</dimen>
     <dimen name="tournament_card_margin_h">6.48dp</dimen>
@@ -156,7 +156,7 @@
     <dimen name="tour_hero_body_size">15.48dp</dimen>
     <dimen name="tour_hero_highlight_size">17.69dp</dimen>
     <dimen name="tour_hero_icon_size">26.53dp</dimen>
-    <dimen name="tour_hero_stroke_width">1.66dp</dimen>
+    <dimen name="tour_hero_stroke_width">2.92dp</dimen> <!-- [curve=linear] passend zu tournament_card_stroke_active -->
     <dimen name="tour_hero_elevation">4.42dp</dimen>
     <dimen name="tour_hero_spacing_tiny">3.32dp</dimen>
     <dimen name="tour_hero_spacing_small">6.63dp</dimen>
