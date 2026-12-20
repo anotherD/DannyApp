@@ -319,6 +319,8 @@
     <!-- ==================== Dialoge & Info-Popups [curve=medium] ==================== -->
     <dimen name="dialog_max_width">348dp</dimen>   <!-- Wert nacher -->
     <!--dimen name="dialog_max_width">380dp</dimen--> <!-- Wert vorher -->
+    <dimen name="dialog_margin_h">24dp</dimen>
+    <dimen name="dialog_margin_v">24dp</dimen>
 
     <dimen name="dialog_corner_radius">24dp</dimen>
     <dimen name="dialog_padding">20dp</dimen>
