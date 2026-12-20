@@ -435,7 +435,6 @@
     <dimen name="live_match_info_banner_radius">12.55dp</dimen> <!-- [curve=medium] -->
 
     <!-- ==================== Match Stats Dialog [curve=medium] ==================== -->
-    <dimen name="match_stats_dialog_max_height">753.2dp</dimen>
     <dimen name="match_stats_card_margin_bottom">15.69dp</dimen>
     <dimen name="match_stats_section_title_margin_bottom">6.28dp</dimen>
     <dimen name="match_stats_card_padding">18.83dp</dimen>
