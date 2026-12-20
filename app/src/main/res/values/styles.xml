@@ -175,10 +175,6 @@
         <item name="buttonBarNeutralButtonStyle">@style/Widget.WalkOn.DialogButton</item>
         <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.WalkOn.Dialog</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearanceOverlay.WalkOn.Dialog</item>
-        <item name="backgroundInsetStart">0dp</item>
-        <item name="backgroundInsetEnd">0dp</item>
-        <item name="backgroundInsetTop">0dp</item>
-        <item name="backgroundInsetBottom">0dp</item>
     </style>
 
     <style name="ThemeOverlay.WalkOn.MaterialAlertDialog.Destructive" parent="ThemeOverlay.WalkOn.MaterialAlertDialog">

@@ -61,8 +61,18 @@ object DialogHelper {
         val availableWidth = resources.displayMetrics.widthPixels - 2 * screenMarginH
 
         val dialogWidth = minOf(availableWidth, maxDialogWidth)
+
         window.setLayout(dialogWidth, WindowManager.LayoutParams.WRAP_CONTENT)
-        (window.decorView.background as? com.google.android.material.shape.MaterialShapeDrawable)?.setCornerSize(resources.getDimension(R.dimen.dialog_corner_radius))
+
+        val cornerRadius = resources.getDimension(R.dimen.dialog_corner_radius)
+        val currentBg = window.decorView.background
+        val shapeDrawable = (currentBg as? android.graphics.drawable.InsetDrawable)?.drawable as? com.google.android.material.shape.MaterialShapeDrawable
+            ?: currentBg as? com.google.android.material.shape.MaterialShapeDrawable
+
+        if (shapeDrawable != null) {
+            shapeDrawable.setCornerSize(cornerRadius)
+            window.setBackgroundDrawable(shapeDrawable)
+        }
     }
 
     /**
