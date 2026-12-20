@@ -8,13 +8,17 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
+import com.walkon.app.appContainer
 import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.TournamentEvent
+import com.walkon.app.domain.enums.TournamentRound
+import com.walkon.app.domain.usecase.QualificationHelper
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.match.LiveMatchActivity
 import com.walkon.app.ui.model.EntrantGroupInfo
@@ -22,12 +26,83 @@ import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PrizeMoneyItem
 import com.walkon.app.ui.oom.OomPlayerDetailDialog
 import com.walkon.app.util.DialogHelper
+import kotlinx.coroutines.launch
 
 /**
  * Helper object providing dialogs for tournament detail views, including prize money overview,
  * user match option selection, and set winner options.
  */
 object TournamentDialogs {
+
+    /**
+     * Lädt alle benötigten Turnierdaten asynchron und öffnet den Info-/Preisgelddialog.
+     */
+    fun showTournamentInfoDialog(activity: AppCompatActivity, tournamentId: Long, careerId: Long) {
+        activity.lifecycleScope.launch {
+            try {
+                val appContainer = activity.appContainer
+                val tournamentRepository = appContainer.tournamentRepository
+                val seasonRepository = appContainer.seasonRepository
+                val playerRepository = appContainer.playerRepository
+                val careerRepository = appContainer.careerRepository
+                val tournamentQualificationUseCase = appContainer.tournamentQualificationUseCase
+                val getTournamentSummaryUseCase = appContainer.getTournamentSummaryUseCase
+
+                val tournament = tournamentRepository.getTournamentById(tournamentId)
+                val event = TournamentEvent.valueOf(tournament.type)
+                val careerWithProfile = careerRepository.getCareerById(careerId)
+                val eventRules = seasonRepository.getEventRulesForSeason(tournament.seasonId)
+                val totalPrize = event.getEffectiveTotalPrizeFund(eventRules)
+                val totalPrizeFundText = if (totalPrize > 0) {
+                    activity.getString(R.string.tournament_total_prize_fund_format, totalPrize.toLong())
+                } else {
+                    activity.getString(R.string.tournament_qualifying_no_prize)
+                }
+
+                val preset = MatchDistancePreset.fromName(careerWithProfile.career.matchDistancePreset)
+                val rounds = QualificationHelper.getRoundSequenceKeys(event).mapNotNull { TournamentRound.fromKey(it) }
+                val prizeMoneyItems = TournamentDetailMapper.buildPrizeMoneyItems(activity, event, rounds, preset, eventRulesOverride = eventRules)
+
+                val allTournaments = tournamentRepository.getTournamentsListForSeason(tournament.seasonId)
+                val matchesByTournament = tournamentRepository.getMatchesListForSeason(tournament.seasonId).groupBy { it.tournamentId }
+                val summaries = getTournamentSummaryUseCase.buildSeasonSummaries(
+                    tournaments = allTournaments,
+                    matchesByTournament = matchesByTournament,
+                    placementsByTournament = emptyMap(),
+                    activeRoundsByTournament = emptyMap()
+                )
+                val isNextPlanned = summaries.find { it.tournament.id == tournament.id }?.isNextPlanned ?: false
+                val allPlayersMap = playerRepository.getAllPlayersList().associateBy { it.id }
+                val previewResult = tournamentQualificationUseCase.getPreviewParticipants(
+                    tournament = tournament,
+                    seasonId = tournament.seasonId,
+                    careerId = careerId
+                )
+                val participantData = TournamentDetailMapper.buildParticipantPreviewUiData(
+                    context = activity,
+                    event = event,
+                    previewResult = previewResult,
+                    allPlayersMap = allPlayersMap,
+                    careerWithProfile = careerWithProfile
+                )
+                val isParticipantsFrozen = participantData.isParticipantsFrozen || (isNextPlanned && event.qualifierEventForMain == null)
+
+                showPrizeMoneyDialog(
+                    context = activity,
+                    prizeMoneyItems = prizeMoneyItems,
+                    event = event,
+                    careerId = careerId,
+                    participantGroups = participantData.participantGroups,
+                    isParticipantsFrozen = isParticipantsFrozen,
+                    openQualifierSlotsText = participantData.openQualifierSlotsText,
+                    matchDistancePreset = preset,
+                    totalPrizeFundText = totalPrizeFundText
+                )
+            } catch (e: Exception) {
+                activity.appContainer.reportError("Turnier-Info laden", e)
+            }
+        }
+    }
 
     /**
      * Shows a dialog displaying the total prize fund and round-by-round prize money breakdown.

@@ -12,7 +12,8 @@ import com.walkon.app.ui.model.TournamentUiModel
 class TournamentCalendarAdapter(
     private val onTournamentClick: (TournamentUiModel) -> Unit,
     private val onSimulateCompleteClick: (TournamentUiModel) -> Unit,
-    private val onAdvanceActionClick: ((TournamentUiModel) -> Unit)? = null
+    private val onAdvanceActionClick: ((TournamentUiModel) -> Unit)? = null,
+    private val onInfoClick: ((TournamentUiModel) -> Unit)? = null
 ) : ListAdapter<TournamentUiModel, TournamentCalendarAdapter.TournamentViewHolder>(TournamentDiffCallback) {
 
     var simulatingTournamentId: Long? = null
@@ -47,7 +48,8 @@ class TournamentCalendarAdapter(
             onTournamentClick = onTournamentClick,
             onSimulateCompleteClick = onSimulateCompleteClick,
             simulatingTournamentId = simulatingTournamentId,
-            onAdvanceActionClick = onAdvanceActionClick
+            onAdvanceActionClick = onAdvanceActionClick,
+            onInfoClick = onInfoClick
         )
     }
 

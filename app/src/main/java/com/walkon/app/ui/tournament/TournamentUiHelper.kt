@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.DimenRes
@@ -223,7 +224,8 @@ object TournamentUiHelper {
         onTournamentClick: (TournamentUiModel) -> Unit,
         onSimulateCompleteClick: (TournamentUiModel) -> Unit,
         simulatingTournamentId: Long? = null,
-        onAdvanceActionClick: ((TournamentUiModel) -> Unit)? = null
+        onAdvanceActionClick: ((TournamentUiModel) -> Unit)? = null,
+        onInfoClick: ((TournamentUiModel) -> Unit)? = null
     ) {
         val context = itemView.context
         val tournament = model.tournament
@@ -233,6 +235,9 @@ object TournamentUiHelper {
         val tvTournamentStatus: TextView = itemView.findViewById(R.id.tvTournamentStatus)
         val tvTournamentDetails: TextView = itemView.findViewById(R.id.tvTournamentDetails)
         val btnSimulateCompleteTournament: MaterialButton = itemView.findViewById(R.id.btnSimulateCompleteTournament)
+        val btnTournamentInfo: ImageView = itemView.findViewById(R.id.btnTournamentInfo)
+
+        btnTournamentInfo.setOnClickListener { onInfoClick?.invoke(model) }
 
         tvTournamentName.text = context.getString(R.string.tournament_order_name_format, tournament.order, tournament.name)
 

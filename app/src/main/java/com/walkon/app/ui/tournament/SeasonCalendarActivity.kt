@@ -110,6 +110,9 @@ class SeasonCalendarActivity : BaseActivity() {
             },
             onAdvanceActionClick = { model ->
                 handleTournamentAdvanceAction(model)
+            },
+            onInfoClick = { model ->
+                TournamentDialogs.showTournamentInfoDialog(this, model.tournament.id, careerId)
             }
         )
         rvTournaments.adapter = adapter

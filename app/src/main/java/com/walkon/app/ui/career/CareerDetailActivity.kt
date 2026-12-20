@@ -401,6 +401,9 @@ class CareerDetailActivity : BaseActivity() {
             simulatingTournamentId = simulatingTournamentId,
             onAdvanceActionClick = { tournamentModel ->
                 handleTournamentAdvanceAction(tournamentModel)
+            },
+            onInfoClick = { tournamentModel ->
+                TournamentDialogs.showTournamentInfoDialog(this, tournamentModel.tournament.id, careerId)
             }
         )
 
