@@ -318,7 +318,9 @@
     <!-- Nutzt außerdem: screen_margin_h, Sektion Filter- & Auswahl-Chips -->
 
     <!-- ==================== Dialoge & Info-Popups [curve=medium] ==================== -->
-    <dimen name="dialog_max_width">420.05dp</dimen>
+<!--    <dimen name="dialog_max_width">348dp</dimen>-->   <!-- Wert nacher -->
+    <dimen name="dialog_max_width">420.05dp</dimen> <!-- Wert vorher -->
+
     <dimen name="dialog_corner_radius">26.53dp</dimen>
     <dimen name="dialog_padding">22.11dp</dimen>
     <dimen name="dialog_title_size">22.11dp</dimen>
