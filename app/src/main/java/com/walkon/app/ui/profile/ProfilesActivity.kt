@@ -10,13 +10,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
 import com.walkon.app.data.db.UserProfile
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.util.DialogHelper
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
 class ProfilesActivity : BaseActivity() {

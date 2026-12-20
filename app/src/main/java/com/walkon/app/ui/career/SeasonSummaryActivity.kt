@@ -15,6 +15,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
 import com.walkon.app.data.db.Career
 import com.walkon.app.data.db.USER_ID
@@ -23,11 +24,10 @@ import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.PlayerUiInfo
-import com.walkon.app.ui.oom.OomPlayerDetailDialog
 import com.walkon.app.ui.navigation.AppScreen
+import com.walkon.app.ui.oom.OomPlayerDetailDialog
 import com.walkon.app.ui.tournament.TournamentDetailUiHelper
 import com.walkon.app.ui.tournament.TournamentUiHelper
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
 class SeasonSummaryActivity : BaseActivity() {

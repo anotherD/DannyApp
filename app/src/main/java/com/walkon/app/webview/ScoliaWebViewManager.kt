@@ -16,14 +16,12 @@ import com.walkon.app.R
 import com.walkon.app.appContainer
 import com.walkon.app.data.ScoliaConnectionState
 import com.walkon.app.data.ScoliaRepository
-import java.io.ByteArrayInputStream
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.json.JSONObject
+import java.io.ByteArrayInputStream
 
 class ScoliaWebViewManager(
     context: Context,

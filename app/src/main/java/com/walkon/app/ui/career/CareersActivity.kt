@@ -8,26 +8,26 @@ import android.widget.AutoCompleteTextView
 import android.widget.Button
 import android.widget.TextView
 import androidx.activity.viewModels
-import com.walkon.app.ui.UIHelper
-import com.google.android.material.snackbar.Snackbar
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.textfield.TextInputEditText
 import com.walkon.app.R
 import com.walkon.app.data.db.Career
 import com.walkon.app.data.db.UserProfile
 import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.ui.BaseActivity
+import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.ui.profile.ProfileDialogs
 import com.walkon.app.ui.profile.ProfileImagePicker
 import com.walkon.app.ui.profile.ProfilesViewModel
 import com.walkon.app.util.DialogHelper
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.launch
 
 class CareersActivity : BaseActivity() {

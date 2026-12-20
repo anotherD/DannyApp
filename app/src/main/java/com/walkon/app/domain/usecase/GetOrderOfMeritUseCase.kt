@@ -4,7 +4,6 @@ import com.walkon.app.data.db.CareerRepository
 import com.walkon.app.data.db.PlayerRepository
 import com.walkon.app.data.db.Season
 import com.walkon.app.data.db.SeasonRepository
-import com.walkon.app.data.db.TourCard
 import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentParticipant
 import com.walkon.app.data.db.TournamentRepository

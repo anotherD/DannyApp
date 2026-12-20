@@ -17,9 +17,10 @@ import android.widget.FrameLayout
 import android.widget.OverScroller
 import android.widget.ScrollView
 import android.widget.TextView
-import com.google.android.material.chip.Chip
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.chip.Chip
 import com.walkon.app.R
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.TournamentRound
@@ -28,7 +29,6 @@ import com.walkon.app.ui.enums.RoundStatus
 import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.GrandSlamGroupItem
 import com.walkon.app.ui.model.MatchUiModel
-import com.google.android.material.card.MaterialCardView
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor

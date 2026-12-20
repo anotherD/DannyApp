@@ -10,7 +10,6 @@ import com.walkon.app.data.db.Player
 import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.TournamentParticipant
-import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.model.TournamentAdvanceAction

@@ -1,8 +1,8 @@
 package com.walkon.app.ui.tournament
 
 import android.content.Context
-import android.view.LayoutInflater
 import android.util.TypedValue
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -11,6 +11,8 @@ import android.widget.TextView
 import androidx.annotation.DimenRes
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
 import com.walkon.app.R
 import com.walkon.app.appContainer
 import com.walkon.app.data.db.Tournament
@@ -23,8 +25,6 @@ import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.TournamentStatus
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.model.TournamentUiModel
-import com.google.android.material.button.MaterialButton
-import com.google.android.material.card.MaterialCardView
 
 object TournamentUiHelper {
 

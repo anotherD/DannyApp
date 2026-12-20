@@ -7,11 +7,11 @@ import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.card.MaterialCardView
 import com.walkon.app.R
 import com.walkon.app.domain.model.OrderOfMeritEntry
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.PlayerUiInfo
-import com.google.android.material.card.MaterialCardView
 
 class OrderOfMeritAdapter(
     private val onItemClick: (OrderOfMeritEntry) -> Unit

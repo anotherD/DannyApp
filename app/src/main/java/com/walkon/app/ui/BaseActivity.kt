@@ -1,10 +1,10 @@
 package com.walkon.app.ui
 
-import android.graphics.ColorMatrix
-import android.graphics.ColorMatrixColorFilter
 import android.app.ActivityOptions
 import android.content.Intent
 import android.content.pm.ActivityInfo
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.hardware.display.DisplayManager
 import android.os.Bundle
 import android.view.Display
@@ -27,16 +27,16 @@ import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.snackbar.Snackbar
 import com.walkon.app.AppContainer
-import com.walkon.app.WalkOnApp
 import com.walkon.app.R
+import com.walkon.app.WalkOnApp
 import com.walkon.app.data.ScoliaConnectionState
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.ui.navigation.ExternalDisplayHelper
 import com.walkon.app.ui.settings.SettingsActivity
 import com.walkon.app.util.DialogHelper
-import com.google.android.material.appbar.MaterialToolbar
-import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch

@@ -10,13 +10,13 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.chip.ChipGroup
 import com.walkon.app.R
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.GrandSlamGroupItem
 import com.walkon.app.ui.model.MatchUiModel
-import com.google.android.material.chip.ChipGroup
 
 /**
  * ViewPager2 adapter displaying tournament round pages (matches list, Grand Slam group standings,

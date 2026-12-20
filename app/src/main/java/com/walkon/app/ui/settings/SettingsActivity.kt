@@ -9,6 +9,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.widget.doAfterTextChanged
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.android.material.slider.Slider
 import com.walkon.app.R
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.MainActivity
@@ -16,9 +19,6 @@ import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.ui.profile.ProfilesActivity
 import com.walkon.app.util.DialogHelper
-import com.google.android.material.card.MaterialCardView
-import com.google.android.material.materialswitch.MaterialSwitch
-import com.google.android.material.slider.Slider
 import kotlinx.coroutines.launch
 import kotlin.math.roundToLong
 

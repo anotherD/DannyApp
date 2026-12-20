@@ -7,8 +7,8 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
-import com.walkon.app.R
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.walkon.app.R
 
 /**
  * Utility object for consistent styling, sizing, and building of Material alert dialogs.

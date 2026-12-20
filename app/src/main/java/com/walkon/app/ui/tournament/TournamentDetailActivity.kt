@@ -12,6 +12,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewpager2.widget.ViewPager2
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
+import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.material.snackbar.Snackbar
 import com.walkon.app.R
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.MatchDistancePreset
@@ -25,14 +31,8 @@ import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.GrandSlamGroupItem
 import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PrizeMoneyItem
-import com.walkon.app.ui.oom.OomPlayerDetailDialog
 import com.walkon.app.ui.navigation.AppScreen
-import com.google.android.material.button.MaterialButton
-import com.google.android.material.card.MaterialCardView
-import com.google.android.material.chip.Chip
-import com.google.android.material.chip.ChipGroup
-import com.google.android.material.floatingactionbutton.FloatingActionButton
-import com.google.android.material.snackbar.Snackbar
+import com.walkon.app.ui.oom.OomPlayerDetailDialog
 import kotlinx.coroutines.launch
 
 class TournamentDetailActivity : BaseActivity() {

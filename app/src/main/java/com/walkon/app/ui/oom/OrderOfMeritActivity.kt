@@ -11,6 +11,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import com.walkon.app.R
 import com.walkon.app.domain.enums.OrderOfMeritType
 import com.walkon.app.ui.BaseActivity
@@ -19,8 +21,6 @@ import com.walkon.app.ui.career.CareerDetailActivity
 import com.walkon.app.ui.career.CareerDetailState
 import com.walkon.app.ui.career.CareerDetailViewModel
 import com.walkon.app.ui.navigation.AppScreen
-import com.google.android.material.chip.Chip
-import com.google.android.material.chip.ChipGroup
 import kotlinx.coroutines.launch
 
 class OrderOfMeritActivity : BaseActivity() {

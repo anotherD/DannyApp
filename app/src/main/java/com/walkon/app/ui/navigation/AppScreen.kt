@@ -11,13 +11,13 @@ import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.career.CareerDetailActivity
 import com.walkon.app.ui.career.CareersActivity
 import com.walkon.app.ui.career.SeasonSummaryActivity
-import com.walkon.app.ui.stats.CareerStatsActivity
-import com.walkon.app.ui.tournament.SeasonCalendarActivity
 import com.walkon.app.ui.match.LiveMatchActivity
 import com.walkon.app.ui.oom.OrderOfMeritActivity
 import com.walkon.app.ui.profile.ProfilesActivity
 import com.walkon.app.ui.settings.SettingsActivity
 import com.walkon.app.ui.settings.SettingsPlayersActivity
+import com.walkon.app.ui.stats.CareerStatsActivity
+import com.walkon.app.ui.tournament.SeasonCalendarActivity
 import com.walkon.app.ui.tournament.TournamentDetailActivity
 
 enum class AppScreen(

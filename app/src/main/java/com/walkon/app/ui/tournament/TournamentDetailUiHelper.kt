@@ -14,6 +14,8 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import com.google.android.material.color.MaterialColors
 import com.walkon.app.R
 import com.walkon.app.data.db.TournamentMatch
@@ -28,8 +30,6 @@ import com.walkon.app.ui.enums.RoundStatus
 import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PlayerUiInfo
-import com.google.android.material.chip.Chip
-import com.google.android.material.chip.ChipGroup
 
 /**
  * UI helper class for [TournamentDetailActivity] to render open draw entrants,

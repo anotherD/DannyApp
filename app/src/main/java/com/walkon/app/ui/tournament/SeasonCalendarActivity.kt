@@ -12,6 +12,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.chip.Chip
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.walkon.app.R
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.model.TournamentAdvanceAction
@@ -23,8 +25,6 @@ import com.walkon.app.ui.career.CareerDetailViewModel
 import com.walkon.app.ui.enums.TournamentStatus
 import com.walkon.app.ui.model.TournamentUiModel
 import com.walkon.app.ui.navigation.AppScreen
-import com.google.android.material.chip.Chip
-import com.google.android.material.floatingactionbutton.FloatingActionButton
 import kotlinx.coroutines.launch
 
 class SeasonCalendarActivity : BaseActivity() {

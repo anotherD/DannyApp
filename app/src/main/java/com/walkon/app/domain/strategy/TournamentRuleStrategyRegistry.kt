@@ -1,8 +1,8 @@
 package com.walkon.app.domain.strategy
 
+import com.walkon.app.data.db.PLACEHOLDER_GROUP_WINNER_BASE_ID
 import com.walkon.app.data.db.PLACEHOLDER_OPEN_DRAW_ID
 import com.walkon.app.data.db.PLACEHOLDER_PREVIOUS_WINNER_ID
-import com.walkon.app.data.db.PLACEHOLDER_GROUP_WINNER_BASE_ID
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound

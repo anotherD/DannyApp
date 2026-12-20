@@ -3,10 +3,10 @@ package com.walkon.app.ui.tournament
 import android.content.Context
 import com.walkon.app.R
 import com.walkon.app.data.db.CareerWithProfile
-import com.walkon.app.data.db.PLACEHOLDER_OPEN_DRAW_ID
-import com.walkon.app.data.db.PLACEHOLDER_PREVIOUS_WINNER_ID
 import com.walkon.app.data.db.PLACEHOLDER_GROUP_WINNER_BASE_ID
 import com.walkon.app.data.db.PLACEHOLDER_GROUP_WINNER_MIN_ID
+import com.walkon.app.data.db.PLACEHOLDER_OPEN_DRAW_ID
+import com.walkon.app.data.db.PLACEHOLDER_PREVIOUS_WINNER_ID
 import com.walkon.app.data.db.Player
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.USER_ID

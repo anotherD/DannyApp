@@ -8,6 +8,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
 import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.MatchFormatType
@@ -15,7 +16,6 @@ import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.tournament.TournamentUiHelper
 import com.walkon.app.util.DialogHelper
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
  * Dialog displaying an overview of match distance rules across all tournament categories

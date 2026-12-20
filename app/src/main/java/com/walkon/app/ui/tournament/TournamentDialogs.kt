@@ -9,6 +9,9 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
 import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.TournamentEvent
@@ -19,9 +22,6 @@ import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PrizeMoneyItem
 import com.walkon.app.ui.oom.OomPlayerDetailDialog
 import com.walkon.app.util.DialogHelper
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.chip.Chip
-import com.google.android.material.chip.ChipGroup
 
 /**
  * Helper object providing dialogs for tournament detail views, including prize money overview,

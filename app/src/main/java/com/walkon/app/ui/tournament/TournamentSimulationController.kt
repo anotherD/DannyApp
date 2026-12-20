@@ -2,7 +2,6 @@ package com.walkon.app.ui.tournament
 
 import android.content.Context
 import com.walkon.app.AppContainer
-import com.walkon.app.data.db.CareerWithProfile
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.ui.UIHelper
 import kotlinx.coroutines.CoroutineScope
