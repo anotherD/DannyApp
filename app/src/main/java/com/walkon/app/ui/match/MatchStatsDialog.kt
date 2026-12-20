@@ -43,10 +43,12 @@ object MatchStatsDialog {
         UIHelper.bindSmartPlayerName(tvP1, player1Ui, isLeft = true)
         UIHelper.bindSmartPlayerName(tvP2, player2Ui, isLeft = false)
 
-        val tvMatchStatsScore = dialogView.findViewById<TextView>(R.id.tvMatchStatsScore)
+        val tvMatchStatsScoreLeft = dialogView.findViewById<TextView>(R.id.tvMatchStatsScoreLeft)
+        val tvMatchStatsScoreRight = dialogView.findViewById<TextView>(R.id.tvMatchStatsScoreRight)
         val scoreLeft = if (isSetFormat) player1Stats.setsWon else player1Stats.legsWon
         val scoreRight = if (isSetFormat) player2Stats.setsWon else player2Stats.legsWon
-        tvMatchStatsScore.text = "$scoreLeft\u2009-\u2009$scoreRight"
+        tvMatchStatsScoreLeft.text = scoreLeft.toString()
+        tvMatchStatsScoreRight.text = scoreRight.toString()
 
         UIHelper.loadPlayerPortrait(
             context,

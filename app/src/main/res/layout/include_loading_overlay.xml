@@ -12,10 +12,11 @@
     tools:visibility="gone">
 
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="vertical"
+        android:paddingHorizontal="@dimen/info_dialog_padding_h"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -25,6 +26,7 @@
             android:id="@+id/ivOverlayPulseIcon"
             android:layout_width="@dimen/loading_overlay_icon_size"
             android:layout_height="@dimen/loading_overlay_icon_size"
+            android:layout_gravity="center_horizontal"
             android:contentDescription="@null"
             android:src="@drawable/ic_launcher_foreground" />
 
@@ -32,6 +34,7 @@
             android:id="@+id/tvOverlayMessage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
             android:layout_marginTop="@dimen/loading_overlay_spacing"
             android:gravity="center"
             android:textColor="@color/white"
@@ -39,15 +42,87 @@
             android:textStyle="bold"
             tools:text="Simuliere…" />
 
-        <TextView
-            android:id="@+id/tvOverlayTicker"
-            android:layout_width="wrap_content"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layoutOverlayTicker"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/loading_overlay_ticker_margin_top"
-            android:gravity="center"
-            android:maxLines="1"
-            android:textColor="@color/text_secondary"
-            android:textSize="@dimen/loading_overlay_ticker_size"
-            android:visibility="gone" />
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                android:id="@+id/tvOverlayTickerPlayer1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:gravity="end"
+                android:maxLines="1"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/loading_overlay_ticker_size"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/tvOverlayTickerScore1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="🏴󠁧󠁢󠁥󠁮󠁧󠁿 L.Humphries" />
+
+            <TextView
+                android:id="@+id/tvOverlayTickerScore1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="@dimen/match_card_score_width"
+                android:gravity="center"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/loading_overlay_ticker_size"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/tvOverlayTickerDivider"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="6" />
+
+            <TextView
+                android:id="@+id/tvOverlayTickerDivider"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/match_score_divider"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/loading_overlay_ticker_size"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvOverlayTickerScore2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="@dimen/match_card_score_width"
+                android:gravity="center"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/loading_overlay_ticker_size"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvOverlayTickerDivider"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="4" />
+
+            <TextView
+                android:id="@+id/tvOverlayTickerPlayer2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:gravity="start"
+                android:maxLines="1"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/loading_overlay_ticker_size"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvOverlayTickerScore2"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="M.van Gerwen 🇳🇱" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

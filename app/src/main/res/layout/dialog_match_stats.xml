@@ -35,7 +35,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:cardCornerRadius="@dimen/match_stats_portrait_corner_radius"
-            app:layout_constraintEnd_toStartOf="@id/tvMatchStatsScore"
+            app:layout_constraintEnd_toStartOf="@id/tvMatchStatsScoreLeft"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -55,7 +55,7 @@
             android:layout_height="wrap_content"
             app:cardCornerRadius="@dimen/match_stats_portrait_corner_radius"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/tvMatchStatsScore"
+            app:layout_constraintStart_toEndOf="@id/tvMatchStatsScoreRight"
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
@@ -68,17 +68,45 @@
         </com.google.android.material.card.MaterialCardView>
 
         <TextView
-            android:id="@+id/tvMatchStatsScore"
+            android:id="@+id/tvMatchStatsScoreLeft"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:gravity="end|center_vertical"
             android:maxLines="1"
             android:textColor="@color/text_primary"
+            android:textSize="@dimen/match_stats_score_size"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/cardMatchStatsPlayer1Portrait"
+            app:layout_constraintEnd_toStartOf="@id/tvMatchStatsScoreDivider"
+            app:layout_constraintTop_toTopOf="@id/cardMatchStatsPlayer1Portrait" />
+
+        <TextView
+            android:id="@+id/tvMatchStatsScoreDivider"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:maxLines="1"
             android:paddingHorizontal="@dimen/match_stats_score_padding_h"
+            android:text="@string/match_score_divider"
+            android:textColor="@color/text_primary"
             android:textSize="@dimen/match_stats_score_size"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="@id/cardMatchStatsPlayer1Portrait"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/cardMatchStatsPlayer1Portrait" />
+
+        <TextView
+            android:id="@+id/tvMatchStatsScoreRight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="start|center_vertical"
+            android:maxLines="1"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/match_stats_score_size"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/cardMatchStatsPlayer1Portrait"
+            app:layout_constraintStart_toEndOf="@id/tvMatchStatsScoreDivider"
             app:layout_constraintTop_toTopOf="@id/cardMatchStatsPlayer1Portrait" />
 
         <TextView

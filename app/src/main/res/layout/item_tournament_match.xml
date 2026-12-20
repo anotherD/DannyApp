@@ -87,7 +87,7 @@
                 android:id="@+id/tvScoreDivider"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text=":"
+                android:text="@string/match_score_divider"
                 android:textColor="@color/text_secondary"
                 android:textSize="@dimen/match_card_divider_size"
                 android:textStyle="bold"

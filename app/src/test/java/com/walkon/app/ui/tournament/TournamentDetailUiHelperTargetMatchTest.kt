@@ -37,7 +37,6 @@ class TournamentDetailUiHelperTargetMatchTest {
             isUserMatch = player1Id == USER_ID || player2Id == USER_ID,
             isCompleted = isCompleted,
             winnerId = winnerId,
-            scoreText = "",
             roundDisplayName = round
         )
     }

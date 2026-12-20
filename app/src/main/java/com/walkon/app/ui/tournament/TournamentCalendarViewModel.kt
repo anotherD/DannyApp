@@ -22,6 +22,7 @@ import com.walkon.app.ui.model.TournamentUiModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import com.walkon.app.ui.model.MatchTickerUi
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
@@ -34,7 +35,7 @@ data class SimulationOverlayState(
     val current: Int = 1,
     val total: Int = 1,
     val tournamentName: String = "",
-    val latestMatchTicker: CharSequence? = null
+    val latestMatchTicker: MatchTickerUi? = null
 )
 
 sealed interface TournamentCalendarState {

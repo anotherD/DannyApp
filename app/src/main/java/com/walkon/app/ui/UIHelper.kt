@@ -50,6 +50,7 @@ import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.SkillLevel
 import com.walkon.app.domain.model.Country
 import com.walkon.app.ui.enums.RoundStatus
+import com.walkon.app.ui.model.MatchTickerUi
 import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.tournament.SimulationOverlayState
@@ -292,58 +293,26 @@ object UIHelper {
     }
 
     /**
-     * Hängt eine Flagge an den Builder an: Emoji-Flagge oder – bei Nordirland –
-     * das Custom-Drawable als vertikal zentrierten ImageSpan (analog zu [formatFlagAndText]).
-     */
-    private fun SpannableStringBuilder.appendTickerFlag(context: Context, countryCode: String?) {
-        val code = countryCode ?: Country.DEFAULT_CODE
-        if (Country.hasCustomFlag(code)) {
-            val drawable = ContextCompat.getDrawable(context, R.drawable.ic_flag_nir)?.mutate()
-            if (drawable != null) {
-                val heightPx = (context.resources.getDimension(R.dimen.loading_overlay_ticker_size) * 1.17f)
-                    .toInt()
-                    .coerceAtLeast(1)
-                val widthPx = if (drawable.intrinsicWidth > 0 && drawable.intrinsicHeight > 0) {
-                    (heightPx * drawable.intrinsicWidth.toFloat() / drawable.intrinsicHeight.toFloat()).toInt()
-                } else {
-                    (heightPx * 1.5f).toInt()
-                }
-                drawable.setBounds(0, 0, widthPx.coerceAtLeast(1), heightPx)
-                val start = length
-                append('\uFFFC')
-                setSpan(
-                    VerticalCenteredImageSpan(drawable),
-                    start,
-                    start + 1,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-                return
-            }
-        }
-        append(Country.getFlagEmoji(code))
-    }
-
-    /**
-     * Baut den Live-Ticker-Text eines simulierten Matches: Flagge + gekürzter Name,
-     * Ergebnis (`"  p1Score : p2Score  "`) und gekürzter Name + Flagge des Gegners.
-     * Nordirland wird wie in [formatFlagAndText] über ein Drawable dargestellt.
+     * Baut die UI-Daten des Live-Tickers eines simulierten Matches.
      */
     fun formatMatchTicker(
-        context: Context,
         match: TournamentMatch,
         allPlayers: Map<Long, Player>,
         careerWithProfile: CareerWithProfile
-    ): CharSequence {
+    ): MatchTickerUi {
         val p1Info = resolvePlayerUiInfo(match.player1Id, allPlayers[match.player1Id], careerWithProfile)
         val p2Info = resolvePlayerUiInfo(match.player2Id, allPlayers[match.player2Id], careerWithProfile)
         val p1Name = abbreviateName(p1Info.name)
         val p2Name = abbreviateName(p2Info.name)
 
-        return SpannableStringBuilder().apply {
-            appendTickerFlag(context, p1Info.countryCode)
-            append(" $p1Name  ${match.player1Score} : ${match.player2Score}  $p2Name ")
-            appendTickerFlag(context, p2Info.countryCode)
-        }
+        return MatchTickerUi(
+            player1CountryCode = p1Info.countryCode ?: Country.DEFAULT_CODE,
+            player1Name = p1Name,
+            score1 = match.player1Score.toString(),
+            score2 = match.player2Score.toString(),
+            player2CountryCode = p2Info.countryCode ?: Country.DEFAULT_CODE,
+            player2Name = p2Name
+        )
     }
 
     // Vornamen kürzen und mit Punkt verbinden
@@ -861,7 +830,7 @@ object UIHelper {
         overlayView: View,
         isVisible: Boolean,
         message: String? = null,
-        tickerText: CharSequence? = null
+        tickerData: MatchTickerUi? = null
     ) {
         overlayView.visibility = if (isVisible) View.VISIBLE else View.GONE
 
@@ -869,12 +838,22 @@ object UIHelper {
             overlayView.findViewById<TextView>(R.id.tvOverlayMessage)?.text = message
         }
 
-        val tickerView = overlayView.findViewById<TextView>(R.id.tvOverlayTicker)
-        if (!tickerText.isNullOrBlank()) {
-            tickerView?.text = tickerText
-            tickerView?.visibility = View.VISIBLE
+        val layoutTicker = overlayView.findViewById<View>(R.id.layoutOverlayTicker)
+        if (tickerData != null) {
+            val tvPlayer1 = overlayView.findViewById<TextView>(R.id.tvOverlayTickerPlayer1)
+            val tvScore1 = overlayView.findViewById<TextView>(R.id.tvOverlayTickerScore1)
+            val tvScore2 = overlayView.findViewById<TextView>(R.id.tvOverlayTickerScore2)
+            val tvPlayer2 = overlayView.findViewById<TextView>(R.id.tvOverlayTickerPlayer2)
+
+            if (tvPlayer1 != null && tvScore1 != null && tvScore2 != null && tvPlayer2 != null) {
+                formatFlagAndText(tvPlayer1, tickerData.player1CountryCode, tickerData.player1Name, isLeft = true)
+                tvScore1.text = tickerData.score1
+                tvScore2.text = tickerData.score2
+                formatFlagAndText(tvPlayer2, tickerData.player2CountryCode, tickerData.player2Name, isLeft = false)
+            }
+            layoutTicker?.visibility = View.VISIBLE
         } else {
-            tickerView?.visibility = View.GONE
+            layoutTicker?.visibility = View.GONE
         }
 
         val pulseIcon = overlayView.findViewById<View>(R.id.ivOverlayPulseIcon) ?: return
@@ -936,7 +915,7 @@ object UIHelper {
                 overlayView,
                 isVisible = true,
                 message = context.getString(R.string.simulating_cpu_matches),
-                tickerText = overlayState.latestMatchTicker
+                tickerData = overlayState.latestMatchTicker
             )
         }
     }

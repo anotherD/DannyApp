@@ -9,6 +9,5 @@ data class MatchUiModel(
     val isUserMatch: Boolean,
     val isCompleted: Boolean,
     val winnerId: Long?,
-    val scoreText: String,
     val roundDisplayName: String
 )

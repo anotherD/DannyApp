@@ -146,7 +146,6 @@ object TournamentDetailMapper {
             UIHelper.resolvePlayerUiInfo(match.player2Id, allPlayersMap[match.player2Id], careerWithProfile, p2Seed)
         }
 
-        val scoreText = if (match.isCompleted) "${match.player1Score} : ${match.player2Score}" else "- : -"
         val roundDisplayName = TournamentUiHelper.getDisplayRoundName(roundKey, context)
 
         return MatchUiModel(
@@ -156,7 +155,6 @@ object TournamentDetailMapper {
             isUserMatch = isUserMatch,
             isCompleted = match.isCompleted,
             winnerId = match.winnerId,
-            scoreText = scoreText,
             roundDisplayName = roundDisplayName
         )
     }
