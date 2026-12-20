@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -78,7 +79,8 @@
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="@id/cardMatchStatsPlayer1Portrait"
             app:layout_constraintEnd_toStartOf="@id/tvMatchStatsScoreDivider"
-            app:layout_constraintTop_toTopOf="@id/cardMatchStatsPlayer1Portrait" />
+            app:layout_constraintTop_toTopOf="@id/cardMatchStatsPlayer1Portrait"
+            tools:text="5"/>
 
         <TextView
             android:id="@+id/tvMatchStatsScoreDivider"
@@ -107,7 +109,8 @@
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="@id/cardMatchStatsPlayer1Portrait"
             app:layout_constraintStart_toEndOf="@id/tvMatchStatsScoreDivider"
-            app:layout_constraintTop_toTopOf="@id/cardMatchStatsPlayer1Portrait" />
+            app:layout_constraintTop_toTopOf="@id/cardMatchStatsPlayer1Portrait"
+            tools:text="11" />
 
         <TextView
             android:id="@+id/tvMatchStatsPlayer1"
