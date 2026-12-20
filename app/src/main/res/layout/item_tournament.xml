@@ -23,7 +23,7 @@
             android:textColor="@color/text_primary"
             android:textSize="@dimen/tournament_card_title_size"
             android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/btnTournamentInfo"
+            app:layout_constraintEnd_toStartOf="@id/tvTournamentStatus"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="#1 Players Championship 1" />
@@ -32,14 +32,13 @@
             android:id="@+id/btnTournamentInfo"
             android:layout_width="@dimen/tour_hero_icon_size"
             android:layout_height="@dimen/tour_hero_icon_size"
-            android:layout_marginEnd="@dimen/tournament_spacing_small"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:contentDescription="@string/tournament_preview_prizes_title"
             android:focusable="true"
             android:src="@drawable/ic_info"
             app:layout_constraintBottom_toBottomOf="@id/tvTournamentStatus"
-            app:layout_constraintEnd_toStartOf="@id/tvTournamentStatus"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/tvTournamentStatus"
             app:tint="@color/text_secondary" />
 
@@ -48,10 +47,11 @@
             style="@style/Widget.WalkOn.Text.Badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/tournament_spacing_small"
             android:background="@drawable/bg_skill_badge"
             android:textColor="@color/white"
             android:textSize="@dimen/tournament_card_status_size"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnTournamentInfo"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="Aktiv • Achtelfinale" />
 

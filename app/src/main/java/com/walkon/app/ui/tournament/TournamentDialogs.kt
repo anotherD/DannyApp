@@ -34,10 +34,14 @@ import kotlinx.coroutines.launch
  */
 object TournamentDialogs {
 
+    private var isLoadingTournamentInfo = false
+
     /**
      * Lädt alle benötigten Turnierdaten asynchron und öffnet den Info-/Preisgelddialog.
      */
     fun showTournamentInfoDialog(activity: AppCompatActivity, tournamentId: Long, careerId: Long) {
+        if (isLoadingTournamentInfo) return
+        isLoadingTournamentInfo = true
         activity.lifecycleScope.launch {
             try {
                 val appContainer = activity.appContainer
@@ -100,6 +104,8 @@ object TournamentDialogs {
                 )
             } catch (e: Exception) {
                 activity.appContainer.reportError("Turnier-Info laden", e)
+            } finally {
+                isLoadingTournamentInfo = false
             }
         }
     }
