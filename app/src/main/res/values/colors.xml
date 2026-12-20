@@ -30,9 +30,9 @@
     <!-- Rot-Skala (von dunkel nach hell) -->
     <color name="rot_100">#FF260012</color> <!-- ET hintergrund  -->
     <color name="rot_200">#FF5C0A16</color> <!-- rot_container_dunkel #FF 5C1919 FAST-->
-    <color name="rot_400">#FF8E0020</color> <!-- rot_dunkel   #FF 8E0000  GELICH -->
-    <color name="rot_500">#FFB7101C</color> <!-- rot_haupt    #FF D32F2F -->
-    <color name="rot_700">#FFD00F30</color> <!-- rot_hell     #FF EF5350  !! -->
+    <color name="rot_400">#FF8E0020</color> <!-- rot_dunkel   #FF 8E0000  GELICH          text_brand -->
+    <color name="rot_500">#FFB7101C</color> <!-- rot_haupt    #FF D32F2F                 text_section_headline -->
+    <color name="rot_700">#FFD00F30</color> <!-- rot_hell     #FF EF5350  !!            text_highlight -->
     <color name="rot_800">#FFEF4050</color> <!-- rot_hell     #FF EF5350  !! -->
     <color name="rot_900">#FFFFCAD6</color> <!--rot_sehr_hell #FF FFDAD6  GLEICH -->
 
@@ -47,6 +47,7 @@
     <color name="app_title_shadow_color">#CCFFB300</color>
     <color name="app_subtitle_text_color">#F5B041</color>
     <color name="app_subtitle_line_color">#CCF5B041</color>
+    <color name="tourcard_color">#F5B041</color>
 
     <!-- Skill Level Colors (1 bis 10) -->
     <color name="skill_level_1">#FF4FC3F7</color>
@@ -96,6 +97,7 @@
     <color name="text_accent">@color/rot_900</color>
     <color name="text_highlight">@color/rot_700</color>  <!-- gut lesbar, OOM-Preisgeld, playerstats-Preisgelder -->
     <color name="text_brand">@color/rot_400</color>
+    <color name="text_prize_fund">@color/rot_500</color>
     <color name="text_section_headline">@color/rot_500</color>
 
     <!-- Buttons, Inputs & Turnierbaum -->

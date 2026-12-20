@@ -49,7 +49,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingBottom="@dimen/info_dialog_spacing_tiny"
-            android:textColor="@color/text_brand"
+            android:textColor="@color/text_prize_fund"
             android:textSize="@dimen/info_dialog_header_size"
             android:textStyle="bold"
             tools:text="Gesamtes Preisgeld: £100.000" />

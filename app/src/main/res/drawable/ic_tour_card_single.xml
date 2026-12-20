@@ -6,7 +6,7 @@
 
     <!-- Single Ticket Silhouette -->
     <path
-        android:fillColor="@color/app_subtitle_text_color"
+        android:fillColor="@color/tourcard_color"
         android:strokeColor="@color/dialog_card_bg"
         android:strokeWidth="1.2"
         android:strokeLineJoin="round"

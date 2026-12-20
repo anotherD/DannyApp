@@ -12,9 +12,9 @@
         android:strokeLineJoin="round"
         android:pathData="M4,2 H20 A2,2 0 0,1 22,4 V6.5 A2,2 0 0,0 22,10.5 V13 A2,2 0 0,1 20,15 H4 A2,2 0 0,1 2,13 V10.5 A2,2 0 0,0 2,6.5 V4 A2,2 0 0,1 4,2 Z" />
 
-    <!-- Front Ticket (shifted bottom-right: x=10..30, y=7..20, light gold @color/app_subtitle_text_color) -->
+    <!-- Front Ticket (shifted bottom-right: x=10..30, y=7..20, light gold @color/tourcard_color) -->
     <path
-        android:fillColor="@color/app_subtitle_text_color"
+        android:fillColor="@color/tourcard_color"
         android:strokeColor="@color/dialog_card_bg"
         android:strokeWidth="1.4"
         android:strokeLineJoin="round"
