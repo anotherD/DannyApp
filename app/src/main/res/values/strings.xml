@@ -375,7 +375,7 @@
 
     <!-- Live Match Bull-Off & Dialogs -->
     <string name="live_match_finished_title">Match beendet</string>
-    <string name="live_match_finished_message">Sieger: %1$s (%2$d : %3$d)\n3-Dart-Average: %4$.2f vs. %5$.2f</string>
+    <string name="live_match_finished_message">Sieger: %1$s (%2$d - %3$d)\n3-Dart-Average: %4$.2f vs. %5$.2f</string>
     <string name="live_match_bust">BUST</string>
     <string name="live_match_rewind_title">Aufnahme zurücksetzen</string>
     <string name="live_match_rewind_message">Möchtest du das Leg auf Runde %1$d (Dart %2$d) zurücksetzen? Alle danach geworfenen Aufnahmen dieses Legs werden gelöscht.</string>
@@ -492,7 +492,7 @@
     <string name="match_stats_row_100_plus">100+</string>
     <string name="match_stats_row_80_plus">80+</string>
     <string name="match_stats_row_60_plus">60+</string>
-    <string name="match_stats_row_checkout_rate">Doppel</string>
+    <string name="match_stats_row_checkout_rate">Checkout</string>
     <string name="match_stats_row_high_finish">Höchstes Checkout</string>
     <string name="match_stats_row_100_plus_finishes">100+ Finishes</string>
     <string name="match_stats_checkout_format">%1$d/%2$d (%3$d%%)</string>
@@ -559,7 +559,7 @@
 
     <string name="stats_group_checkouts">Checkouts</string>
     <string name="stats_row_high_checkout">Höchstes</string>
-    <string name="stats_row_doubles">Doppel</string>
+    <string name="stats_row_doubles">Checkout</string>
     <string name="stats_row_avg_checkout">Ø Checkout</string>
     <string name="stats_row_top_checkouts">Top 5 Checkouts</string>
     <string name="stats_row_check_dart1">1st Dart</string>
