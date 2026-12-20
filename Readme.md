@@ -46,10 +46,15 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
   - [x] ~~DB in Cloud speichern / Firebase Einrichtung~~ *(bewusst verworfen: App ist ein rein privates Offline-Projekt mit lokalem Crash-Handler; Cloud-DB und Firebase Crashlytics wären unnötiger Overhead).*
 - [x] **Spieler-Detailansicht:** Klick auf einen Spielernamen (in Turnieren, Ranglisten oder Spielerliste) öffnet die Detailseite mit Karriere-Stats und Erfolgen.
 - [x] **Match-Detailansicht:** Klick auf ein abgeschlossenes Match (in Rundenliste oder Turnierbaum) öffnet den scrollbaren 5-Kachel-Statistik-Dialog (`MatchStatsDialog`).
+- [x] **Turnier-Details, Infos & Rückblick:**
+  - [x] Modifizierbare Match-Distanzen vor Karrierestart (z. B. 25% / 50 % / 75 % / 100 % Distanz für kürzere Spielzeiten).
+  - [x] Turnier-Beschreibungen in der Vorschau um Qualifikations-Boni ergänzen (z. B. *„Sieger qualifiziert sich für Grand Slam of Darts“*).
+  - [x] Turnier-Info-Dialog erweitern:
+    - [x] Teilnehmerliste mit Qualifikationsweg und Setzposition pro Spieler anzeigen (live aktualisiert für bereits fix qualifizierte Spieler + temporärer Stand).
+    - [x] Bei den Runden-Preisgeldern die Ranglisten-Ausnahmen anzeigen (z. B. £0 bei Auftaktniederlage gesetzter Spieler auf der European Tour).
+- [x] **Detaillierte Match- & Spieler-Statistiken:** 3-Dart-Average, Checkout-Quote, 180er-Zähler für User und detaillierte CPU-Simulation.
 
 ### 🚧 Nächste Schritte (Kern-Funktionen)
-- [ ] **Code-Refactoring & Turnierbaum-Stabilisierung:**
-    - [ ] Turnier-UI und Turnierbaum-Ansicht (`TournamentBracketView`) nach Code-Bereinigung vollständig stabilisieren und Darstellungs-/Ausrichtungs-Bugs beheben.
 - [ ] **Live-Match & Scolia-Anbindung:**
     - [x] User-Match Live-Ansicht (Scoreboard, Restpunkte, Legs/Sets gemäß `MatchDistance` & Double-In/Out, manuelle Eingabe über Touch-Dartboard).
     - [x] Spielsteuerung & Match-Engine (PDC-Ausbullen, Wurf-Verarbeitung, Bot-Wurf-Engine mit konfigurierbarer Verzögerung, Persistenz in Room).
@@ -67,13 +72,6 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
         - [x] Aktuelle Saison sowie eigene Positionen in den Ranglisten (`OOM`, `PT OOM`, `PC OOM`, `ET OOM`).
         - [ ] Turnier-Qualifikationsübersicht mit Ampelstatus (Grün = fix qualifiziert, Gelb = aktuell drin/unsicher, Rot = nicht qualifiziert) – mit Caching/Performance-Fokus.
         - [ ] Eigener 3-Dart-Average (sobald Spielstatistiken erfasst werden).
-- [ ] **Turnier-Details, Infos & Rückblick:**
-    - [x] Modifizierbare Match-Distanzen vor Karrierestart (z. B. 25% / 50 % / 75 % / 100 % Distanz für kürzere Spielzeiten).
-    - [x] Turnier-Beschreibungen in der Vorschau um Qualifikations-Boni ergänzen (z. B. *„Sieger qualifiziert sich für Grand Slam of Darts“*).
-    - [x] Turnier-Info-Dialog erweitern:
-        - [x] Teilnehmerliste mit Qualifikationsweg und Setzposition pro Spieler anzeigen (live aktualisiert für bereits fix qualifizierte Spieler + temporärer Stand).
-        - [x] Bei den Runden-Preisgeldern die Ranglisten-Ausnahmen anzeigen (z. B. £0 bei Auftaktniederlage gesetzter Spieler auf der European Tour).
-    - [ ] Im Turnier-Rückblick (abgeschlossene Turniere) optional alle eigenen Spiele dieses Turniers gesammelt anzeigen.
 - [ ] **UI-Polish, Navigation & Branding:**
     - [ ] Finaler App-Name, eigenes Launcher-Icon und überarbeitete, moderne Startseite (`MainActivity`). Sound fehlt noch.
     - [x] Match-Nummer-Badge als echte integrierte Ausbeulung der Match-Kachel gestalten (statt darübergelagertem Badge).
@@ -102,18 +100,22 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
     - [x] Zu beginn der neuen Saision die gewinner der Tourcards anzeigen.
 - [ ] **Saison-Historie & Erfolge:** Übersicht abgeschlossener Saisons mit Titeln, besten Major-Resultaten und Karriere-Meilensteinen des Users.
 - [ ] **Optionale Non-Ranking-Events:** Integration von *Premier League*, *World Masters* und *World Series of Darts (inkl. Finals)*.
-- [ ] **Detaillierte Match- & Spieler-Statistiken:** 3-Dart-Average, Checkout-Quote, 180er-Zähler für User und detaillierte CPU-Simulation.
+- [ ] **Stats Ranglisten:** Saisonstatistiken/Ranglisten zeigen Spieler Sortiert nach AVG, first 9, score-to-170, checkout-%, 180er.
 - [ ] **Weitere Spiele implementieren:**
   - [ ] Bulls-eye Challenge
   - [ ] 121 - mit Speicher-Funktion und niedrigen Start (1, 21, 41) und Statistik-Speicherung
+- [ ] Live Auslosungen bei open draw turnieren (UK Open, European Open)
+- [ ] Head-to-Head Historie, bei noch nicht gespielten spielen
+- [ ] Bei noch nicht gestarteten turnieren eine Leere dunkle Halle anzeigen
+- [ ] Turnierdatum anzeigen
 
 ### 2. Spielerdatenbank & CSV-Pipeline (`scripts/`)
 - [ ] **Python-Generator-Script ins Repo aufnehmen (`scripts/`):**
     - [ ] Gewichtete Skill-Berechnung aus den Preisgeldern der letzten Jahre statt reiner Gesamtsumme.
     - [ ] Manuelle Skill-Overrides im Script oder bessere Logik der Skillberechnung (z. B. für Top-Spieler mit wenig Turnierteilnahmen wie Gary Anderson).
 - [ ] **Spieler-Verwaltung in der App & Import-Logik:**
-    - [ ] Spieler in der App bearbeitbar machen & eigene Custom-Spieler anlegen (`is_custom` / `manual_skill_override` schützen vor CSV-Überschreibung).
-    - [ ] Spieler-Profil erweitern (Geburtsdatum, Spielerbild/Avatar).
+    - [ ] Spieler in der App bearbeitbar machen & eigene Custom-Spieler anlegen (`is_custom` / `manual_skill_override` schützen vor CSV-Überschreibung). Spieler-Stärken in der app durch hoch/runterschieben. So bleiben die Anzahl Spieler pro Level immer gleich.
+    - [ ] Spieler-Profile erweitern (Geburtsdatum, Spielerbild/Avatar).
     - [x] Soft-Delete (`is_active = false`) beim CSV-Import für ausgeschiedene Spieler (Tourcard in Stammdaten entziehen, laufende Karrieren sauber auslaufen lassen).
     - [ ] Erweiterte regionale Qualifier-Pools für die WM und weitere Turniere (Women's Series, Asian Tour, African Qualifier, Challenge/Development Tour).
 
