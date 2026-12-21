@@ -31,7 +31,7 @@ object TournamentBracketCardBuilder {
         groups: List<EntrantGroupInfo>,
         parent: ViewGroup? = null
     ): View {
-        val view = LayoutInflater.from(context).inflate(R.layout.card_bracket_open_draw, parent, false)
+        val view = LayoutInflater.from(context).inflate(R.layout.item_bracket_open_draw, parent, false)
         val scrollView = view.findViewById<ScrollView>(R.id.scrollBracketOpenDraw)
         UIHelper.attachVerticalEdgeFade(scrollView, R.color.dialog_card_bg)
 
