@@ -121,17 +121,18 @@
     <dimen name="tournament_item_sim_icon_size">27dp</dimen>
     <dimen name="tournament_item_sim_icon_pad">6dp</dimen>
     <!-- =================================================================== -->
-
     <dimen name="tournament_list_max_width">670.83dp</dimen><!-- [curve=medium] -->
-    <dimen name="tournament_item_corner_radius">18dp</dimen>
-    <dimen name="tournament_item_stroke_default">1.5dp</dimen>
-    <dimen name="tournament_item_stroke_active">3.75dp</dimen>
-    <dimen name="tournament_item_elevation_active">24dp</dimen>
     <dimen name="tournament_item_margin_bottom">12dp</dimen>
-    <dimen name="tournament_item_margin_h">9dp</dimen>
-    <dimen name="tournament_item_margin_h_active">0dp</dimen>
+    <dimen name="tournament_item_corner_radius">18dp</dimen>
+
     <dimen name="tournament_item_padding">18dp</dimen>
+    <dimen name="tournament_item_stroke_default">1.5dp</dimen>
+    <dimen name="tournament_item_margin_h">9dp</dimen>
+
     <dimen name="tournament_item_padding_active">27dp</dimen>
+    <dimen name="tournament_item_stroke_active">3.75dp</dimen>
+    <dimen name="tournament_item_margin_h_active">0dp</dimen>
+    <dimen name="tournament_item_elevation_active">24dp</dimen>
 
     <dimen name="tournament_item_status_badge_corner_radius">9dp</dimen>
     <dimen name="tournament_item_status_badge_text_size">16.5dp</dimen>
@@ -147,18 +148,16 @@
     <dimen name="tournament_item_spacing_tiny">4.5dp</dimen>
     <dimen name="tournament_item_spacing_small">9dp</dimen>
     <dimen name="tournament_item_spacing_medium">15dp</dimen>
-
     <!-- Nutzt außerdem: screen_margin_h, Sektion Bottom FAB-Leiste,
                Sektion Filter- & Auswahl-Chips -->
 
     <!-- ==================== Turnieransicht & Matches [curve=medium] ==================== -->
-    <dimen name="tournament_hero_margin_bottom">20.33dp</dimen>
-
     <dimen name="tournament_hero_max_width">891dp</dimen> <!-- [curve=linear] --> <!-- Hiermit den Rand der Hero-Karte skalieren -->
+    <dimen name="tournament_hero_margin_bottom">20.33dp</dimen>
+    <dimen name="tournament_hero_corner_radius">20.33dp</dimen>
+
     <dimen name="tournament_hero_padding">27.1dp</dimen>
-    <dimen name="tournament_hero_highlight_size">27.1dp</dimen>
     <dimen name="tournament_hero_stroke_width">4.24dp</dimen>
-    <dimen name="tournament_hero_elevation">6.78dp</dimen>
 
     <dimen name="tournament_hero_status_badge_corner_radius">10.16dp</dimen>
     <dimen name="tournament_hero_status_badge_text_size">18.63dp</dimen>
@@ -174,6 +173,8 @@
     <dimen name="tournament_hero_spacing_tiny">5.08dp</dimen>
     <dimen name="tournament_hero_spacing_small">10.16dp</dimen>
     <dimen name="tournament_hero_spacing_medium">16.94dp</dimen>
+
+    <dimen name="tournament_hero_highlight_size">27.1dp</dimen><!-- Winner, Gesamtpreisgeld -->
 
     <!-- ==================== Turnieransicht -> Matches [curve=ultra_flat] ==================== -->
     <dimen name="tour_matches_max_width">670.83dp</dimen> <!-- [curve=medium] --> <!-- Hiermit den Rand der Match-Karten & Gruppentabelle skalieren -->
@@ -191,7 +192,7 @@
     <dimen name="match_card_score_width">33.47dp</dimen>
     <dimen name="match_card_divider_size">19.12dp</dimen>
     <dimen name="match_card_badge_size">13.15dp</dimen>
-    <dimen name="match_card_corner_radius">14.34dp</dimen>
+    <dimen name="match_card_corner_radius">11.95dp</dimen>
     <dimen name="match_badge_padding_v">2.39dp</dimen>
     <dimen name="match_card_badge_pad_h">9.56dp</dimen>
     <dimen name="match_card_stroke_width">1.2dp</dimen>
@@ -213,7 +214,6 @@
     <dimen name="group_table_row_text_size">16.73dp</dimen>
     <dimen name="group_table_row_padding_v">4.78dp</dimen>
     <dimen name="group_table_stroke_width">1.2dp</dimen>
-    <dimen name="group_table_elevation">4.78dp</dimen>
     <dimen name="group_table_spacing_tiny">3.59dp</dimen>
     <dimen name="group_table_spacing_small">7.17dp</dimen>
     <dimen name="group_table_spacing_medium">14.34dp</dimen>
@@ -231,7 +231,7 @@
     <dimen name="bracket_content_bottom_padding">16dp</dimen>
     <dimen name="bracket_card_margin_v">4dp</dimen>
     <dimen name="bracket_card_margin_h">2dp</dimen>
-    <dimen name="bracket_card_corner_radius">6dp</dimen>
+    <dimen name="bracket_card_corner_radius">10dp</dimen>
     <dimen name="bracket_card_elevation">0dp</dimen>
     <dimen name="bracket_card_stroke_width">1dp</dimen>
     <dimen name="bracket_sidebar_width">20dp</dimen>

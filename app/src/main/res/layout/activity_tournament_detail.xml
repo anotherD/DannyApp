@@ -14,9 +14,14 @@
     <!-- 1. GEMEINSAME KOPFKARTE (Preview, Active, Review) -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardTournamentHeader"
-        style="@style/Widget.WalkOn.Card.Hero"
+        style="@style/Widget.WalkOn.Card"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_margin_h"
+        android:layout_marginTop="@dimen/screen_margin_h"
+        android:layout_marginBottom="@dimen/tournament_hero_margin_bottom"
+        app:cardCornerRadius="@dimen/tournament_hero_corner_radius"
+        app:strokeWidth="@dimen/tournament_hero_stroke_width"
         android:visibility="gone"
         app:layout_constraintWidth_max="@dimen/tournament_hero_max_width"
         app:layout_constraintEnd_toEndOf="parent"

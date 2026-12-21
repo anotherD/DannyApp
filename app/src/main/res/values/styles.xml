@@ -188,11 +188,6 @@
         <item name="strokeWidth">0dp</item>
     </style>
 
-    <style name="Widget.WalkOn.Card.Tournament" parent="Widget.WalkOn.Card">
-        <item name="cardCornerRadius">@dimen/tournament_item_corner_radius</item>
-        <item name="strokeWidth">@dimen/tournament_item_stroke_default</item>
-    </style>
-
     <style name="Widget.WalkOn.Card.Summary" parent="Widget.WalkOn.Card">
         <item name="cardCornerRadius">@dimen/summary_card_corner_radius</item>
         <item name="cardBackgroundColor">@color/card_bg_elevated</item>
@@ -216,19 +211,9 @@
         <item name="cardElevation">@dimen/match_card_elevation</item>
     </style>
 
-    <style name="Widget.WalkOn.Card.Hero" parent="Widget.WalkOn.Card">
-        <item name="android:layout_marginHorizontal">@dimen/screen_margin_h</item>
-        <item name="android:layout_marginTop">@dimen/screen_margin_h</item>
-        <item name="android:layout_marginBottom">@dimen/tournament_hero_margin_bottom</item>
-        <item name="cardCornerRadius">@dimen/overview_hero_corner_radius</item>
-        <item name="strokeWidth">@dimen/tournament_hero_stroke_width</item>
-        <item name="cardElevation">@dimen/tournament_hero_elevation</item>
-    </style>
-
     <style name="Widget.WalkOn.Card.GroupTable" parent="Widget.WalkOn.Card">
         <item name="cardCornerRadius">@dimen/match_card_corner_radius</item>
         <item name="strokeWidth">@dimen/group_table_stroke_width</item>
-        <item name="cardElevation">@dimen/group_table_elevation</item>
     </style>
 
     <style name="Widget.WalkOn.Card.Compact" parent="Widget.Material3.CardView.Outlined">
