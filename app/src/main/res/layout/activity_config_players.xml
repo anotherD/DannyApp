@@ -80,7 +80,7 @@
         android:id="@+id/tvEmptyPlayers"
         style="@style/Widget.WalkOn.Text.EmptyState"
         android:text="@string/config_players_empty_state"
-        android:textSize="@dimen/player_item_name_size"
+        android:textSize="@dimen/player_item_player_text_size"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

@@ -6,7 +6,7 @@
     style="@style/Widget.WalkOn.Card.Oom"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/oom_item_spacing">
+    android:layout_marginBottom="@dimen/oom_row_margin_bottom">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -32,8 +32,8 @@
             android:id="@+id/tvPlayerName"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/oom_player_margin_h"
-            android:layout_marginEnd="@dimen/oom_item_spacing"
+            android:layout_marginHorizontal="@dimen/oom_player_name_margin_h"
+            android:gravity="center_vertical"
             android:textColor="@color/text_primary"
             android:textSize="@dimen/oom_player_text_size"
             android:textStyle="bold"
@@ -41,12 +41,13 @@
             app:layout_constraintEnd_toStartOf="@id/tvPrizeMoney"
             app:layout_constraintStart_toEndOf="@id/tvRank"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="🇩🇪 Dein Name" />
+            tools:text="🇩🇪 Michael van Gewen" />
 
         <TextView
             android:id="@+id/tvPrizeMoney"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:gravity="center_vertical"
             android:textColor="@color/text_highlight"
             android:textSize="@dimen/oom_money_text_size"
             android:textStyle="bold"

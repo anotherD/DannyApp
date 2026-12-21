@@ -22,6 +22,7 @@
     <dimen name="loading_overlay_icon_size">175.27dp</dimen>
     <dimen name="loading_overlay_ticker_size">23.73dp</dimen>
     <dimen name="loading_overlay_ticker_margin_top">18.26dp</dimen>
+    <dimen name="loading_overlay_elevation">29.21dp</dimen>
 
     <!-- ==================== Bottom FAB-Leiste [curve=sqrt] ==================== -->
     <dimen name="list_bottom_padding_fab">131.45dp</dimen>
@@ -62,7 +63,6 @@
     <dimen name="big_card_list_padding_v">29.21dp</dimen>
     <dimen name="big_card_list_empty_text_size">29.21dp</dimen>
     <dimen name="big_card_list_content_max_width">722.99dp</dimen>
-    <dimen name="manage_button_stroke_width">1.83dp</dimen>
     <dimen name="big_card_margin_bottom">21.91dp</dimen>
     <dimen name="big_card_padding">29.21dp</dimen>
     <dimen name="big_card_title_size">32.86dp</dimen>
@@ -70,17 +70,19 @@
     <dimen name="big_card_row_spacing">10.95dp</dimen>
     <dimen name="big_card_sub_spacing">7.3dp</dimen>
     <dimen name="career_card_col_spacing">10.95dp</dimen>
+    <dimen name="big_card_corner_radius">21.91dp</dimen>
+    <dimen name="big_card_stroke_width">1.83dp</dimen>
+    <dimen name="profile_card_avatar_size">102.24dp</dimen>
+    <dimen name="profile_card_avatar_corner_radius">14.61dp</dimen>
+    <dimen name="profile_card_avatar_margin_start">21.91dp</dimen>
+
+    <dimen name="manage_button_stroke_width">1.83dp</dimen>
     <dimen name="manage_button_min_height">80.33dp</dimen>
     <dimen name="manage_button_pad_h">36.51dp</dimen>
     <dimen name="manage_button_text_size">27.39dp</dimen>
     <dimen name="manage_button_icon_size">36.51dp</dimen>
     <dimen name="manage_button_icon_padding">14.61dp</dimen>
     <dimen name="manage_button_elevation">7.3dp</dimen>
-    <dimen name="big_card_corner_radius">21.91dp</dimen>
-    <dimen name="big_card_stroke_width">1.83dp</dimen>
-    <dimen name="profile_card_avatar_size">102.24dp</dimen>
-    <dimen name="profile_card_avatar_corner_radius">14.61dp</dimen>
-    <dimen name="profile_card_avatar_margin_start">21.91dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom -->
 
     <!-- ==================== Karriere-Übersicht [curve=linear] ==================== -->
@@ -192,7 +194,7 @@
     <dimen name="match_card_score_width">36.49dp</dimen>
     <dimen name="match_card_divider_size">20.85dp</dimen>
     <dimen name="match_card_badge_size">14.34dp</dimen>
-    <dimen name="match_card_corner_radius">11.08dp</dimen>
+    <dimen name="match_card_corner_radius">10.43dp</dimen>
     <dimen name="match_badge_padding_v">2.61dp</dimen>
     <dimen name="match_card_badge_pad_h">10.43dp</dimen>
     <dimen name="match_card_stroke_width">1.3dp</dimen>
@@ -258,24 +260,6 @@
     <dimen name="bracket_line_width_highlight">2.5dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, fading_edge_length, list_bottom_padding_fab, Sektion Filter- & Auswahl-Chips -->
 
-    <!-- ==================== Ranglisten [curve=ultra_flat] ==================== -->
-    <dimen name="oom_list_padding_v">10.43dp</dimen>
-    <dimen name="oom_content_max_width">516.09dp</dimen>
-    <dimen name="oom_row_padding_h">20.85dp</dimen>
-    <dimen name="oom_row_padding_v">13.03dp</dimen>
-    <dimen name="oom_rank_width">46.92dp</dimen>
-    <dimen name="oom_rank_text_size">18.25dp</dimen>
-    <dimen name="oom_player_margin_h">10.43dp</dimen>
-    <dimen name="oom_player_text_size">19.55dp</dimen>
-    <dimen name="oom_money_text_size">18.25dp</dimen>
-    <dimen name="oom_card_corner_radius">10.43dp</dimen>
-    <dimen name="oom_card_corner_radius_sticky">13.03dp</dimen>
-    <dimen name="oom_card_stroke_thin">1.3dp</dimen>
-    <dimen name="oom_card_stroke_thick">2.61dp</dimen>
-    <dimen name="sticky_card_elevation">20.85dp</dimen>
-    <dimen name="oom_item_spacing">7.82dp</dimen>
-    <!-- Nutzt außerdem: screen_margin_h Sektion Filter- & Auswahl-Chips -->
-
     <!-- ==================== Saisonabschluss [curve=sqrt] ==================== -->
     <dimen name="summary_content_max_width">866.1dp</dimen><!-- [curve=medium] -->
     <dimen name="summary_padding">29.21dp</dimen>
@@ -297,7 +281,7 @@
     <dimen name="summary_ranking_cell_padding">10.95dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, primary_bottom_button_margin_bottom, action_button_* -->
 
-    <!-- ==================== Einstellungen & Spielerliste [curve=sqrt] ==================== -->
+    <!-- ==================== Einstellungen [curve=sqrt] ==================== -->
     <dimen name="settings_content_max_width">722.99dp</dimen>
     <dimen name="settings_padding">29.21dp</dimen>
     <dimen name="settings_section_header_size">25.56dp</dimen>
@@ -306,37 +290,64 @@
     <dimen name="settings_card_corner_radius">21.91dp</dimen>
     <dimen name="settings_card_stroke_width">1.83dp</dimen>
     <dimen name="settings_item_text_size">29.21dp</dimen>
-    <dimen name="settings_slider_label_margin_bottom">3.65dp</dimen> <!-- [curve=sqrt] -->
+    <dimen name="settings_slider_label_margin_bottom">3.65dp</dimen>
     <dimen name="settings_divider_margin_v">21.91dp</dimen>
     <dimen name="settings_info_icon_margin">18.26dp</dimen>
 
-    <dimen name="player_content_max_width">722.99dp</dimen> <!-- [curve=sqrt] --> <!-- Hiermit den rand skalieren, damit werden allerdings die kacheln breiter/schmaler-->
-    <dimen name="players_sort_padding_top">14.61dp</dimen>
-    <dimen name="players_sort_padding_bottom">7.3dp</dimen>
-    <dimen name="players_sort_label_size">25.56dp</dimen>
-    <dimen name="players_sort_label_margin_end">21.91dp</dimen>
-    <dimen name="players_list_padding_bottom">29.21dp</dimen>
-    <dimen name="player_item_margin_v">7.3dp</dimen>
-    <dimen name="player_item_padding_h">18.26dp</dimen>
-    <dimen name="player_item_padding_v">14.61dp</dimen>
-    <dimen name="player_item_name_size">29.21dp</dimen>
-    <dimen name="player_item_tourcard_width">51.12dp</dimen>
-    <dimen name="player_item_tourcard_height">36.51dp</dimen>
-    <dimen name="player_item_skill_width">65.73dp</dimen>
-    <dimen name="player_item_skill_height">43.82dp</dimen>
-    <dimen name="player_item_skill_corner_radius">10.95dp</dimen>
-    <dimen name="player_item_skill_text_size">21.91dp</dimen>
-    <dimen name="player_item_spacing">10.95dp</dimen>
-    <dimen name="player_item_corner_radius">14.61dp</dimen>
-    <dimen name="player_item_stroke_width">3.65dp</dimen>
+    <!-- ==================== Einstellungen -> Spielerliste [curve=ultra_flat] ==================== -->
+    <dimen name="players_sort_padding_top">12.19dp</dimen>       <!-- [curve=flat] passend zu Chipgröße-->
+    <dimen name="players_sort_padding_bottom">6.1dp</dimen>    <!-- [curve=flat] passend zu Chipgröße-->
+    <dimen name="players_sort_label_size">21.34dp</dimen>       <!-- [curve=flat] passend zu Chipgröße-->
+    <dimen name="players_sort_label_margin_end">18.29dp</dimen> <!-- [curve=flat] passend zu Chipgröße-->
+    <!-- =============================================== -->
+    <dimen name="player_content_max_width">516.09dp</dimen>     <!-- [curve=ultra_flat] --> <!-- Hiermit den rand skalieren, damit werden allerdings die kacheln breiter/schmaler-->
+    <dimen name="players_list_padding_bottom">10.43dp</dimen>  <!-- unterer abstand für die recyclerView !!! OOM hat das nicht, warum? !!! -->
+
+    <dimen name="player_item_margin_bottom">5.21dp</dimen>
+    <dimen name="player_item_padding_h">13.03dp</dimen>
+    <dimen name="player_item_padding_v">7.04dp</dimen>
+    <dimen name="player_item_corner_radius">10.43dp</dimen>
+    <dimen name="player_item_stroke_width">1.3dp</dimen>
+    <dimen name="player_item_player_text_size">18.25dp</dimen>
+
+    <dimen name="player_item_spacing">7.82dp</dimen>           <!-- horizontaler abstand zwischen Name,tourcardIcon,LevelBadge -->
+
+    <dimen name="player_item_tourcard_width">36.49dp</dimen>
+    <dimen name="player_item_tourcard_height">26.07dp</dimen>
+    <dimen name="player_item_skill_width">46.92dp</dimen>
+    <dimen name="player_item_skill_height">31.28dp</dimen>
+    <dimen name="player_item_skill_corner_radius">7.82dp</dimen>
+    <dimen name="player_item_skill_text_size">15.64dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, Sektion Filter- & Auswahl-Chips -->
+
+    <!-- ==================== Ranglisten [curve=ultra_flat] ==================== -->
+    <dimen name="oom_content_max_width">516.09dp</dimen>
+    <dimen name="oom_list_padding_v">10.43dp</dimen>
+
+    <dimen name="oom_row_margin_bottom">5.21dp</dimen>
+    <dimen name="oom_row_padding_h">13.03dp</dimen>
+    <dimen name="oom_row_padding_v">10.43dp</dimen>
+    <dimen name="oom_card_corner_radius">10.43dp</dimen>
+    <dimen name="oom_card_stroke">1.3dp</dimen>
+    <dimen name="oom_rank_text_size">10.43dp</dimen>
+    <dimen name="oom_player_text_size">18.25dp</dimen>
+    <dimen name="oom_money_text_size">18.25dp</dimen>
+
+    <dimen name="oom_rank_width">46.92dp</dimen>
+    <dimen name="oom_player_name_margin_h">5.21dp</dimen>
+
+    <dimen name="oom_sticky_card_margin">7.82dp</dimen>
+    <dimen name="oom_sticky_card_stroke">2.61dp</dimen>
+    <dimen name="oom_sticky_card_elevation">20.85dp</dimen>
+    <!-- Nutzt außerdem: screen_margin_h Sektion Filter- & Auswahl-Chips -->
+
 
     <!-- ==================== Dialoge & Info-Popups [curve=medium] ==================== -->
     <dimen name="dialog_max_width">796.11dp</dimen>
     <dimen name="dialog_margin_h">43.74dp</dimen>
     <dimen name="dialog_margin_v">183.72dp</dimen>
 
-    <dimen name="dialog_corner_radius">52.49dp</dimen>
+    <dimen name="dialog_corner_radius">43.74dp</dimen>
     <dimen name="dialog_padding">43.74dp</dimen>
     <dimen name="dialog_title_size">43.74dp</dimen>
     <dimen name="dialog_message_text_size">32.81dp</dimen>
@@ -363,7 +374,7 @@
     <dimen name="info_dialog_note_size">26.25dp</dimen>
     <dimen name="distance_table_col_width">74.36dp</dimen>
     <dimen name="info_dialog_table_height">918.59dp</dimen>
-    <dimen name="info_dialog_card_corner_radius">17.5dp</dimen>
+    <dimen name="info_dialog_card_corner_radius">17.5dp</dimen><!-- Preisgeld Kacheln -->
     <dimen name="info_dialog_card_stroke_width">2.19dp</dimen>
     <dimen name="info_dialog_spacing_tiny">6.56dp</dimen>
     <dimen name="info_dialog_spacing_small">13.12dp</dimen>

@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/overlay_scrim"
     android:clickable="true"
-    android:elevation="@dimen/sticky_card_elevation"
+    android:elevation="@dimen/loading_overlay_elevation"
     android:focusable="true"
     android:visibility="gone"
     tools:visibility="gone">
