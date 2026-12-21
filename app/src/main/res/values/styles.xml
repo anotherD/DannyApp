@@ -156,6 +156,9 @@
 
     <style name="ThemeOverlay.WalkOn.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="colorSurface">@color/dialog_bg</item>
+        <item name="colorSurfaceContainerHigh">@color/dialog_bg</item>
+        <item name="colorSurfaceContainerHighest">@color/dialog_bg</item>
+        <item name="android:colorBackground">@color/dialog_bg</item>
         <item name="materialAlertDialogTitleTextStyle">@style/TextAppearance.WalkOn.DialogTitle</item>
         <item name="materialAlertDialogBodyTextStyle">@style/TextAppearance.WalkOn.DialogBody</item>
         <item name="buttonBarButtonStyle">@style/Widget.WalkOn.DialogButton</item>

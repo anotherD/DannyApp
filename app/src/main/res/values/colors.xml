@@ -83,9 +83,9 @@
     <color name="card_bg_elevated">@color/grau_350</color>
     <color name="card_stroke">@color/grau_550</color>
     <color name="card_stroke_strong">@color/grau_650</color>
-    <color name="dialog_bg">@color/grau_250</color>
-    <color name="dialog_card_bg">@color/grau_200</color>
-    <color name="dialog_card_bg_elevated">@color/grau_350</color>
+    <color name="dialog_bg">@color/grau_300</color>
+    <color name="dialog_card_bg">@color/grau_150</color>
+    <color name="dialog_card_bg_elevated">@color/grau_500</color>
     <color name="dialog_card_stroke">@color/grau_550</color>
     <color name="stats_table_header_bg">@color/grau_300</color>
     <color name="stats_table_section_bg">@color/grau_200</color>

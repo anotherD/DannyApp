@@ -78,7 +78,6 @@
     <dimen name="big_card_sub_spacing">5.66dp</dimen>
     <dimen name="career_card_col_spacing">8.49dp</dimen>
     <dimen name="profile_card_avatar_size">79.2dp</dimen>
-    <dimen name="profile_card_avatar_corner_radius">11.31dp</dimen>
     <dimen name="profile_card_avatar_margin_start">16.97dp</dimen>
 
     <dimen name="manage_button_stroke_width">1.41dp</dimen>
@@ -375,7 +374,6 @@
     <dimen name="player_profile_info_padding_left">15.69dp</dimen>
     <dimen name="profile_dialog_avatar_width">131.81dp</dimen>
     <dimen name="profile_dialog_avatar_height">166.33dp</dimen>
-    <dimen name="player_profile_image_corner_radius">15.69dp</dimen>
     <dimen name="player_profile_ranking_label_size">18.83dp</dimen>
     <dimen name="player_profile_ranking_value_size">21.97dp</dimen>
     <dimen name="player_profile_ranking_spacing">9.42dp</dimen>

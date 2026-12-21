@@ -1,6 +1,7 @@
 package com.walkon.app.util
 
 import android.content.Context
+import android.content.res.ColorStateList
 import android.util.TypedValue
 import android.view.View
 import android.view.WindowManager
@@ -95,6 +96,9 @@ object DialogHelper {
         if (shapeDrawable != null) {
             shapeDrawable.setCornerSize(cornerRadius)
             window.setBackgroundDrawable(shapeDrawable)
+            shapeDrawable.fillColor = ColorStateList.valueOf(
+                ContextCompat.getColor(dialog.context, R.color.dialog_bg)
+            )
         }
     }
 
