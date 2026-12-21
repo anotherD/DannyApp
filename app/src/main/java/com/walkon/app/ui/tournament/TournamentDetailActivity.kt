@@ -220,7 +220,7 @@ class TournamentDetailActivity : BaseActivity() {
             viewModel.simulateCompleteTournament()
         }
 
-        cardTournamentHeader.findViewById<View>(R.id.btnHeaderPrizeInfo).setOnClickListener {
+        cardTournamentHeader.findViewById<View>(R.id.btnTournamentInfoHero).setOnClickListener {
             showPrizeMoneyDialog()
         }
 
@@ -440,7 +440,7 @@ class TournamentDetailActivity : BaseActivity() {
                         headerTextView = tvReviewQualifierHeader,
                         containerLayout = layoutReviewQualifierWinnersList,
                         winners = state.qualifierWinners,
-                        textSizeResId = R.dimen.tournament_hero_body_size,
+                        textSizeResId = R.dimen.tournament_hero_details_text_size,
                         onPlayerClick = { playerId ->
                             OomPlayerDetailDialog.showForCareerPlayer(this, careerId, playerId)
                         }

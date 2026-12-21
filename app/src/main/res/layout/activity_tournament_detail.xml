@@ -43,7 +43,7 @@
                 android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvHeaderTypeBadge"
+                app:layout_constraintTop_toBottomOf="@id/tvTournamentTypeBadgeHero"
                 tools:text="Gesamtpreisgeld: £1,000,000" />
 
             <!-- B. Aktions-Zeile: layoutHeroActionRow -->
@@ -84,7 +84,7 @@
                 android:textStyle="bold"
                 android:visibility="gone"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvHeaderTypeBadge"
+                app:layout_constraintTop_toBottomOf="@id/tvTournamentTypeBadgeHero"
                 tools:text="Sieger:" />
 
             <TextView
@@ -113,7 +113,7 @@
                 android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvHeaderTypeBadge"
+                app:layout_constraintTop_toBottomOf="@id/tvTournamentTypeBadgeHero"
                 tools:visibility="visible" />
 
             <LinearLayout
@@ -141,7 +141,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/tournament_hero_spacing_small"
                 android:textColor="@color/text_secondary"
-                android:textSize="@dimen/tournament_hero_body_size"
+                android:textSize="@dimen/tournament_hero_details_text_size"
                 android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -154,7 +154,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/tournament_hero_spacing_tiny"
                 android:textColor="@color/text_secondary"
-                android:textSize="@dimen/tournament_hero_body_size"
+                android:textSize="@dimen/tournament_hero_details_text_size"
                 android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

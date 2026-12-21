@@ -108,11 +108,11 @@
     </style>
 
     <style name="Widget.WalkOn.Text.Badge" parent="android:Widget.TextView">
-        <item name="android:paddingHorizontal">@dimen/badge_padding_h</item>
-        <item name="android:paddingVertical">@dimen/badge_padding_v</item>
         <item name="android:textAllCaps">true</item>
-        <item name="android:textSize">@dimen/badge_text_size</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/white</item>
     </style>
 
     <style name="TextAppearance.WalkOn.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">

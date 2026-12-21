@@ -232,8 +232,8 @@ object TournamentUiHelper {
 
         val tvTournamentName: TextView = itemView.findViewById(R.id.tvTournamentName)
         val tvTournamentTypeBadge: TextView = itemView.findViewById(R.id.tvTournamentTypeBadge)
-        val tvTournamentStatus: TextView = itemView.findViewById(R.id.tvTournamentStatus)
-        val tvTournamentDetails: TextView = itemView.findViewById(R.id.tvTournamentDetails)
+        val tvTournamentStatus: TextView = itemView.findViewById(R.id.tvTournamentStatusBadge)
+        val tvTournamentDetails: TextView = itemView.findViewById(R.id.tvTournamentHost)
         val btnSimulateCompleteTournament: MaterialButton = itemView.findViewById(R.id.btnSimulateCompleteTournament)
         val btnTournamentInfo: ImageView = itemView.findViewById(R.id.btnTournamentInfo)
 
@@ -415,10 +415,10 @@ object TournamentUiHelper {
         statusText: String,
         statusColorResId: Int
     ) {
-        val tvTitle: TextView = headerCard.findViewById(R.id.tvHeaderTitle)
-        val tvStatusBadge: TextView = headerCard.findViewById(R.id.tvHeaderStatusBadge)
-        val tvTypeBadge: TextView = headerCard.findViewById(R.id.tvHeaderTypeBadge)
-        val tvHost: TextView = headerCard.findViewById(R.id.tvHeaderHost)
+        val tvTitle: TextView = headerCard.findViewById(R.id.tvTournamentNameHero)
+        val tvStatusBadge: TextView = headerCard.findViewById(R.id.tvTournamentStatusBadgeHero)
+        val tvTypeBadge: TextView = headerCard.findViewById(R.id.tvTournamentTypeBadgeHero)
+        val tvHost: TextView = headerCard.findViewById(R.id.tvTournamentHostHero)
 
         tvTitle.text = tournament.name
 
