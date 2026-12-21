@@ -265,7 +265,7 @@ object TournamentUiHelper {
                 if (cardView != null) {
                     cardView.setCardBackgroundColor(ContextCompat.getColor(context, R.color.tournament_card_completed))
                     cardView.strokeColor = ContextCompat.getColor(context, R.color.tournament_card_stroke_completed)
-                    cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_card_stroke_default)
+                    cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_item_stroke_default)
                 }
             }
             isHighlighted -> {
@@ -279,14 +279,14 @@ object TournamentUiHelper {
                 if (cardView != null) {
                     cardView.setCardBackgroundColor(ContextCompat.getColor(context, R.color.tournament_card_planned))
                     cardView.strokeColor = ContextCompat.getColor(context, R.color.tournament_card_stroke_planned)
-                    cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_card_stroke_default)
+                    cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_item_stroke_default)
                 }
             }
         }
 
         if (cardView != null) {
             val horizontalMargin = context.resources.getDimensionPixelSize(
-                if (isHighlighted) R.dimen.tournament_card_margin_h_active else R.dimen.tournament_card_margin_h
+                if (isHighlighted) R.dimen.tournament_item_margin_h_active else R.dimen.tournament_item_margin_h
             )
             (cardView.layoutParams as? ViewGroup.MarginLayoutParams)?.let { params ->
                 if (params.marginStart != horizontalMargin || params.marginEnd != horizontalMargin) {
@@ -297,7 +297,7 @@ object TournamentUiHelper {
             }
 
             if (isHighlighted) {
-                val elevationPx = context.resources.getDimension(R.dimen.tournament_card_elevation_active)
+                val elevationPx = context.resources.getDimension(R.dimen.tournament_item_elevation_active)
                 cardView.cardElevation = elevationPx
                 cardView.translationZ = elevationPx
             } else {
@@ -307,9 +307,9 @@ object TournamentUiHelper {
         }
 
         val paddingDimen = if (isHighlighted) {
-            R.dimen.tournament_card_padding_active
+            R.dimen.tournament_item_padding_active
         } else {
-            R.dimen.tournament_card_padding
+            R.dimen.tournament_item_padding
         }
         val paddingPx = context.resources.getDimensionPixelSize(paddingDimen)
         innerLayout?.setPadding(paddingPx, paddingPx, paddingPx, paddingPx)
@@ -384,7 +384,7 @@ object TournamentUiHelper {
         context: Context,
         card: MaterialCardView,
         event: TournamentEvent,
-        @DimenRes strokeWidthResId: Int? = R.dimen.tournament_card_stroke_active
+        @DimenRes strokeWidthResId: Int? = R.dimen.tournament_item_stroke_active
     ) {
         val isMajor = event.isMajor
         val isQualifier = event.isQualifier

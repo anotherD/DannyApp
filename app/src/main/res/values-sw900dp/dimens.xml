@@ -121,27 +121,27 @@
     <dimen name="badge_padding_v">6.32dp</dimen>
     <dimen name="badge_text_size">17.39dp</dimen>
     <dimen name="tournament_list_max_width">718.38dp</dimen><!-- [curve=medium] -->
-    <dimen name="tournament_card_corner_radius">18.97dp</dimen>
-    <dimen name="tournament_card_stroke_default">1.58dp</dimen>
-    <dimen name="tournament_card_stroke_active">3.95dp</dimen>
-    <dimen name="tournament_card_elevation_active">25.3dp</dimen>
-    <dimen name="tournament_card_margin_bottom">12.65dp</dimen>
-    <dimen name="tournament_card_margin_h">9.49dp</dimen>
-    <dimen name="tournament_card_margin_h_active">0dp</dimen>
-    <dimen name="tournament_card_padding">18.97dp</dimen>
-    <dimen name="tournament_card_padding_active">28.46dp</dimen>
-    <dimen name="tournament_card_title_size">25.3dp</dimen>
-    <dimen name="tournament_card_status_size">18.97dp</dimen>
-    <dimen name="tournament_card_badge_size">17.39dp</dimen>
-    <dimen name="tournament_card_details_size">22.14dp</dimen>
-    <dimen name="tournament_card_sim_btn_width">56.92dp</dimen>
-    <dimen name="tournament_card_sim_btn_height">44.27dp</dimen>
-    <dimen name="tournament_card_sim_icon_size">28.46dp</dimen>
-    <dimen name="tournament_card_sim_icon_pad">6.32dp</dimen>
-    <dimen name="tournament_card_info_icon_size">37.95dp</dimen>
-    <dimen name="tournament_card_spacing_tiny">4.74dp</dimen>
-    <dimen name="tournament_card_spacing_small">9.49dp</dimen>
-    <dimen name="tournament_card_spacing_medium">15.81dp</dimen>
+    <dimen name="tournament_item_corner_radius">18.97dp</dimen>
+    <dimen name="tournament_item_stroke_default">1.58dp</dimen>
+    <dimen name="tournament_item_stroke_active">3.95dp</dimen>
+    <dimen name="tournament_item_elevation_active">25.3dp</dimen>
+    <dimen name="tournament_item_margin_bottom">12.65dp</dimen>
+    <dimen name="tournament_item_margin_h">9.49dp</dimen>
+    <dimen name="tournament_item_margin_h_active">0dp</dimen>
+    <dimen name="tournament_item_padding">18.97dp</dimen>
+    <dimen name="tournament_item_padding_active">28.46dp</dimen>
+    <dimen name="tournament_item_title_size">25.3dp</dimen>
+    <dimen name="tournament_item_status_size">18.97dp</dimen>
+    <dimen name="tournament_item_badge_size">17.39dp</dimen>
+    <dimen name="tournament_item_details_size">22.14dp</dimen>
+    <dimen name="tournament_item_sim_btn_width">56.92dp</dimen>
+    <dimen name="tournament_item_sim_btn_height">44.27dp</dimen>
+    <dimen name="tournament_item_sim_icon_size">28.46dp</dimen>
+    <dimen name="tournament_item_sim_icon_pad">6.32dp</dimen>
+    <dimen name="tournament_item_info_icon_size">37.95dp</dimen>
+    <dimen name="tournament_item_spacing_tiny">4.74dp</dimen>
+    <dimen name="tournament_item_spacing_small">9.49dp</dimen>
+    <dimen name="tournament_item_spacing_medium">15.81dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, Sektion Bottom FAB-Leiste,
                Sektion Filter- & Auswahl-Chips -->
 

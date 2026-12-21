@@ -189,8 +189,8 @@
     </style>
 
     <style name="Widget.WalkOn.Card.Tournament" parent="Widget.WalkOn.Card">
-        <item name="cardCornerRadius">@dimen/tournament_card_corner_radius</item>
-        <item name="strokeWidth">@dimen/tournament_card_stroke_default</item>
+        <item name="cardCornerRadius">@dimen/tournament_item_corner_radius</item>
+        <item name="strokeWidth">@dimen/tournament_item_stroke_default</item>
     </style>
 
     <style name="Widget.WalkOn.Card.Summary" parent="Widget.WalkOn.Card">
@@ -343,17 +343,17 @@
     </style>
 
     <style name="Widget.WalkOn.Button.QuickSim" parent="Widget.Material3.Button.IconButton.Outlined">
-        <item name="android:layout_width">@dimen/tournament_card_sim_btn_width</item>
-        <item name="android:layout_height">@dimen/tournament_card_sim_btn_height</item>
+        <item name="android:layout_width">@dimen/tournament_item_sim_btn_width</item>
+        <item name="android:layout_height">@dimen/tournament_item_sim_btn_height</item>
         <item name="android:minWidth">0dp</item>
         <item name="android:minHeight">0dp</item>
         <item name="ensureMinTouchTargetSize">false</item>
-        <item name="android:padding">@dimen/tournament_card_sim_icon_pad</item>
+        <item name="android:padding">@dimen/tournament_item_sim_icon_pad</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:visibility">gone</item>
         <item name="icon">@drawable/ic_fast_forward</item>
-        <item name="iconSize">@dimen/tournament_card_sim_icon_size</item>
+        <item name="iconSize">@dimen/tournament_item_sim_icon_size</item>
         <item name="iconPadding">0dp</item>
         <item name="iconTint">@color/button_primary_bg</item>
         <item name="iconGravity">textStart</item>

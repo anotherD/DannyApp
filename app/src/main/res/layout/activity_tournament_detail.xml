@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:padding="@dimen/tournament_hero_padding">
 
-            <include layout="@layout/include_tournament_header_top" />
+            <include layout="@layout/include_tournament_hero" />
 
             <!-- A. Vorschau-Inhalt: tvPreviewPrizeFund -->
             <TextView
