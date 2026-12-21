@@ -11,6 +11,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
+import com.walkon.app.ui.UIHelper
 
 /**
  * Utility object for consistent styling, sizing, and building of Material alert dialogs.
@@ -67,6 +68,8 @@ object DialogHelper {
 
         window.setLayout(dialogWidth, WindowManager.LayoutParams.WRAP_CONTENT)
 
+        UIHelper.applyVerticalEdgeFadeToHierarchy(window.decorView, R.color.dialog_bg)
+
         val listener = object : View.OnLayoutChangeListener {
             override fun onLayoutChange(
                 v: View?,
@@ -80,6 +83,7 @@ object DialogHelper {
                 oldBottom: Int
             ) {
                 val decorView = window.decorView
+                UIHelper.applyVerticalEdgeFadeToHierarchy(decorView, R.color.dialog_bg)
                 if (decorView.height > maxDialogHeight) {
                     decorView.removeOnLayoutChangeListener(this)
                     window.setLayout(dialogWidth, maxDialogHeight)

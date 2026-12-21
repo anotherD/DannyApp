@@ -801,7 +801,10 @@ object UIHelper {
      * Durchläuft [rootView] rekursiv und wendet [attachVerticalEdgeFade] automatisch
      * auf alle vertikalen [RecyclerView]s, [ScrollView]s und [NestedScrollView]s an.
      */
-    fun applyVerticalEdgeFadeToHierarchy(rootView: View) {
+    fun applyVerticalEdgeFadeToHierarchy(
+        rootView: View,
+        @ColorRes fadeColorRes: Int = R.color.screen_bg
+    ) {
         when (rootView) {
             is RecyclerView -> {
                 // Nur vertikale RecyclerViews erfassen
@@ -809,12 +812,12 @@ object UIHelper {
                 val isVertical = lm == null ||
                     (lm is androidx.recyclerview.widget.LinearLayoutManager && lm.orientation == androidx.recyclerview.widget.LinearLayoutManager.VERTICAL) ||
                     lm is androidx.recyclerview.widget.GridLayoutManager
-                if (isVertical) attachVerticalEdgeFade(rootView)
+                if (isVertical) attachVerticalEdgeFade(rootView, fadeColorRes)
             }
-            is ScrollView, is NestedScrollView -> attachVerticalEdgeFade(rootView)
+            is ScrollView, is NestedScrollView -> attachVerticalEdgeFade(rootView, fadeColorRes)
             is ViewGroup -> {
                 for (i in 0 until rootView.childCount) {
-                    applyVerticalEdgeFadeToHierarchy(rootView.getChildAt(i))
+                    applyVerticalEdgeFadeToHierarchy(rootView.getChildAt(i), fadeColorRes)
                 }
             }
         }
