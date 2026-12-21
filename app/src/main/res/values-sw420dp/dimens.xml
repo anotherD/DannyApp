@@ -310,8 +310,7 @@
     <dimen name="player_item_stroke_width">1.03dp</dimen>
     <dimen name="player_item_player_text_size">14.48dp</dimen>
 
-    <dimen name="player_item_spacing">6.21dp</dimen>           <!-- horizontaler abstand zwischen Name,tourcardIcon,LevelBadge -->
-
+    <dimen name="player_item_spacing">6.21dp</dimen> <!-- horizontaler abstand zwischen Name,tourcardIcon,LevelBadge -->
     <dimen name="player_item_tourcard_width">28.97dp</dimen>
     <dimen name="player_item_tourcard_height">20.69dp</dimen>
     <dimen name="player_item_skill_width">37.24dp</dimen>
@@ -335,7 +334,6 @@
 
     <dimen name="oom_rank_width">37.24dp</dimen>
     <dimen name="oom_player_name_margin_h">4.14dp</dimen>
-
     <dimen name="oom_sticky_card_margin">6.21dp</dimen>
     <dimen name="oom_sticky_card_stroke">2.07dp</dimen>
     <dimen name="oom_sticky_card_elevation">16.55dp</dimen>
