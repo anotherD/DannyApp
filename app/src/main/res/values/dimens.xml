@@ -87,7 +87,7 @@
     <dimen name="overview_section_spacing">16dp</dimen> <!-- [curve=sqrt] -->
 
     <dimen name="overview_hero_max_width">396dp</dimen> <!-- [curve=linear] -->
-    <dimen name="overview_hero_card_corner_radius">12dp</dimen>
+    <dimen name="overview_hero_corner_radius">12dp</dimen>
     <dimen name="overview_hero_padding_v">16dp</dimen>
     <dimen name="overview_hero_padding_h">16dp</dimen>
     <dimen name="overview_hero_player_size">20dp</dimen>
@@ -137,29 +137,30 @@
     <dimen name="tournament_card_sim_btn_height">28dp</dimen>
     <dimen name="tournament_card_sim_icon_size">18dp</dimen>
     <dimen name="tournament_card_sim_icon_pad">4dp</dimen>
-    <dimen name="tournament_spacing_tiny">3dp</dimen>
-    <dimen name="tournament_spacing_small">6dp</dimen>
-    <dimen name="tournament_spacing_medium">10dp</dimen>
+    <dimen name="tournament_card_info_icon_size">24dp</dimen>
+    <dimen name="tournament_card_spacing_tiny">3dp</dimen>
+    <dimen name="tournament_card_spacing_small">6dp</dimen>
+    <dimen name="tournament_card_spacing_medium">10dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h, Sektion Bottom FAB-Leiste,
                Sektion Filter- & Auswahl-Chips -->
 
     <!-- ==================== Turnieransicht & Matches [curve=medium] ==================== -->
-    <dimen name="tour_hero_max_width">396dp</dimen> <!-- [curve=linear] --> <!-- Hiermit den Rand der Hero-Karte skalieren -->
-    <dimen name="hero_margin_bottom">12dp</dimen>
-    <dimen name="tour_hero_padding">16dp</dimen>
-    <dimen name="tour_hero_title_size">18dp</dimen>
-    <dimen name="tour_hero_badge_size">11dp</dimen>
-    <dimen name="tour_hero_badge_corner_radius">6dp</dimen>
-    <dimen name="tour_hero_badge_pad_h">8dp</dimen>
-    <dimen name="tour_hero_badge_pad_v">4dp</dimen>
-    <dimen name="tour_hero_body_size">14dp</dimen>
-    <dimen name="tour_hero_highlight_size">16dp</dimen>
-    <dimen name="tour_hero_icon_size">24dp</dimen>
-    <dimen name="tour_hero_stroke_width">2.5dp</dimen>
-    <dimen name="tour_hero_elevation">4dp</dimen>
-    <dimen name="tour_hero_spacing_tiny">3dp</dimen>
-    <dimen name="tour_hero_spacing_small">6dp</dimen>
-    <dimen name="tour_hero_spacing_medium">10dp</dimen>
+    <dimen name="tournament_hero_max_width">396dp</dimen> <!-- [curve=linear] --> <!-- Hiermit den Rand der Hero-Karte skalieren -->
+    <dimen name="tournament_hero_margin_bottom">12dp</dimen>
+    <dimen name="tournament_hero_padding">16dp</dimen>
+    <dimen name="tournament_hero_title_size">18dp</dimen>
+    <dimen name="tournament_hero_badge_size">11dp</dimen>
+    <dimen name="tournament_hero_badge_corner_radius">6dp</dimen>
+    <dimen name="tournament_hero_badge_pad_h">8dp</dimen>
+    <dimen name="tournament_hero_badge_pad_v">4dp</dimen>
+    <dimen name="tournament_hero_body_size">14dp</dimen>
+    <dimen name="tournament_hero_highlight_size">16dp</dimen>
+    <dimen name="tournament_hero_info_icon_size">24dp</dimen>
+    <dimen name="tournament_hero_stroke_width">2.5dp</dimen>
+    <dimen name="tournament_hero_elevation">4dp</dimen>
+    <dimen name="tournament_hero_spacing_tiny">3dp</dimen>
+    <dimen name="tournament_hero_spacing_small">6dp</dimen>
+    <dimen name="tournament_hero_spacing_medium">10dp</dimen>
 
     <!-- ==================== Turnieransicht -> Matches [curve=ultra_flat] ==================== -->
     <dimen name="tour_matches_max_width">396dp</dimen> <!-- [curve=medium] --> <!-- Hiermit den Rand der Match-Karten & Gruppentabelle skalieren -->

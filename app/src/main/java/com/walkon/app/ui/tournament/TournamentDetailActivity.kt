@@ -440,7 +440,7 @@ class TournamentDetailActivity : BaseActivity() {
                         headerTextView = tvReviewQualifierHeader,
                         containerLayout = layoutReviewQualifierWinnersList,
                         winners = state.qualifierWinners,
-                        textSizeResId = R.dimen.tour_hero_body_size,
+                        textSizeResId = R.dimen.tournament_hero_body_size,
                         onPlayerClick = { playerId ->
                             OomPlayerDetailDialog.showForCareerPlayer(this, careerId, playerId)
                         }

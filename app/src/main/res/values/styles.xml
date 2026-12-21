@@ -200,7 +200,7 @@
     </style>
 
     <style name="Widget.WalkOn.Card.OverviewHero" parent="Widget.WalkOn.Card">
-        <item name="cardCornerRadius">@dimen/overview_hero_card_corner_radius</item>
+        <item name="cardCornerRadius">@dimen/overview_hero_corner_radius</item>
         <item name="cardBackgroundColor">@color/card_bg_elevated</item>
         <item name="strokeWidth">0dp</item>
     </style>
@@ -219,10 +219,10 @@
     <style name="Widget.WalkOn.Card.Hero" parent="Widget.WalkOn.Card">
         <item name="android:layout_marginHorizontal">@dimen/screen_margin_h</item>
         <item name="android:layout_marginTop">@dimen/screen_margin_h</item>
-        <item name="android:layout_marginBottom">@dimen/hero_margin_bottom</item>
-        <item name="cardCornerRadius">@dimen/overview_hero_card_corner_radius</item>
-        <item name="strokeWidth">@dimen/tour_hero_stroke_width</item>
-        <item name="cardElevation">@dimen/tour_hero_elevation</item>
+        <item name="android:layout_marginBottom">@dimen/tournament_hero_margin_bottom</item>
+        <item name="cardCornerRadius">@dimen/overview_hero_corner_radius</item>
+        <item name="strokeWidth">@dimen/tournament_hero_stroke_width</item>
+        <item name="cardElevation">@dimen/tournament_hero_elevation</item>
     </style>
 
     <style name="Widget.WalkOn.Card.GroupTable" parent="Widget.WalkOn.Card">
