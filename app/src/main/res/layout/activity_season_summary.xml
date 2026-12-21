@@ -50,7 +50,7 @@
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.WalkOn.Card.Summary"
+                style="@style/Widget.WalkOn.Card.Elevated"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/summary_card_spacing">
@@ -237,7 +237,7 @@
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.WalkOn.Card.Summary"
+                style="@style/Widget.WalkOn.Card.Elevated"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/summary_card_spacing">

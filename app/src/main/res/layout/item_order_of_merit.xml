@@ -3,7 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardOomItem"
-    style="@style/Widget.WalkOn.Card.Oom"
+    style="@style/Widget.WalkOn.Card.Compact"
+    app:cardCornerRadius="@dimen/oom_card_corner_radius"
+    app:strokeWidth="@dimen/oom_card_stroke_width"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/oom_row_margin_bottom">

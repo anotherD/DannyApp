@@ -6,9 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="@dimen/tournament_item_margin_h"
-    android:layout_marginBottom="@dimen/tournament_item_margin_bottom"
-    app:cardCornerRadius="@dimen/tournament_item_corner_radius"
-    app:strokeWidth="@dimen/tournament_item_stroke_default" >
+    android:layout_marginBottom="@dimen/tournament_item_margin_bottom">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"

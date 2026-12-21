@@ -37,9 +37,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/settings_card_margin_bottom"
-                style="@style/Widget.WalkOn.Card"
-                app:cardCornerRadius="@dimen/settings_card_corner_radius"
-                app:strokeWidth="@dimen/settings_card_stroke_width">
+                style="@style/Widget.WalkOn.Card">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -108,9 +106,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/settings_card_margin_bottom"
-                style="@style/Widget.WalkOn.Card"
-                app:cardCornerRadius="@dimen/settings_card_corner_radius"
-                app:strokeWidth="@dimen/settings_card_stroke_width">
+                style="@style/Widget.WalkOn.Card">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -152,9 +148,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/settings_card_margin_bottom"
-                style="@style/Widget.WalkOn.Card"
-                app:cardCornerRadius="@dimen/settings_card_corner_radius"
-                app:strokeWidth="@dimen/settings_card_stroke_width">
+                style="@style/Widget.WalkOn.Card">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -343,9 +337,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/settings_card_margin_bottom"
-                style="@style/Widget.WalkOn.Card"
-                app:cardCornerRadius="@dimen/settings_card_corner_radius"
-                app:strokeWidth="@dimen/settings_card_stroke_width">
+                style="@style/Widget.WalkOn.Card">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -369,9 +361,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/settings_card_margin_bottom"
-                style="@style/Widget.WalkOn.Card"
-                app:cardCornerRadius="@dimen/settings_card_corner_radius"
-                app:strokeWidth="@dimen/settings_card_stroke_width">
+                style="@style/Widget.WalkOn.Card">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -463,9 +453,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/settings_card_margin_bottom"
-                style="@style/Widget.WalkOn.Card"
-                app:cardCornerRadius="@dimen/settings_card_corner_radius"
-                app:strokeWidth="@dimen/settings_card_stroke_width">
+                style="@style/Widget.WalkOn.Card">
 
                 <LinearLayout
                     android:layout_width="match_parent"

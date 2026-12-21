@@ -32,7 +32,7 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardMatchStatsPlayer1Portrait"
-            style="@style/Widget.WalkOn.Card.Compact"
+            style="@style/Widget.WalkOn.Card.Dialog"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:cardCornerRadius="@dimen/match_stats_portrait_corner_radius"
@@ -51,7 +51,7 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardMatchStatsPlayer2Portrait"
-            style="@style/Widget.WalkOn.Card.Compact"
+            style="@style/Widget.WalkOn.Card.Dialog"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:cardCornerRadius="@dimen/match_stats_portrait_corner_radius"

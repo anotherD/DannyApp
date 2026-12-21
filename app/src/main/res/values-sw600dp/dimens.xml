@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- AUTOMATISCH GENERIERT durch scripts/generate_dimens.py (sw600dp, Basis 360dp) - NICHT MANUELL BEARBEITEN -->
 <resources>
+    <!-- ==================== Karten / Basis-UI ==================== -->
+    <dimen name="card_corner_radius">20dp</dimen>   <!-- [curve=linear] -->
+    <dimen name="card_compact_corner_radius">13.33dp</dimen><!-- [curve=linear] -->
+    <dimen name="card_compact_corner_radius_no_scale">8dp</dimen><!-- [curve=none] -->
+    <dimen name="card_stroke_width">1.67dp</dimen>     <!-- [curve=linear] -->
+    <dimen name="card_stroke_width_no_scale">1dp</dimen>     <!-- [curve=none] -->
+
     <!-- ==================== Allgemein – Karten, Buttons, Abstände & Overlays [curve=sqrt] ==================== -->
     <dimen name="screen_margin_h">13.33dp</dimen> <!-- [curve=linear] -->
     <dimen name="fading_edge_length">41.31dp</dimen>
@@ -70,8 +77,6 @@
     <dimen name="big_card_row_spacing">7.75dp</dimen>
     <dimen name="big_card_sub_spacing">5.16dp</dimen>
     <dimen name="career_card_col_spacing">7.75dp</dimen>
-    <dimen name="big_card_corner_radius">15.49dp</dimen>
-    <dimen name="big_card_stroke_width">1.29dp</dimen>
     <dimen name="profile_card_avatar_size">72.3dp</dimen>
     <dimen name="profile_card_avatar_corner_radius">10.33dp</dimen>
     <dimen name="profile_card_avatar_margin_start">15.49dp</dimen>
@@ -90,7 +95,6 @@
     <dimen name="overview_section_spacing">20.66dp</dimen> <!-- [curve=sqrt] -->
 
     <dimen name="overview_hero_max_width">660dp</dimen> <!-- [curve=linear] -->
-    <dimen name="overview_hero_corner_radius">20dp</dimen>
     <dimen name="overview_hero_padding_v">26.67dp</dimen>
     <dimen name="overview_hero_padding_h">26.67dp</dimen>
     <dimen name="overview_hero_player_size">33.33dp</dimen>
@@ -101,8 +105,6 @@
     <dimen name="overview_grid_max_width">660dp</dimen> <!-- [curve=linear] -->
     <dimen name="overview_grid_shortcut_size">113.33dp</dimen>
     <dimen name="overview_grid_spacing">13.33dp</dimen>
-    <dimen name="overview_grid_card_stroke_width">1.67dp</dimen>
-    <dimen name="overview_grid_card_corner_radius">20dp</dimen>
     <dimen name="overview_grid_divider_thickness">1.67dp</dimen>
     <dimen name="overview_grid_ranking_label_size">18.33dp</dimen>
     <dimen name="overview_grid_ranking_value_size">21.67dp</dimen>
@@ -125,7 +127,6 @@
     <!-- =================================================================== -->
     <dimen name="tournament_list_max_width">551.95dp</dimen><!-- [curve=medium] -->
     <dimen name="tournament_item_margin_bottom">10.33dp</dimen>
-    <dimen name="tournament_item_corner_radius">15.49dp</dimen>
 
     <dimen name="tournament_item_padding">15.49dp</dimen>
     <dimen name="tournament_item_stroke_default">1.29dp</dimen>
@@ -134,7 +135,6 @@
     <dimen name="tournament_item_padding_active">23.24dp</dimen>
     <dimen name="tournament_item_stroke_active">3.23dp</dimen>
     <dimen name="tournament_item_margin_h_active">0dp</dimen>
-    <dimen name="tournament_item_elevation_active">20.66dp</dimen>
 
     <dimen name="tournament_item_status_badge_corner_radius">7.75dp</dimen>
     <dimen name="tournament_item_status_badge_text_size">14.2dp</dimen>
@@ -156,7 +156,6 @@
     <!-- ==================== Turnieransicht & Matches [curve=medium] ==================== -->
     <dimen name="tournament_hero_max_width">660dp</dimen> <!-- [curve=linear] --> <!-- Hiermit den Rand der Hero-Karte skalieren -->
     <dimen name="tournament_hero_margin_bottom">16.73dp</dimen>
-    <dimen name="tournament_hero_corner_radius">16.73dp</dimen>
 
     <dimen name="tournament_hero_padding">22.3dp</dimen>
     <dimen name="tournament_hero_stroke_width">3.48dp</dimen>
@@ -194,11 +193,10 @@
     <dimen name="match_card_score_width">31.33dp</dimen>
     <dimen name="match_card_divider_size">17.9dp</dimen>
     <dimen name="match_card_badge_size">12.31dp</dimen>
-    <dimen name="match_card_corner_radius">8.95dp</dimen>
     <dimen name="match_badge_padding_v">2.24dp</dimen>
     <dimen name="match_card_badge_pad_h">8.95dp</dimen>
-    <dimen name="match_card_stroke_width">1.12dp</dimen>
-    <dimen name="match_card_elevation">0dp</dimen>
+    <dimen name="match_card_corner_radius">@dimen/card_compact_corner_radius_no_scale</dimen>
+    <dimen name="match_card_stroke_width">@dimen/card_stroke_width_no_scale</dimen>
     <dimen name="match_card_badge_top_inset">20.14dp</dimen>
     <dimen name="match_card_margin_top">6.71dp</dimen>
     <dimen name="match_card_name_margin_h">6.71dp</dimen>
@@ -215,7 +213,6 @@
     <dimen name="group_table_header_text_size">13.43dp</dimen>
     <dimen name="group_table_row_text_size">15.67dp</dimen>
     <dimen name="group_table_row_padding_v">4.48dp</dimen>
-    <dimen name="group_table_stroke_width">1.12dp</dimen>
     <dimen name="group_table_spacing_tiny">3.36dp</dimen>
     <dimen name="group_table_spacing_small">6.71dp</dimen>
     <dimen name="group_table_spacing_medium">13.43dp</dimen>
@@ -233,9 +230,9 @@
     <dimen name="bracket_content_bottom_padding">16dp</dimen>
     <dimen name="bracket_card_margin_v">4dp</dimen>
     <dimen name="bracket_card_margin_h">2dp</dimen>
-    <dimen name="bracket_card_corner_radius">10dp</dimen>
     <dimen name="bracket_card_elevation">0dp</dimen>
-    <dimen name="bracket_card_stroke_width">1dp</dimen>
+    <dimen name="bracket_card_corner_radius">@dimen/card_compact_corner_radius_no_scale</dimen>
+    <dimen name="bracket_card_stroke_width">@dimen/card_stroke_width_no_scale</dimen>
     <dimen name="bracket_sidebar_width">20dp</dimen>
     <dimen name="bracket_sidebar_text_size">11dp</dimen>
     <dimen name="bracket_divider_thickness">1dp</dimen>
@@ -274,7 +271,6 @@
     <dimen name="summary_item_spacing_tiny">3.87dp</dimen>
     <dimen name="summary_item_spacing_small">7.75dp</dimen>
     <dimen name="summary_major_row_spacing">5.16dp</dimen>
-    <dimen name="summary_card_corner_radius">15.49dp</dimen>
     <dimen name="summary_divider_thickness">1.29dp</dimen>
     <dimen name="summary_ranking_label_size">15.49dp</dimen>
     <dimen name="summary_ranking_value_size">19.36dp</dimen>
@@ -287,8 +283,6 @@
     <dimen name="settings_section_header_size">18.07dp</dimen>
     <dimen name="settings_section_header_margin">10.33dp</dimen>
     <dimen name="settings_card_margin_bottom">20.66dp</dimen>
-    <dimen name="settings_card_corner_radius">15.49dp</dimen>
-    <dimen name="settings_card_stroke_width">1.29dp</dimen>
     <dimen name="settings_item_text_size">20.66dp</dimen>
     <dimen name="settings_slider_label_margin_bottom">2.58dp</dimen>
     <dimen name="settings_divider_margin_v">15.49dp</dimen>
@@ -306,8 +300,8 @@
     <dimen name="player_item_margin_bottom">4.48dp</dimen>
     <dimen name="player_item_padding_h">11.19dp</dimen>
     <dimen name="player_item_padding_v">6.04dp</dimen>
-    <dimen name="player_item_corner_radius">8.95dp</dimen>
-    <dimen name="player_item_stroke_width">1.12dp</dimen>
+    <dimen name="player_item_corner_radius">@dimen/card_compact_corner_radius_no_scale</dimen>
+    <dimen name="player_item_stroke_width">@dimen/card_stroke_width_no_scale</dimen>
     <dimen name="player_item_player_text_size">15.67dp</dimen>
 
     <dimen name="player_item_spacing">6.71dp</dimen> <!-- horizontaler abstand zwischen Name,tourcardIcon,LevelBadge -->
@@ -326,8 +320,8 @@
     <dimen name="oom_row_margin_bottom">4.48dp</dimen>
     <dimen name="oom_row_padding_h">11.19dp</dimen>
     <dimen name="oom_row_padding_v">8.95dp</dimen>
-    <dimen name="oom_card_corner_radius">8.95dp</dimen>
-    <dimen name="oom_card_stroke">1.12dp</dimen>
+    <dimen name="oom_card_corner_radius">@dimen/card_compact_corner_radius_no_scale</dimen>
+    <dimen name="oom_card_stroke_width">@dimen/card_stroke_width_no_scale</dimen>
     <dimen name="oom_rank_text_size">8.95dp</dimen>
     <dimen name="oom_player_text_size">15.67dp</dimen>
     <dimen name="oom_money_text_size">15.67dp</dimen>
@@ -372,8 +366,6 @@
     <dimen name="info_dialog_note_size">16.73dp</dimen>
     <dimen name="distance_table_col_width">47.39dp</dimen>
     <dimen name="info_dialog_table_height">585.4dp</dimen>
-    <dimen name="info_dialog_card_corner_radius">11.15dp</dimen><!-- Preisgeld Kacheln -->
-    <dimen name="info_dialog_card_stroke_width">1.39dp</dimen>
     <dimen name="info_dialog_spacing_tiny">4.18dp</dimen>
     <dimen name="info_dialog_spacing_small">8.36dp</dimen>
     <dimen name="info_dialog_spacing_medium">13.94dp</dimen>

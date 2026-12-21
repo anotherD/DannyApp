@@ -9,7 +9,6 @@
     android:layout_marginVertical="@dimen/bracket_card_margin_v"
     android:layout_marginHorizontal="@dimen/bracket_card_margin_h"
     app:cardCornerRadius="@dimen/bracket_card_corner_radius"
-    app:cardElevation="@dimen/bracket_card_elevation"
     app:strokeWidth="@dimen/bracket_card_stroke_width"
     app:strokeColor="@color/match_card_stroke_default"
     app:cardBackgroundColor="@color/match_card_pending">

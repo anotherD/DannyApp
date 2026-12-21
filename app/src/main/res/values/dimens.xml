@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- ==================== Karten / Basis-UI ==================== -->
+    <dimen name="card_corner_radius">12dp</dimen>   <!-- [curve=linear] -->
+    <dimen name="card_compact_corner_radius">8dp</dimen><!-- [curve=linear] -->
+    <dimen name="card_compact_corner_radius_no_scale">8dp</dimen><!-- [curve=none] -->
+    <dimen name="card_stroke_width">1dp</dimen>     <!-- [curve=linear] -->
+    <dimen name="card_stroke_width_no_scale">1dp</dimen>     <!-- [curve=none] -->
+
     <!-- ==================== Allgemein – Karten, Buttons, Abstände & Overlays [curve=sqrt] ==================== -->
     <dimen name="screen_margin_h">8dp</dimen> <!-- [curve=linear] -->
     <dimen name="fading_edge_length">32dp</dimen>
@@ -69,8 +76,6 @@
     <dimen name="big_card_row_spacing">6dp</dimen>
     <dimen name="big_card_sub_spacing">4dp</dimen>
     <dimen name="career_card_col_spacing">6dp</dimen>
-    <dimen name="big_card_corner_radius">12dp</dimen>
-    <dimen name="big_card_stroke_width">1dp</dimen>
     <dimen name="profile_card_avatar_size">56dp</dimen>
     <dimen name="profile_card_avatar_corner_radius">8dp</dimen>
     <dimen name="profile_card_avatar_margin_start">12dp</dimen>
@@ -89,7 +94,6 @@
     <dimen name="overview_section_spacing">16dp</dimen> <!-- [curve=sqrt] -->
 
     <dimen name="overview_hero_max_width">396dp</dimen> <!-- [curve=linear] -->
-    <dimen name="overview_hero_corner_radius">12dp</dimen>
     <dimen name="overview_hero_padding_v">16dp</dimen>
     <dimen name="overview_hero_padding_h">16dp</dimen>
     <dimen name="overview_hero_player_size">20dp</dimen>
@@ -100,8 +104,6 @@
     <dimen name="overview_grid_max_width">396dp</dimen> <!-- [curve=linear] -->
     <dimen name="overview_grid_shortcut_size">68dp</dimen>
     <dimen name="overview_grid_spacing">8dp</dimen>
-    <dimen name="overview_grid_card_stroke_width">1dp</dimen>
-    <dimen name="overview_grid_card_corner_radius">12dp</dimen>
     <dimen name="overview_grid_divider_thickness">1dp</dimen>
     <dimen name="overview_grid_ranking_label_size">11dp</dimen>
     <dimen name="overview_grid_ranking_value_size">13dp</dimen>
@@ -124,7 +126,6 @@
     <!-- =================================================================== -->
     <dimen name="tournament_list_max_width">396dp</dimen><!-- [curve=medium] -->
     <dimen name="tournament_item_margin_bottom">8dp</dimen>
-    <dimen name="tournament_item_corner_radius">12dp</dimen>
 
     <dimen name="tournament_item_padding">12dp</dimen>
     <dimen name="tournament_item_stroke_default">1dp</dimen>
@@ -133,7 +134,6 @@
     <dimen name="tournament_item_padding_active">18dp</dimen>
     <dimen name="tournament_item_stroke_active">2.5dp</dimen>
     <dimen name="tournament_item_margin_h_active">0dp</dimen>
-    <dimen name="tournament_item_elevation_active">16dp</dimen>
 
     <dimen name="tournament_item_status_badge_corner_radius">6dp</dimen>
     <dimen name="tournament_item_status_badge_text_size">11dp</dimen>
@@ -155,7 +155,6 @@
     <!-- ==================== Turnieransicht & Matches [curve=medium] ==================== -->
     <dimen name="tournament_hero_max_width">396dp</dimen> <!-- [curve=linear] --> <!-- Hiermit den Rand der Hero-Karte skalieren -->
     <dimen name="tournament_hero_margin_bottom">12dp</dimen>
-    <dimen name="tournament_hero_corner_radius">12dp</dimen>
 
     <dimen name="tournament_hero_padding">16dp</dimen>
     <dimen name="tournament_hero_stroke_width">2.5dp</dimen>
@@ -193,11 +192,10 @@
     <dimen name="match_card_score_width">28dp</dimen>
     <dimen name="match_card_divider_size">16dp</dimen>
     <dimen name="match_card_badge_size">11dp</dimen>
-    <dimen name="match_card_corner_radius">8dp</dimen>
     <dimen name="match_badge_padding_v">2dp</dimen>
     <dimen name="match_card_badge_pad_h">8dp</dimen>
-    <dimen name="match_card_stroke_width">1dp</dimen>
-    <dimen name="match_card_elevation">0dp</dimen>
+    <dimen name="match_card_corner_radius">@dimen/card_compact_corner_radius_no_scale</dimen>
+    <dimen name="match_card_stroke_width">@dimen/card_stroke_width_no_scale</dimen>
     <dimen name="match_card_badge_top_inset">18dp</dimen>
     <dimen name="match_card_margin_top">6dp</dimen>
     <dimen name="match_card_name_margin_h">6dp</dimen>
@@ -214,7 +212,6 @@
     <dimen name="group_table_header_text_size">12dp</dimen>
     <dimen name="group_table_row_text_size">14dp</dimen>
     <dimen name="group_table_row_padding_v">4dp</dimen>
-    <dimen name="group_table_stroke_width">1dp</dimen>
     <dimen name="group_table_spacing_tiny">3dp</dimen>
     <dimen name="group_table_spacing_small">6dp</dimen>
     <dimen name="group_table_spacing_medium">12dp</dimen>
@@ -232,9 +229,9 @@
     <dimen name="bracket_content_bottom_padding">16dp</dimen>
     <dimen name="bracket_card_margin_v">4dp</dimen>
     <dimen name="bracket_card_margin_h">2dp</dimen>
-    <dimen name="bracket_card_corner_radius">10dp</dimen>
     <dimen name="bracket_card_elevation">0dp</dimen>
-    <dimen name="bracket_card_stroke_width">1dp</dimen>
+    <dimen name="bracket_card_corner_radius">@dimen/card_compact_corner_radius_no_scale</dimen>
+    <dimen name="bracket_card_stroke_width">@dimen/card_stroke_width_no_scale</dimen>
     <dimen name="bracket_sidebar_width">20dp</dimen>
     <dimen name="bracket_sidebar_text_size">11dp</dimen>
     <dimen name="bracket_divider_thickness">1dp</dimen>
@@ -273,7 +270,6 @@
     <dimen name="summary_item_spacing_tiny">3dp</dimen>
     <dimen name="summary_item_spacing_small">6dp</dimen>
     <dimen name="summary_major_row_spacing">4dp</dimen>
-    <dimen name="summary_card_corner_radius">12dp</dimen>
     <dimen name="summary_divider_thickness">1dp</dimen>
     <dimen name="summary_ranking_label_size">12dp</dimen>
     <dimen name="summary_ranking_value_size">15dp</dimen>
@@ -286,8 +282,6 @@
     <dimen name="settings_section_header_size">14dp</dimen>
     <dimen name="settings_section_header_margin">8dp</dimen>
     <dimen name="settings_card_margin_bottom">16dp</dimen>
-    <dimen name="settings_card_corner_radius">12dp</dimen>
-    <dimen name="settings_card_stroke_width">1dp</dimen>
     <dimen name="settings_item_text_size">16dp</dimen>
     <dimen name="settings_slider_label_margin_bottom">2dp</dimen>
     <dimen name="settings_divider_margin_v">12dp</dimen>
@@ -305,8 +299,8 @@
     <dimen name="player_item_margin_bottom">4dp</dimen>
     <dimen name="player_item_padding_h">10dp</dimen>
     <dimen name="player_item_padding_v">5.4dp</dimen>
-    <dimen name="player_item_corner_radius">8dp</dimen>
-    <dimen name="player_item_stroke_width">1dp</dimen>
+    <dimen name="player_item_corner_radius">@dimen/card_compact_corner_radius_no_scale</dimen>
+    <dimen name="player_item_stroke_width">@dimen/card_stroke_width_no_scale</dimen>
     <dimen name="player_item_player_text_size">14dp</dimen>
 
     <dimen name="player_item_spacing">6dp</dimen> <!-- horizontaler abstand zwischen Name,tourcardIcon,LevelBadge -->
@@ -325,8 +319,8 @@
     <dimen name="oom_row_margin_bottom">4dp</dimen>
     <dimen name="oom_row_padding_h">10dp</dimen>
     <dimen name="oom_row_padding_v">8dp</dimen>
-    <dimen name="oom_card_corner_radius">8dp</dimen>
-    <dimen name="oom_card_stroke">1dp</dimen>
+    <dimen name="oom_card_corner_radius">@dimen/card_compact_corner_radius_no_scale</dimen>
+    <dimen name="oom_card_stroke_width">@dimen/card_stroke_width_no_scale</dimen>
     <dimen name="oom_rank_text_size">8dp</dimen>
     <dimen name="oom_player_text_size">14dp</dimen>
     <dimen name="oom_money_text_size">14dp</dimen>
@@ -371,8 +365,6 @@
     <dimen name="info_dialog_note_size">12dp</dimen>
     <dimen name="distance_table_col_width">34dp</dimen>
     <dimen name="info_dialog_table_height">420dp</dimen>
-    <dimen name="info_dialog_card_corner_radius">8dp</dimen><!-- Preisgeld Kacheln -->
-    <dimen name="info_dialog_card_stroke_width">1dp</dimen>
     <dimen name="info_dialog_spacing_tiny">3dp</dimen>
     <dimen name="info_dialog_spacing_small">6dp</dimen>
     <dimen name="info_dialog_spacing_medium">10dp</dimen>

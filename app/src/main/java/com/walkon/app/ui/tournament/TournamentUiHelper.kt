@@ -295,15 +295,6 @@ object TournamentUiHelper {
                     cardView.layoutParams = params
                 }
             }
-
-            if (isHighlighted) {
-                val elevationPx = context.resources.getDimension(R.dimen.tournament_item_elevation_active)
-                cardView.cardElevation = elevationPx
-                cardView.translationZ = elevationPx
-            } else {
-                cardView.cardElevation = 0f
-                cardView.translationZ = 0f
-            }
         }
 
         val paddingDimen = if (isHighlighted) {

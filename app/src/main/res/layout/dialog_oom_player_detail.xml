@@ -198,7 +198,7 @@
                     </LinearLayout>
 
                     <com.google.android.material.card.MaterialCardView
-                        style="@style/Widget.WalkOn.Card.Compact"
+                        style="@style/Widget.WalkOn.Card.Dialog"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         app:cardCornerRadius="@dimen/player_profile_image_corner_radius">
@@ -215,11 +215,10 @@
                 </LinearLayout>
 
                 <com.google.android.material.card.MaterialCardView
-                    style="@style/Widget.WalkOn.Card.Compact"
+                    style="@style/Widget.WalkOn.Card.Dialog"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/info_dialog_spacing_medium"
-                    app:cardBackgroundColor="@color/dialog_card_bg">
+                    android:layout_marginTop="@dimen/info_dialog_spacing_medium">
 
                     <LinearLayout
                         android:layout_width="match_parent"

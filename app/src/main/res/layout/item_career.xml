@@ -6,8 +6,6 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/big_card_margin_bottom"
-    app:cardCornerRadius="@dimen/big_card_corner_radius"
-    app:strokeWidth="@dimen/big_card_stroke_width"
     android:clickable="true"
     android:focusable="true">
 

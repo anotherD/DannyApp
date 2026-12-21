@@ -2,12 +2,10 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    style="@style/Widget.WalkOn.Card.Compact"
+    style="@style/Widget.WalkOn.Card.Dialog.Elevated"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/info_dialog_spacing_small"
-    app:cardCornerRadius="@dimen/info_dialog_card_corner_radius"
-    app:strokeWidth="@dimen/info_dialog_card_stroke_width">
+    android:layout_marginBottom="@dimen/info_dialog_spacing_small">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"

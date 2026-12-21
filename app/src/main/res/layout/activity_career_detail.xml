@@ -30,7 +30,7 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardPlayerOverview"
-                style="@style/Widget.WalkOn.Card.OverviewHero"
+                style="@style/Widget.WalkOn.Card.Elevated"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -88,7 +88,7 @@
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardShortcutCalendar"
-                    style="@style/Widget.WalkOn.Card.OverviewGrid"
+                    style="@style/Widget.WalkOn.Card"
                     android:layout_width="@dimen/overview_grid_shortcut_size"
                     android:layout_height="@dimen/overview_grid_shortcut_size"
                     android:clickable="true"
@@ -118,7 +118,7 @@
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardShortcutStats"
-                    style="@style/Widget.WalkOn.Card.OverviewGrid"
+                    style="@style/Widget.WalkOn.Card"
                     android:layout_width="@dimen/overview_grid_shortcut_size"
                     android:layout_height="@dimen/overview_grid_shortcut_size"
                     android:layout_marginTop="@dimen/overview_grid_spacing"
@@ -148,7 +148,7 @@
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardOverviewRankings"
-                    style="@style/Widget.WalkOn.Card.OverviewGrid"
+                    style="@style/Widget.WalkOn.Card"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     android:layout_marginEnd="@dimen/overview_grid_spacing"
