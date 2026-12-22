@@ -128,7 +128,7 @@
     <style name="Widget.WalkOn.DialogButton" parent="Widget.Material3.Button.TextButton.Dialog">
         <item name="android:textAppearance">@style/TextAppearance.WalkOn.DialogButton</item>
         <item name="android:textSize">@dimen/dialog_button_text_size</item>
-        <item name="android:minHeight">@dimen/start_button_min_height</item>
+        <item name="android:minHeight">@dimen/dialog_button_min_height</item>
         <item name="android:paddingHorizontal">@dimen/dialog_button_pad_h</item>
         <item name="android:paddingVertical">@dimen/dialog_button_pad_v</item>
     </style>

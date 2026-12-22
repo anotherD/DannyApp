@@ -340,21 +340,27 @@
 
     <dimen name="dialog_corner_radius">24.11dp</dimen>
     <dimen name="dialog_padding">24.11dp</dimen>
-    <dimen name="dialog_title_size">24.11dp</dimen>
-    <dimen name="dialog_message_text_size">18.08dp</dimen>
+
+    <dimen name="dialog_button_min_height">28.93dp</dimen>
     <dimen name="dialog_button_text_size">16.88dp</dimen>
     <dimen name="dialog_button_pad_h">19.29dp</dimen>
     <dimen name="dialog_button_pad_v">12.06dp</dimen>
-    <dimen name="dialog_input_hint_size">14.47dp</dimen>
+
+    <dimen name="dialog_title_size">24.11dp</dimen>
+    <dimen name="dialog_message_text_size">18.08dp</dimen>
+
+    <!-- Formulare: TextInput/Dropdown/Checkboxes -->
     <dimen name="dialog_box_stroke_width">1.21dp</dimen>
     <dimen name="dialog_box_stroke_width_focused">2.41dp</dimen>
     <dimen name="dialog_label_size">18.08dp</dimen>
     <dimen name="dialog_input_text_size">16.88dp</dimen>
-    <dimen name="dialog_field_spacing">12.06dp</dimen>
-    <dimen name="dialog_info_icon_size">26.52dp</dimen>
+    <dimen name="dialog_input_hint_size">14.47dp</dimen>
     <dimen name="dialog_input_min_height">53.05dp</dimen>
     <dimen name="dialog_checkbox_text_padding">9.64dp</dimen>
     <dimen name="dialog_dropdown_item_padding_v">9.64dp</dimen>
+
+    <dimen name="dialog_field_spacing">12.06dp</dimen>
+    <dimen name="dialog_info_icon_size">26.52dp</dimen>
     <dimen name="dialog_item_spacing">9.64dp</dimen>
 
     <dimen name="info_dialog_padding_h">19.29dp</dimen>
@@ -377,7 +383,6 @@
     <dimen name="player_profile_ranking_label_size">14.47dp</dimen>
     <dimen name="player_profile_ranking_value_size">16.88dp</dimen>
     <dimen name="player_profile_ranking_spacing">7.23dp</dimen>
-    <!-- Nutzt außerdem: start_button_min_height -->
 
     <!-- ==================== Crash-Screen [curve=sqrt] ==================== -->
     <dimen name="crash_title_size">27.71dp</dimen>
