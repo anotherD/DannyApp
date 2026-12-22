@@ -1,7 +1,8 @@
 package com.walkon.app.util
 
 import android.content.Context
-import android.content.res.ColorStateList
+import android.graphics.drawable.InsetDrawable
+import android.util.Log
 import android.util.TypedValue
 import android.view.WindowManager
 import android.widget.Button
@@ -9,6 +10,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.shape.MaterialShapeDrawable
 import com.walkon.app.R
 import com.walkon.app.ui.UIHelper
 
@@ -58,28 +60,28 @@ object DialogHelper {
         val window = dialog.window ?: return
         val resources = dialog.context.resources
 
+//        val dialogMarginV = resources.getDimensionPixelSize(R.dimen.dialog_margin_v)
+//        val maxDialogHeight = resources.displayMetrics.heightPixels - 2 * dialogMarginV
+
         val maxDialogWidth = resources.getDimensionPixelSize(R.dimen.dialog_max_width)
-        val screenMarginH = resources.getDimensionPixelSize(R.dimen.screen_margin_h)
-        val availableWidth = resources.displayMetrics.widthPixels - 2 * screenMarginH
-
+        val dialogMarginH = resources.getDimensionPixelSize(R.dimen.dialog_margin_h)
+        val availableWidth = resources.displayMetrics.widthPixels - 2 * dialogMarginH
         val dialogWidth = minOf(availableWidth, maxDialogWidth)
-
         window.setLayout(dialogWidth, WindowManager.LayoutParams.WRAP_CONTENT)
 
-        UIHelper.applyVerticalEdgeFadeToHierarchy(window.decorView, R.color.dialog_bg)
-
-        val cornerRadius = resources.getDimension(R.dimen.dialog_corner_radius)
+        // Insets entfernen
         val currentBg = window.decorView.background
-        val shapeDrawable = (currentBg as? android.graphics.drawable.InsetDrawable)?.drawable as? com.google.android.material.shape.MaterialShapeDrawable
-            ?: currentBg as? com.google.android.material.shape.MaterialShapeDrawable
+        val shapeDrawable = (currentBg as? InsetDrawable)?.drawable as? MaterialShapeDrawable
+            ?: currentBg as? MaterialShapeDrawable
 
         if (shapeDrawable != null) {
-            shapeDrawable.setCornerSize(cornerRadius)
-            window.setBackgroundDrawable(shapeDrawable)
-            shapeDrawable.fillColor = ColorStateList.valueOf(
-                ContextCompat.getColor(dialog.context, R.color.dialog_bg)
-            )
+            val currentInsets = currentBg.opticalInsets
+            window.setBackgroundDrawable(InsetDrawable(shapeDrawable, 0, currentInsets.top, 0, currentInsets.bottom))
+            // 2. Fensterbreite setzen
+            // window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT)
         }
+
+        UIHelper.applyVerticalEdgeFadeToHierarchy(window.decorView, R.color.dialog_bg)
     }
 
     /**
