@@ -70,11 +70,11 @@ class SettingsManager(context: Context) {
         set(value) { prefs.edit { putLong(KEY_TICKER_MIN_DELAY_MS, value) } }
 
     var tickerMaxDelayMs: Long
-        get() = prefs.getLong(KEY_TICKER_MAX_DELAY_MS, 500L)
+        get() = prefs.getLong(KEY_TICKER_MAX_DELAY_MS, 1500L)
         set(value) { prefs.edit { putLong(KEY_TICKER_MAX_DELAY_MS, value) } }
 
     var tickerTotalDurationMs: Long
-        get() = prefs.getLong(KEY_TICKER_TOTAL_DURATION_MS, 3000L)
+        get() = prefs.getLong(KEY_TICKER_TOTAL_DURATION_MS, 5000L)
         set(value) { prefs.edit { putLong(KEY_TICKER_TOTAL_DURATION_MS, value) } }
 
     var autoBackupEnabled: Boolean
