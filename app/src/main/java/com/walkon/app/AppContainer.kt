@@ -19,6 +19,7 @@ import com.walkon.app.domain.usecase.CompleteMatchUseCase
 import com.walkon.app.domain.usecase.GenerateBracketUseCase
 import com.walkon.app.domain.usecase.GenerateSeasonCalendarUseCase
 import com.walkon.app.domain.usecase.GetCareerPeriodStatsUseCase
+import com.walkon.app.domain.usecase.GetHeadToHeadStatsUseCase
 import com.walkon.app.domain.usecase.GetOrderOfMeritUseCase
 import com.walkon.app.domain.usecase.GetPlayersUseCase
 import com.walkon.app.domain.usecase.GetSeasonSummaryUseCase
@@ -290,6 +291,17 @@ class AppContainer(context: Context) {
     val advanceSeasonUseCase: AdvanceSeasonUseCase by lazy {
         AdvanceSeasonUseCase(
             careerRepository = careerRepository,
+            seasonRepository = seasonRepository,
+            tournamentRepository = tournamentRepository,
+            getOrderOfMeritUseCase = getOrderOfMeritUseCase
+        )
+    }
+
+    /**
+     * Use case for calculating Head to Head statistics between two players.
+     */
+    val getHeadToHeadStatsUseCase: GetHeadToHeadStatsUseCase by lazy {
+        GetHeadToHeadStatsUseCase(
             seasonRepository = seasonRepository,
             tournamentRepository = tournamentRepository,
             getOrderOfMeritUseCase = getOrderOfMeritUseCase

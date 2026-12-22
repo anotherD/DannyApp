@@ -11,11 +11,14 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.DimenRes
 import androidx.annotation.StringRes
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.walkon.app.R
 import com.walkon.app.appContainer
+import kotlinx.coroutines.launch
 import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.USER_ID
@@ -370,7 +373,27 @@ object TournamentUiHelper {
                     scoreDivider = tvScoreDivider
                 )
 
-                cardMatch.setOnClickListener { onAdvanceActionClick?.invoke(model) }
+                val match = nextMatch.match
+                val hasTwoFixedPlayers = !nextMatch.isCompleted &&
+                    (match.player1Id == USER_ID || match.player1Id > 0L) &&
+                    (match.player2Id == USER_ID || match.player2Id > 0L)
+                if (hasTwoFixedPlayers) {
+                    cardMatch.isClickable = true
+                    cardMatch.setOnClickListener {
+                        val activity = context as? AppCompatActivity ?: return@setOnClickListener
+                        activity.lifecycleScope.launch {
+                            try {
+                                val season = context.appContainer.seasonRepository.getSeasonById(tournament.seasonId)
+                                TournamentDialogs.showHeadToHeadForMatch(activity, match.id, season.careerId)
+                            } catch (exception: Exception) {
+                                context.appContainer.reportError("Head-to-Head laden", exception)
+                            }
+                        }
+                    }
+                } else {
+                    cardMatch.setOnClickListener(null)
+                    cardMatch.isClickable = false
+                }
             } else {
                 tvNextUserMatchHeader.visibility = View.GONE
                 includeNextUserMatch.visibility = View.GONE

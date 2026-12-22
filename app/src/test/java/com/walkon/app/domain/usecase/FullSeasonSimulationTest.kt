@@ -558,6 +558,14 @@ class FullSeasonSimulationTest {
         }
 
         override suspend fun getUserMatchHistoryRecords(careerId: Long, userId: Long): List<com.walkon.app.data.db.UserMatchHistoryRecord> = emptyList()
+
+        override suspend fun getCompletedMatchesBetweenPlayers(careerId: Long, player1Id: Long, player2Id: Long): List<TournamentMatch> {
+            return matches.filter { tm ->
+                tm.isCompleted &&
+                    ((tm.player1Id == player1Id && tm.player2Id == player2Id) ||
+                        (tm.player1Id == player2Id && tm.player2Id == player1Id))
+            }
+        }
     }
 
     private class InMemoryTournamentParticipantDao(

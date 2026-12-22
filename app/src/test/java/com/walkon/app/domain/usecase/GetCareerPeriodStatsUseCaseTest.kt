@@ -56,6 +56,7 @@ class GetCareerPeriodStatsUseCaseTest {
         override suspend fun getMatchesListForSeason(seasonId: Long) = emptyList<com.walkon.app.data.db.TournamentMatch>()
         override suspend fun getMatchById(id: Long) = null
         override suspend fun getUserMatchHistoryRecords(careerId: Long, userId: Long) = emptyList<com.walkon.app.data.db.UserMatchHistoryRecord>()
+        override suspend fun getCompletedMatchesBetweenPlayers(careerId: Long, player1Id: Long, player2Id: Long) = emptyList<com.walkon.app.data.db.TournamentMatch>()
         override suspend fun insertMatch(match: com.walkon.app.data.db.TournamentMatch) = 1L
         override suspend fun insertMatches(matches: List<com.walkon.app.data.db.TournamentMatch>) {}
         override suspend fun updateMatch(match: com.walkon.app.data.db.TournamentMatch) {}

@@ -148,6 +148,16 @@ class TournamentRepository(
         return tournamentMatchDao.getUserMatchHistoryRecords(careerId)
     }
 
+    /**
+     * Ruft alle abgeschlossenen Matches zwischen zwei Spielern innerhalb einer Karriere ab.
+     *
+     * @throws IllegalArgumentException wenn [careerId] <= 0.
+     */
+    suspend fun getCompletedMatchesBetweenPlayers(careerId: Long, player1Id: Long, player2Id: Long): List<TournamentMatch> {
+        require(careerId > 0L) { "Ungültige Karriere-ID: $careerId" }
+        return tournamentMatchDao.getCompletedMatchesBetweenPlayers(careerId, player1Id, player2Id)
+    }
+
     // --- Placements ---
 
     /**

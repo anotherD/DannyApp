@@ -113,6 +113,23 @@
             tools:text="11" />
 
         <TextView
+            android:id="@+id/tvMatchStatsVs"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/match_stats_score_padding_h"
+            android:text="@string/head_to_head_vs"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/match_stats_header_player_size"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/cardMatchStatsPlayer1Portrait"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/cardMatchStatsPlayer1Portrait" />
+
+        <TextView
             android:id="@+id/tvMatchStatsPlayer1"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

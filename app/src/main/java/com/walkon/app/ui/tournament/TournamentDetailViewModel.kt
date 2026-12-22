@@ -19,6 +19,7 @@ import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.model.Country
+import com.walkon.app.domain.model.HeadToHeadStats
 import com.walkon.app.domain.model.TournamentRoundPhase
 import com.walkon.app.domain.usecase.QualificationHelper
 import com.walkon.app.ui.UIHelper
@@ -138,6 +139,14 @@ sealed interface TournamentDetailUiEvent {
     ) : TournamentDetailUiEvent
 }
 
+data class HeadToHeadUiData(
+    val stats: HeadToHeadStats,
+    val player1Ui: PlayerUiInfo,
+    val player2Ui: PlayerUiInfo,
+    val tournamentName: String,
+    val roundDisplayName: String
+)
+
 /**
  * ViewModel managing UI state and user interactions for tournament details.
  */
@@ -157,6 +166,7 @@ class TournamentDetailViewModel(
     private val tournamentQualificationUseCase = application.appContainer.tournamentQualificationUseCase
     private val calculateGroupStandingsUseCase = application.appContainer.calculateGroupStandingsUseCase
     private val getTournamentSummaryUseCase = application.appContainer.getTournamentSummaryUseCase
+    private val getHeadToHeadStatsUseCase = application.appContainer.getHeadToHeadStatsUseCase
 
     private val _uiState = MutableStateFlow<TournamentDetailState>(TournamentDetailState.Loading)
     val uiState: StateFlow<TournamentDetailState> = _uiState.asStateFlow()
@@ -867,5 +877,46 @@ class TournamentDetailViewModel(
                 getApplication<Application>().appContainer.reportError("Match-Statistiken laden", exception)
             }
         }
+    }
+
+    /**
+     * Lädt die Head-to-Head-Statistiken für ein anstehendes Match mit zwei feststehenden Spielern.
+     */
+    suspend fun loadHeadToHeadStats(matchId: Long): HeadToHeadUiData? {
+        if (currentCareerId <= 0L) return null
+        val match = tournamentRepository.getMatchById(matchId)
+        val hasTwoFixedPlayers = !match.isCompleted &&
+            (match.player1Id == USER_ID || match.player1Id > 0L) &&
+            (match.player2Id == USER_ID || match.player2Id > 0L)
+        if (!hasTwoFixedPlayers) return null
+
+        val tournament = tournamentRepository.getTournamentById(match.tournamentId)
+        val event = TournamentEvent.valueOf(tournament.type)
+        val careerWithProfile = careerRepository.getCareerById(currentCareerId)
+        val allPlayersMap = playerRepository.getAllPlayersList().associateBy { it.id }
+        val seededPlayerMap = getSeededPlayerMap(event, tournament.seasonId, tournament.id)
+        val stats = getHeadToHeadStatsUseCase(currentCareerId, match.player1Id, match.player2Id)
+
+        val player1Ui = UIHelper.resolvePlayerUiInfo(
+            playerId = match.player1Id,
+            player = allPlayersMap[match.player1Id],
+            careerWithProfile = careerWithProfile,
+            seed = seededPlayerMap[match.player1Id]
+        )
+        val player2Ui = UIHelper.resolvePlayerUiInfo(
+            playerId = match.player2Id,
+            player = allPlayersMap[match.player2Id],
+            careerWithProfile = careerWithProfile,
+            seed = seededPlayerMap[match.player2Id]
+        )
+        val roundDisplayName = TournamentUiHelper.getDisplayRoundName(match.round, getApplication())
+
+        return HeadToHeadUiData(
+            stats = stats,
+            player1Ui = player1Ui,
+            player2Ui = player2Ui,
+            tournamentName = tournament.name,
+            roundDisplayName = roundDisplayName
+        )
     }
 }

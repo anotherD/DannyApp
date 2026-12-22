@@ -47,6 +47,17 @@ interface TournamentMatchDao {
     """)
     suspend fun getUserMatchHistoryRecords(careerId: Long, userId: Long = USER_ID): List<UserMatchHistoryRecord>
 
+    @Query("""
+        SELECT tm.* FROM tournament_matches tm
+        INNER JOIN tournaments t ON tm.tournament_id = t.id
+        INNER JOIN seasons s ON t.season_id = s.id
+        WHERE s.career_id = :careerId
+          AND tm.is_completed = 1
+          AND ((tm.player_1_id = :player1Id AND tm.player_2_id = :player2Id)
+               OR (tm.player_1_id = :player2Id AND tm.player_2_id = :player1Id))
+    """)
+    suspend fun getCompletedMatchesBetweenPlayers(careerId: Long, player1Id: Long, player2Id: Long): List<TournamentMatch>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertMatch(match: TournamentMatch): Long
 

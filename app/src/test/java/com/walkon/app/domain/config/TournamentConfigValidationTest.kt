@@ -76,6 +76,7 @@ class TournamentConfigValidationTest {
             override suspend fun updateMatch(match: TournamentMatch) {}
             override suspend fun updateMatches(matches: List<TournamentMatch>) {}
             override suspend fun getUserMatchHistoryRecords(careerId: Long, userId: Long): List<com.walkon.app.data.db.UserMatchHistoryRecord> = emptyList()
+            override suspend fun getCompletedMatchesBetweenPlayers(careerId: Long, player1Id: Long, player2Id: Long): List<TournamentMatch> = emptyList()
         }
         val dummyParticipantDao = object : TournamentParticipantDao {
             override suspend fun getParticipantsForTournament(tournamentId: Long): List<TournamentParticipant> = emptyList()

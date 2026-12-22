@@ -168,18 +168,7 @@ class TournamentDetailActivity : BaseActivity() {
 
     private fun setupAdapters() {
         roundPagerAdapter = TournamentRoundPagerAdapter(
-            onMatchClick = { matchModel ->
-                val state = viewModel.uiState.value
-                if (matchModel.isCompleted && (state is TournamentDetailState.Active || state is TournamentDetailState.Review)) {
-                    viewModel.onCompletedMatchClicked(matchModel)
-                } else if (state is TournamentDetailState.Active && matchModel.isUserMatch) {
-                    if (matchModel.match.id == state.nextPlayableUserMatchId) {
-                        showUserMatchOptionsDialog(matchModel)
-                    } else {
-                        showMessage(getString(R.string.user_match_not_ready_yet))
-                    }
-                }
-            },
+            onMatchClick = { matchModel -> handleMatchClick(matchModel) },
             onGroupSelected = { index -> viewModel.selectGroup(index) }
         )
         viewPagerRounds.adapter = roundPagerAdapter
@@ -198,20 +187,47 @@ class TournamentDetailActivity : BaseActivity() {
             }
         })
 
-        bracketView.onMatchClick = { matchModel ->
-            val state = viewModel.uiState.value
-            if (matchModel.isCompleted && (state is TournamentDetailState.Active || state is TournamentDetailState.Review)) {
-                viewModel.onCompletedMatchClicked(matchModel)
-            } else if (state is TournamentDetailState.Active && matchModel.isUserMatch) {
-                if (matchModel.match.id == state.nextPlayableUserMatchId) {
-                    showUserMatchOptionsDialog(matchModel)
-                } else {
-                    showMessage(getString(R.string.user_match_not_ready_yet))
-                }
-            }
-        }
+        bracketView.onMatchClick = { matchModel -> handleMatchClick(matchModel) }
         bracketView.onRoundSelected = { index ->
             viewModel.selectRound(index)
+        }
+    }
+
+    private var isLoadingHeadToHead = false
+
+    private fun handleMatchClick(matchModel: MatchUiModel) {
+        val state = viewModel.uiState.value
+        val match = matchModel.match
+        val hasTwoFixedPlayers = !matchModel.isCompleted &&
+            (match.player1Id == USER_ID || match.player1Id > 0L) &&
+            (match.player2Id == USER_ID || match.player2Id > 0L)
+
+        if (matchModel.isCompleted && (state is TournamentDetailState.Active || state is TournamentDetailState.Review)) {
+            viewModel.onCompletedMatchClicked(matchModel)
+        } else if (hasTwoFixedPlayers && (state is TournamentDetailState.Active || state is TournamentDetailState.Review)) {
+            if (isLoadingHeadToHead) return
+            isLoadingHeadToHead = true
+            lifecycleScope.launch {
+                try {
+                    val data = viewModel.loadHeadToHeadStats(match.id) ?: return@launch
+                    if (!isFinishing && !isDestroyed) {
+                        MatchStatsDialog.showHeadToHead(
+                            context = this@TournamentDetailActivity,
+                            stats = data.stats,
+                            player1Ui = data.player1Ui,
+                            player2Ui = data.player2Ui,
+                            tournamentName = data.tournamentName,
+                            roundDisplayName = data.roundDisplayName
+                        )
+                    }
+                } catch (exception: Exception) {
+                    appContainer.reportError("Head-to-Head laden", exception)
+                } finally {
+                    isLoadingHeadToHead = false
+                }
+            }
+        } else if (state is TournamentDetailState.Active && matchModel.isUserMatch) {
+            showMessage(getString(R.string.user_match_not_ready_yet))
         }
     }
 

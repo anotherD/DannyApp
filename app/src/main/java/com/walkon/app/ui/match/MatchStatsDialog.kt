@@ -12,6 +12,7 @@ import androidx.annotation.StringRes
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
 import com.walkon.app.data.db.MatchPlayerStatsEntity
+import com.walkon.app.domain.model.HeadToHeadStats
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.util.DialogHelper
@@ -145,9 +146,158 @@ object MatchStatsDialog {
         DialogHelper.configureDialogWindow(dialog)
     }
 
+    /**
+     * Zeigt den Head-to-Head-Vergleich zweier Spieler für ein anstehendes Match an.
+     */
+    fun showHeadToHead(
+        context: Context,
+        stats: HeadToHeadStats,
+        player1Ui: PlayerUiInfo,
+        player2Ui: PlayerUiInfo,
+        tournamentName: String,
+        roundDisplayName: String
+    ) {
+        val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_match_stats, null)
+
+        val tvSubtitle = dialogView.findViewById<TextView>(R.id.tvMatchStatsSubtitle)
+        tvSubtitle.text = context.getString(R.string.match_stats_subtitle_format, tournamentName, roundDisplayName)
+
+        val tvPlayer1 = dialogView.findViewById<TextView>(R.id.tvMatchStatsPlayer1)
+        val tvPlayer2 = dialogView.findViewById<TextView>(R.id.tvMatchStatsPlayer2)
+
+        UIHelper.bindSmartPlayerName(tvPlayer1, player1Ui, isLeft = true)
+        UIHelper.bindSmartPlayerName(tvPlayer2, player2Ui, isLeft = false)
+        tvPlayer1.setTypeface(tvPlayer1.typeface, Typeface.NORMAL)
+        tvPlayer2.setTypeface(tvPlayer2.typeface, Typeface.NORMAL)
+
+        dialogView.findViewById<TextView>(R.id.tvMatchStatsScoreLeft).visibility = View.GONE
+        dialogView.findViewById<TextView>(R.id.tvMatchStatsScoreDivider).visibility = View.GONE
+        dialogView.findViewById<TextView>(R.id.tvMatchStatsScoreRight).visibility = View.GONE
+        dialogView.findViewById<TextView>(R.id.tvMatchStatsVs).visibility = View.VISIBLE
+
+        UIHelper.loadPlayerPortrait(
+            context,
+            player1Ui.name,
+            dialogView.findViewById(R.id.ivMatchStatsPlayer1Portrait),
+            customAvatarPath = player1Ui.avatarPath
+        )
+        UIHelper.loadPlayerPortrait(
+            context,
+            player2Ui.name,
+            dialogView.findViewById(R.id.ivMatchStatsPlayer2Portrait),
+            customAvatarPath = player2Ui.avatarPath
+        )
+
+        val scrollMatchStats = dialogView.findViewById<ScrollView>(R.id.scrollMatchStats)
+        UIHelper.attachVerticalEdgeFade(scrollMatchStats, R.color.dialog_bg)
+
+        val inflater = LayoutInflater.from(context)
+
+        val containerOverall = bindSectionCard(
+            dialogView,
+            R.id.cardSectionOverview,
+            context.getString(R.string.head_to_head_section_overall)
+        )
+        val containerSeason = bindSectionCard(
+            dialogView,
+            R.id.cardSectionResultLegs,
+            context.getString(R.string.head_to_head_section_season, stats.seasonNumber)
+        )
+        dialogView.findViewById<View>(R.id.cardSectionAverages).visibility = View.GONE
+        dialogView.findViewById<View>(R.id.cardSectionScoring).visibility = View.GONE
+        dialogView.findViewById<View>(R.id.cardSectionCheckouts).visibility = View.GONE
+
+        val player1Summary = stats.player1
+        val player2Summary = stats.player2
+        val noneText = context.getString(R.string.match_stats_none)
+
+        // 1. Gesamt
+        addStatRow(
+            inflater,
+            containerOverall,
+            context.getString(R.string.head_to_head_row_wins),
+            player1Summary.headToHeadWins.toString(),
+            player2Summary.headToHeadWins.toString()
+        )
+        addStatRow(
+            inflater,
+            containerOverall,
+            context.getString(R.string.head_to_head_row_oom),
+            player1Summary.oomRank?.let { context.getString(R.string.rank_format, it) } ?: noneText,
+            player2Summary.oomRank?.let { context.getString(R.string.rank_format, it) } ?: noneText
+        )
+        addStatRow(
+            inflater,
+            containerOverall,
+            context.getString(R.string.head_to_head_row_tournament_wins),
+            player1Summary.careerTournamentWins.toString(),
+            player2Summary.careerTournamentWins.toString()
+        )
+
+        // 2. Saison X
+        addStatRow(
+            inflater,
+            containerSeason,
+            context.getString(R.string.match_stats_row_avg_3dart),
+            player1Summary.seasonThreeDartAverage?.let { formatAvg(it) } ?: noneText,
+            player2Summary.seasonThreeDartAverage?.let { formatAvg(it) } ?: noneText
+        )
+        addStatRow(
+            inflater,
+            containerSeason,
+            context.getString(R.string.match_stats_row_scoring_avg),
+            player1Summary.seasonScoringAverageTill170?.let { formatAvg(it) } ?: noneText,
+            player2Summary.seasonScoringAverageTill170?.let { formatAvg(it) } ?: noneText
+        )
+        addStatRow(
+            inflater,
+            containerSeason,
+            context.getString(R.string.head_to_head_row_180s),
+            player1Summary.season180s.toString(),
+            player2Summary.season180s.toString()
+        )
+        addStatRow(
+            inflater,
+            containerSeason,
+            context.getString(R.string.head_to_head_row_checkout_pct),
+            if (player1Summary.seasonCheckoutAttempts > 0) {
+                formatCheckoutPercent(player1Summary.seasonCheckoutsHit, player1Summary.seasonCheckoutAttempts)
+            } else {
+                noneText
+            },
+            if (player2Summary.seasonCheckoutAttempts > 0) {
+                formatCheckoutPercent(player2Summary.seasonCheckoutsHit, player2Summary.seasonCheckoutAttempts)
+            } else {
+                noneText
+            }
+        )
+        addStatRow(
+            inflater,
+            containerSeason,
+            context.getString(R.string.match_stats_row_high_finish),
+            formatHighFinish(player1Summary.seasonHighFinish ?: 0, context),
+            formatHighFinish(player2Summary.seasonHighFinish ?: 0, context)
+        )
+
+        val dialog = MaterialAlertDialogBuilder(context, R.style.ThemeOverlay_WalkOn_MaterialAlertDialog)
+            .setTitle(R.string.head_to_head_title)
+            .setView(dialogView)
+            .setPositiveButton(R.string.dialog_close, null)
+            .setCancelable(true)
+            .create()
+
+        dialog.show()
+        DialogHelper.styleDialogButtons(dialog)
+        DialogHelper.configureDialogWindow(dialog)
+    }
+
     private fun bindSectionCard(dialogView: View, cardId: Int, @StringRes titleResId: Int): LinearLayout {
+        return bindSectionCard(dialogView, cardId, dialogView.context.getString(titleResId))
+    }
+
+    private fun bindSectionCard(dialogView: View, cardId: Int, title: String): LinearLayout {
         val cardView = dialogView.findViewById<View>(cardId)
-        cardView.findViewById<TextView>(R.id.tvStatsCardTitle).text = dialogView.context.getString(titleResId)
+        cardView.findViewById<TextView>(R.id.tvStatsCardTitle).text = title
         return cardView.findViewById<LinearLayout>(R.id.layoutStatsCardRows)
     }
 

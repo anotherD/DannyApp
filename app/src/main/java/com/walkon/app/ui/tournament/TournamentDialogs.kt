@@ -15,12 +15,14 @@ import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
 import com.walkon.app.appContainer
+import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.usecase.QualificationHelper
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.match.LiveMatchActivity
+import com.walkon.app.ui.match.MatchStatsDialog
 import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PrizeMoneyItem
@@ -35,6 +37,65 @@ import kotlinx.coroutines.launch
 object TournamentDialogs {
 
     private var isLoadingTournamentInfo = false
+    private var isLoadingHeadToHead = false
+
+    /**
+     * Lädt die Head-to-Head-Statistiken für ein anstehendes Match mit zwei feststehenden Spielern
+     * und öffnet den Head-to-Head-Dialog.
+     */
+    fun showHeadToHeadForMatch(activity: AppCompatActivity, matchId: Long, careerId: Long) {
+        if (isLoadingHeadToHead) return
+        isLoadingHeadToHead = true
+        activity.lifecycleScope.launch {
+            try {
+                val appContainer = activity.appContainer
+                val match = appContainer.tournamentRepository.getMatchById(matchId)
+                val hasTwoFixedPlayers = !match.isCompleted &&
+                    (match.player1Id == USER_ID || match.player1Id > 0L) &&
+                    (match.player2Id == USER_ID || match.player2Id > 0L)
+                if (!hasTwoFixedPlayers) return@launch
+
+                val tournament = appContainer.tournamentRepository.getTournamentById(match.tournamentId)
+                val event = TournamentEvent.valueOf(tournament.type)
+                val careerWithProfile = appContainer.careerRepository.getCareerById(careerId)
+                val allPlayersMap = appContainer.playerRepository.getAllPlayersList().associateBy { it.id }
+                val seededPlayerMap = appContainer.tournamentQualificationUseCase.getSeededPlayerMap(
+                    event,
+                    tournament.seasonId,
+                    tournament.id
+                )
+                val stats = appContainer.getHeadToHeadStatsUseCase(careerId, match.player1Id, match.player2Id)
+                val player1Ui = UIHelper.resolvePlayerUiInfo(
+                    playerId = match.player1Id,
+                    player = allPlayersMap[match.player1Id],
+                    careerWithProfile = careerWithProfile,
+                    seed = seededPlayerMap[match.player1Id]
+                )
+                val player2Ui = UIHelper.resolvePlayerUiInfo(
+                    playerId = match.player2Id,
+                    player = allPlayersMap[match.player2Id],
+                    careerWithProfile = careerWithProfile,
+                    seed = seededPlayerMap[match.player2Id]
+                )
+                val roundDisplayName = TournamentUiHelper.getDisplayRoundName(match.round, activity)
+
+                if (!activity.isFinishing && !activity.isDestroyed) {
+                    MatchStatsDialog.showHeadToHead(
+                        context = activity,
+                        stats = stats,
+                        player1Ui = player1Ui,
+                        player2Ui = player2Ui,
+                        tournamentName = tournament.name,
+                        roundDisplayName = roundDisplayName
+                    )
+                }
+            } catch (exception: Exception) {
+                activity.appContainer.reportError("Head-to-Head laden", exception)
+            } finally {
+                isLoadingHeadToHead = false
+            }
+        }
+    }
 
     /**
      * Lädt alle benötigten Turnierdaten asynchron und öffnet den Info-/Preisgelddialog.
