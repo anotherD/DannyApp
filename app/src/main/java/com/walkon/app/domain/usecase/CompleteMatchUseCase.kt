@@ -553,7 +553,9 @@ class CompleteMatchUseCase(
             count120Plus = stats.count120Plus,
             count160Plus = stats.count160Plus,
             count100PlusFinishes = stats.count100PlusFinishes,
-            legsWonAgainstThrow = stats.legsWonAgainstThrow
+            legsWonAgainstThrow = stats.legsWonAgainstThrow,
+            pointsFirst9 = stats.first9Points,
+            dartsFirst9 = stats.first9Darts
         )
     }
 

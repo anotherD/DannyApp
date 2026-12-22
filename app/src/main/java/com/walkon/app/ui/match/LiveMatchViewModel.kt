@@ -1088,7 +1088,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             count120Plus = p1Stats.count120Plus,
             count160Plus = p1Stats.count160Plus,
             count100PlusFinishes = p1Stats.count100PlusFinishes,
-            legsWonAgainstThrow = p1Stats.legsWonAgainstThrow
+            legsWonAgainstThrow = p1Stats.legsWonAgainstThrow,
+            pointsFirst9 = p1Stats.first9Points,
+            dartsFirst9 = p1Stats.first9Darts
         )
         val p2Entity = MatchPlayerStatsEntity(
             matchId = currentMatchId,
@@ -1118,7 +1120,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             count120Plus = p2Stats.count120Plus,
             count160Plus = p2Stats.count160Plus,
             count100PlusFinishes = p2Stats.count100PlusFinishes,
-            legsWonAgainstThrow = p2Stats.legsWonAgainstThrow
+            legsWonAgainstThrow = p2Stats.legsWonAgainstThrow,
+            pointsFirst9 = p2Stats.first9Points,
+            dartsFirst9 = p2Stats.first9Darts
         )
 
         recordMatchActivity(keepRunning = false)

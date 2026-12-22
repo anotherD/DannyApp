@@ -10,7 +10,15 @@ object DatabaseMigrations {
         }
     }
 
+    val MIGRATION_11_12 = object : Migration(11, 12) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE match_player_stats ADD COLUMN points_first_9 INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("ALTER TABLE match_player_stats ADD COLUMN darts_first_9 INTEGER NOT NULL DEFAULT 0")
+        }
+    }
+
     val ALL_MIGRATIONS = arrayOf(
         MIGRATION_10_11,
+        MIGRATION_11_12,
     )
 }

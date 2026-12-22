@@ -80,6 +80,10 @@ data class MatchPlayerStatsEntity(
     val count100PlusFinishes: Int = 0,
     @ColumnInfo(name = "legs_won_against_throw")
     val legsWonAgainstThrow: Int = 0,
+    @ColumnInfo(name = "points_first_9")
+    val pointsFirst9: Int = 0,
+    @ColumnInfo(name = "darts_first_9")
+    val dartsFirst9: Int = 0,
     @ColumnInfo(name = "created_at")
     val createdAt: Long = System.currentTimeMillis()
 ) {
@@ -119,6 +123,8 @@ data class MatchPlayerStatsEntity(
         require(count180 >= 0) { "Count 180 cannot be negative, got $count180" }
         require(count100PlusFinishes >= 0) { "Count 100+ finishes cannot be negative, got $count100PlusFinishes" }
         require(legsWonAgainstThrow >= 0) { "Legs won against throw cannot be negative, got $legsWonAgainstThrow" }
+        require(pointsFirst9 >= 0) { "Points first 9 cannot be negative, got $pointsFirst9" }
+        require(dartsFirst9 >= 0) { "Darts first 9 cannot be negative, got $dartsFirst9" }
         require(highFinish >= 0) { "High finish cannot be negative, got $highFinish" }
     }
 }

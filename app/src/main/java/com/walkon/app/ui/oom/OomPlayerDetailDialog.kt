@@ -377,14 +377,16 @@ object OomPlayerDetailDialog {
             context.getString(R.string.player_profile_stat_tournament_wins) to stats.tournamentWins.toString(),
             context.getString(R.string.player_profile_stat_season_avg) to (stats.threeDartAverage?.let { context.getString(R.string.player_profile_avg_format, it) } ?: context.getString(R.string.match_stats_none)),
             context.getString(R.string.player_profile_stat_first9_avg) to (stats.first9Average?.let { context.getString(R.string.player_profile_avg_format, it) } ?: context.getString(R.string.match_stats_none)),
+            context.getString(R.string.match_stats_row_score_till_170) to (stats.averageTill170?.let { context.getString(R.string.player_profile_avg_format, it) } ?: context.getString(R.string.match_stats_none)),
+            context.getString(R.string.match_stats_row_score_till_100) to (stats.averageTill100?.let { context.getString(R.string.player_profile_avg_format, it) } ?: context.getString(R.string.match_stats_none)),
+            context.getString(R.string.player_profile_stat_180s) to stats.total180s.toString(),
             context.getString(R.string.player_profile_stat_checkout_rate) to (if (stats.checkoutAttempts > 0) {
                 val pct = ((stats.checkoutsHit.toDouble() / stats.checkoutAttempts.toDouble()) * 100).roundToInt()
                 context.getString(R.string.match_stats_checkout_format, stats.checkoutsHit, stats.checkoutAttempts, pct)
             } else {
                 context.getString(R.string.match_stats_none)
             }),
-            context.getString(R.string.player_profile_stat_high_finish) to (stats.highFinish?.toString() ?: context.getString(R.string.match_stats_none)),
-            context.getString(R.string.player_profile_stat_180s) to stats.total180s.toString()
+            context.getString(R.string.player_profile_stat_high_finish) to (stats.highFinish?.toString() ?: context.getString(R.string.match_stats_none))
         )
 
         val inflater = LayoutInflater.from(context)

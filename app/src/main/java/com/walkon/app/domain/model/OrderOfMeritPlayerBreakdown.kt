@@ -40,6 +40,8 @@ data class OomPlayerSeasonStats(
     val tournamentWins: Int,
     val threeDartAverage: Double?,
     val first9Average: Double?,
+    val averageTill170: Double?,
+    val averageTill100: Double?,
     val checkoutsHit: Int,
     val checkoutAttempts: Int,
     val highFinish: Int?,

@@ -242,8 +242,15 @@ class GetOrderOfMeritUseCase(
         val totalDarts = seasonStatsList.sumOf { it.totalDartsThrown }
         val threeDartAverage = if (totalDarts > 0) (totalPoints * 3.0) / totalDarts else null
 
-        val validFirst9 = seasonStatsList.filter { it.first9Average > 0.0 }
-        val first9Average = if (validFirst9.isNotEmpty()) validFirst9.map { it.first9Average }.average() else null
+        val totalFirst9Points = seasonStatsList.sumOf { it.pointsFirst9 }
+        val totalFirst9Darts = seasonStatsList.sumOf { it.dartsFirst9 }
+        val first9Average = if (totalFirst9Darts > 0) (totalFirst9Points * 3.0) / totalFirst9Darts else null
+        val totalPointsTill170 = seasonStatsList.sumOf { it.pointsTill170 }
+        val totalDartsTill170 = seasonStatsList.sumOf { it.dartsTill170 }
+        val averageTill170 = if (totalDartsTill170 > 0) (totalPointsTill170 * 3.0) / totalDartsTill170 else null
+        val totalPointsTill100 = seasonStatsList.sumOf { it.pointsTill100 }
+        val totalDartsTill100 = seasonStatsList.sumOf { it.dartsTill100 }
+        val averageTill100 = if (totalDartsTill100 > 0) (totalPointsTill100 * 3.0) / totalDartsTill100 else null
 
         val checkoutsHit = seasonStatsList.sumOf { it.checkoutsHit }
         val checkoutAttempts = seasonStatsList.sumOf { it.checkoutAttempts }
@@ -255,6 +262,8 @@ class GetOrderOfMeritUseCase(
             tournamentWins = tournamentWins,
             threeDartAverage = threeDartAverage,
             first9Average = first9Average,
+            averageTill170 = averageTill170,
+            averageTill100 = averageTill100,
             checkoutsHit = checkoutsHit,
             checkoutAttempts = checkoutAttempts,
             highFinish = highFinish,
