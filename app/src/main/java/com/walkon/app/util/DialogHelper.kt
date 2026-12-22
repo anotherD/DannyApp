@@ -2,7 +2,6 @@ package com.walkon.app.util
 
 import android.content.Context
 import android.graphics.drawable.InsetDrawable
-import android.util.Log
 import android.util.TypedValue
 import android.view.WindowManager
 import android.widget.Button
@@ -69,16 +68,16 @@ object DialogHelper {
         val dialogWidth = minOf(availableWidth, maxDialogWidth)
         window.setLayout(dialogWidth, WindowManager.LayoutParams.WRAP_CONTENT)
 
-        // Insets entfernen
+        // Horizontale Insets entfernen, vertikale Insets beibehalten
         val currentBg = window.decorView.background
-        val shapeDrawable = (currentBg as? InsetDrawable)?.drawable as? MaterialShapeDrawable
-            ?: currentBg as? MaterialShapeDrawable
-
-        if (shapeDrawable != null) {
-            val currentInsets = currentBg.opticalInsets
-            window.setBackgroundDrawable(InsetDrawable(shapeDrawable, 0, currentInsets.top, 0, currentInsets.bottom))
-            // 2. Fensterbreite setzen
-            // window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT)
+        if (currentBg is InsetDrawable) {
+            val shapeDrawable = currentBg.drawable as? MaterialShapeDrawable
+            if (shapeDrawable != null) {
+                val currentInsets = currentBg.opticalInsets
+                window.setBackgroundDrawable(
+                    InsetDrawable(shapeDrawable, 0, currentInsets.top, 0, currentInsets.bottom)
+                )
+            }
         }
 
         UIHelper.applyVerticalEdgeFadeToHierarchy(window.decorView, R.color.dialog_bg)
