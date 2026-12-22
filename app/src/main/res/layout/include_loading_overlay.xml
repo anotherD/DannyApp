@@ -9,7 +9,7 @@
     android:elevation="@dimen/loading_overlay_elevation"
     android:focusable="true"
     android:visibility="gone"
-    tools:visibility="gone">
+    tools:visibility="visible">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -69,7 +69,7 @@
                 android:id="@+id/tvOverlayTickerScore1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="@dimen/match_card_score_width"
+                android:paddingHorizontal="@dimen/loading_overlay_ticker_score_pad_h"
                 android:gravity="center"
                 android:textColor="@color/text_secondary"
                 android:textSize="@dimen/loading_overlay_ticker_size"
@@ -97,7 +97,7 @@
                 android:id="@+id/tvOverlayTickerScore2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="@dimen/match_card_score_width"
+                android:paddingHorizontal="@dimen/loading_overlay_ticker_score_pad_h"
                 android:gravity="center"
                 android:textColor="@color/text_secondary"
                 android:textSize="@dimen/loading_overlay_ticker_size"
