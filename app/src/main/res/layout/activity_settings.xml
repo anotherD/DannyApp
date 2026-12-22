@@ -509,7 +509,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:valueFrom="0.0"
-                            android:valueTo="15.0"
+                            android:valueTo="60.0"
                             android:stepSize="0.5"
                             app:labelBehavior="gone" />
                     </LinearLayout>
