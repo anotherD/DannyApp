@@ -29,8 +29,13 @@ class TournamentSimulationController(
         return { match, totalCount ->
             val ticker = UIHelper.formatMatchTicker(match, allPlayers, careerWithProfile)
             _simulationOverlayState.value = SimulationOverlayState(isDebugFastSim = false, latestMatchTicker = ticker)
-            val stepDelayMs = (2600L / totalCount.coerceAtLeast(1)).coerceIn(85L, 240L)
-            delay(stepDelayMs)
+            val minDelayMs = appContainer.settingsManager.tickerMinDelayMs.coerceAtLeast(0L)
+            val maxDelayMs = appContainer.settingsManager.tickerMaxDelayMs.coerceAtLeast(minDelayMs)
+            val totalDurationMs = appContainer.settingsManager.tickerTotalDurationMs.coerceAtLeast(0L)
+            val stepDelayMs = (totalDurationMs / totalCount.coerceAtLeast(1)).coerceIn(minDelayMs, maxDelayMs)
+            if (stepDelayMs > 0L) {
+                delay(stepDelayMs)
+            }
         }
     }
 

@@ -30,9 +30,15 @@ class SettingsActivity : BaseActivity() {
     private lateinit var sliderBotDelayFirstDart: Slider
     private lateinit var sliderBotDelayNextDart: Slider
     private lateinit var sliderBotDelayTakeout: Slider
+    private lateinit var sliderTickerMinDelay: Slider
+    private lateinit var sliderTickerMaxDelay: Slider
+    private lateinit var sliderTickerTotalDuration: Slider
     private lateinit var tvBotDelayFirstDartValue: TextView
     private lateinit var tvBotDelayNextDartValue: TextView
     private lateinit var tvBotDelayTakeoutValue: TextView
+    private lateinit var tvTickerMinDelayValue: TextView
+    private lateinit var tvTickerMaxDelayValue: TextView
+    private lateinit var tvTickerTotalDurationValue: TextView
     private lateinit var cardProfiles: MaterialCardView
     private lateinit var cardPlayers: MaterialCardView
 
@@ -111,9 +117,15 @@ class SettingsActivity : BaseActivity() {
         sliderBotDelayFirstDart = findViewById(R.id.sliderBotDelayFirstDart)
         sliderBotDelayNextDart = findViewById(R.id.sliderBotDelayNextDart)
         sliderBotDelayTakeout = findViewById(R.id.sliderBotDelayTakeout)
+        sliderTickerMinDelay = findViewById(R.id.sliderTickerMinDelay)
+        sliderTickerMaxDelay = findViewById(R.id.sliderTickerMaxDelay)
+        sliderTickerTotalDuration = findViewById(R.id.sliderTickerTotalDuration)
         tvBotDelayFirstDartValue = findViewById(R.id.tvBotDelayFirstDartValue)
         tvBotDelayNextDartValue = findViewById(R.id.tvBotDelayNextDartValue)
         tvBotDelayTakeoutValue = findViewById(R.id.tvBotDelayTakeoutValue)
+        tvTickerMinDelayValue = findViewById(R.id.tvTickerMinDelayValue)
+        tvTickerMaxDelayValue = findViewById(R.id.tvTickerMaxDelayValue)
+        tvTickerTotalDurationValue = findViewById(R.id.tvTickerTotalDurationValue)
         cardProfiles = findViewById(R.id.cardProfiles)
         cardPlayers = findViewById(R.id.cardPlayers)
 
@@ -251,6 +263,78 @@ class SettingsActivity : BaseActivity() {
                 context = this,
                 title = getString(R.string.settings_bot_delay_takeout),
                 message = getString(R.string.settings_info_bot_delay_takeout),
+                positiveButtonText = getString(R.string.dialog_close)
+            )
+        }
+
+        val minDelaySec = (settingsManager.tickerMinDelayMs / 1000f).coerceIn(0.0f, 5.0f)
+        sliderTickerMinDelay.value = minDelaySec
+        tvTickerMinDelayValue.text = getString(R.string.settings_bot_delay_seconds_format, minDelaySec)
+
+        val maxDelaySec = (settingsManager.tickerMaxDelayMs / 1000f).coerceIn(0.0f, 5.0f)
+        sliderTickerMaxDelay.value = maxDelaySec
+        tvTickerMaxDelayValue.text = getString(R.string.settings_bot_delay_seconds_format, maxDelaySec)
+
+        val totalDurationSec = (settingsManager.tickerTotalDurationMs / 1000f).coerceIn(0.0f, 15.0f)
+        sliderTickerTotalDuration.value = totalDurationSec
+        tvTickerTotalDurationValue.text = getString(R.string.settings_bot_delay_seconds_format, totalDurationSec)
+
+        sliderTickerMinDelay.addOnChangeListener { _, value, fromUser ->
+            if (fromUser) {
+                tvTickerMinDelayValue.text = getString(R.string.settings_bot_delay_seconds_format, value)
+                settingsManager.tickerMinDelayMs = (value * 1000f).roundToLong()
+
+                if (value > sliderTickerMaxDelay.value) {
+                    sliderTickerMaxDelay.value = value
+                    tvTickerMaxDelayValue.text = getString(R.string.settings_bot_delay_seconds_format, value)
+                    settingsManager.tickerMaxDelayMs = (value * 1000f).roundToLong()
+                }
+            }
+        }
+
+        sliderTickerMaxDelay.addOnChangeListener { _, value, fromUser ->
+            if (fromUser) {
+                tvTickerMaxDelayValue.text = getString(R.string.settings_bot_delay_seconds_format, value)
+                settingsManager.tickerMaxDelayMs = (value * 1000f).roundToLong()
+
+                if (value < sliderTickerMinDelay.value) {
+                    sliderTickerMinDelay.value = value
+                    tvTickerMinDelayValue.text = getString(R.string.settings_bot_delay_seconds_format, value)
+                    settingsManager.tickerMinDelayMs = (value * 1000f).roundToLong()
+                }
+            }
+        }
+
+        sliderTickerTotalDuration.addOnChangeListener { _, value, fromUser ->
+            if (fromUser) {
+                tvTickerTotalDurationValue.text = getString(R.string.settings_bot_delay_seconds_format, value)
+                settingsManager.tickerTotalDurationMs = (value * 1000f).roundToLong()
+            }
+        }
+
+        findViewById<View>(R.id.btnInfoTickerMinDelay).setOnClickListener {
+            DialogHelper.showMessageDialog(
+                context = this,
+                title = getString(R.string.settings_ticker_min_delay),
+                message = getString(R.string.settings_info_ticker_min_delay),
+                positiveButtonText = getString(R.string.dialog_close)
+            )
+        }
+
+        findViewById<View>(R.id.btnInfoTickerMaxDelay).setOnClickListener {
+            DialogHelper.showMessageDialog(
+                context = this,
+                title = getString(R.string.settings_ticker_max_delay),
+                message = getString(R.string.settings_info_ticker_max_delay),
+                positiveButtonText = getString(R.string.dialog_close)
+            )
+        }
+
+        findViewById<View>(R.id.btnInfoTickerTotalDuration).setOnClickListener {
+            DialogHelper.showMessageDialog(
+                context = this,
+                title = getString(R.string.settings_ticker_total_duration),
+                message = getString(R.string.settings_info_ticker_total_duration),
                 positiveButtonText = getString(R.string.dialog_close)
             )
         }

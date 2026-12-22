@@ -328,6 +328,195 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Section: Simulations-Ticker -->
+            <TextView
+                style="@style/Widget.WalkOn.Text.SettingsSectionHeader"
+                android:text="@string/settings_section_simulation_ticker" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/settings_card_margin_bottom"
+                style="@style/Widget.WalkOn.Card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/settings_padding">
+
+                    <!-- Block 1: Minimale Anzeigedauer -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/settings_slider_label_margin_bottom"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvTickerMinDelayLabel"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/settings_ticker_min_delay"
+                                android:textSize="@dimen/settings_item_text_size" />
+
+                            <ImageView
+                                android:id="@+id/btnInfoTickerMinDelay"
+                                android:layout_width="@dimen/dialog_info_icon_size"
+                                android:layout_height="@dimen/dialog_info_icon_size"
+                                android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:clickable="true"
+                                android:contentDescription="@string/cd_setting_info"
+                                android:focusable="true"
+                                android:src="@drawable/ic_info"
+                                app:tint="@color/text_secondary" />
+
+                            <TextView
+                                android:id="@+id/tvTickerMinDelayValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/text_highlight"
+                                android:textSize="@dimen/settings_item_text_size"
+                                android:textStyle="bold"
+                                tools:text="0.2 s" />
+                        </LinearLayout>
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/sliderTickerMinDelay"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:valueFrom="0.0"
+                            android:valueTo="5.0"
+                            android:stepSize="0.1"
+                            app:labelBehavior="gone" />
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/settings_divider_margin_v" />
+
+                    <!-- Block 2: Maximale Anzeigedauer -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/settings_slider_label_margin_bottom"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvTickerMaxDelayLabel"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/settings_ticker_max_delay"
+                                android:textSize="@dimen/settings_item_text_size" />
+
+                            <ImageView
+                                android:id="@+id/btnInfoTickerMaxDelay"
+                                android:layout_width="@dimen/dialog_info_icon_size"
+                                android:layout_height="@dimen/dialog_info_icon_size"
+                                android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:clickable="true"
+                                android:contentDescription="@string/cd_setting_info"
+                                android:focusable="true"
+                                android:src="@drawable/ic_info"
+                                app:tint="@color/text_secondary" />
+
+                            <TextView
+                                android:id="@+id/tvTickerMaxDelayValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/text_highlight"
+                                android:textSize="@dimen/settings_item_text_size"
+                                android:textStyle="bold"
+                                tools:text="0.5 s" />
+                        </LinearLayout>
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/sliderTickerMaxDelay"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:valueFrom="0.0"
+                            android:valueTo="5.0"
+                            android:stepSize="0.1"
+                            app:labelBehavior="gone" />
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/settings_divider_margin_v" />
+
+                    <!-- Block 3: Ziel-Gesamtdauer -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/settings_slider_label_margin_bottom"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvTickerTotalDurationLabel"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/settings_ticker_total_duration"
+                                android:textSize="@dimen/settings_item_text_size" />
+
+                            <ImageView
+                                android:id="@+id/btnInfoTickerTotalDuration"
+                                android:layout_width="@dimen/dialog_info_icon_size"
+                                android:layout_height="@dimen/dialog_info_icon_size"
+                                android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:clickable="true"
+                                android:contentDescription="@string/cd_setting_info"
+                                android:focusable="true"
+                                android:src="@drawable/ic_info"
+                                app:tint="@color/text_secondary" />
+
+                            <TextView
+                                android:id="@+id/tvTickerTotalDurationValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/text_highlight"
+                                android:textSize="@dimen/settings_item_text_size"
+                                android:textStyle="bold"
+                                tools:text="3.0 s" />
+                        </LinearLayout>
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/sliderTickerTotalDuration"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:valueFrom="0.0"
+                            android:valueTo="15.0"
+                            android:stepSize="0.5"
+                            app:labelBehavior="gone" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
             <!-- Section 4: Entwickler -->
             <TextView
                 style="@style/Widget.WalkOn.Text.SettingsSectionHeader"

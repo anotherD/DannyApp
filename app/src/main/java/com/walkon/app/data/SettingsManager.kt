@@ -65,6 +65,18 @@ class SettingsManager(context: Context) {
         get() = prefs.getLong(KEY_BOT_DELAY_TAKEOUT_MS, 5000L)
         set(value) { prefs.edit { putLong(KEY_BOT_DELAY_TAKEOUT_MS, value) } }
 
+    var tickerMinDelayMs: Long
+        get() = prefs.getLong(KEY_TICKER_MIN_DELAY_MS, 200L)
+        set(value) { prefs.edit { putLong(KEY_TICKER_MIN_DELAY_MS, value) } }
+
+    var tickerMaxDelayMs: Long
+        get() = prefs.getLong(KEY_TICKER_MAX_DELAY_MS, 500L)
+        set(value) { prefs.edit { putLong(KEY_TICKER_MAX_DELAY_MS, value) } }
+
+    var tickerTotalDurationMs: Long
+        get() = prefs.getLong(KEY_TICKER_TOTAL_DURATION_MS, 3000L)
+        set(value) { prefs.edit { putLong(KEY_TICKER_TOTAL_DURATION_MS, value) } }
+
     var autoBackupEnabled: Boolean
         get() = prefs.getBoolean(KEY_AUTO_BACKUP_ENABLED, false)
         set(value) { prefs.edit { putBoolean(KEY_AUTO_BACKUP_ENABLED, value) } }
@@ -97,6 +109,9 @@ class SettingsManager(context: Context) {
         private const val KEY_BOT_DELAY_FIRST_DART_MS = "key_bot_delay_first_dart_ms"
         private const val KEY_BOT_DELAY_NEXT_DART_MS = "key_bot_delay_next_dart_ms"
         private const val KEY_BOT_DELAY_TAKEOUT_MS = "key_bot_delay_takeout_ms"
+        private const val KEY_TICKER_MIN_DELAY_MS = "key_ticker_min_delay_ms"
+        private const val KEY_TICKER_MAX_DELAY_MS = "key_ticker_max_delay_ms"
+        private const val KEY_TICKER_TOTAL_DURATION_MS = "key_ticker_total_duration_ms"
         private const val KEY_AUTO_BACKUP_ENABLED = "key_auto_backup_enabled"
         private const val KEY_AUTO_BACKUP_TREE_URI = "key_auto_backup_tree_uri"
         private const val KEY_SCOLIA_EMAIL = "key_scolia_email"
