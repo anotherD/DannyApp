@@ -10,21 +10,20 @@ import com.walkon.app.data.db.Player
 import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.TournamentParticipant
-import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.model.TournamentAdvanceAction
-import com.walkon.app.domain.usecase.QualificationHelper
+import com.walkon.app.domain.model.UserTournamentStatus
 import com.walkon.app.domain.usecase.TournamentPhaseState
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.TournamentStatus
+import com.walkon.app.ui.model.MatchTickerUi
 import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.model.TournamentUiModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
-import com.walkon.app.ui.model.MatchTickerUi
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
@@ -58,7 +57,7 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
     private val tournamentProgressionUseCase = application.appContainer.tournamentProgressionUseCase
     private val getTournamentSummaryUseCase = application.appContainer.getTournamentSummaryUseCase
     private val tournamentQualificationUseCase = application.appContainer.tournamentQualificationUseCase
-    private val calculateGroupStandingsUseCase = application.appContainer.calculateGroupStandingsUseCase
+    private val getUserTournamentStatusUseCase = application.appContainer.getUserTournamentStatusUseCase
     private val settingsManager = application.appContainer.settingsManager
 
     private var loadJob: Job? = null
@@ -194,44 +193,55 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
                 val progressState = progressStatesByTournament[tournament.id]
                 val tournamentMatches = matchesByTournament[tournament.id].orEmpty()
                 val event = TournamentEvent.valueOf(tournament.type)
-                val roundKeySequence = QualificationHelper.getRoundSequenceKeys(event, tournamentMatches)
 
-                val preferredMatch = progressState?.nextPlayableUserMatchId?.let { matchId ->
-                    tournamentMatches.find { it.id == matchId }
-                }
-                val nextMatchEntity = preferredMatch ?: findFirstOpenFixedUserMatch(
-                    matches = tournamentMatches,
-                    roundKeySequence = roundKeySequence
+                val userStatus = getUserTournamentStatusUseCase(
+                    careerId = currentCareerId,
+                    tournament = tournament,
+                    tournamentMatches = tournamentMatches,
+                    seasonTournaments = tournaments,
+                    progressState = progressState
                 )
 
                 var isNextUserMatchStarted = false
-                if (nextMatchEntity != null) {
-                    val seededPlayerMap = tournamentQualificationUseCase.getSeededPlayerMap(
-                        event = event,
-                        seasonId = tournament.seasonId,
-                        tournamentId = tournament.id
-                    )
-                    nextUserMatch = TournamentDetailMapper.createMatchUiModel(
-                        context = getApplication(),
-                        match = nextMatchEntity,
-                        careerWithProfile = careerWithProfile,
-                        allPlayersMap = allPlayers,
-                        roundKey = nextMatchEntity.round,
-                        event = event,
-                        seededPlayerMap = seededPlayerMap
-                    )
-                    if (settingsManager.showNextMatchCard) {
-                        isNextUserMatchStarted = nextMatchEntity.starterPlayerId != null ||
-                            tournamentRepository.getThrowsForMatch(nextMatchEntity.id).isNotEmpty()
+                when (userStatus) {
+                    is UserTournamentStatus.NextFixedMatch -> {
+                        val nextMatchEntity = userStatus.match
+                        val seededPlayerMap = tournamentQualificationUseCase.getSeededPlayerMap(
+                            event = event,
+                            seasonId = tournament.seasonId,
+                            tournamentId = tournament.id
+                        )
+                        nextUserMatch = TournamentDetailMapper.createMatchUiModel(
+                            context = getApplication(),
+                            match = nextMatchEntity,
+                            careerWithProfile = careerWithProfile,
+                            allPlayersMap = allPlayers,
+                            roundKey = nextMatchEntity.round,
+                            event = event,
+                            seededPlayerMap = seededPlayerMap
+                        )
+                        if (settingsManager.showNextMatchCard) {
+                            isNextUserMatchStarted = nextMatchEntity.starterPlayerId != null ||
+                                tournamentRepository.getThrowsForMatch(nextMatchEntity.id).isNotEmpty()
+                        }
                     }
-                } else {
-                    userTournamentStatusText = resolveUserTournamentStatusText(
-                        tournament = tournament,
-                        event = event,
-                        tournamentMatches = tournamentMatches,
-                        roundKeySequence = roundKeySequence,
-                        seasonTournaments = tournaments
-                    )
+                    is UserTournamentStatus.NextRound -> {
+                        val roundDisplayName = TournamentUiHelper.getDisplayRoundName(userStatus.roundKey, getApplication())
+                        userTournamentStatusText = getApplication<Application>().getString(R.string.user_tournament_status_next_round, roundDisplayName)
+                    }
+                    is UserTournamentStatus.Eliminated -> {
+                        val roundDisplayName = TournamentUiHelper.getDisplayRoundName(userStatus.roundKey, getApplication())
+                        userTournamentStatusText = getApplication<Application>().getString(R.string.user_tournament_status_eliminated, roundDisplayName)
+                    }
+                    UserTournamentStatus.Winner -> {
+                        userTournamentStatusText = getApplication<Application>().getString(R.string.round_winner)
+                    }
+                    UserTournamentStatus.AlreadyQualified -> {
+                        userTournamentStatusText = getApplication<Application>().getString(R.string.user_tournament_status_already_qualified)
+                    }
+                    UserTournamentStatus.NotQualified -> {
+                        userTournamentStatusText = getApplication<Application>().getString(R.string.user_tournament_status_not_qualified)
+                    }
                 }
 
                 if (!tournament.isCompleted && settingsManager.showNextMatchCard) {
@@ -260,152 +270,6 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
                 userTournamentStatusText = userTournamentStatusText
             )
         }
-    }
-
-    /**
-     * Sucht das erste offene User-Match mit zwei feststehenden Spielern in chronologischer Rundenfolge.
-     */
-    private fun findFirstOpenFixedUserMatch(
-        matches: List<TournamentMatch>,
-        roundKeySequence: List<String>
-    ): TournamentMatch? {
-        return matches
-            .asSequence()
-            .filter { match ->
-                !match.isCompleted &&
-                    (match.player1Id == USER_ID || match.player2Id == USER_ID) &&
-                    (match.player1Id == USER_ID || match.player1Id > 0L) &&
-                    (match.player2Id == USER_ID || match.player2Id > 0L)
-            }
-            .sortedWith(
-                compareBy<TournamentMatch> { match ->
-                    roundKeySequence.indexOf(match.round).takeIf { it >= 0 } ?: Int.MAX_VALUE
-                }.thenBy { it.matchIndex }
-            )
-            .firstOrNull()
-    }
-
-    /**
-     * Ermittelt die Status-Textzeile für das aktive oder nächste geplante Turnier,
-     * wenn aktuell kein konkretes User-Match mit feststehenden Spielern vorliegt.
-     */
-    private suspend fun resolveUserTournamentStatusText(
-        tournament: Tournament,
-        event: TournamentEvent,
-        tournamentMatches: List<TournamentMatch>,
-        roundKeySequence: List<String>,
-        seasonTournaments: List<Tournament>
-    ): String {
-        val context = getApplication<Application>()
-        val userMatches = tournamentMatches
-            .filter { it.player1Id == USER_ID || it.player2Id == USER_ID }
-            .sortedWith(
-                compareBy<TournamentMatch> { match ->
-                    roundKeySequence.indexOf(match.round).takeIf { it >= 0 } ?: Int.MAX_VALUE
-                }.thenBy { it.matchIndex }
-            )
-
-        if (userMatches.isNotEmpty()) {
-            val koLossMatch = userMatches.lastOrNull { match ->
-                match.round != TournamentRound.GROUP.name &&
-                    match.isCompleted &&
-                    match.winnerId != null &&
-                    match.winnerId != USER_ID
-            }
-            if (koLossMatch != null) {
-                val roundDisplayName = TournamentUiHelper.getDisplayRoundName(koLossMatch.round, context)
-                return context.getString(R.string.user_tournament_status_eliminated, roundDisplayName)
-            }
-
-            if (event == TournamentEvent.GRAND_SLAM_OF_DARTS &&
-                userMatches.all { it.round == TournamentRound.GROUP.name }
-            ) {
-                val hasOpenGroupMatch = userMatches.any { !it.isCompleted }
-                if (hasOpenGroupMatch) {
-                    val groupDisplayName = TournamentUiHelper.getDisplayRoundName(TournamentRound.GROUP.name, context)
-                    return context.getString(R.string.user_tournament_status_next_round, groupDisplayName)
-                }
-
-                val userGroupName = userMatches.firstNotNullOfOrNull { it.groupName }
-                if (userGroupName != null) {
-                    val groupMatches = tournamentMatches.filter {
-                        it.round == TournamentRound.GROUP.name && it.groupName == userGroupName
-                    }
-                    if (groupMatches.size == 3 && groupMatches.all { it.isCompleted }) {
-                        val standingsByGroup = calculateGroupStandingsUseCase(groupMatches)
-                        val userRank = standingsByGroup[userGroupName]
-                            ?.find { it.playerId == USER_ID }
-                            ?.rank
-                        if (userRank == 2 || userRank == 3) {
-                            val groupDisplayName = TournamentUiHelper.getDisplayRoundName(TournamentRound.GROUP.name, context)
-                            return context.getString(R.string.user_tournament_status_eliminated, groupDisplayName)
-                        }
-                        if (userRank == 1) {
-                            val nextRoundKey = roundKeySequence.getOrNull(
-                                roundKeySequence.indexOf(TournamentRound.GROUP.name) + 1
-                            ) ?: TournamentRound.L16.name
-                            val nextRoundDisplayName = TournamentUiHelper.getDisplayRoundName(nextRoundKey, context)
-                            return context.getString(R.string.user_tournament_status_next_round, nextRoundDisplayName)
-                        }
-                    }
-                }
-                val groupDisplayName = TournamentUiHelper.getDisplayRoundName(TournamentRound.GROUP.name, context)
-                return context.getString(R.string.user_tournament_status_next_round, groupDisplayName)
-            }
-
-            val openPlaceholderMatch = userMatches.firstOrNull { !it.isCompleted }
-            if (openPlaceholderMatch != null) {
-                val nextRoundDisplayName = TournamentUiHelper.getDisplayRoundName(openPlaceholderMatch.round, context)
-                return context.getString(R.string.user_tournament_status_next_round, nextRoundDisplayName)
-            }
-
-            val lastWonMatch = userMatches.lastOrNull { it.isCompleted && it.winnerId == USER_ID }
-            if (lastWonMatch != null) {
-                val lastWonIdx = roundKeySequence.indexOf(lastWonMatch.round)
-                val nextRoundKey = if (lastWonIdx >= 0) roundKeySequence.getOrNull(lastWonIdx + 1) else null
-                if (nextRoundKey != null) {
-                    val nextRoundDisplayName = TournamentUiHelper.getDisplayRoundName(nextRoundKey, context)
-                    return context.getString(R.string.user_tournament_status_next_round, nextRoundDisplayName)
-                }
-                return if (event.isQualifier) {
-                    context.getString(R.string.user_tournament_status_already_qualified)
-                } else {
-                    context.getString(R.string.round_winner)
-                }
-            }
-        }
-
-        val previewParticipants = tournamentQualificationUseCase.getPreviewParticipants(
-            tournament = tournament,
-            seasonId = tournament.seasonId,
-            careerId = currentCareerId
-        ).participants
-        val userParticipant = previewParticipants.find { it.playerId == USER_ID }
-        if (userParticipant != null) {
-            val resolvedEntryRound = event.resolveInitialPlacement(userParticipant.qualificationType).first
-            val entryRound = if (resolvedEntryRound == TournamentRound.GROUP_3RD) {
-                TournamentRound.GROUP
-            } else {
-                resolvedEntryRound
-            }
-            val entryRoundDisplayName = TournamentUiHelper.getDisplayRoundName(entryRound.name, context)
-            return context.getString(R.string.user_tournament_status_next_round, entryRoundDisplayName)
-        }
-
-        if (event.isQualifier) {
-            val mainTournament = tournamentQualificationUseCase.preQualifyMainTournamentUseCase
-                .findMainTournamentForQualifier(tournament, seasonTournaments)
-            val mainParticipants = tournamentQualificationUseCase.getPreviewParticipants(
-                tournament = mainTournament,
-                seasonId = tournament.seasonId,
-                careerId = currentCareerId
-            ).participants
-            if (mainParticipants.any { it.playerId == USER_ID }) {
-                return context.getString(R.string.user_tournament_status_already_qualified)
-            }
-        }
-
-        return context.getString(R.string.user_tournament_status_not_qualified)
     }
 
     /**

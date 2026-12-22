@@ -25,6 +25,7 @@ import com.walkon.app.domain.usecase.GetPlayersUseCase
 import com.walkon.app.domain.usecase.GetSeasonSummaryUseCase
 import com.walkon.app.domain.usecase.GetTournamentSummaryUseCase
 import com.walkon.app.domain.usecase.GetUserMatchHistoryUseCase
+import com.walkon.app.domain.usecase.GetUserTournamentStatusUseCase
 import com.walkon.app.domain.usecase.InitializeCareerOomUseCase
 import com.walkon.app.domain.usecase.TournamentProgressionUseCase
 import com.walkon.app.domain.usecase.TournamentQualificationUseCase
@@ -205,6 +206,13 @@ class AppContainer(context: Context) {
      * Use case for calculating group standings.
      */
     val calculateGroupStandingsUseCase: CalculateGroupStandingsUseCase by lazy { CalculateGroupStandingsUseCase() }
+
+    /**
+     * Use case for getting user tournament status.
+     */
+    val getUserTournamentStatusUseCase: GetUserTournamentStatusUseCase by lazy {
+        GetUserTournamentStatusUseCase(tournamentQualificationUseCase, calculateGroupStandingsUseCase)
+    }
 
     /**
      * Use case for tournament qualification logic.
