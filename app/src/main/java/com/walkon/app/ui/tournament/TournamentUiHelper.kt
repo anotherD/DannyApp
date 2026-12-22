@@ -97,20 +97,31 @@ object TournamentUiHelper {
 
     data class TypeBadgeInfo(val text: String, val colorResId: Int)
 
-    fun getTournamentTypeBadgeInfo(context: Context, typeString: String): TypeBadgeInfo {
-        val event = TournamentEvent.valueOf(typeString)
+    fun getTournamentTypeBadgeInfo(context: Context, tournament: Tournament): TypeBadgeInfo {
+        val event = TournamentEvent.valueOf(tournament.type)
         val isMajor = event.isMajor
         val isQualifier = event.isQualifier
         val isEtQualifier = event == TournamentEvent.QUALIFIER_ET
         val isMajorQualifier = isQualifier && !isEtQualifier
         val isEuropeanTour = event == TournamentEvent.EUROPEAN_TOUR
 
-        val text = when {
+        val baseText = when {
             isMajor -> context.getString(R.string.tournament_type_major)
             isMajorQualifier -> context.getString(R.string.tournament_type_major_qualifier)
             isEtQualifier -> context.getString(R.string.tournament_type_et_qualifier)
             isEuropeanTour -> context.getString(R.string.tournament_type_european_tour)
             else -> context.getString(R.string.tournament_type_players_championship)
+        }
+
+        val text = if (event == TournamentEvent.PLAYERS_CHAMPIONSHIP || event == TournamentEvent.EUROPEAN_TOUR || event == TournamentEvent.QUALIFIER_ET) {
+            val seriesNumber = tournament.slotKey.substringAfterLast('_').toIntOrNull()
+            if (seriesNumber != null) {
+                context.getString(R.string.tournament_type_numbered_format, baseText, seriesNumber)
+            } else {
+                baseText
+            }
+        } else {
+            baseText
         }
 
         val colorRes = when {
@@ -239,9 +250,9 @@ object TournamentUiHelper {
 
         btnTournamentInfo.setOnClickListener { onInfoClick?.invoke(model) }
 
-        tvTournamentName.text = context.getString(R.string.tournament_order_name_format, tournament.order, tournament.name)
+        tvTournamentName.text = tournament.name
 
-        val typeBadgeInfo = getTournamentTypeBadgeInfo(context, tournament.type)
+        val typeBadgeInfo = getTournamentTypeBadgeInfo(context, tournament)
         tvTournamentTypeBadge.visibility = View.VISIBLE
         tvTournamentTypeBadge.text = typeBadgeInfo.text
         tvTournamentTypeBadge.background?.mutate()?.setTint(ContextCompat.getColor(context, typeBadgeInfo.colorResId))
@@ -416,7 +427,7 @@ object TournamentUiHelper {
         tvStatusBadge.text = statusText
         tvStatusBadge.backgroundTintList = ContextCompat.getColorStateList(context, statusColorResId)
 
-        val typeBadgeInfo = getTournamentTypeBadgeInfo(context, tournament.type)
+        val typeBadgeInfo = getTournamentTypeBadgeInfo(context, tournament)
         tvTypeBadge.visibility = View.VISIBLE
         tvTypeBadge.text = typeBadgeInfo.text
         tvTypeBadge.backgroundTintList = ContextCompat.getColorStateList(context, typeBadgeInfo.colorResId)

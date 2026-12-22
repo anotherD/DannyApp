@@ -31,6 +31,7 @@
     <string name="tournament_type_major">Major</string>
     <string name="tournament_type_major_qualifier">Major-Qualifier</string>
     <string name="tournament_type_et_qualifier">ET-Qualifier</string>
+    <string name="tournament_type_numbered_format">%1$s #%2$d</string>
     <string name="current_or_next_tournament">Aktuelles / Nächstes Turnier</string>
     <string name="no_active_or_next_tournament">Alle Turniere wurden gespielt, die Saison ist beendet.</string>
     <string name="btn_end_season">Saison beenden</string>
@@ -217,7 +218,6 @@
     <string name="settings_bot_delay_takeout">Herausziehen</string>
     <string name="settings_bot_delay_seconds_format">%.1f s</string>
     <string name="player_skill_short_format">L%d</string>
-    <string name="tournament_order_name_format">#%1$d %2$s</string>
     <string name="career_season_level_format">%1$s • %2$s</string>
     <string name="group_table_rank_format">%d.</string>
     <string name="error_invalid_career_id">Ungültige Karriere-ID</string>
