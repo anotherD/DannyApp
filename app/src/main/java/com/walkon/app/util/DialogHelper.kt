@@ -3,7 +3,6 @@ package com.walkon.app.util
 import android.content.Context
 import android.content.res.ColorStateList
 import android.util.TypedValue
-import android.view.View
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.TextView
@@ -60,37 +59,14 @@ object DialogHelper {
         val resources = dialog.context.resources
 
         val maxDialogWidth = resources.getDimensionPixelSize(R.dimen.dialog_max_width)
-        val dialogMarginH = resources.getDimensionPixelSize(R.dimen.dialog_margin_h)
-        val dialogMarginV = resources.getDimensionPixelSize(R.dimen.dialog_margin_v)
+        val screenMarginH = resources.getDimensionPixelSize(R.dimen.screen_margin_h)
+        val availableWidth = resources.displayMetrics.widthPixels - 2 * screenMarginH
 
-        val dialogWidth = minOf(resources.displayMetrics.widthPixels - 2 * dialogMarginH, maxDialogWidth)
-        val maxDialogHeight = resources.displayMetrics.heightPixels - 2 * dialogMarginV
+        val dialogWidth = minOf(availableWidth, maxDialogWidth)
 
         window.setLayout(dialogWidth, WindowManager.LayoutParams.WRAP_CONTENT)
 
         UIHelper.applyVerticalEdgeFadeToHierarchy(window.decorView, R.color.dialog_bg)
-
-        val listener = object : View.OnLayoutChangeListener {
-            override fun onLayoutChange(
-                v: View?,
-                left: Int,
-                top: Int,
-                right: Int,
-                bottom: Int,
-                oldLeft: Int,
-                oldTop: Int,
-                oldRight: Int,
-                oldBottom: Int
-            ) {
-                val decorView = window.decorView
-                UIHelper.applyVerticalEdgeFadeToHierarchy(decorView, R.color.dialog_bg)
-                if (decorView.height > maxDialogHeight) {
-                    decorView.removeOnLayoutChangeListener(this)
-                    window.setLayout(dialogWidth, maxDialogHeight)
-                }
-            }
-        }
-        window.decorView.addOnLayoutChangeListener(listener)
 
         val cornerRadius = resources.getDimension(R.dimen.dialog_corner_radius)
         val currentBg = window.decorView.background
