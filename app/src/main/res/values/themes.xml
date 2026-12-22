@@ -1,9 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.WalkOn" parent="Base.Theme.WalkOn">
-        <item name="materialAlertDialogTheme">@style/ThemeOverlay.WalkOn.MaterialAlertDialog</item>
-        <item name="alertDialogTheme">@style/ThemeOverlay.WalkOn.MaterialAlertDialog</item>
-        <item name="textInputStyle">@style/Widget.WalkOn.TextInputLayout</item>
-        <item name="elevationOverlayEnabled">false</item>
-    </style>
+    <style name="Theme.WalkOn" parent="Base.Theme.WalkOn" />
 </resources>

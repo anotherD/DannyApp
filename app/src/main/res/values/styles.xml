@@ -45,6 +45,11 @@
         <item name="colorOutline">@color/card_stroke_strong</item>
         <item name="colorOutlineVariant">@color/card_stroke</item>
         <item name="android:fadingEdgeLength">@dimen/fading_edge_length</item>
+
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.WalkOn.MaterialAlertDialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.WalkOn.MaterialAlertDialog</item>
+        <item name="textInputStyle">@style/Widget.WalkOn.TextInputLayout</item>
+        <item name="elevationOverlayEnabled">false</item>
     </style>
 
     <style name="Theme.WalkOn.Splash" parent="Theme.SplashScreen">
@@ -180,6 +185,9 @@
         <item name="strokeWidth">@dimen/card_stroke_width</item>
         <item name="cardCornerRadius">@dimen/card_corner_radius</item>
         <item name="cardElevation">0dp</item>
+        <item name="elevation">0dp</item> <!-- elevation overlays verhindern -->
+        <item name="cardForegroundColor">@android:color/transparent</item> <!-- elevation overlays verhindern -->
+        <!--item name="rippleColor">@android:color/transparent</item--> <!-- Verhindert, dass Touch/Focus-States auf dem Handy colorPrimary drüberlegen -->
     </style>
     <style name="Widget.WalkOn.Card.Elevated" parent="Widget.WalkOn.Card">
         <item name="cardBackgroundColor">@color/card_bg_elevated</item>
