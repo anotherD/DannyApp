@@ -13,5 +13,6 @@ data class TournamentUiModel(
     val userReachedRound: String?,
     val activeRoundName: String?,
     val nextUserMatch: MatchUiModel? = null,
-    val advanceAction: TournamentAdvanceAction? = null
+    val advanceAction: TournamentAdvanceAction? = null,
+    val userTournamentStatusText: String? = null
 )

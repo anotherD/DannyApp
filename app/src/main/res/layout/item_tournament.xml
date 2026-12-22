@@ -118,6 +118,16 @@
                 android:id="@+id/includeNextUserMatch"
                 layout="@layout/item_tournament_match" />
 
+            <TextView
+                android:id="@+id/tvUserTournamentStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/tournament_item_details_text_size"
+                android:visibility="gone"
+                tools:text="Weiter in Achtelfinale" />
+
             <Button
                 android:id="@+id/btnStartNextUserMatch"
                 style="@style/Widget.WalkOn.Button.AdvanceGame"

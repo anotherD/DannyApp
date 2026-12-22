@@ -334,18 +334,21 @@ object TournamentUiHelper {
         val layoutNextUserMatchSection: LinearLayout = itemView.findViewById(R.id.layoutNextUserMatchSection)
         val tvNextUserMatchHeader: TextView = itemView.findViewById(R.id.tvNextUserMatchHeader)
         val includeNextUserMatch: View = itemView.findViewById(R.id.includeNextUserMatch)
+        val tvUserTournamentStatus: TextView = itemView.findViewById(R.id.tvUserTournamentStatus)
         val btnStartNextUserMatch: Button = itemView.findViewById(R.id.btnStartNextUserMatch)
 
         val action = model.advanceAction
-        if (action != null && context.appContainer.settingsManager.showNextMatchCard) {
+        val nextMatch = model.nextUserMatch
+        val statusText = model.userTournamentStatusText
+
+        val showQuickActions = action != null && context.appContainer.settingsManager.showNextMatchCard
+        val showMatchCard = nextMatch != null
+        val showStatusText = !showMatchCard && !statusText.isNullOrBlank()
+
+        if (showQuickActions || showMatchCard || showStatusText) {
             layoutNextUserMatchSection.visibility = View.VISIBLE
-            btnStartNextUserMatch.setText(getAdvanceActionLabelResId(action))
-            btnStartNextUserMatch.setOnClickListener { onAdvanceActionClick?.invoke(model) }
 
-            val nextMatch = model.nextUserMatch
-            val showMatchCard = nextMatch != null && (action == TournamentAdvanceAction.START_USER_MATCH || action == TournamentAdvanceAction.RESUME_USER_MATCH)
-
-            if (showMatchCard && nextMatch != null) {
+            if (nextMatch != null) {
                 tvNextUserMatchHeader.visibility = View.VISIBLE
                 includeNextUserMatch.visibility = View.VISIBLE
 
@@ -398,8 +401,31 @@ object TournamentUiHelper {
                 tvNextUserMatchHeader.visibility = View.GONE
                 includeNextUserMatch.visibility = View.GONE
             }
+
+            if (showStatusText) {
+                tvUserTournamentStatus.visibility = View.VISIBLE
+                tvUserTournamentStatus.text = statusText
+            } else {
+                tvUserTournamentStatus.visibility = View.GONE
+                tvUserTournamentStatus.text = null
+            }
+
+            if (showQuickActions) {
+                btnStartNextUserMatch.visibility = View.VISIBLE
+                btnStartNextUserMatch.setText(getAdvanceActionLabelResId(action))
+                btnStartNextUserMatch.setOnClickListener { onAdvanceActionClick?.invoke(model) }
+            } else {
+                btnStartNextUserMatch.visibility = View.GONE
+                btnStartNextUserMatch.setOnClickListener(null)
+            }
         } else {
             layoutNextUserMatchSection.visibility = View.GONE
+            tvNextUserMatchHeader.visibility = View.GONE
+            includeNextUserMatch.visibility = View.GONE
+            tvUserTournamentStatus.visibility = View.GONE
+            tvUserTournamentStatus.text = null
+            btnStartNextUserMatch.visibility = View.GONE
+            btnStartNextUserMatch.setOnClickListener(null)
         }
 
         itemView.setOnClickListener { onTournamentClick(model) }
