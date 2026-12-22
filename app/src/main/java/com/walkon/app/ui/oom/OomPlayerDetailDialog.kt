@@ -354,11 +354,11 @@ object OomPlayerDetailDialog {
             val tvVal = dialogView.findViewById<TextView>(valViewId)
             val summary = rankingMap[type]
             if (summary?.rank != null && summary.prizeMoney != null) {
-                val rankStr = context.getString(R.string.rank_format, summary.rank)
-                val moneyStr = context.getString(R.string.prize_money_format, summary.prizeMoney)
-                tvVal.text = "$rankStr ($moneyStr)"
+                val rankText = context.getString(R.string.rank_format, summary.rank)
+                val prizeText = context.getString(R.string.prize_money_format, summary.prizeMoney)
+                tvVal.text = context.getString(R.string.career_overview_ranking_item_format, rankText, prizeText)
             } else {
-                tvVal.text = context.getString(R.string.match_stats_none)
+                tvVal.text = context.getString(R.string.career_overview_rank_unranked)
             }
         }
     }
