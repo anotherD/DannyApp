@@ -17,7 +17,6 @@
         android:orientation="vertical"
         android:visibility="gone"
         android:layout_marginTop="@dimen/stats_matches_tournament_header_margin_top"
-        android:layout_marginBottom="@dimen/stats_matches_tournament_header_margin_bottom"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -26,6 +25,7 @@
             android:id="@+id/tvTournamentHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/stats_matches_tournament_header_margin_bottom"
             android:textColor="@color/text_section_headline"
             android:textSize="@dimen/match_card_badge_size"
             android:textStyle="bold"
