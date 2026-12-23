@@ -197,7 +197,7 @@
     <dimen name="match_card_margin_top">6dp</dimen>
     <dimen name="match_card_name_margin_h">6dp</dimen>
     <dimen name="match_board_header_margin_top">6dp</dimen>
-    <dimen name="match_board_header_margin_bottom">3dp</dimen>
+    <dimen name="match_board_header_margin_bottom">4dp</dimen>
     <dimen name="tour_open_draw_info_padding_bottom">16dp</dimen>
 
     <!-- Grand Slam Gruppentabelle -->
