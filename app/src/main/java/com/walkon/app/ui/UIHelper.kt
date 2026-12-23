@@ -799,7 +799,8 @@ object UIHelper {
         card: MaterialCardView,
         fillColorOverride: Int? = null,
         strokeWidthPxOverride: Int? = null,
-        isInsetOverride: Boolean? = null
+        isInsetOverride: Boolean? = null,
+        baseBevelColorOverride: Int? = null
     ) {
         if (card.background is MatchTabCardDrawable) return
 
@@ -819,6 +820,10 @@ object UIHelper {
             ?: bevelDrawable?.isInset
             ?: (fillColor == ContextCompat.getColor(card.context, R.color.dialog_card_bg))
 
+        val baseBevelColor = baseBevelColorOverride
+            ?: bevelDrawable?.baseBevelColor
+            ?: if (isInset) ContextCompat.getColor(card.context, R.color.dialog_bg) else fillColor
+
         card.strokeWidth = 0
         card.cardElevation = 0f
         card.setCardBackgroundColor(Color.TRANSPARENT)
@@ -828,13 +833,15 @@ object UIHelper {
             bevelDrawable.strokeWidthPx = strokeWidthPx
             bevelDrawable.cornerRadiusPx = cornerRadiusPx
             bevelDrawable.isInset = isInset
+            bevelDrawable.baseBevelColor = baseBevelColor
             card.invalidate()
         } else {
             card.background = BevelCardDrawable(
                 fillColor = fillColor,
                 strokeWidthPx = strokeWidthPx,
                 cornerRadiusPx = cornerRadiusPx,
-                isInset = isInset
+                isInset = isInset,
+                baseBevelColor = baseBevelColor
             )
         }
     }
@@ -1136,7 +1143,8 @@ private class BevelCardDrawable(
     var fillColor: Int,
     var strokeWidthPx: Float,
     var cornerRadiusPx: Float,
-    var isInset: Boolean = false
+    var isInset: Boolean = false,
+    var baseBevelColor: Int = fillColor
 ) : Drawable() {
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
@@ -1158,7 +1166,7 @@ private class BevelCardDrawable(
             bounds.bottom - halfStroke
         )
 
-        val (rawShadowColor, rawHighlightColor) = computeBevelColors(fillColor)
+        val (rawShadowColor, rawHighlightColor) = computeBevelColors(baseBevelColor)
         val topRightColor = if (isInset) rawShadowColor else rawHighlightColor
         val bottomLeftColor = if (isInset) rawHighlightColor else rawShadowColor
 
@@ -1205,7 +1213,7 @@ private class BevelCardDrawable(
             strokePaint.shader = LinearGradient(
                 0f, strokeWidthPx,
                 0f, cornerZone.coerceAtLeast(strokeWidthPx + 1f),
-                intArrayOf(topRightColor, fillColor, bottomLeftColor),
+                intArrayOf(topRightColor, baseBevelColor, bottomLeftColor),
                 floatArrayOf(0f, 0.5f, 1f),
                 Shader.TileMode.CLAMP
             )
@@ -1218,7 +1226,7 @@ private class BevelCardDrawable(
             strokePaint.shader = LinearGradient(
                 w - cornerZone, 0f,
                 (w - strokeWidthPx).coerceAtLeast(w - cornerZone + 1f), 0f,
-                intArrayOf(bottomLeftColor, fillColor, topRightColor),
+                intArrayOf(bottomLeftColor, baseBevelColor, topRightColor),
                 floatArrayOf(0f, 0.5f, 1f),
                 Shader.TileMode.CLAMP
             )

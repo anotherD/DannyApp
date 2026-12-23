@@ -229,6 +229,7 @@
 
                     </LinearLayout>
 
+<!--                    android:padding="@dimen/card_stroke_width"-->
                     <com.google.android.material.card.MaterialCardView
                         style="@style/Widget.WalkOn.Card.Dialog.Compact"
                         android:layout_width="wrap_content"
@@ -238,6 +239,7 @@
                             android:id="@+id/ivPlayerProfileImage"
                             android:layout_width="@dimen/player_profile_image_width"
                             android:layout_height="@dimen/player_profile_image_height"
+                            android:layout_margin="@dimen/card_stroke_width"
                             android:contentDescription="@string/cd_player_portrait"
                             android:scaleType="matrix" />
 
