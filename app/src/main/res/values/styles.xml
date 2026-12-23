@@ -218,6 +218,7 @@
     <style name="Widget.WalkOn.Card.StickyUser" parent="Widget.WalkOn.Card.Compact">
         <item name="cardBackgroundColor">@color/match_card_user</item>
         <item name="cardElevation">@dimen/oom_sticky_card_elevation</item>
+        <item name="cardCornerRadius">@dimen/oom_card_corner_radius</item>
         <item name="android:translationZ">@dimen/oom_sticky_card_elevation</item>
         <item name="android:outlineSpotShadowColor">@color/black</item>
         <item name="android:outlineAmbientShadowColor">@color/black</item>
