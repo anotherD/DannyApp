@@ -67,7 +67,7 @@ class StatsMatchesFragment : Fragment(R.layout.fragment_stats_matches) {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
-                    viewModel.statstMatchesSort.collect { sortOption ->
+                    viewModel.statsMatchesSort.collect { sortOption ->
                         val targetChipId = when (sortOption) {
                             StatsMatchesSortOption.DATE -> R.id.chipSortStatsDate
                             StatsMatchesSortOption.DURATION -> R.id.chipSortStatsDuration

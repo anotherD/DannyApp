@@ -59,7 +59,7 @@ class CareerStatsViewModel(
     private val seasonRepository = appContainer.seasonRepository
 
     val selectedTab: StateFlow<Int> = savedStateHandle.getStateFlow("state_selected_tab", 0)
-    val statstMatchesSort: StateFlow<StatsMatchesSortOption> = savedStateHandle.getStateFlow("state_stats_matches_sort", StatsMatchesSortOption.DATE)
+    val statsMatchesSort: StateFlow<StatsMatchesSortOption> = savedStateHandle.getStateFlow("state_stats_matches_sort", StatsMatchesSortOption.DATE)
 
     private val _statsMatches = MutableStateFlow<List<StatsMatchUiItem>>(emptyList())
     val statsMatches: StateFlow<List<StatsMatchUiItem>> = _statsMatches.asStateFlow()
@@ -82,6 +82,8 @@ class CareerStatsViewModel(
     private val _uiEvent = MutableSharedFlow<TournamentDetailUiEvent>(extraBufferCapacity = 1)
     val uiEvent: SharedFlow<TournamentDetailUiEvent> = _uiEvent.asSharedFlow()
 
+    private var cachedRawStatsMatches: List<StatsMatchUiItem> = emptyList()
+
     init {
         val restoredCareerId = savedStateHandle.get<Long>("state_career_id")
         if (restoredCareerId != null && restoredCareerId > 0L) {
@@ -95,8 +97,52 @@ class CareerStatsViewModel(
 
     fun selectStatsMatchesSort(option: StatsMatchesSortOption) {
         savedStateHandle["state_stats_matches_sort"] = option
-        val careerId = savedStateHandle.get<Long>("state_career_id") ?: return
-        loadStatsMatches(careerId)
+        if (cachedRawStatsMatches.isNotEmpty()) {
+            _statsMatches.value = applyStatsMatchesSort(cachedRawStatsMatches, option)
+        } else {
+            val careerId = savedStateHandle.get<Long>("state_career_id") ?: return
+            loadStatsMatches(careerId)
+        }
+    }
+
+    private fun applyStatsMatchesSort(
+        items: List<StatsMatchUiItem>,
+        sortOption: StatsMatchesSortOption
+    ): List<StatsMatchUiItem> {
+        return when (sortOption) {
+            StatsMatchesSortOption.DATE -> {
+                var lastTournamentId: Long? = null
+                items.map { item ->
+                    val showHeader = lastTournamentId == null || item.tournamentId != lastTournamentId
+                    lastTournamentId = item.tournamentId
+                    item.copy(showTournamentHeader = showHeader)
+                }
+            }
+            StatsMatchesSortOption.DURATION -> {
+                items.sortedWith(
+                    compareByDescending<StatsMatchUiItem> { it.durationMillis > 0L }
+                        .thenByDescending { it.durationMillis }
+                        .thenByDescending { it.completedAt ?: 0L }
+                        .thenByDescending { it.matchUiModel.match.id }
+                ).map { it.copy(showTournamentHeader = false) }
+            }
+            StatsMatchesSortOption.AVERAGE -> {
+                items.sortedWith(
+                    compareByDescending<StatsMatchUiItem> { it.userThreeDartAverage != null }
+                        .thenByDescending { it.userThreeDartAverage }
+                        .thenByDescending { it.completedAt ?: 0L }
+                        .thenByDescending { it.matchUiModel.match.id }
+                ).map { it.copy(showTournamentHeader = false) }
+            }
+            StatsMatchesSortOption.CHECKOUT -> {
+                items.sortedWith(
+                    compareByDescending<StatsMatchUiItem> { it.userCheckoutPercentage != null }
+                        .thenByDescending { it.userCheckoutPercentage }
+                        .thenByDescending { it.completedAt ?: 0L }
+                        .thenByDescending { it.matchUiModel.match.id }
+                ).map { it.copy(showTournamentHeader = false) }
+            }
+        }
     }
 
     fun loadStats(careerId: Long) {
@@ -170,44 +216,10 @@ class CareerStatsViewModel(
                     )
                 }
 
+                cachedRawStatsMatches = rawUiItems
                 val currentSort = savedStateHandle.get<StatsMatchesSortOption>("state_stats_matches_sort")
                     ?: StatsMatchesSortOption.DATE
-
-                val sortedUiItems = when (currentSort) {
-                    StatsMatchesSortOption.DATE -> {
-                        var lastTournamentId: Long? = null
-                        rawUiItems.map { item ->
-                            val showHeader = lastTournamentId == null || item.tournamentId != lastTournamentId
-                            lastTournamentId = item.tournamentId
-                            item.copy(showTournamentHeader = showHeader)
-                        }
-                    }
-                    StatsMatchesSortOption.DURATION -> {
-                        rawUiItems.sortedWith(
-                            compareByDescending<StatsMatchUiItem> { it.durationMillis > 0L }
-                                .thenByDescending { it.durationMillis }
-                                .thenByDescending { it.completedAt ?: 0L }
-                                .thenByDescending { it.matchUiModel.match.id }
-                        ).map { it.copy(showTournamentHeader = false) }
-                    }
-                    StatsMatchesSortOption.AVERAGE -> {
-                        rawUiItems.sortedWith(
-                            compareByDescending<StatsMatchUiItem> { it.userThreeDartAverage != null }
-                                .thenByDescending { it.userThreeDartAverage }
-                                .thenByDescending { it.completedAt ?: 0L }
-                                .thenByDescending { it.matchUiModel.match.id }
-                        ).map { it.copy(showTournamentHeader = false) }
-                    }
-                    StatsMatchesSortOption.CHECKOUT -> {
-                        rawUiItems.sortedWith(
-                            compareByDescending<StatsMatchUiItem> { it.userCheckoutPercentage != null }
-                                .thenByDescending { it.userCheckoutPercentage }
-                                .thenByDescending { it.completedAt ?: 0L }
-                                .thenByDescending { it.matchUiModel.match.id }
-                        ).map { it.copy(showTournamentHeader = false) }
-                    }
-                }
-                _statsMatches.value = sortedUiItems
+                _statsMatches.value = applyStatsMatchesSort(cachedRawStatsMatches, currentSort)
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Letzte Spiele laden", e)
             } finally {

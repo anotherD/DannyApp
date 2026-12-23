@@ -22,6 +22,8 @@ class StatsMatchesAdapter(
     private val onMatchClick: (StatsMatchUiItem) -> Unit
 ) : ListAdapter<StatsMatchUiItem, StatsMatchesAdapter.ViewHolder>(StatsMatchDiffCallback) {
 
+    private val dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale.GERMAN)
+
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val cardMatch: MaterialCardView = view.findViewById(R.id.cardMatch)
         val tvMatchRoundIndex: TextView = view.findViewById(R.id.tvMatchRoundIndex)
@@ -96,7 +98,6 @@ class StatsMatchesAdapter(
 
         UIHelper.bindSmartPlayerName(holder.tvOpponentName, item.opponentUi, isLeft = false)
 
-        val dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale.GERMAN)
         holder.tvMatchDate.text = if (item.completedAt != null && item.completedAt > 0L) {
             val zonedDateTime = Instant.ofEpochMilli(item.completedAt).atZone(ZoneId.systemDefault())
             dateFormatter.format(zonedDateTime)
