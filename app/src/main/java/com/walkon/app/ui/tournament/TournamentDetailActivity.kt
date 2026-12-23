@@ -323,7 +323,7 @@ class TournamentDetailActivity : BaseActivity() {
                 layoutTournamentContent.visibility = View.GONE
 
                 val activeCareerName = state.careerName.ifBlank { careerName }
-                setupCareerNavigationToolbar(AppScreen.TOURNAMENT_DETAIL, activeCareerName, state.seasonNumber, titleOverride = state.tournament.name, rootViewId = R.id.tournamentDetailMain)
+                setupCareerNavigationToolbar(AppScreen.TOURNAMENT_DETAIL, activeCareerName, titleOverride = state.tournament.name, rootViewId = R.id.tournamentDetailMain)
 
                 TournamentUiHelper.bindTournamentHeader(
                     this, cardTournamentHeader,
@@ -360,7 +360,7 @@ class TournamentDetailActivity : BaseActivity() {
                 layoutTournamentContent.visibility = View.VISIBLE
 
                 val activeCareerName = state.careerName.ifBlank { careerName }
-                setupCareerNavigationToolbar(AppScreen.TOURNAMENT_DETAIL, activeCareerName, state.seasonNumber, titleOverride = state.tournament.name, rootViewId = R.id.tournamentDetailMain)
+                setupCareerNavigationToolbar(AppScreen.TOURNAMENT_DETAIL, activeCareerName, titleOverride = state.tournament.name, rootViewId = R.id.tournamentDetailMain)
 
                 TournamentUiHelper.bindTournamentHeader(
                     this, cardTournamentHeader,
@@ -440,7 +440,7 @@ class TournamentDetailActivity : BaseActivity() {
                 layoutTournamentContent.visibility = View.VISIBLE
 
                 val activeCareerName = state.careerName.ifBlank { careerName }
-                setupCareerNavigationToolbar(AppScreen.TOURNAMENT_DETAIL, activeCareerName, state.seasonNumber, titleOverride = state.tournament.name, rootViewId = R.id.tournamentDetailMain)
+                setupCareerNavigationToolbar(AppScreen.TOURNAMENT_DETAIL, activeCareerName, titleOverride = state.tournament.name, rootViewId = R.id.tournamentDetailMain)
 
                 TournamentUiHelper.bindTournamentHeader(
                     this, cardTournamentHeader,

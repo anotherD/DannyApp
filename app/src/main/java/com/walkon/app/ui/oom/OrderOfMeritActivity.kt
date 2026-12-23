@@ -110,7 +110,7 @@ class OrderOfMeritActivity : BaseActivity() {
                         is CareerDetailState.Success -> {
                             val career = state.careerWithProfile.career
                             careerName = career.name
-                            setupCareerNavigationToolbar(AppScreen.ORDER_OF_MERIT, careerName, career.season, rootViewId = R.id.orderOfMeritMain)
+                            setupCareerNavigationToolbar(AppScreen.ORDER_OF_MERIT, careerName, rootViewId = R.id.orderOfMeritMain)
                         }
                         else -> {}
                     }

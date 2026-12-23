@@ -107,7 +107,7 @@ class CareerStatsActivity : BaseActivity() {
                         is CareerDetailState.Success -> {
                             val career = state.careerWithProfile.career
                             careerName = career.name
-                            setupCareerNavigationToolbar(AppScreen.CAREER_STATS, careerName, career.season, rootViewId = R.id.careerStatsMain)
+                            setupCareerNavigationToolbar(AppScreen.CAREER_STATS, careerName, rootViewId = R.id.careerStatsMain)
                         }
                         else -> {}
                     }

@@ -135,7 +135,7 @@ class SeasonCalendarActivity : BaseActivity() {
                             is CareerDetailState.Success -> {
                                 val career = state.careerWithProfile.career
                                 careerName = career.name
-                                setupCareerNavigationToolbar(AppScreen.SEASON_CALENDAR, careerName, career.season, rootViewId = R.id.seasonCalendarMain)
+                                setupCareerNavigationToolbar(AppScreen.SEASON_CALENDAR, careerName, rootViewId = R.id.seasonCalendarMain)
                             }
                             else -> {}
                         }

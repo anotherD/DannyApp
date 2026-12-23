@@ -188,7 +188,6 @@ class SeasonSummaryActivity : BaseActivity() {
                             setupCareerNavigationToolbar(
                                 screen = AppScreen.SEASON_SUMMARY,
                                 careerName = careerName,
-                                seasonNumber = summary.completedSeasonNumber,
                                 rootViewId = R.id.seasonSummaryMain
                             )
 
