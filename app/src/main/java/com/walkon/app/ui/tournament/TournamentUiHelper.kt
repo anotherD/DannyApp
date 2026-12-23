@@ -280,7 +280,6 @@ object TournamentUiHelper {
                     UIHelper.applyBevelCardBorder(
                         card = cardView,
                         fillColorOverride = ContextCompat.getColor(context, R.color.tournament_card_completed),
-                        strokeColorOverride = ContextCompat.getColor(context, R.color.tournament_card_stroke_completed),
                         strokeWidthPxOverride = context.resources.getDimensionPixelSize(R.dimen.tournament_item_stroke_default)
                     )
                 }
@@ -297,7 +296,6 @@ object TournamentUiHelper {
                     UIHelper.applyBevelCardBorder(
                         card = cardView,
                         fillColorOverride = ContextCompat.getColor(context, R.color.tournament_card_planned),
-                        strokeColorOverride = ContextCompat.getColor(context, R.color.tournament_card_stroke_planned),
                         strokeWidthPxOverride = context.resources.getDimensionPixelSize(R.dimen.tournament_item_stroke_default)
                     )
                 }
@@ -449,18 +447,17 @@ object TournamentUiHelper {
         val isEtQualifier = event == TournamentEvent.QUALIFIER_ET
         val isMajorQualifier = isQualifier && !isEtQualifier
 
-        val (strokeColorRes, bgColorRes) = when {
-            isMajor -> R.color.tournament_card_stroke_major to R.color.tournament_card_major
-            isMajorQualifier -> R.color.tournament_card_stroke_major_qualifier to R.color.tournament_card_major
-            isEuropeanTour -> R.color.tournament_card_stroke_european_tour to R.color.tournament_card_european_tour
-            isEtQualifier -> R.color.tournament_card_stroke_et_qualifier to R.color.tournament_card_european_tour
-            else -> R.color.tournament_card_stroke_players_championship to R.color.tournament_card_players_championship
+        val bgColorRes = when {
+            isMajor -> R.color.tournament_card_major
+            isMajorQualifier -> R.color.tournament_card_major
+            isEuropeanTour -> R.color.tournament_card_european_tour
+            isEtQualifier -> R.color.tournament_card_european_tour
+            else -> R.color.tournament_card_players_championship
         }
         val strokeWidthPx = strokeWidthResId?.let { context.resources.getDimensionPixelSize(it) }
         UIHelper.applyBevelCardBorder(
             card = card,
             fillColorOverride = ContextCompat.getColor(context, bgColorRes),
-            strokeColorOverride = ContextCompat.getColor(context, strokeColorRes),
             strokeWidthPxOverride = strokeWidthPx
         )
     }

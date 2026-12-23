@@ -507,7 +507,6 @@ object UIHelper {
             val existingDrawable = card.background as? MatchTabCardDrawable
             val drawable = if (existingDrawable != null) {
                 existingDrawable.fillColor = cardBg
-                existingDrawable.strokeColor = cardStrokeColor
                 existingDrawable.strokeWidthPx = badgeStrokeWidth.toFloat()
                 existingDrawable.cornerRadiusPx = cornerRadiusPx
                 existingDrawable.tabWidthPx = tabWidthPx
@@ -517,7 +516,6 @@ object UIHelper {
             } else {
                 MatchTabCardDrawable(
                     fillColor = cardBg,
-                    strokeColor = cardStrokeColor,
                     strokeWidthPx = badgeStrokeWidth.toFloat(),
                     cornerRadiusPx = cornerRadiusPx,
                     tabWidthPx = tabWidthPx,
@@ -808,7 +806,6 @@ object UIHelper {
     fun applyBevelCardBorder(
         card: MaterialCardView,
         fillColorOverride: Int? = null,
-        strokeColorOverride: Int? = null,
         strokeWidthPxOverride: Int? = null
     ) {
         if (card.background is MatchTabCardDrawable) return
@@ -818,11 +815,6 @@ object UIHelper {
             ?: bevelDrawable?.fillColor
             ?: card.cardBackgroundColor?.defaultColor
             ?: ContextCompat.getColor(card.context, R.color.card_bg)
-
-        val strokeColor = strokeColorOverride
-            ?: bevelDrawable?.strokeColor
-            ?: card.strokeColorStateList?.defaultColor
-            ?: ContextCompat.getColor(card.context, R.color.card_stroke)
 
         val strokeWidthPx = (strokeWidthPxOverride
             ?: bevelDrawable?.strokeWidthPx?.toInt()
@@ -836,14 +828,12 @@ object UIHelper {
 
         if (bevelDrawable != null) {
             bevelDrawable.fillColor = fillColor
-            bevelDrawable.strokeColor = strokeColor
             bevelDrawable.strokeWidthPx = strokeWidthPx
             bevelDrawable.cornerRadiusPx = cornerRadiusPx
             card.invalidate()
         } else {
             card.background = BevelCardDrawable(
                 fillColor = fillColor,
-                strokeColor = strokeColor,
                 strokeWidthPx = strokeWidthPx,
                 cornerRadiusPx = cornerRadiusPx
             )
@@ -1027,9 +1017,18 @@ object UIHelper {
     }
 }
 
+private fun computeBevelColors(baseFillColor: Int): Pair<Int, Int> {
+    val hsl = FloatArray(3)
+    ColorUtils.colorToHSL(baseFillColor, hsl)
+    val shadowHsl = hsl.copyOf().apply { this[2] = (this[2] - 0.08f).coerceIn(0.02f, 1f) }
+    val shadowColor = ColorUtils.HSLToColor(shadowHsl)
+    val highlightHsl = hsl.copyOf().apply { this[2] = (this[2] + 0.14f).coerceIn(0f, 0.96f) }
+    val highlightColor = ColorUtils.HSLToColor(highlightHsl)
+    return shadowColor to highlightColor
+}
+
 private class MatchTabCardDrawable(
     var fillColor: Int,
-    var strokeColor: Int,
     var strokeWidthPx: Float,
     var cornerRadiusPx: Float,
     var tabWidthPx: Float,
@@ -1051,7 +1050,6 @@ private class MatchTabCardDrawable(
         if (bounds.isEmpty) return
 
         fillPaint.color = fillColor
-        strokePaint.color = strokeColor
         strokePaint.strokeWidth = strokeWidthPx
 
         val halfStroke = strokeWidthPx / 2f
@@ -1110,11 +1108,10 @@ private class MatchTabCardDrawable(
 
         canvas.drawPath(path, fillPaint)
         if (strokeWidthPx > 0f) {
-            val shadowColor = ColorUtils.blendARGB(strokeColor, Color.BLACK, 0.45f)
-            val highlightColor = ColorUtils.blendARGB(strokeColor, Color.WHITE, 0.35f)
+            val (shadowColor, highlightColor) = computeBevelColors(fillColor)
             strokePaint.shader = LinearGradient(
                 0f, 0f, 0f, bounds.height().toFloat(),
-                intArrayOf(highlightColor, strokeColor, shadowColor),
+                intArrayOf(highlightColor, fillColor, shadowColor),
                 floatArrayOf(0f, 0.45f, 1f),
                 Shader.TileMode.CLAMP
             )
@@ -1138,7 +1135,6 @@ private class MatchTabCardDrawable(
 
 private class BevelCardDrawable(
     var fillColor: Int,
-    var strokeColor: Int,
     var strokeWidthPx: Float,
     var cornerRadiusPx: Float
 ) : Drawable() {
@@ -1162,8 +1158,7 @@ private class BevelCardDrawable(
             bounds.bottom - halfStroke
         )
 
-        val shadowColor = ColorUtils.blendARGB(strokeColor, Color.BLACK, 0.45f)
-        val highlightColor = ColorUtils.blendARGB(strokeColor, Color.WHITE, 0.35f)
+        val (shadowColor, highlightColor) = computeBevelColors(fillColor)
 
         fillPaint.color = fillColor
         canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, fillPaint)
@@ -1208,7 +1203,7 @@ private class BevelCardDrawable(
             strokePaint.shader = LinearGradient(
                 0f, strokeWidthPx,
                 0f, cornerZone.coerceAtLeast(strokeWidthPx + 1f),
-                intArrayOf(highlightColor, strokeColor, shadowColor),
+                intArrayOf(highlightColor, fillColor, shadowColor),
                 floatArrayOf(0f, 0.5f, 1f),
                 Shader.TileMode.CLAMP
             )
@@ -1221,7 +1216,7 @@ private class BevelCardDrawable(
             strokePaint.shader = LinearGradient(
                 w - cornerZone, 0f,
                 (w - strokeWidthPx).coerceAtLeast(w - cornerZone + 1f), 0f,
-                intArrayOf(shadowColor, strokeColor, highlightColor),
+                intArrayOf(shadowColor, fillColor, highlightColor),
                 floatArrayOf(0f, 0.5f, 1f),
                 Shader.TileMode.CLAMP
             )
