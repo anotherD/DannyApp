@@ -317,6 +317,9 @@
     <dimen name="oom_rank_text_size">8dp</dimen>
     <dimen name="oom_player_text_size">14dp</dimen>
     <dimen name="oom_money_text_size">14dp</dimen>
+    <dimen name="oom_row_tourcard_spacing">6dp</dimen> <!-- horizontaler Abstand zwischen tourcardIcon, LevelBadge -->
+    <dimen name="oom_row_tourcard_width">28dp</dimen>
+    <dimen name="oom_row_tourcard_height">20dp</dimen>
 
     <dimen name="oom_rank_width">36dp</dimen>
     <dimen name="oom_player_name_margin_h">4dp</dimen>
