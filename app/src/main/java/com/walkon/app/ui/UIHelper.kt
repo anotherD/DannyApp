@@ -1110,7 +1110,14 @@ private class MatchTabCardDrawable(
 
         canvas.drawPath(path, fillPaint)
         if (strokeWidthPx > 0f) {
-            strokePaint.shader = createBevelStrokeShader(bounds.width().toFloat(), bounds.height().toFloat(), strokeColor)
+            val shadowColor = ColorUtils.blendARGB(strokeColor, Color.BLACK, 0.45f)
+            val highlightColor = ColorUtils.blendARGB(strokeColor, Color.WHITE, 0.35f)
+            strokePaint.shader = LinearGradient(
+                0f, 0f, 0f, bounds.height().toFloat(),
+                intArrayOf(highlightColor, strokeColor, shadowColor),
+                floatArrayOf(0f, 0.45f, 1f),
+                Shader.TileMode.CLAMP
+            )
             canvas.drawPath(path, strokePaint)
         }
     }
@@ -1155,13 +1162,75 @@ private class BevelCardDrawable(
             bounds.bottom - halfStroke
         )
 
+        val shadowColor = ColorUtils.blendARGB(strokeColor, Color.BLACK, 0.45f)
+        val highlightColor = ColorUtils.blendARGB(strokeColor, Color.WHITE, 0.35f)
+
         fillPaint.color = fillColor
         canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, fillPaint)
 
         if (strokeWidthPx > 0f) {
             strokePaint.strokeWidth = strokeWidthPx
-            strokePaint.shader = createBevelStrokeShader(bounds.width().toFloat(), bounds.height().toFloat(), strokeColor)
-            canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+            val w = bounds.width().toFloat()
+            val h = bounds.height().toFloat()
+            val cornerZone = cornerRadiusPx.coerceAtLeast(strokeWidthPx)
+
+            // 1. Obere Rahmenlinie + Ecke oben-rechts (highlightColor)
+            strokePaint.shader = null
+            strokePaint.color = highlightColor
+            canvas.withSave {
+                canvas.clipRect(RectF(0f, 0f, w, strokeWidthPx))
+                canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+            }
+            canvas.withSave {
+                canvas.clipRect(RectF(cornerZone, strokeWidthPx, w, cornerZone))
+                canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+            }
+
+            // 2. Rechte Rahmenlinie (highlightColor)
+            canvas.withSave {
+                canvas.clipRect(RectF(w - strokeWidthPx, cornerZone, w, h))
+                canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+            }
+
+            // 3. Linke & Untere Rahmenlinie + Ecke unten-links (shadowColor)
+            strokePaint.shader = null
+            strokePaint.color = shadowColor
+            canvas.withSave {
+                canvas.clipRect(RectF(0f, cornerZone, cornerZone, h))
+                canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+            }
+            canvas.withSave {
+                canvas.clipRect(RectF(cornerZone, h - cornerZone, w - cornerZone, h))
+                canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+            }
+
+            // 4. Farbverlauf oben-links (unterhalb von y = strokeWidthPx)
+            strokePaint.shader = LinearGradient(
+                0f, strokeWidthPx,
+                0f, cornerZone.coerceAtLeast(strokeWidthPx + 1f),
+                intArrayOf(highlightColor, strokeColor, shadowColor),
+                floatArrayOf(0f, 0.5f, 1f),
+                Shader.TileMode.CLAMP
+            )
+            canvas.withSave {
+                canvas.clipRect(RectF(0f, strokeWidthPx, cornerZone, cornerZone))
+                canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+            }
+
+            // 5. Farbverlauf unten-rechts (links von x = w - strokeWidthPx)
+            strokePaint.shader = LinearGradient(
+                w - cornerZone, 0f,
+                (w - strokeWidthPx).coerceAtLeast(w - cornerZone + 1f), 0f,
+                intArrayOf(shadowColor, strokeColor, highlightColor),
+                floatArrayOf(0f, 0.5f, 1f),
+                Shader.TileMode.CLAMP
+            )
+            canvas.withSave {
+                canvas.clipRect(RectF(w - cornerZone, h - cornerZone, w - strokeWidthPx, h))
+                canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+            }
+
+            strokePaint.shader = null
         }
     }
 
@@ -1177,19 +1246,5 @@ private class BevelCardDrawable(
 
     @Suppress("DEPRECATION")
     override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
-}
-
-private fun createBevelStrokeShader(width: Float, height: Float, baseStrokeColor: Int): Shader {
-    val shadowColor = ColorUtils.blendARGB(baseStrokeColor, Color.BLACK, 0.45f)
-    val highlightColor = ColorUtils.blendARGB(baseStrokeColor, Color.WHITE, 0.35f)
-    return LinearGradient(
-        0f,
-        height,
-        width,
-        0f,
-        intArrayOf(shadowColor, baseStrokeColor, highlightColor),
-        floatArrayOf(0f, 0.5f, 1f),
-        Shader.TileMode.CLAMP
-    )
 }
 
