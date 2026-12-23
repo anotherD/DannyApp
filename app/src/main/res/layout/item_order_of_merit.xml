@@ -40,10 +40,23 @@
             android:textSize="@dimen/oom_player_text_size"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/tvPrizeMoney"
+            app:layout_constraintEnd_toStartOf="@id/ivTourCard"
             app:layout_constraintStart_toEndOf="@id/tvRank"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="🇩🇪 Michael van Gewen" />
+
+        <ImageView
+            android:id="@+id/ivTourCard"
+            android:layout_width="@dimen/player_item_tourcard_width"
+            android:layout_height="@dimen/player_item_tourcard_height"
+            android:layout_marginEnd="@dimen/player_item_spacing"
+            android:contentDescription="@null"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/tvPrizeMoney"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_tour_card_double"
+            tools:visibility="visible" />
 
         <TextView
             android:id="@+id/tvPrizeMoney"

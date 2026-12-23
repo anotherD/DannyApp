@@ -77,13 +77,15 @@ class GetOrderOfMeritUseCase(
                 tournament != null && tournament.endDateEpochDay >= resetEpoch
             }
         }
+        val tourCards = seasonRepository.getTourCardsListForSeason(currentSeason.id)
+        val tourCardYearByPlayerId = tourCards.associate { it.tourCard.playerId to it.tourCard.tourCardYear }
+
         val prizeMoneyMap = mutableMapOf<Long, Double>()
 
         // Ensure user is in map
         prizeMoneyMap[USER_ID] = 0.0
 
-        val tourCardPlayerIds = seasonRepository.getTourCardPlayerIdsForSeason(currentSeason.id)
-        for (tcPlayerId in tourCardPlayerIds) {
+        for (tcPlayerId in tourCardYearByPlayerId.keys) {
             if (tcPlayerId == USER_ID || playerMap.containsKey(tcPlayerId)) {
                 prizeMoneyMap.putIfAbsent(tcPlayerId, 0.0)
             }
@@ -123,6 +125,8 @@ class GetOrderOfMeritUseCase(
                 skill = player.skill
             }
 
+            val tourCardYear = tourCardYearByPlayerId[playerId] ?: 0
+
             OrderOfMeritEntry(
                 playerId = playerId,
                 name = name,
@@ -131,7 +135,8 @@ class GetOrderOfMeritUseCase(
                 prizeMoney = prizeMoney,
                 rank = 0,
                 isUser = isUser,
-                avatarPath = if (isUser) userAvatarPath else null
+                avatarPath = if (isUser) userAvatarPath else null,
+                tourCardYear = tourCardYear
             )
         }
 

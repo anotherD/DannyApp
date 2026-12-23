@@ -3,6 +3,7 @@ package com.walkon.app.ui.oom
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -22,6 +23,7 @@ class OrderOfMeritAdapter(
         val tvRank: TextView = view.findViewById(R.id.tvRank)
         val tvPlayerName: TextView = view.findViewById(R.id.tvPlayerName)
         val tvPrizeMoney: TextView = view.findViewById(R.id.tvPrizeMoney)
+        val ivTourCard: ImageView = view.findViewById(R.id.ivTourCard)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OomViewHolder {
@@ -45,6 +47,13 @@ class OrderOfMeritAdapter(
         )
 
         holder.tvPrizeMoney.text = context.getString(R.string.prize_money_format, entry.prizeMoney)
+
+        if (entry.tourCardYear > 0) {
+            holder.ivTourCard.visibility = View.VISIBLE
+            holder.ivTourCard.setImageResource(if (entry.tourCardYear == 1) R.drawable.ic_tour_card_double else R.drawable.ic_tour_card_single)
+        } else {
+            holder.ivTourCard.visibility = View.GONE
+        }
 
         holder.card.setOnClickListener { onItemClick(entry) }
 
