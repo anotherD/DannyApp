@@ -371,14 +371,16 @@
     <dimen name="info_dialog_spacing_small">6dp</dimen>
     <dimen name="info_dialog_spacing_medium">10dp</dimen>
     <dimen name="info_dialog_spacing_large">20dp</dimen>
-    <dimen name="player_profile_image_width">132dp</dimen>
-    <dimen name="player_profile_image_height">165dp</dimen>
+    <dimen name="player_profile_image_width">148dp</dimen> <!-- 432 1:1,25-->
+    <dimen name="player_profile_image_height">185dp</dimen> <!-- 540 -->
     <dimen name="player_profile_info_padding_left">10dp</dimen>
-    <dimen name="profile_dialog_avatar_width">84dp</dimen>
-    <dimen name="profile_dialog_avatar_height">106dp</dimen>
-    <dimen name="player_profile_ranking_label_size">12dp</dimen>
-    <dimen name="player_profile_ranking_value_size">14dp</dimen>
+    <dimen name="user_profile_dialog_avatar_width">84dp</dimen>
+    <dimen name="user_profile_dialog_avatar_height">106dp</dimen>
+    <dimen name="player_profile_ranking_label_size">11dp</dimen>
+    <dimen name="player_profile_ranking_value_size">13dp</dimen>
     <dimen name="player_profile_ranking_spacing">6dp</dimen>
+    <dimen name="player_profile_tourcard_width">28dp</dimen>
+    <dimen name="player_profile_tourcard_height">20dp</dimen>
 
     <!-- ==================== Crash-Screen [curve=sqrt] ==================== -->
     <dimen name="crash_title_size">24dp</dimen>

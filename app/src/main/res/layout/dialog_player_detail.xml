@@ -195,6 +195,42 @@
 
                         </LinearLayout>
 
+                        <LinearLayout
+                            android:id="@+id/layoutProfileTourCardRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/player_profile_ranking_spacing"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvRankingLabelTourCard"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/player_profile_static_tourcard"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="@dimen/player_profile_ranking_label_size" />
+
+                            <ImageView
+                                android:id="@+id/ivProfileTourCard"
+                                android:layout_width="@dimen/player_profile_tourcard_width"
+                                android:layout_height="@dimen/player_profile_tourcard_height"
+                                android:contentDescription="@null"
+                                android:visibility="gone"
+                                tools:src="@drawable/ic_tour_card_double"
+                                tools:visibility="visible" />
+
+                            <TextView
+                                android:id="@+id/tvRankingValueTourCard"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/player_profile_tourcard_none"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/player_profile_ranking_value_size"
+                                android:textStyle="bold"
+                                android:visibility="gone" />
+
+                        </LinearLayout>
+
                     </LinearLayout>
 
                     <com.google.android.material.card.MaterialCardView

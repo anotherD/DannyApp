@@ -26,7 +26,7 @@ import com.walkon.app.ui.match.MatchStatsDialog
 import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PrizeMoneyItem
-import com.walkon.app.ui.oom.OomPlayerDetailDialog
+import com.walkon.app.ui.oom.PlayerDetailDialog
 import com.walkon.app.util.DialogHelper
 import kotlinx.coroutines.launch
 
@@ -254,7 +254,7 @@ object TournamentDialogs {
             isPreliminary = !isParticipantsFrozen,
             onPlayerClick = { playerId ->
                 (context as? AppCompatActivity)?.let {
-                    OomPlayerDetailDialog.showForCareerPlayer(it, careerId, playerId)
+                    PlayerDetailDialog.showForCareerPlayer(it, careerId, playerId)
                 }
             }
         )

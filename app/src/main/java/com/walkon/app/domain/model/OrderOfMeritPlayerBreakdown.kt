@@ -8,10 +8,14 @@ data class OrderOfMeritPlayerBreakdown(
     val countryCode: String,
     val type: OrderOfMeritType,
     val breakdownsByType: Map<OrderOfMeritType, List<OomSeasonGroupBreakdown>>,
-    val rankings: List<OomPlayerRankingSummary>,
-    val seasonStats: OomPlayerSeasonStats,
-    val avatarPath: String? = null
+    val rankings: List<PlayerRankingSummary>,
+    val seasonStats: PlayerSeasonStats,
+    val avatarPath: String? = null,
+    val tourCardYear: Int = 0
 ) {
+    init {
+        require(tourCardYear in 0..2) { "Ungültiges tourCardYear: $tourCardYear" }
+    }
 }
 
 data class OomSeasonGroupBreakdown(
@@ -27,13 +31,13 @@ data class OomTournamentResultBreakdown(
     val isQualifier: Boolean
 )
 
-data class OomPlayerRankingSummary(
+data class PlayerRankingSummary(
     val type: OrderOfMeritType,
     val rank: Int?,
     val prizeMoney: Double?
 )
 
-data class OomPlayerSeasonStats(
+data class PlayerSeasonStats(
     val seasonNumber: Int,
     val tournamentWins: Int,
     val threeDartAverage: Double?,

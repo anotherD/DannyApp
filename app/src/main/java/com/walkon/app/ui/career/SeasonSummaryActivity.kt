@@ -25,7 +25,7 @@ import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.navigation.AppScreen
-import com.walkon.app.ui.oom.OomPlayerDetailDialog
+import com.walkon.app.ui.oom.PlayerDetailDialog
 import com.walkon.app.ui.tournament.TournamentDetailUiHelper
 import com.walkon.app.ui.tournament.TournamentUiHelper
 import kotlinx.coroutines.launch
@@ -258,7 +258,7 @@ class SeasonSummaryActivity : BaseActivity() {
                                 )
                                 if (wc.winnerId > 0L || wc.winnerId == USER_ID) {
                                     tvSummaryWorldChampion.setOnClickListener {
-                                        OomPlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, wc.winnerId)
+                                        PlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, wc.winnerId)
                                     }
                                 } else {
                                     tvSummaryWorldChampion.setOnClickListener(null)
@@ -281,7 +281,7 @@ class SeasonSummaryActivity : BaseActivity() {
                                 )
                                 if (ol.winnerId > 0L || ol.winnerId == USER_ID) {
                                     tvSummaryOomLeader.setOnClickListener {
-                                        OomPlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, ol.winnerId)
+                                        PlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, ol.winnerId)
                                     }
                                 } else {
                                     tvSummaryOomLeader.setOnClickListener(null)
@@ -311,7 +311,7 @@ class SeasonSummaryActivity : BaseActivity() {
                                 )
                                 if (tc.playerId > 0L || tc.playerId == USER_ID) {
                                     tvSummaryTopClimber.setOnClickListener {
-                                        OomPlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, tc.playerId)
+                                        PlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, tc.playerId)
                                     }
                                 } else {
                                     tvSummaryTopClimber.setOnClickListener(null)
@@ -354,7 +354,7 @@ class SeasonSummaryActivity : BaseActivity() {
                                     )
                                     if (winnerId > 0L || winnerId == USER_ID) {
                                         tvWinner.setOnClickListener {
-                                            OomPlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, winnerId)
+                                            PlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, winnerId)
                                         }
                                     } else {
                                         tvWinner.setOnClickListener(null)
@@ -382,7 +382,7 @@ class SeasonSummaryActivity : BaseActivity() {
                                     container = layoutRelegatedPlayersList,
                                     groups = listOf(EntrantGroupInfo("", playerInfos)),
                                     onPlayerClick = { playerId ->
-                                        OomPlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, playerId)
+                                        PlayerDetailDialog.showForCareerPlayer(this@SeasonSummaryActivity, careerId, playerId)
                                     }
                                 )
                                 layoutRelegatedPlayersList.getChildAt(0)?.visibility = View.GONE

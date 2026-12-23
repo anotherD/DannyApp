@@ -13,8 +13,8 @@ import com.walkon.app.domain.enums.OrderOfMeritType
 import com.walkon.app.domain.enums.SkillLevel
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
-import com.walkon.app.domain.model.OomPlayerRankingSummary
-import com.walkon.app.domain.model.OomPlayerSeasonStats
+import com.walkon.app.domain.model.PlayerRankingSummary
+import com.walkon.app.domain.model.PlayerSeasonStats
 import com.walkon.app.domain.model.OomSeasonGroupBreakdown
 import com.walkon.app.domain.model.OomTournamentResultBreakdown
 import com.walkon.app.domain.model.OrderOfMeritEntry
@@ -223,7 +223,7 @@ class GetOrderOfMeritUseCase(
         val rankings = OrderOfMeritType.entries.map { oomType ->
             val entries = invoke(careerId, oomType)
             val entry = entries.find { it.playerId == playerId }
-            OomPlayerRankingSummary(
+            PlayerRankingSummary(
                 type = oomType,
                 rank = entry?.rank,
                 prizeMoney = entry?.prizeMoney
@@ -262,7 +262,7 @@ class GetOrderOfMeritUseCase(
         val highFinish = seasonStatsList.maxOfOrNull { it.highFinish }?.takeIf { it > 0 }
         val total180s = seasonStatsList.sumOf { it.count180 }
 
-        val seasonStats = OomPlayerSeasonStats(
+        val seasonStats = PlayerSeasonStats(
             seasonNumber = currentSeason.seasonNumber,
             tournamentWins = tournamentWins,
             threeDartAverage = threeDartAverage,
@@ -275,6 +275,8 @@ class GetOrderOfMeritUseCase(
             total180s = total180s
         )
 
+        val tourCardYear = seasonRepository.getTourCardsListForSeason(currentSeason.id).find { it.tourCard.playerId == playerId }?.tourCard?.tourCardYear ?: 0
+
         OrderOfMeritPlayerBreakdown(
             playerId = playerId,
             playerName = playerName,
@@ -283,7 +285,8 @@ class GetOrderOfMeritUseCase(
             breakdownsByType = breakdownsByType,
             rankings = rankings,
             seasonStats = seasonStats,
-            avatarPath = avatarPath
+            avatarPath = avatarPath,
+            tourCardYear = tourCardYear
         )
     }
 

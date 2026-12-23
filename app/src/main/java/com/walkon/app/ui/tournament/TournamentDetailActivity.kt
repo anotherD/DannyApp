@@ -32,7 +32,7 @@ import com.walkon.app.ui.model.GrandSlamGroupItem
 import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PrizeMoneyItem
 import com.walkon.app.ui.navigation.AppScreen
-import com.walkon.app.ui.oom.OomPlayerDetailDialog
+import com.walkon.app.ui.oom.PlayerDetailDialog
 import kotlinx.coroutines.launch
 
 class TournamentDetailActivity : BaseActivity() {
@@ -458,7 +458,7 @@ class TournamentDetailActivity : BaseActivity() {
                         winners = state.qualifierWinners,
                         textSizeResId = R.dimen.tournament_hero_details_text_size,
                         onPlayerClick = { playerId ->
-                            OomPlayerDetailDialog.showForCareerPlayer(this, careerId, playerId)
+                            PlayerDetailDialog.showForCareerPlayer(this, careerId, playerId)
                         }
                     )
                     tvReviewWinnerLabel.visibility = View.GONE
@@ -472,7 +472,7 @@ class TournamentDetailActivity : BaseActivity() {
                     UIHelper.bindSmartPlayerName(tvReviewWinner, state.winner)
                     if (state.winner.id > 0L || state.winner.id == USER_ID) {
                         tvReviewWinner.setOnClickListener {
-                            OomPlayerDetailDialog.showForCareerPlayer(this, careerId, state.winner.id)
+                            PlayerDetailDialog.showForCareerPlayer(this, careerId, state.winner.id)
                         }
                     } else {
                         tvReviewWinner.setOnClickListener(null)

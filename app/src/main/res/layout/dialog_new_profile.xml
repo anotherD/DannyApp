@@ -36,8 +36,8 @@
 
                 <ImageView
                     android:id="@+id/ivDialogProfileAvatar"
-                    android:layout_width="@dimen/profile_dialog_avatar_width"
-                    android:layout_height="@dimen/profile_dialog_avatar_height"
+                    android:layout_width="@dimen/user_profile_dialog_avatar_width"
+                    android:layout_height="@dimen/user_profile_dialog_avatar_height"
                     android:contentDescription="@string/cd_player_portrait"
                     android:scaleType="matrix" />
 

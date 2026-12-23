@@ -22,7 +22,7 @@ import com.walkon.app.appContainer
 import com.walkon.app.data.db.Player
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.OrderOfMeritType
-import com.walkon.app.domain.model.OomPlayerRankingSummary
+import com.walkon.app.domain.model.PlayerRankingSummary
 import com.walkon.app.domain.model.OrderOfMeritPlayerBreakdown
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.PlayerUiInfo
@@ -31,7 +31,7 @@ import com.walkon.app.util.DialogHelper
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
-object OomPlayerDetailDialog {
+object PlayerDetailDialog {
 
     fun showForCareerPlayer(
         activity: AppCompatActivity,
@@ -40,7 +40,7 @@ object OomPlayerDetailDialog {
         initialType: OrderOfMeritType = OrderOfMeritType.OOM
     ) {
         if (careerId <= 0L || (playerId <= 0L && playerId != USER_ID)) return
-        val dialogView = LayoutInflater.from(activity).inflate(R.layout.dialog_oom_player_detail, null)
+        val dialogView = LayoutInflater.from(activity).inflate(R.layout.dialog_player_detail, null)
         val layoutLoadingOverlay = dialogView.findViewById<View>(R.id.layoutPlayerDetailLoadingOverlay)
         if (layoutLoadingOverlay != null) {
             UIHelper.bindLoadingOverlay(layoutLoadingOverlay, isVisible = true, message = activity.getString(R.string.loading))
@@ -76,7 +76,7 @@ object OomPlayerDetailDialog {
     }
 
     fun showStaticProfile(context: Context, player: Player) {
-        val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_oom_player_detail, null)
+        val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_player_detail, null)
         val layoutLoadingOverlay = dialogView.findViewById<View>(R.id.layoutPlayerDetailLoadingOverlay)
         if (layoutLoadingOverlay != null) {
             UIHelper.bindLoadingOverlay(layoutLoadingOverlay, isVisible = false)
@@ -91,10 +91,11 @@ object OomPlayerDetailDialog {
         val tvRankingLabelOom = dialogView.findViewById<TextView>(R.id.tvRankingLabelOom)
         val tvRankingValueOom = dialogView.findViewById<TextView>(R.id.tvRankingValueOom)
         val tvRankingLabelPt = dialogView.findViewById<TextView>(R.id.tvRankingLabelPt)
-        val tvRankingValuePt = dialogView.findViewById<TextView>(R.id.tvRankingValuePt)
         val tvRankingLabelPc = dialogView.findViewById<TextView>(R.id.tvRankingLabelPc)
         val tvRankingValuePc = dialogView.findViewById<TextView>(R.id.tvRankingValuePc)
         val tvRankingLabelEt = dialogView.findViewById<TextView>(R.id.tvRankingLabelEt)
+        val ivProfileTourCard = dialogView.findViewById<ImageView>(R.id.ivProfileTourCard)
+        val tvRankingValueTourCard = dialogView.findViewById<TextView>(R.id.tvRankingValueTourCard)
         val tvProfileStatsTitle = dialogView.findViewById<TextView>(R.id.tvProfileStatsTitle)
 
         UIHelper.attachVerticalEdgeFade(scrollProfile, R.color.dialog_bg)
@@ -118,16 +119,12 @@ object OomPlayerDetailDialog {
         tvRankingLabelOom.text = context.getString(R.string.player_profile_static_skill)
         tvRankingValueOom.text = context.getString(R.string.player_skill_short_format, player.skill)
 
-        tvRankingLabelPt.text = context.getString(R.string.player_profile_static_tourcard)
-        tvRankingValuePt.text = when (player.tourCardYear) {
-            1 -> context.getString(R.string.player_profile_tourcard_year_1)
-            2 -> context.getString(R.string.player_profile_tourcard_year_2)
-            else -> context.getString(R.string.player_profile_tourcard_none)
-        }
+        bindTourCardStatus(ivProfileTourCard, tvRankingValueTourCard, player.tourCardYear)
 
         tvRankingLabelPc.text = context.getString(R.string.player_profile_static_prize)
         tvRankingValuePc.text = context.getString(R.string.prize_money_format, player.prizeMoney * 1000.0)
 
+        (tvRankingLabelPt.parent as? View)?.visibility = View.GONE
         (tvRankingLabelEt.parent as? View)?.visibility = View.GONE
         (tvProfileStatsTitle.parent?.parent as? View)?.visibility = View.GONE
 
@@ -144,7 +141,7 @@ object OomPlayerDetailDialog {
     }
 
     fun show(context: Context, breakdown: OrderOfMeritPlayerBreakdown) {
-        val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_oom_player_detail, null)
+        val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_player_detail, null)
         val layoutLoadingOverlay = dialogView.findViewById<View>(R.id.layoutPlayerDetailLoadingOverlay)
         if (layoutLoadingOverlay != null) {
             UIHelper.bindLoadingOverlay(layoutLoadingOverlay, isVisible = false)
@@ -216,6 +213,11 @@ object OomPlayerDetailDialog {
         UIHelper.loadPlayerPortrait(context, breakdown.playerName, ivProfileImage, customAvatarPath = breakdown.avatarPath)
 
         bindProfileRankings(context, dialogView, breakdown.rankings)
+        bindTourCardStatus(
+            dialogView.findViewById<ImageView>(R.id.ivProfileTourCard),
+            dialogView.findViewById<TextView>(R.id.tvRankingValueTourCard),
+            breakdown.tourCardYear
+        )
         bindProfileStats(context, breakdown, tvProfileStatsTitle, layoutProfileStatsRows)
 
         var selectedRankingType = breakdown.type
@@ -340,7 +342,7 @@ object OomPlayerDetailDialog {
     private fun bindProfileRankings(
         context: Context,
         dialogView: View,
-        rankings: List<OomPlayerRankingSummary>
+        rankings: List<PlayerRankingSummary>
     ) {
         val rankingMap = rankings.associateBy { it.type }
         val mapping = listOf(
@@ -395,6 +397,24 @@ object OomPlayerDetailDialog {
             rowView.findViewById<TextView>(R.id.tvLevelRowLabel).text = label
             rowView.findViewById<TextView>(R.id.tvLevelRowAvg).text = value
             container.addView(rowView)
+        }
+    }
+
+    private fun bindTourCardStatus(
+        ivTourCard: ImageView,
+        tvNoTourCard: TextView,
+        tourCardYear: Int
+    ) {
+        if (tourCardYear > 0) {
+            ivTourCard.visibility = View.VISIBLE
+            ivTourCard.setImageResource(
+                if (tourCardYear == 1) R.drawable.ic_tour_card_double else R.drawable.ic_tour_card_single
+            )
+            tvNoTourCard.visibility = View.GONE
+        } else {
+            ivTourCard.visibility = View.GONE
+            tvNoTourCard.visibility = View.VISIBLE
+            tvNoTourCard.setText(R.string.player_profile_tourcard_none)
         }
     }
 }

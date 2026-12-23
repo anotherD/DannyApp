@@ -14,7 +14,7 @@ import com.walkon.app.domain.usecase.GetPlayersUseCase
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.navigation.AppScreen
-import com.walkon.app.ui.oom.OomPlayerDetailDialog
+import com.walkon.app.ui.oom.PlayerDetailDialog
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -48,7 +48,7 @@ class SettingsPlayersActivity : BaseActivity() {
 
         rvPlayers.layoutManager = LinearLayoutManager(this)
         playerAdapter = SettingsPlayerAdapter { player ->
-            OomPlayerDetailDialog.showStaticProfile(this, player)
+            PlayerDetailDialog.showStaticProfile(this, player)
         }
         rvPlayers.adapter = playerAdapter
 

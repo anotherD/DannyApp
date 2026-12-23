@@ -70,7 +70,7 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
             viewLifecycleOwner.lifecycleScope.launch {
                 val breakdown = viewModel.loadPlayerBreakdown(entry.playerId, oomType)
                 if (breakdown != null && isAdded) {
-                    OomPlayerDetailDialog.show(requireContext(), breakdown)
+                    PlayerDetailDialog.show(requireContext(), breakdown)
                 }
             }
         }
