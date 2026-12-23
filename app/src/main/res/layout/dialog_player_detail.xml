@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="@dimen/info_dialog_table_height">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingTop="@dimen/dialog_padding">
+    android:orientation="vertical"
+    android:minHeight="@dimen/info_dialog_table_height"
+    android:paddingTop="@dimen/dialog_padding">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -373,13 +369,4 @@
 
         </LinearLayout>
 
-    </LinearLayout>
-
-    <include
-        android:id="@+id/layoutPlayerDetailLoadingOverlay"
-        layout="@layout/include_loading_overlay"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:visibility="gone" />
-
-</FrameLayout>
+</LinearLayout>

@@ -3,6 +3,7 @@ package com.walkon.app.ui.oom
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
@@ -67,11 +68,8 @@ class OrderOfMeritFragment : Fragment(R.layout.fragment_order_of_merit) {
         val layoutManager = LinearLayoutManager(requireContext())
         rvOom.layoutManager = layoutManager
         adapter = OrderOfMeritAdapter { entry ->
-            viewLifecycleOwner.lifecycleScope.launch {
-                val breakdown = viewModel.loadPlayerBreakdown(entry.playerId, oomType)
-                if (breakdown != null && isAdded) {
-                    PlayerDetailDialog.show(requireContext(), breakdown)
-                }
+            (activity as? AppCompatActivity)?.let {
+                PlayerDetailDialog.showForCareerPlayer(it, viewModel.careerId, entry.playerId, oomType)
             }
         }
         rvOom.adapter = adapter

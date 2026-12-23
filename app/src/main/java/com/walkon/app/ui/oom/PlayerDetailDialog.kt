@@ -40,36 +40,13 @@ object PlayerDetailDialog {
         initialType: OrderOfMeritType = OrderOfMeritType.OOM
     ) {
         if (careerId <= 0L || (playerId <= 0L && playerId != USER_ID)) return
-        val dialogView = LayoutInflater.from(activity).inflate(R.layout.dialog_player_detail, null)
-        val layoutLoadingOverlay = dialogView.findViewById<View>(R.id.layoutPlayerDetailLoadingOverlay)
-        if (layoutLoadingOverlay != null) {
-            UIHelper.bindLoadingOverlay(layoutLoadingOverlay, isVisible = true, message = activity.getString(R.string.loading))
-        }
-
-        val dialog = MaterialAlertDialogBuilder(activity)
-            .setView(dialogView)
-            .setPositiveButton(R.string.dialog_close, null)
-            .create()
-
-        dialog.setOnShowListener {
-            DialogHelper.styleDialogButtons(dialog)
-        }
-        dialog.show()
-        DialogHelper.configureDialogWindow(dialog)
-
         activity.lifecycleScope.launch {
             try {
                 val breakdown = activity.appContainer.getOrderOfMeritUseCase.getPlayerBreakdown(careerId, playerId, initialType)
-                if (!activity.isFinishing && !activity.isDestroyed && dialog.isShowing) {
-                    populateDialogContent(activity, dialogView, breakdown)
-                    if (layoutLoadingOverlay != null) {
-                        UIHelper.bindLoadingOverlay(layoutLoadingOverlay, isVisible = false)
-                    }
+                if (!activity.isFinishing && !activity.isDestroyed) {
+                    show(activity, breakdown)
                 }
             } catch (e: Exception) {
-                if (dialog.isShowing) {
-                    dialog.dismiss()
-                }
                 activity.appContainer.reportError("Spieler-Details laden", e)
             }
         }
@@ -77,10 +54,6 @@ object PlayerDetailDialog {
 
     fun showStaticProfile(context: Context, player: Player) {
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_player_detail, null)
-        val layoutLoadingOverlay = dialogView.findViewById<View>(R.id.layoutPlayerDetailLoadingOverlay)
-        if (layoutLoadingOverlay != null) {
-            UIHelper.bindLoadingOverlay(layoutLoadingOverlay, isVisible = false)
-        }
 
         val tvPlayerName = dialogView.findViewById<TextView>(R.id.tvOomDetailPlayerName)
         val chipGroupTabs = dialogView.findViewById<ChipGroup>(R.id.chipGroupOomDetailTabs)
@@ -140,12 +113,8 @@ object PlayerDetailDialog {
         DialogHelper.configureDialogWindow(dialog)
     }
 
-    fun show(context: Context, breakdown: OrderOfMeritPlayerBreakdown) {
+    private fun show(context: Context, breakdown: OrderOfMeritPlayerBreakdown) {
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_player_detail, null)
-        val layoutLoadingOverlay = dialogView.findViewById<View>(R.id.layoutPlayerDetailLoadingOverlay)
-        if (layoutLoadingOverlay != null) {
-            UIHelper.bindLoadingOverlay(layoutLoadingOverlay, isVisible = false)
-        }
 
         populateDialogContent(context, dialogView, breakdown)
 

@@ -6,14 +6,11 @@ import androidx.lifecycle.viewModelScope
 import com.walkon.app.appContainer
 import com.walkon.app.domain.enums.OrderOfMeritType
 import com.walkon.app.domain.model.OrderOfMeritEntry
-import com.walkon.app.domain.model.OrderOfMeritPlayerBreakdown
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class OrderOfMeritViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -42,17 +39,9 @@ class OrderOfMeritViewModel(application: Application) : AndroidViewModel(applica
     }
 
     private var currentCareerId: Long = -1L
-    private var loadJob: Job? = null
+    val careerId: Long get() = currentCareerId
 
-    suspend fun loadPlayerBreakdown(playerId: Long, type: OrderOfMeritType): OrderOfMeritPlayerBreakdown? = withContext(Dispatchers.IO) {
-        try {
-            require(currentCareerId > 0L) { "Ungültige Karriere-ID: $currentCareerId" }
-            getOrderOfMeritUseCase.getPlayerBreakdown(currentCareerId, playerId, type)
-        } catch (e: Exception) {
-            getApplication<Application>().appContainer.reportError("Spieler-Details laden", e)
-            null
-        }
-    }
+    private var loadJob: Job? = null
 
     fun loadOrderOfMerit(careerId: Long) {
         if (careerId <= 0L) return
