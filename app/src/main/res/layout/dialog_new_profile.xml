@@ -38,6 +38,7 @@
                     android:id="@+id/ivDialogProfileAvatar"
                     android:layout_width="@dimen/user_profile_dialog_avatar_width"
                     android:layout_height="@dimen/user_profile_dialog_avatar_height"
+                    android:layout_margin="@dimen/card_stroke_width"
                     android:contentDescription="@string/cd_player_portrait"
                     android:scaleType="matrix" />
 

@@ -229,7 +229,6 @@
 
                     </LinearLayout>
 
-<!--                    android:padding="@dimen/card_stroke_width"-->
                     <com.google.android.material.card.MaterialCardView
                         style="@style/Widget.WalkOn.Card.Dialog.Compact"
                         android:layout_width="wrap_content"
