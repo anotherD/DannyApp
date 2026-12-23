@@ -26,8 +26,10 @@ import com.walkon.app.ui.enums.TournamentStatus
 import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.TournamentUiModel
 import com.walkon.app.ui.navigation.AppScreen
+import com.walkon.app.data.db.USER_ID
 import com.walkon.app.ui.oom.OrderOfMeritActivity
 import com.walkon.app.ui.oom.OrderOfMeritViewModel
+import com.walkon.app.ui.oom.PlayerDetailDialog
 import com.walkon.app.ui.stats.CareerStatsActivity
 import com.walkon.app.ui.tournament.SeasonCalendarActivity
 import com.walkon.app.ui.tournament.TournamentCalendarState
@@ -59,6 +61,7 @@ class CareerDetailActivity : BaseActivity() {
     private lateinit var btnEndSeason: Button
     private lateinit var cardShortcutCalendar: MaterialCardView
     private lateinit var cardShortcutStats: MaterialCardView
+    private lateinit var cardPlayerOverview: MaterialCardView
 
     private var careerId: Long = -1L
     private var careerName: String = ""
@@ -98,6 +101,7 @@ class CareerDetailActivity : BaseActivity() {
         btnEndSeason = findViewById(R.id.btnEndSeason)
         cardShortcutCalendar = findViewById(R.id.cardShortcutCalendar)
         cardShortcutStats = findViewById(R.id.cardShortcutStats)
+        cardPlayerOverview = findViewById(R.id.cardPlayerOverview)
 
         val simulationBackPressedCallback = object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() {
@@ -112,6 +116,11 @@ class CareerDetailActivity : BaseActivity() {
         layoutOverviewRankEt.setOnClickListener { careerViewModel.requestOpenRanking(OrderOfMeritType.ET_OOM) }
         cardShortcutCalendar.setOnClickListener { careerViewModel.requestOpenCalendar() }
         cardShortcutStats.setOnClickListener { careerViewModel.requestOpenStats() }
+        cardPlayerOverview.setOnClickListener {
+            if (careerId > 0L) {
+                PlayerDetailDialog.showForCareerPlayer(this, careerId, USER_ID)
+            }
+        }
         btnEndSeason.setOnClickListener {
             val intent = Intent(this, SeasonSummaryActivity::class.java).apply {
                 putExtra(SeasonSummaryActivity.EXTRA_CAREER_ID, careerId)
