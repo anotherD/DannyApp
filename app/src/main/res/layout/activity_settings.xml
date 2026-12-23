@@ -179,8 +179,8 @@
 
                             <ImageView
                                 android:id="@+id/btnInfoBotDelayFirstDart"
-                                android:layout_width="@dimen/dialog_info_icon_size"
-                                android:layout_height="@dimen/dialog_info_icon_size"
+                                android:layout_width="@dimen/settings_info_icon_size"
+                                android:layout_height="@dimen/settings_info_icon_size"
                                 android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
                                 android:background="?attr/selectableItemBackgroundBorderless"
                                 android:clickable="true"
@@ -237,8 +237,8 @@
 
                             <ImageView
                                 android:id="@+id/btnInfoBotDelayNextDart"
-                                android:layout_width="@dimen/dialog_info_icon_size"
-                                android:layout_height="@dimen/dialog_info_icon_size"
+                                android:layout_width="@dimen/settings_info_icon_size"
+                                android:layout_height="@dimen/settings_info_icon_size"
                                 android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
                                 android:background="?attr/selectableItemBackgroundBorderless"
                                 android:clickable="true"
@@ -295,8 +295,8 @@
 
                             <ImageView
                                 android:id="@+id/btnInfoBotDelayTakeout"
-                                android:layout_width="@dimen/dialog_info_icon_size"
-                                android:layout_height="@dimen/dialog_info_icon_size"
+                                android:layout_width="@dimen/settings_info_icon_size"
+                                android:layout_height="@dimen/settings_info_icon_size"
                                 android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
                                 android:background="?attr/selectableItemBackgroundBorderless"
                                 android:clickable="true"
@@ -368,8 +368,8 @@
 
                             <ImageView
                                 android:id="@+id/btnInfoTickerMinDelay"
-                                android:layout_width="@dimen/dialog_info_icon_size"
-                                android:layout_height="@dimen/dialog_info_icon_size"
+                                android:layout_width="@dimen/settings_info_icon_size"
+                                android:layout_height="@dimen/settings_info_icon_size"
                                 android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
                                 android:background="?attr/selectableItemBackgroundBorderless"
                                 android:clickable="true"
@@ -426,8 +426,8 @@
 
                             <ImageView
                                 android:id="@+id/btnInfoTickerMaxDelay"
-                                android:layout_width="@dimen/dialog_info_icon_size"
-                                android:layout_height="@dimen/dialog_info_icon_size"
+                                android:layout_width="@dimen/settings_info_icon_size"
+                                android:layout_height="@dimen/settings_info_icon_size"
                                 android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
                                 android:background="?attr/selectableItemBackgroundBorderless"
                                 android:clickable="true"
@@ -484,8 +484,8 @@
 
                             <ImageView
                                 android:id="@+id/btnInfoTickerTotalDuration"
-                                android:layout_width="@dimen/dialog_info_icon_size"
-                                android:layout_height="@dimen/dialog_info_icon_size"
+                                android:layout_width="@dimen/settings_info_icon_size"
+                                android:layout_height="@dimen/settings_info_icon_size"
                                 android:layout_marginEnd="@dimen/info_dialog_spacing_medium"
                                 android:background="?attr/selectableItemBackgroundBorderless"
                                 android:clickable="true"
@@ -670,7 +670,7 @@
                         style="@style/Widget.WalkOn.TextInputLayout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/dialog_field_spacing"
+                        android:layout_marginTop="@dimen/settings_input_margin_top"
                         android:hint="@string/settings_scolia_password_hint"
                         app:endIconMode="password_toggle">
 
