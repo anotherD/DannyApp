@@ -15,10 +15,6 @@ class CareerRepository(
 
     val careersFlow: Flow<List<CareerWithProfile>> = careerDao.getAllCareers()
 
-    suspend fun getCareers(): List<CareerWithProfile> = withContext(Dispatchers.IO) {
-        careerDao.getAllCareersList()
-    }
-
     /**
      * Retrieves a career with profile by its ID.
      * Throws [IllegalArgumentException] if ID is invalid or [IllegalStateException] if career is not found.

@@ -90,7 +90,7 @@ Ausführliche Fachkonzepte, Forschungsberichte und Architekturbeschreibungen bef
 - [x] **Initiale Order of Merit (Karrierestart):** Checkbox beim Anlegen einer Karriere (Standard: aktiv), um mit realen `darts_rankings.csv`-Preisgeldern zu starten und Vorjahrespreisgelder (`yeartodate2025`) über die Saison hinweg anteilig (mit Major-Gewichtung) abzuschmelzen.
 - [ ] **Erweiterte Simulations-Anzeige (Konfigurierbar):**
     - [ ] Im Simulations-Overlay anzeigen, welche Runde gerade simuliert wird (in den Einstellungen ein-/ausschaltbar).
-    - [ ] Optionale(Settings) Live-Simulation der CPU-Matches: Match wird markiert, Ergebnis poppt auf, konfigurierbare Wartezeit (z. B. 1–3 Sekunden oder deaktivierbar), weiter zum nächsten Match.
+    - [ ] Optionale (Settings) Live-Simulation der CPU-Matches: Match wird markiert, Ergebnis poppt auf, konfigurierbare Wartezeit (z. B. 1–3 Sekunden oder deaktivierbar), weiter zum nächsten Match.
 - [ ] **Turnier-Absagen & Antritts-Logik:**
     - [ ] Option für den User, einzelne Turniere abzusagen (inkl. Nachrücker-Regelung).
     - [ ] Dynamische CPU-Absagen (Top-Stars lassen öfter Players Championships aus; Spieler spielen häufiger, wenn ihre Major-Qualifikation oder Tourcard wackelt).

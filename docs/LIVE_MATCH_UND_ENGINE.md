@@ -39,15 +39,15 @@ Die drei Kacheln unterhalb des Dartboards steuern den Zustand der aktuellen 3-Da
 ### 2.2 Vollbild-Eingabe-Dartboard (`InputDartboardView`)
 Beim Antippen einer Dart-Kachel öffnet sich ein großflächiges Eingabe-Dartboard über die volle Bildschirmbreite. Damit Doppelfelder, Triple-Felder und Bullseye zuverlässig mit dem Finger getroffen werden können, verwendet das Eingabe-Board **künstlich verbreiterte Trefferzonen** (normierter Radius `r` vom Mittelpunkt, wobei `r = 1.00` dem äußeren Rand des Double-Rings entspricht):
 
-| Ring / Zone | Normierter Radius `r` | Ring-Breite | Wertung |
-| :--- | :--- | :--- | :--- |
-| **Bullseye** | `0.00` bis `0.12` | `0.12` | `50` (`"Bull"`) |
-| **Outer Bull** | `0.12` bis `0.24` | `0.12` | `25` (`"25"`) |
-| **Inner Single** | `0.24` bis `0.50` | `0.26` | `1 × Sektor` |
-| **Triple-Ring** | `0.50` bis `0.62` | `0.12` | `3 × Sektor` |
-| **Outer Single** | `0.62` bis `0.88` | `0.26` | `1 × Sektor` |
-| **Double-Ring** | `0.88` bis `1.00` | `0.12` | `2 × Sektor` |
-| **Miss** | `> 1.00` (Zahlenring) | — | `0` (`"MISS"`) |
+| Ring / Zone      | Normierter Radius `r` | Ring-Breite | Wertung         |
+|:-----------------|:----------------------|:------------|:----------------|
+| **Bullseye**     | `0.00` bis `0.12`     | `0.12`      | `50` (`"Bull"`) |
+| **Outer Bull**   | `0.12` bis `0.24`     | `0.12`      | `25` (`"25"`)   |
+| **Inner Single** | `0.24` bis `0.50`     | `0.26`      | `1 × Sektor`    |
+| **Triple-Ring**  | `0.50` bis `0.62`     | `0.12`      | `3 × Sektor`    |
+| **Outer Single** | `0.62` bis `0.88`     | `0.26`      | `1 × Sektor`    |
+| **Double-Ring**  | `0.88` bis `1.00`     | `0.12`      | `2 × Sektor`    |
+| **Miss**         | `> 1.00` (Zahlenring) | —           | `0` (`"MISS"`)  |
 
 * **Bull-Off-Modus (`isBullOffMode == true`):** Während des Ausbullens zeigt `InputDartboardView` ausschließlich Bullseye, Outer Bull (25) und den äußeren Miss-Ring in derselben absoluten Größe; jeder Treffer außerhalb des Outer Bull zählt als `MISS` (`0`).
 * **Sektor-Berechnung:** Der Winkel um den Mittelpunkt bestimmt wie beim Standard-Dartboard einen der 20 Sektoren (`20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5`, jeweils `18°` breit, mit der `20` mittig oben bei `-90°`).

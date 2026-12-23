@@ -146,8 +146,6 @@ class ScoliaLogger(context: Context) {
         }
     }
 
-    fun getLogFilePath(): String = logFile.absolutePath
-
     companion object {
         private const val LOGCAT_TAG = "WalkOnScolia"
         const val DEBUG_RAW_PAYLOADS = false

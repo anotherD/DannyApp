@@ -31,16 +31,5 @@ enum class CareerLevel(val value: Int, val referenceAverage: Int) {
         const val MIN_VALUE = 1
         const val MAX_VALUE = 25
 
-        /**
-         * Returns the corresponding [CareerLevel] for the given integer value.
-         * Throws [IllegalArgumentException] if the value is outside the [MIN_VALUE]..[MAX_VALUE] range.
-         *
-         * @param value The integer career level value (1..25).
-         * @return The matching [CareerLevel].
-         */
-        fun fromValue(value: Int): CareerLevel {
-            require(value in MIN_VALUE..MAX_VALUE) { "Ungültiges CareerLevel: $value" }
-            return entries.first { it.value == value }
-        }
     }
 }

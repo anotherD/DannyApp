@@ -238,14 +238,14 @@ Für Qualifikationswege ohne Länderbindung, die über Geschlecht, Alter oder Q-
 * **Preisgeld & Ranglisten-Ausnahmen (Hauptfeld-Gesamttopf: £440.000):**
   * **Ranglisten-Zuordnung:** Das Preisgeld fließt voll in die **PDC Order of Merit (`OOM`)** ein (nicht in `PT OOM`, `PC OOM` oder `ET OOM`).
 
-| Runde | Preisgeld pro Spieler |
-| :--- | :--- |
-| **Sieger (`WINNER`)** | £100.000 |
-| **Finale (`F`)** | £50.000 |
-| **Halbfinale (`SF`)** | £30.000 |
-| **Viertelfinale (`QF`)** | £17.500 |
-| **Achtelfinale (`L16`)** | £10.000 |
-| **Runde 1 (`L32`)** | £5.000 |
+| Runde                    | Preisgeld pro Spieler |
+|:-------------------------|:----------------------|
+| **Sieger (`WINNER`)**    | £100.000              |
+| **Finale (`F`)**         | £50.000               |
+| **Halbfinale (`SF`)**    | £30.000               |
+| **Viertelfinale (`QF`)** | £17.500               |
+| **Achtelfinale (`L16`)** | £10.000               |
+| **Runde 1 (`L32`)**      | £5.000                |
 
 * **App-Vereinfachung vs. reale PDC-Regeln:**
   * *Reale PDC:* Gesamttopf £500.000 inkl. £60.000 für Vorrunden-Verlierer (über 160 Spieler aus Tourcard, Secondary Tours & JDC).

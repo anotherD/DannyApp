@@ -341,7 +341,7 @@ object TournamentDialogs {
             showUserMatchOptionsDialog(
                 context = context,
                 matchModel = matchModel,
-                debugMode = debugMode,
+                debugMode = true,
                 onSetWinner = { match ->
                     showSetWinnerDialog(context, match) { matchId, userWins ->
                         onSetWinner(matchId, userWins)

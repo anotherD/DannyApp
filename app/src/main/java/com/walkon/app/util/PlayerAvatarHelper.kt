@@ -136,7 +136,7 @@ object PlayerAvatarHelper {
         segmenter: SubjectSegmenter
     ): Boolean {
         val moduleInstallClient = ModuleInstall.getClient(context)
-        val isAvailable = suspendCancellableCoroutine<Boolean> { continuation ->
+        val isAvailable = suspendCancellableCoroutine { continuation ->
             moduleInstallClient.areModulesAvailable(segmenter)
                 .addOnSuccessListener { response ->
                     if (continuation.isActive) {

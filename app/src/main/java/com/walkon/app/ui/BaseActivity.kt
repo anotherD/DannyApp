@@ -487,7 +487,7 @@ abstract class BaseActivity : AppCompatActivity() {
         val dialog = builder.create()
         activeScoliaStatusDialog = dialog
 
-        var observerJob: Job? = null
+        var observerJob: Job?
         observerJob = lifecycleScope.launch {
             combine(
                 appContainer.scoliaRepository.connectionState,

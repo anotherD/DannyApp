@@ -18,7 +18,6 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.walkon.app.R
 import com.walkon.app.appContainer
-import kotlinx.coroutines.launch
 import com.walkon.app.data.db.Tournament
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.USER_ID
@@ -29,6 +28,7 @@ import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.TournamentStatus
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.model.TournamentUiModel
+import kotlinx.coroutines.launch
 
 object TournamentUiHelper {
 

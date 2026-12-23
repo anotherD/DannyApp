@@ -298,7 +298,7 @@ object MatchStatsDialog {
     private fun bindSectionCard(dialogView: View, cardId: Int, title: String): LinearLayout {
         val cardView = dialogView.findViewById<View>(cardId)
         cardView.findViewById<TextView>(R.id.tvStatsCardTitle).text = title
-        return cardView.findViewById<LinearLayout>(R.id.layoutStatsCardRows)
+        return cardView.findViewById(R.id.layoutStatsCardRows)
     }
 
     private fun addStatRow(

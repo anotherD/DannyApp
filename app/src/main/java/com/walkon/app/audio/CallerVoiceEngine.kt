@@ -8,13 +8,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.io.IOException
 import kotlin.coroutines.resume
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Engine zur Verwaltung und sequenziellen Wiedergabe von Caller-Sprachansagen.
@@ -217,16 +217,6 @@ class CallerVoiceEngine(
         }
     }
 
-    /**
-     * Bricht die laufende Wiedergabe und Warteschlange ab und gibt den CoroutineScope frei.
-     */
-    fun release() {
-        isReleased = true
-        clearQueue()
-        audioChannel.close()
-        scope.cancel()
-    }
-
     private fun enqueueCall(relativeAssetPath: String, delayBeforeMs: Long = 0L, delayAfterMs: Long = 0L) {
         if (activeCaller == null || isReleased) return
         audioChannel.trySend(QueuedCall(relativeAssetPath, delayBeforeMs, delayAfterMs))
@@ -236,7 +226,7 @@ class CallerVoiceEngine(
         if (!settingsManager.callerVoiceEnabled) return
 
         if (call.delayBeforeMs > 0L) {
-            delay(call.delayBeforeMs)
+            delay(call.delayBeforeMs.milliseconds)
         }
 
         val afd = try {
@@ -247,7 +237,7 @@ class CallerVoiceEngine(
 
         var mediaPlayer: MediaPlayer? = null
         try {
-            suspendCancellableCoroutine<Unit> { continuation ->
+            suspendCancellableCoroutine { continuation ->
                 val player = MediaPlayer()
                 mediaPlayer = player
                 currentMediaPlayer = player
@@ -292,7 +282,7 @@ class CallerVoiceEngine(
         }
 
         if (call.delayAfterMs > 0L) {
-            delay(call.delayAfterMs)
+            delay(call.delayAfterMs.milliseconds)
         }
     }
 

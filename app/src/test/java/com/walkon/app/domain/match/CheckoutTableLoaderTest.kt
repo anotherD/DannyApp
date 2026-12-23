@@ -17,18 +17,18 @@ class CheckoutTableLoaderTest {
 
     @Test
     fun testTwoDartSetupOddScores() {
-        assertEquals(emptyList<String>(), CheckoutTableLoader.getCheckoutSuggestion(3, 1))
+        assertEquals(CheckoutTableLoader.getCheckoutSuggestion(3, 1), emptyList<String>())
         assertEquals(listOf("1", "D1"), CheckoutTableLoader.getCheckoutSuggestion(3, 2))
         assertEquals(listOf("7", "D16"), CheckoutTableLoader.getCheckoutSuggestion(39, 2))
     }
 
     @Test
     fun testInvalidInputsAndBogeyScores() {
-        assertEquals(emptyList<String>(), CheckoutTableLoader.getCheckoutSuggestion(1, 2))
-        assertEquals(emptyList<String>(), CheckoutTableLoader.getCheckoutSuggestion(171, 3))
-        assertEquals(emptyList<String>(), CheckoutTableLoader.getCheckoutSuggestion(50, 0))
-        assertEquals(emptyList<String>(), CheckoutTableLoader.getCheckoutSuggestion(50, 4))
-        assertEquals(emptyList<String>(), CheckoutTableLoader.getCheckoutSuggestion(159, 3)) // Bogey score
+        assertEquals(CheckoutTableLoader.getCheckoutSuggestion(1, 2), emptyList<String>())
+        assertEquals(CheckoutTableLoader.getCheckoutSuggestion(171, 3), emptyList<String>())
+        assertEquals(CheckoutTableLoader.getCheckoutSuggestion(50, 0), emptyList<String>())
+        assertEquals(CheckoutTableLoader.getCheckoutSuggestion(50, 4), emptyList<String>())
+        assertEquals(CheckoutTableLoader.getCheckoutSuggestion(159, 3), emptyList<String>()) // Bogey score
     }
 
     @Test
@@ -41,7 +41,7 @@ class CheckoutTableLoaderTest {
         assertEquals(listOf("T17", "Bull"), route101Dart2)
 
         val route100Dart1 = CheckoutTableLoader.getCheckoutSuggestion(100, 1)
-        assertEquals(emptyList<String>(), route100Dart1)
+        assertEquals(route100Dart1, emptyList<String>())
     }
 
     @Test

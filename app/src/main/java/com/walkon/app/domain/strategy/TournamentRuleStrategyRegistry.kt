@@ -363,14 +363,14 @@ class QualifierStrategy(
             check(!(match.player1Id == PLACEHOLDER_OPEN_DRAW_ID && match.player2Id == PLACEHOLDER_OPEN_DRAW_ID)) {
                 "Ungültiges Qualifier-Match ${match.matchIndex} in Runde ${match.round}: Freilos gegen Freilos ist nicht zulässig"
             }
-            if (match.player2Id == PLACEHOLDER_OPEN_DRAW_ID && match.player1Id != PLACEHOLDER_OPEN_DRAW_ID && match.player1Id != PLACEHOLDER_PREVIOUS_WINNER_ID) {
+            if (match.player2Id == PLACEHOLDER_OPEN_DRAW_ID && match.player1Id != PLACEHOLDER_PREVIOUS_WINNER_ID) {
                 match.copy(
                     isCompleted = true,
                     winnerId = match.player1Id,
                     player1Score = 0,
                     player2Score = 0
                 )
-            } else if (match.player1Id == PLACEHOLDER_OPEN_DRAW_ID && match.player2Id != PLACEHOLDER_OPEN_DRAW_ID && match.player2Id != PLACEHOLDER_PREVIOUS_WINNER_ID) {
+            } else if (match.player1Id == PLACEHOLDER_OPEN_DRAW_ID && match.player2Id != PLACEHOLDER_PREVIOUS_WINNER_ID) {
                 match.copy(
                     isCompleted = true,
                     winnerId = match.player2Id,

@@ -38,6 +38,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 enum class BullOffThrowOutcome { PENDING, BULL, OUTER_BULL, MISS }
 
@@ -378,10 +379,6 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    fun refreshCheckoutSuggestions() {
-        updateCheckoutSuggestions()
-    }
-
     fun onSettingsResumed() {
         updateCheckoutSuggestions()
     }
@@ -652,7 +649,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             _currentTurnDarts.value = arrayOfNulls(3)
 
             val settingsManager = getApplication<Application>().appContainer.settingsManager
-            delay(settingsManager.botDelayFirstDartMs)
+            delay(settingsManager.botDelayFirstDartMs.milliseconds)
 
             val throwResult = BotThrowGenerator.generateBullOffThrow(
                 careerLevel = careerLevel,
@@ -680,7 +677,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
             _currentTurnDarts.value = arrayOf(dartResult, null, null)
             updateBullOffOutcome(currentThrower, outcome)
 
-            delay(settingsManager.botDelayTakeoutMs)
+            delay(settingsManager.botDelayTakeoutMs.milliseconds)
 
             _currentTurnDarts.value = arrayOfNulls(3)
             matchEngine.submitBullOffThrow(cpuScore)
@@ -837,7 +834,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                         _activeDartInputIndex.value = null
                         viewModelScope.launch {
                             val settingsManager = getApplication<Application>().appContainer.settingsManager
-                            delay(settingsManager.botDelayTakeoutMs)
+                            delay(settingsManager.botDelayTakeoutMs.milliseconds)
                             _currentTurnDarts.value = arrayOfNulls(3)
                             _isBotTurnActive.value = false
                             handleBullOffPhase()
@@ -993,7 +990,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
                 for ((index, dart) in plan.darts.withIndex()) {
                     val delayMs = if (index == 0) settingsManager.botDelayFirstDartMs else settingsManager.botDelayNextDartMs
-                    delay(delayMs)
+                    delay(delayMs.milliseconds)
 
                     val hitPoint = DartHitPoint(
                         x = dart.hitX ?: 0f,
@@ -1016,7 +1013,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                     callerVoiceEngine.announceScore(botTurnScore)
                 }
 
-                delay(settingsManager.botDelayTakeoutMs)
+                delay(settingsManager.botDelayTakeoutMs.milliseconds)
                 _isBotTurnActive.value = false
                 commitTurnAndPersist(plan.darts, plan.checkoutDartsInTurn)
             } catch (exception: Exception) {

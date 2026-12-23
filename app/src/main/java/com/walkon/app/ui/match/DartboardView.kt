@@ -205,23 +205,6 @@ class DartboardView @JvmOverloads constructor(
         animatorSet.start()
     }
 
-    fun addDart(dart: DartHitPoint) {
-        dartHits.add(dart)
-        visibleHitPoints.add(dart)
-        invalidate()
-    }
-
-    fun clearDarts() {
-        cancelActiveAnimator()
-        animatingDart = null
-        stuckBotDarts.clear()
-        dartHits.clear()
-        visibleHitPoints.clear()
-        lastDartList = emptyList()
-        lastIsBotTurn = false
-        invalidate()
-    }
-
     private fun cancelActiveAnimator() {
         activeAnimator?.cancel()
         activeAnimator = null

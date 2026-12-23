@@ -5,6 +5,7 @@ import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.data.db.USER_ID
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -31,7 +32,7 @@ class TournamentProgressionUseCase(
     private val progressionMutex = Mutex()
 
     private suspend fun <T> withLockReentrant(block: suspend () -> T): T {
-        return if (coroutineContext[MutexOwnerElement.Key] != null) {
+        return if (currentCoroutineContext()[MutexOwnerElement.Key] != null) {
             block()
         } else {
             withContext(MutexOwnerElement()) {

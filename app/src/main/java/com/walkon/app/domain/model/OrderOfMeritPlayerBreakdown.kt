@@ -12,8 +12,6 @@ data class OrderOfMeritPlayerBreakdown(
     val seasonStats: OomPlayerSeasonStats,
     val avatarPath: String? = null
 ) {
-    val seasonGroups: List<OomSeasonGroupBreakdown>
-        get() = breakdownsByType.getValue(type)
 }
 
 data class OomSeasonGroupBreakdown(

@@ -21,7 +21,6 @@ import com.walkon.app.ui.model.MatchTickerUi
 import com.walkon.app.ui.model.MatchUiModel
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.model.TournamentUiModel
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -29,7 +28,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 data class SimulationOverlayState(
     val isDebugFastSim: Boolean,
@@ -63,7 +61,7 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
     private var loadJob: Job? = null
     private var currentCareerId: Long = 0L
 
-    private val simulationController = TournamentSimulationController(getApplication(), viewModelScope, getApplication<Application>().appContainer)
+    private val simulationController = TournamentSimulationController(viewModelScope, getApplication<Application>().appContainer)
     val simulationOverlayState: StateFlow<SimulationOverlayState?> = simulationController.simulationOverlayState
 
     private val _uiState = MutableStateFlow<TournamentCalendarState>(TournamentCalendarState.Loading)
@@ -246,7 +244,7 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
 
                 if (!tournament.isCompleted && settingsManager.showNextMatchCard) {
                     advanceAction = TournamentAdvanceAction.resolve(
-                        isCompleted = tournament.isCompleted,
+                        isCompleted = false,
                         isStarted = status == TournamentStatus.ACTIVE,
                         isNextPlanned = summary.isNextPlanned,
                         progressState = progressState,
@@ -277,19 +275,6 @@ class TournamentCalendarViewModel(application: Application) : AndroidViewModel(a
      */
     fun startTournamentAndProgress(tournamentId: Long) {
         simulationController.startTournament(currentCareerId, tournamentId)
-    }
-
-    /**
-     * Startet ein Turnier und wendet automatischen Fortschritt an.
-     */
-    suspend fun startTournament(tournamentId: Long): Boolean = withContext(Dispatchers.IO) {
-        try {
-            tournamentProgressionUseCase.startTournament(tournamentId)
-            true
-        } catch (e: Exception) {
-            getApplication<Application>().appContainer.reportError("Turnier starten", e)
-            false
-        }
     }
 
     /**

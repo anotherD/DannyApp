@@ -218,7 +218,7 @@
     <color name="dart_barrel_grip">@color/grau_700</color>
     <color name="dart_point">@color/grau_950</color>
 
-    <!-- Bull-Off Hit Colors , Das sind nur die Farben des ergebnisses, das eingabe dartboard verwendet die Farben des normalen Eingabedartboards -->
+    <!-- Bull-Off Hit Colors. Das sind nur die Farben des ergebnisses, das eingabe dartboard verwendet die Farben des normalen Eingabedartboards -->
     <color name="bull_off_hit_red">@color/dartboard_red</color>
     <color name="bull_off_hit_green">@color/dartboard_green</color>
     <color name="bull_off_gray_dark">@color/grau_300</color>

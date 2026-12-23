@@ -174,7 +174,7 @@ class TournamentDetailViewModel(
     private val _uiEvent = MutableSharedFlow<TournamentDetailUiEvent>(extraBufferCapacity = 1)
     val uiEvent: SharedFlow<TournamentDetailUiEvent> = _uiEvent.asSharedFlow()
 
-    private val simulationController = TournamentSimulationController(getApplication(), viewModelScope, getApplication<Application>().appContainer)
+    private val simulationController = TournamentSimulationController(viewModelScope, getApplication<Application>().appContainer)
     val simulationOverlayState: StateFlow<SimulationOverlayState?> = simulationController.simulationOverlayState
 
     companion object {

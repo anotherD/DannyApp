@@ -675,7 +675,7 @@ object UIHelper {
      * scrollbare View an – **immer** über `view.overlay`, auch für [RecyclerView].
      *
      * Gradient-Kurve (oben, Positionen 0 → 0.45 → 1.0):
-     *   colorSolid  →  midColor (~35 % Deckkraft)  →  transparent
+     *   colorSolid → midColor (~35 % Deckkraft) → transparent
      * Unten spiegelbildlich.
      *
      * Dynamische Ein-/Ausblendung:

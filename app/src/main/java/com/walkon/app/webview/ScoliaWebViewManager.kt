@@ -22,6 +22,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
+import kotlin.time.Duration.Companion.milliseconds
 
 class ScoliaWebViewManager(
     context: Context,
@@ -161,7 +162,7 @@ class ScoliaWebViewManager(
                 detail: android.webkit.RenderProcessGoneDetail?
             ): Boolean {
                 val didCrash = detail?.didCrash() ?: true
-                Log.e(WalkOnScoliaTag, "WebView Render Process Gone! didCrash: $didCrash")
+                Log.e(WALK_ON_SCOLIA_TAG, "WebView Render Process Gone! didCrash: $didCrash")
                 repository.logDiagnosticWarning("WebView Render Process Gone! didCrash: $didCrash")
                 repository.javaScriptInterface.onWebSocketStateChanged(false)
                 repository.setBrowserActive(false)
@@ -249,13 +250,13 @@ class ScoliaWebViewManager(
     }
 
     private var healthCheckJob: kotlinx.coroutines.Job? = null
-    private val healthCheckScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main + kotlinx.coroutines.SupervisorJob())
+    private val healthCheckScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
 
     fun startLocalHealthCheck() {
         stopLocalHealthCheck()
         healthCheckJob = healthCheckScope.launch {
             while (true) {
-                kotlinx.coroutines.delay(HEALTH_CHECK_INTERVAL_MS)
+                kotlinx.coroutines.delay(HEALTH_CHECK_INTERVAL_MS.milliseconds)
                 try {
                     val js = "(function() { try { return window.__scoliaSockets && window.__scoliaSockets.some(function(s) { return s.readyState === 1; }); } catch(e) { return false; } })();"
                     
@@ -265,7 +266,7 @@ class ScoliaWebViewManager(
                         val isActive = result?.trim()?.lowercase() == "true"
                         if (!isActive) {
                             val msg = "Lokaler Healthcheck: Keine aktiven Sockets gefunden (Ergebnis: $result)"
-                            Log.w(WalkOnScoliaTag, msg)
+                            Log.w(WALK_ON_SCOLIA_TAG, msg)
                             repository.logDiagnosticWarning(msg)
                             repository.javaScriptInterface.onWebSocketStateChanged(false)
                         }
@@ -274,17 +275,17 @@ class ScoliaWebViewManager(
                     // Warten auf Antwort mit Timeout
                     val timeoutStart = System.currentTimeMillis()
                     while (!replied && System.currentTimeMillis() - timeoutStart < HEALTH_CHECK_REPLY_TIMEOUT_MS) {
-                        kotlinx.coroutines.delay(100L)
+                        kotlinx.coroutines.delay(100L.milliseconds)
                     }
 
                     if (!replied) {
                         val msg = "Lokaler Healthcheck: Timeout beim Warten auf JS-Antwort"
-                        Log.w(WalkOnScoliaTag, msg)
+                        Log.w(WALK_ON_SCOLIA_TAG, msg)
                         repository.logDiagnosticWarning(msg)
                         repository.javaScriptInterface.onWebSocketStateChanged(false)
                     }
                 } catch (e: Exception) {
-                    Log.e(WalkOnScoliaTag, "Fehler im lokalen Healthcheck", e)
+                    Log.e(WALK_ON_SCOLIA_TAG, "Fehler im lokalen Healthcheck", e)
                 }
             }
         }
@@ -684,7 +685,7 @@ class ScoliaWebViewManager(
     companion object {
         const val DEFAULT_SCOLIA_URL = "https://game.scoliadarts.com/game"
         private const val TAG = "ScoliaWebViewManager"
-        private const val WalkOnScoliaTag = "WalkOnScolia"
+        private const val WALK_ON_SCOLIA_TAG = "WalkOnScolia"
         private const val HEALTH_CHECK_INTERVAL_MS = 10_000L
         private const val HEALTH_CHECK_REPLY_TIMEOUT_MS = 3_000L
         private const val AUTO_LOGIN_INTERVAL_MS = 300L

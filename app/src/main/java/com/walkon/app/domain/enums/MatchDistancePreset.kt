@@ -8,13 +8,12 @@ import com.walkon.app.R
  * Ermöglicht das Auswählen von Best-of-Legs oder Best-of-Sets Distanzen.
  */
 enum class MatchDistancePreset(
-    val percent: Int,
     @StringRes val labelResId: Int
 ) {
-    ORIGINAL(100, R.string.match_distance_preset_original),
-    SHORTENED(75, R.string.match_distance_preset_shortened),
-    COMPACT(50, R.string.match_distance_preset_compact),
-    RAPID(25, R.string.match_distance_preset_rapid);
+    ORIGINAL(R.string.match_distance_preset_original),
+    SHORTENED(R.string.match_distance_preset_shortened),
+    COMPACT(R.string.match_distance_preset_compact),
+    RAPID(R.string.match_distance_preset_rapid);
 
     companion object {
         val DEFAULT = ORIGINAL

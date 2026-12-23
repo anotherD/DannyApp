@@ -296,7 +296,7 @@
     <dimen name="player_item_stroke_width">@dimen/card_stroke_width_no_scale</dimen>
     <dimen name="player_item_player_text_size">14dp</dimen>
 
-    <dimen name="player_item_spacing">6dp</dimen> <!-- horizontaler abstand zwischen Name,tourcardIcon,LevelBadge -->
+    <dimen name="player_item_spacing">6dp</dimen> <!-- horizontaler Abstand zwischen Name, tourcardIcon, LevelBadge -->
     <dimen name="player_item_tourcard_width">28dp</dimen>
     <dimen name="player_item_tourcard_height">20dp</dimen>
     <dimen name="player_item_skill_width">36dp</dimen>

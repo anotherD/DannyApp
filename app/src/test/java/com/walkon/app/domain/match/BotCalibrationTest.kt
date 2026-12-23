@@ -277,19 +277,19 @@ class BotCalibrationTest {
         }
 
         // Level 25 / Skill 1
-        results.find { it.level == 25 && it.skill == 1 }?.let { lvl25_1 ->
-            assertTrue("Level 25/1 3-Dart-Avg (${lvl25_1.threeDartAvg}) sollte im Bereich 83.0..88.5 liegen", lvl25_1.threeDartAvg in 83.0..88.5)
+        results.find { it.level == 25 && it.skill == 1 }?.let { lvl25s1 ->
+            assertTrue("Level 25/1 3-Dart-Avg (${lvl25s1.threeDartAvg}) sollte im Bereich 83.0..88.5 liegen", lvl25s1.threeDartAvg in 83.0..88.5)
         }
 
         // Level 25 / Skill 5
-        results.find { it.level == 25 && it.skill == 5 }?.let { lvl25_5 ->
-            assertTrue("Level 25/5 3-Dart-Avg (${lvl25_5.threeDartAvg}) sollte im Bereich 90.0..96.0 liegen", lvl25_5.threeDartAvg in 90.0..96.0)
+        results.find { it.level == 25 && it.skill == 5 }?.let { lvl25s5 ->
+            assertTrue("Level 25/5 3-Dart-Avg (${lvl25s5.threeDartAvg}) sollte im Bereich 90.0..96.0 liegen", lvl25s5.threeDartAvg in 90.0..96.0)
         }
 
         // Level 25 / Skill 10
-        results.find { it.level == 25 && it.skill == 10 }?.let { lvl25_10 ->
-            assertTrue("Level 25/10 3-Dart-Avg (${lvl25_10.threeDartAvg}) sollte im Bereich 97.0..104.0 liegen", lvl25_10.threeDartAvg in 97.0..104.0)
-            assertTrue("Level 25/10 Checkout-% (${lvl25_10.checkoutPct}) sollte im Bereich 36..48% liegen", lvl25_10.checkoutPct in 36.0..48.0)
+        results.find { it.level == 25 && it.skill == 10 }?.let { lvl25s10 ->
+            assertTrue("Level 25/10 3-Dart-Avg (${lvl25s10.threeDartAvg}) sollte im Bereich 97.0..104.0 liegen", lvl25s10.threeDartAvg in 97.0..104.0)
+            assertTrue("Level 25/10 Checkout-% (${lvl25s10.checkoutPct}) sollte im Bereich 36..48% liegen", lvl25s10.checkoutPct in 36.0..48.0)
         }
     }
 

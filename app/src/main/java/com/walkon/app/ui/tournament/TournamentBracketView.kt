@@ -931,7 +931,7 @@ class TournamentBracketView @JvmOverloads constructor(
                     if (childView.canScrollVertically(direction)) {
                         return true
                     }
-                    val scrollView = childView.findViewById<ScrollView>(R.id.scrollBracketOpenDraw) ?: findScrollViewRecursive(childView)
+                    val scrollView = childView.findViewById(R.id.scrollBracketOpenDraw) ?: findScrollViewRecursive(childView)
                     if (scrollView != null && scrollView.canScrollVertically(direction)) {
                         return true
                     }

@@ -1,6 +1,5 @@
 package com.walkon.app.ui.tournament
 
-import android.content.Context
 import com.walkon.app.AppContainer
 import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.ui.UIHelper
@@ -11,9 +10,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 class TournamentSimulationController(
-    private val context: Context,
     private val scope: CoroutineScope,
     private val appContainer: AppContainer
 ) {
@@ -34,7 +33,7 @@ class TournamentSimulationController(
             val totalDurationMs = appContainer.settingsManager.tickerTotalDurationMs.coerceAtLeast(0L)
             val stepDelayMs = (totalDurationMs / totalCount.coerceAtLeast(1)).coerceIn(minDelayMs, maxDelayMs)
             if (stepDelayMs > 0L) {
-                delay(stepDelayMs)
+                delay(stepDelayMs.milliseconds)
             }
         }
     }

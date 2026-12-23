@@ -246,13 +246,6 @@ class TournamentRepository(
     }
 
     /**
-     * Liefert einen [Flow] aller Match-Statistiken eines Spielers, absteigend nach Erstellzeitpunkt sortiert.
-     */
-    fun getStatsFlowForPlayer(playerId: Long): Flow<List<MatchPlayerStatsEntity>> {
-        return matchStatsDao.getStatsFlowForPlayer(playerId)
-    }
-
-    /**
      * Ruft alle gespeicherten Spielerstatistiken für einen Spieler in einer bestimmten Saison ab.
      *
      * @throws IllegalArgumentException wenn [seasonId] <= 0.
@@ -304,16 +297,6 @@ class TournamentRepository(
     ): List<UserThrowWithMatchTimestamp> {
         require(careerId > 0L) { "Ungültige Karriere-ID: $careerId" }
         return matchStatsDao.getCompletedUserThrowsForCareer(careerId, userId)
-    }
-
-    /**
-     * Löscht alle gespeicherten Dartwürfe eines bestimmten Matches.
-     *
-     * @throws IllegalArgumentException wenn [matchId] <= 0.
-     */
-    suspend fun clearThrowsForMatch(matchId: Long) {
-        require(matchId > 0L) { "Ungültige Match-ID: $matchId" }
-        matchStatsDao.deleteThrowsForMatch(matchId)
     }
 
     /**
