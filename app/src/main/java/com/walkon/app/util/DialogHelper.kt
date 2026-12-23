@@ -81,6 +81,7 @@ object DialogHelper {
         }
 
         UIHelper.applyVerticalEdgeFadeToHierarchy(window.decorView, R.color.dialog_bg)
+        UIHelper.applyBevelCardBordersToHierarchy(window.decorView)
     }
 
     /**

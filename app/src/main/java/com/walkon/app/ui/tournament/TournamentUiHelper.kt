@@ -277,9 +277,12 @@ object TournamentUiHelper {
             model.status == TournamentStatus.COMPLETED -> {
                 innerLayout?.alpha = 0.65f
                 if (cardView != null) {
-                    cardView.setCardBackgroundColor(ContextCompat.getColor(context, R.color.tournament_card_completed))
-                    cardView.strokeColor = ContextCompat.getColor(context, R.color.tournament_card_stroke_completed)
-                    cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_item_stroke_default)
+                    UIHelper.applyBevelCardBorder(
+                        card = cardView,
+                        fillColorOverride = ContextCompat.getColor(context, R.color.tournament_card_completed),
+                        strokeColorOverride = ContextCompat.getColor(context, R.color.tournament_card_stroke_completed),
+                        strokeWidthPxOverride = context.resources.getDimensionPixelSize(R.dimen.tournament_item_stroke_default)
+                    )
                 }
             }
             isHighlighted -> {
@@ -291,9 +294,12 @@ object TournamentUiHelper {
             else -> {
                 innerLayout?.alpha = 1.0f
                 if (cardView != null) {
-                    cardView.setCardBackgroundColor(ContextCompat.getColor(context, R.color.tournament_card_planned))
-                    cardView.strokeColor = ContextCompat.getColor(context, R.color.tournament_card_stroke_planned)
-                    cardView.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.tournament_item_stroke_default)
+                    UIHelper.applyBevelCardBorder(
+                        card = cardView,
+                        fillColorOverride = ContextCompat.getColor(context, R.color.tournament_card_planned),
+                        strokeColorOverride = ContextCompat.getColor(context, R.color.tournament_card_stroke_planned),
+                        strokeWidthPxOverride = context.resources.getDimensionPixelSize(R.dimen.tournament_item_stroke_default)
+                    )
                 }
             }
         }
@@ -450,13 +456,13 @@ object TournamentUiHelper {
             isEtQualifier -> R.color.tournament_card_stroke_et_qualifier to R.color.tournament_card_european_tour
             else -> R.color.tournament_card_stroke_players_championship to R.color.tournament_card_players_championship
         }
-        // beim hero wird hier immer null übergeben, es greift also tour_hero_stroke_width
-        // bei kalender immer default(tournament_card_stroke_thick), der bind wird aber nur bei aktiven aufgerufen
-        if (strokeWidthResId != null) {
-            card.strokeWidth = context.resources.getDimensionPixelSize(strokeWidthResId)
-        }
-        card.strokeColor = ContextCompat.getColor(context, strokeColorRes)
-        card.setCardBackgroundColor(ContextCompat.getColor(context, bgColorRes))
+        val strokeWidthPx = strokeWidthResId?.let { context.resources.getDimensionPixelSize(it) }
+        UIHelper.applyBevelCardBorder(
+            card = card,
+            fillColorOverride = ContextCompat.getColor(context, bgColorRes),
+            strokeColorOverride = ContextCompat.getColor(context, strokeColorRes),
+            strokeWidthPxOverride = strokeWidthPx
+        )
     }
 
     fun bindTournamentHeader(

@@ -6,25 +6,31 @@
 
     <!-- Graustufen-Skala (von dunkel nach hell) -->
     <color name="black">#FF000000</color>
-    <color name="grau_050">#FF0D0D0D</color>
-    <color name="grau_100">#FF121212</color>
-    <color name="grau_150">#FF181818</color>
-    <color name="grau_200">#FF1C1C1C</color>
-    <color name="grau_250">#FF222222</color>
-    <color name="grau_300">#FF2A2A2A</color>
-    <color name="grau_350">#FF2C2C2C</color>
-    <color name="grau_400">#FF2E2E2E</color>
-    <color name="grau_450">#FF333333</color>
-    <color name="grau_500">#FF373737</color>
-    <color name="grau_550">#FF383838</color>
-    <color name="grau_600">#FF4A4A4A</color>
-    <color name="grau_650">#FF616161</color>
-    <color name="grau_700">#FF757575</color>
-    <color name="grau_750">#FF9E9E9E</color>
-    <color name="grau_800">#FFBDBDBD</color>
-    <color name="grau_850">#FFC4C4C4</color>
-    <color name="grau_900">#FFCCCCCC</color>
-    <color name="grau_950">#FFF5F5F5</color>
+    <color name="grau_050">#FF0D0D0D</color> <!-- rgb(13, 13, 13) -->
+
+    <color name="grau_100">#FF121212</color> <!-- rgb(18, 18, 18) -->
+    <!--color name="grau_100">#FF0B0B17</color--> <!-- rgb(18, 18, 18)   11 11 23 -->
+
+    <color name="grau_150">#FF181818</color> <!-- rgb(24, 24, 24) -->
+    <!--color name="grau_150">#FF1E222E</color--> <!-- rgb(24, 24, 24)      30 34 46 -->
+
+    <color name="grau_200">#FF1C1C1C</color> <!-- rgb(28, 28, 28) -->
+    <color name="grau_250">#FF222222</color> <!-- rgb(34, 34, 34) -->
+    <color name="grau_300">#FF2A2A2A</color> <!-- rgb(42, 42, 42) -->
+    <color name="grau_350">#FF2C2C2C</color> <!-- rgb(44, 44, 44) -->
+    <color name="grau_400">#FF2E2E2E</color> <!-- rgb(46, 46, 46) -->
+    <color name="grau_450">#FF333333</color> <!-- rgb(51, 51, 51) -->
+    <color name="grau_500">#FF373737</color> <!-- rgb(55, 55, 55) -->
+    <color name="grau_550">#FF383838</color> <!-- rgb(56, 56, 56) -->
+    <color name="grau_600">#FF4A4A4A</color> <!-- rgb(74, 74, 74) -->
+    <color name="grau_650">#FF616161</color> <!-- rgb(97, 97, 97) -->
+    <color name="grau_700">#FF757575</color> <!-- rgb(117, 117, 117) -->
+    <color name="grau_750">#FF9E9E9E</color> <!-- rgb(158, 158, 158) -->
+    <color name="grau_800">#FFBDBDBD</color> <!-- rgb(189, 189, 189) -->
+    <color name="grau_850">#FFC4C4C4</color> <!-- rgb(196, 196, 196) -->
+    <color name="grau_900">#FFCCCCCC</color> <!-- rgb(204, 204, 204) -->
+    <color name="grau_950">#FFF5F5F5</color> <!-- rgb(245, 245, 245) -->
+
     <color name="white">#FFFFFFFF</color>
 
     <!-- Rot-Skala (von dunkel nach hell) -->

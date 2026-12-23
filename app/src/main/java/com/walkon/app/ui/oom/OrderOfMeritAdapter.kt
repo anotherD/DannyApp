@@ -57,11 +57,14 @@ class OrderOfMeritAdapter(
 
         holder.card.setOnClickListener { onItemClick(entry) }
 
+        UIHelper.applyBevelCardBorder(
+            holder.card,
+            fillColorOverride = context.getColor(if (entry.isUser) R.color.match_card_user else R.color.card_bg),
+            strokeColorOverride = context.getColor(if (entry.isUser) R.color.match_card_stroke_user else R.color.card_stroke)
+        )
         if (entry.isUser) {
-            holder.card.setCardBackgroundColor(context.getColor(R.color.match_card_user))
             holder.tvPlayerName.setTextColor(context.getColor(R.color.text_accent))
         } else {
-            holder.card.setCardBackgroundColor(context.getColor(R.color.card_bg))
             holder.tvPlayerName.setTextColor(context.getColor(R.color.text_primary))
         }
     }

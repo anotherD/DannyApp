@@ -14,6 +14,7 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PixelFormat
+import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
@@ -801,6 +802,70 @@ object UIHelper {
     }
 
     /**
+     * Wendet einen einheitlichen Lichtschein-Rahmen auf eine [MaterialCardView] an.
+     * Ausgenommen sind Karten mit [MatchTabCardDrawable].
+     */
+    fun applyBevelCardBorder(
+        card: MaterialCardView,
+        fillColorOverride: Int? = null,
+        strokeColorOverride: Int? = null,
+        strokeWidthPxOverride: Int? = null
+    ) {
+        if (card.background is MatchTabCardDrawable) return
+
+        val bevelDrawable = card.background as? BevelCardDrawable
+        val fillColor = fillColorOverride
+            ?: bevelDrawable?.fillColor
+            ?: card.cardBackgroundColor?.defaultColor
+            ?: ContextCompat.getColor(card.context, R.color.card_bg)
+
+        val strokeColor = strokeColorOverride
+            ?: bevelDrawable?.strokeColor
+            ?: card.strokeColorStateList?.defaultColor
+            ?: ContextCompat.getColor(card.context, R.color.card_stroke)
+
+        val strokeWidthPx = (strokeWidthPxOverride
+            ?: bevelDrawable?.strokeWidthPx?.toInt()
+            ?: card.strokeWidth).toFloat()
+
+        val cornerRadiusPx = bevelDrawable?.cornerRadiusPx ?: card.radius
+
+        card.strokeWidth = 0
+        card.cardElevation = 0f
+        card.setCardBackgroundColor(Color.TRANSPARENT)
+
+        if (bevelDrawable != null) {
+            bevelDrawable.fillColor = fillColor
+            bevelDrawable.strokeColor = strokeColor
+            bevelDrawable.strokeWidthPx = strokeWidthPx
+            bevelDrawable.cornerRadiusPx = cornerRadiusPx
+            card.invalidate()
+        } else {
+            card.background = BevelCardDrawable(
+                fillColor = fillColor,
+                strokeColor = strokeColor,
+                strokeWidthPx = strokeWidthPx,
+                cornerRadiusPx = cornerRadiusPx
+            )
+        }
+    }
+
+    /**
+     * Durchläuft [rootView] rekursiv und wendet [applyBevelCardBorder] auf alle
+     * [MaterialCardView]-Instanzen an.
+     */
+    fun applyBevelCardBordersToHierarchy(rootView: View) {
+        when (rootView) {
+            is MaterialCardView -> applyBevelCardBorder(rootView)
+            is ViewGroup -> {
+                for (i in 0 until rootView.childCount) {
+                    applyBevelCardBordersToHierarchy(rootView.getChildAt(i))
+                }
+            }
+        }
+    }
+
+    /**
      * Durchläuft [rootView] rekursiv und wendet [attachVerticalEdgeFade] automatisch
      * auf alle vertikalen [RecyclerView]s, [ScrollView]s und [NestedScrollView]s an.
      */
@@ -1045,6 +1110,7 @@ private class MatchTabCardDrawable(
 
         canvas.drawPath(path, fillPaint)
         if (strokeWidthPx > 0f) {
+            strokePaint.shader = createBevelStrokeShader(bounds.width().toFloat(), bounds.height().toFloat(), strokeColor)
             canvas.drawPath(path, strokePaint)
         }
     }
@@ -1062,3 +1128,68 @@ private class MatchTabCardDrawable(
     @Suppress("DEPRECATION")
     override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 }
+
+private class BevelCardDrawable(
+    var fillColor: Int,
+    var strokeColor: Int,
+    var strokeWidthPx: Float,
+    var cornerRadiusPx: Float
+) : Drawable() {
+    private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+    }
+    private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+    }
+    private val rectF = RectF()
+
+    override fun draw(canvas: Canvas) {
+        val bounds = bounds
+        if (bounds.isEmpty) return
+
+        val halfStroke = strokeWidthPx / 2f
+        rectF.set(
+            bounds.left + halfStroke,
+            bounds.top + halfStroke,
+            bounds.right - halfStroke,
+            bounds.bottom - halfStroke
+        )
+
+        fillPaint.color = fillColor
+        canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, fillPaint)
+
+        if (strokeWidthPx > 0f) {
+            strokePaint.strokeWidth = strokeWidthPx
+            strokePaint.shader = createBevelStrokeShader(bounds.width().toFloat(), bounds.height().toFloat(), strokeColor)
+            canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+        }
+    }
+
+    override fun setAlpha(alpha: Int) {
+        fillPaint.alpha = alpha
+        strokePaint.alpha = alpha
+    }
+
+    override fun setColorFilter(colorFilter: ColorFilter?) {
+        fillPaint.colorFilter = colorFilter
+        strokePaint.colorFilter = colorFilter
+    }
+
+    @Suppress("DEPRECATION")
+    override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
+}
+
+private fun createBevelStrokeShader(width: Float, height: Float, baseStrokeColor: Int): Shader {
+    val shadowColor = ColorUtils.blendARGB(baseStrokeColor, Color.BLACK, 0.45f)
+    val highlightColor = ColorUtils.blendARGB(baseStrokeColor, Color.WHITE, 0.35f)
+    return LinearGradient(
+        0f,
+        height,
+        width,
+        0f,
+        intArrayOf(shadowColor, baseStrokeColor, highlightColor),
+        floatArrayOf(0f, 0.5f, 1f),
+        Shader.TileMode.CLAMP
+    )
+}
+
