@@ -476,7 +476,7 @@
     <dimen name="stats_matches_name_margin_h">6dp</dimen>
     <dimen name="stats_matches_card_margin_top">6dp</dimen>
     <dimen name="stats_matches_tournament_header_margin_top">6dp</dimen>
-    <dimen name="stats_matches_tournament_header_margin_bottom">3dp</dimen>
+    <dimen name="stats_matches_tournament_header_margin_bottom">4dp</dimen>
 
     <!-- ==================== Career Stats Period Table [curve=medium] ==================== -->
     <dimen name="stats_table_multiline_spacing">3dp</dimen>
