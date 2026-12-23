@@ -482,14 +482,7 @@ object UIHelper {
             else -> ContextCompat.getColor(context, R.color.match_card_completed)
         }
 
-        val cardStrokeColor = ContextCompat.getColor(
-            context,
-            if (isHighlightedUser) R.color.match_card_stroke_user else R.color.match_card_stroke_default
-        )
         val badgeStrokeWidth = context.resources.getDimensionPixelSize(R.dimen.match_card_stroke_width)
-
-        card.setCardBackgroundColor(cardBg)
-        card.strokeColor = cardStrokeColor
 
         if (matchIndexBadge != null) {
             matchIndexBadge.background = null
@@ -542,7 +535,6 @@ object UIHelper {
             matchIndexBadge.tag = badgeLayoutListener
         } else {
             card.setCardBackgroundColor(cardBg)
-            card.strokeColor = cardStrokeColor
         }
 
         if (item.isCompleted) {
@@ -806,7 +798,8 @@ object UIHelper {
     fun applyBevelCardBorder(
         card: MaterialCardView,
         fillColorOverride: Int? = null,
-        strokeWidthPxOverride: Int? = null
+        strokeWidthPxOverride: Int? = null,
+        isInsetOverride: Boolean? = null
     ) {
         if (card.background is MatchTabCardDrawable) return
 
@@ -822,6 +815,10 @@ object UIHelper {
 
         val cornerRadiusPx = bevelDrawable?.cornerRadiusPx ?: card.radius
 
+        val isInset = isInsetOverride
+            ?: bevelDrawable?.isInset
+            ?: (fillColor == ContextCompat.getColor(card.context, R.color.dialog_card_bg))
+
         card.strokeWidth = 0
         card.cardElevation = 0f
         card.setCardBackgroundColor(Color.TRANSPARENT)
@@ -830,12 +827,14 @@ object UIHelper {
             bevelDrawable.fillColor = fillColor
             bevelDrawable.strokeWidthPx = strokeWidthPx
             bevelDrawable.cornerRadiusPx = cornerRadiusPx
+            bevelDrawable.isInset = isInset
             card.invalidate()
         } else {
             card.background = BevelCardDrawable(
                 fillColor = fillColor,
                 strokeWidthPx = strokeWidthPx,
-                cornerRadiusPx = cornerRadiusPx
+                cornerRadiusPx = cornerRadiusPx,
+                isInset = isInset
             )
         }
     }
@@ -1136,7 +1135,8 @@ private class MatchTabCardDrawable(
 private class BevelCardDrawable(
     var fillColor: Int,
     var strokeWidthPx: Float,
-    var cornerRadiusPx: Float
+    var cornerRadiusPx: Float,
+    var isInset: Boolean = false
 ) : Drawable() {
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
@@ -1158,7 +1158,9 @@ private class BevelCardDrawable(
             bounds.bottom - halfStroke
         )
 
-        val (shadowColor, highlightColor) = computeBevelColors(fillColor)
+        val (rawShadowColor, rawHighlightColor) = computeBevelColors(fillColor)
+        val topRightColor = if (isInset) rawShadowColor else rawHighlightColor
+        val bottomLeftColor = if (isInset) rawHighlightColor else rawShadowColor
 
         fillPaint.color = fillColor
         canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, fillPaint)
@@ -1169,9 +1171,9 @@ private class BevelCardDrawable(
             val h = bounds.height().toFloat()
             val cornerZone = cornerRadiusPx.coerceAtLeast(strokeWidthPx)
 
-            // 1. Obere Rahmenlinie + Ecke oben-rechts (highlightColor)
+            // 1. Obere Rahmenlinie + Ecke oben-rechts (topRightColor)
             strokePaint.shader = null
-            strokePaint.color = highlightColor
+            strokePaint.color = topRightColor
             canvas.withSave {
                 canvas.clipRect(RectF(0f, 0f, w, strokeWidthPx))
                 canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
@@ -1181,15 +1183,15 @@ private class BevelCardDrawable(
                 canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
             }
 
-            // 2. Rechte Rahmenlinie (highlightColor)
+            // 2. Rechte Rahmenlinie (topRightColor)
             canvas.withSave {
                 canvas.clipRect(RectF(w - strokeWidthPx, cornerZone, w, h))
                 canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
             }
 
-            // 3. Linke & Untere Rahmenlinie + Ecke unten-links (shadowColor)
+            // 3. Linke & Untere Rahmenlinie + Ecke unten-links (bottomLeftColor)
             strokePaint.shader = null
-            strokePaint.color = shadowColor
+            strokePaint.color = bottomLeftColor
             canvas.withSave {
                 canvas.clipRect(RectF(0f, cornerZone, cornerZone, h))
                 canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
@@ -1203,7 +1205,7 @@ private class BevelCardDrawable(
             strokePaint.shader = LinearGradient(
                 0f, strokeWidthPx,
                 0f, cornerZone.coerceAtLeast(strokeWidthPx + 1f),
-                intArrayOf(highlightColor, fillColor, shadowColor),
+                intArrayOf(topRightColor, fillColor, bottomLeftColor),
                 floatArrayOf(0f, 0.5f, 1f),
                 Shader.TileMode.CLAMP
             )
@@ -1216,7 +1218,7 @@ private class BevelCardDrawable(
             strokePaint.shader = LinearGradient(
                 w - cornerZone, 0f,
                 (w - strokeWidthPx).coerceAtLeast(w - cornerZone + 1f), 0f,
-                intArrayOf(shadowColor, fillColor, highlightColor),
+                intArrayOf(bottomLeftColor, fillColor, topRightColor),
                 floatArrayOf(0f, 0.5f, 1f),
                 Shader.TileMode.CLAMP
             )
