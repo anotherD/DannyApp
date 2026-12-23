@@ -278,7 +278,8 @@ class CareerStatsViewModel(
                         winnerId = item.matchUiModel.match.winnerId,
                         isSetFormat = isSetFormat,
                         tournamentName = item.tournamentName,
-                        roundDisplayName = TournamentUiHelper.getDisplayRoundName(item.matchUiModel.match.round, getApplication())
+                        roundDisplayName = TournamentUiHelper.getDisplayRoundName(item.matchUiModel.match.round, getApplication()),
+                        durationMillis = item.durationMillis
                     )
                 )
             } catch (e: Exception) {

@@ -859,6 +859,7 @@ class LiveMatchActivity : BaseActivity() {
             isSetFormat = event.isSetFormat,
             tournamentName = event.tournamentName,
             roundDisplayName = event.roundDisplayName,
+            durationMillis = event.durationMillis,
             onDismiss = { finish() }
         )
     }

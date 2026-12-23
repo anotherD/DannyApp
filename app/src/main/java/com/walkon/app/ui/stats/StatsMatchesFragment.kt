@@ -122,6 +122,7 @@ class StatsMatchesFragment : Fragment(R.layout.fragment_stats_matches) {
                                         isSetFormat = event.isSetFormat,
                                         tournamentName = event.tournamentName,
                                         roundDisplayName = event.roundDisplayName,
+                                        durationMillis = event.durationMillis,
                                         titleResId = R.string.match_stats_dialog_title
                                     )
                                 }

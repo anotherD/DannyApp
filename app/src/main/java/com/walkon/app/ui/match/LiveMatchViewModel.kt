@@ -62,7 +62,8 @@ sealed interface LiveMatchUiEvent {
         val winnerId: Long?,
         val isSetFormat: Boolean,
         val tournamentName: String,
-        val roundDisplayName: String
+        val roundDisplayName: String,
+        val durationMillis: Long = 0L
     ) : LiveMatchUiEvent
     data class ShowMessage(val text: String) : LiveMatchUiEvent
 }
@@ -1151,7 +1152,8 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
                 winnerId = winnerId,
                 isSetFormat = isSetFormat,
                 tournamentName = currentTournamentName,
-                roundDisplayName = currentRoundDisplayName
+                roundDisplayName = currentRoundDisplayName,
+                durationMillis = totalDurationMillis
             )
         )
     }

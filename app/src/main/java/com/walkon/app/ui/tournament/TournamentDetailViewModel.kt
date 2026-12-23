@@ -135,7 +135,8 @@ sealed interface TournamentDetailUiEvent {
         val winnerId: Long?,
         val isSetFormat: Boolean,
         val tournamentName: String,
-        val roundDisplayName: String
+        val roundDisplayName: String,
+        val durationMillis: Long = 0L
     ) : TournamentDetailUiEvent
 }
 
@@ -870,7 +871,8 @@ class TournamentDetailViewModel(
                         winnerId = matchModel.match.winnerId,
                         isSetFormat = isSetFormat,
                         tournamentName = tournament.name,
-                        roundDisplayName = TournamentUiHelper.getDisplayRoundName(matchModel.match.round, getApplication())
+                        roundDisplayName = TournamentUiHelper.getDisplayRoundName(matchModel.match.round, getApplication()),
+                        durationMillis = matchModel.match.durationMillis
                     )
                 )
             } catch (exception: Exception) {

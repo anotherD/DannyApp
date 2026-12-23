@@ -315,7 +315,7 @@
     <dimen name="oom_row_padding_v">8dp</dimen>
     <dimen name="oom_card_corner_radius">@dimen/card_compact_corner_radius_no_scale</dimen>
     <dimen name="oom_card_stroke_width">@dimen/card_stroke_width_no_scale</dimen>
-    <dimen name="oom_rank_text_size">8dp</dimen>
+    <dimen name="oom_rank_text_size">10dp</dimen>
     <dimen name="oom_player_text_size">14dp</dimen>
     <dimen name="oom_money_text_size">14dp</dimen>
     <dimen name="oom_row_tourcard_spacing">6dp</dimen> <!-- horizontaler Abstand zwischen tourcardIcon, LevelBadge -->
@@ -457,6 +457,7 @@
     <dimen name="match_stats_section_title_size">13dp</dimen>
     <dimen name="match_stats_header_player_size">14dp</dimen>
     <dimen name="match_stats_header_sub_size">12dp</dimen>
+    <dimen name="match_stats_duration_margin_top">2dp</dimen>
     <dimen name="match_stats_row_padding_v">4dp</dimen>
     <dimen name="match_stats_row_text_size">13dp</dimen>
     <dimen name="match_stats_center_col_width">128dp</dimen>

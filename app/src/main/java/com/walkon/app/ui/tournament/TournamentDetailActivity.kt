@@ -271,6 +271,7 @@ class TournamentDetailActivity : BaseActivity() {
                                     isSetFormat = event.isSetFormat,
                                     tournamentName = event.tournamentName,
                                     roundDisplayName = event.roundDisplayName,
+                                    durationMillis = event.durationMillis,
                                     titleResId = R.string.match_stats_dialog_title
                                 )
                             }

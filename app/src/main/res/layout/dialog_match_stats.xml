@@ -18,6 +18,20 @@
         android:maxLines="1"
         android:ellipsize="end" />
 
+    <TextView
+        android:id="@+id/tvMatchStatsDuration"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/match_stats_duration_margin_top"
+        android:gravity="center"
+        android:textSize="@dimen/match_stats_header_sub_size"
+        android:textColor="@color/text_secondary"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:visibility="gone"
+        tools:text="Spieldauer: 14:32 min"
+        tools:visibility="visible" />
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -30,6 +30,7 @@ object MatchStatsDialog {
         isSetFormat: Boolean,
         tournamentName: String,
         roundDisplayName: String,
+        durationMillis: Long = 0L,
         @StringRes titleResId: Int = R.string.live_match_finished_title,
         onDismiss: (() -> Unit)? = null
     ) {
@@ -37,6 +38,17 @@ object MatchStatsDialog {
 
         val tvSubtitle = dialogView.findViewById<TextView>(R.id.tvMatchStatsSubtitle)
         tvSubtitle.text = context.getString(R.string.match_stats_subtitle_format, tournamentName, roundDisplayName)
+
+        val tvMatchStatsDuration = dialogView.findViewById<TextView>(R.id.tvMatchStatsDuration)
+        if (durationMillis > 0L) {
+            val totalSeconds = durationMillis / 1000L
+            val minutes = totalSeconds / 60
+            val seconds = totalSeconds % 60
+            tvMatchStatsDuration.text = context.getString(R.string.match_stats_duration_format, minutes, seconds)
+            tvMatchStatsDuration.visibility = View.VISIBLE
+        } else {
+            tvMatchStatsDuration.visibility = View.GONE
+        }
 
         val tvP1 = dialogView.findViewById<TextView>(R.id.tvMatchStatsPlayer1)
         val tvP2 = dialogView.findViewById<TextView>(R.id.tvMatchStatsPlayer2)
