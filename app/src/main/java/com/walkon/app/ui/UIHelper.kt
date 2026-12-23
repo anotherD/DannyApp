@@ -451,7 +451,8 @@ object UIHelper {
         player2Name: TextView,
         player2Score: TextView,
         matchIndexBadge: TextView? = null,
-        scoreDivider: TextView? = null
+        scoreDivider: TextView? = null,
+        highlightUserMatch: Boolean = true
     ) {
         val context = card.context
         val match = item.match
@@ -472,15 +473,17 @@ object UIHelper {
             scoreDivider?.visibility = View.VISIBLE
         }
 
+        val isHighlightedUser = item.isUserMatch && highlightUserMatch
+
         val cardBg = when {
-            item.isUserMatch -> ContextCompat.getColor(context, R.color.match_card_user)
+            isHighlightedUser -> ContextCompat.getColor(context, R.color.match_card_user)
             !item.isCompleted -> ContextCompat.getColor(context, R.color.match_card_pending)
             else -> ContextCompat.getColor(context, R.color.match_card_completed)
         }
 
         val cardStrokeColor = ContextCompat.getColor(
             context,
-            if (item.isUserMatch) R.color.match_card_stroke_user else R.color.match_card_stroke_default
+            if (isHighlightedUser) R.color.match_card_stroke_user else R.color.match_card_stroke_default
         )
         val badgeStrokeWidth = context.resources.getDimensionPixelSize(R.dimen.match_card_stroke_width)
 

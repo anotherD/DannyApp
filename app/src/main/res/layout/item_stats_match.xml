@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingTop="@dimen/stats_matches_card_margin_top"
+    android:paddingBottom="0dp">
+
+    <!-- Board Header (for qualifier tournaments / headers) -->
+    <LinearLayout
+        android:id="@+id/layoutTournamentHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/stats_matches_tournament_header_margin_top"
+        android:layout_marginBottom="@dimen/stats_matches_tournament_header_margin_bottom"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvTournamentHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_section_headline"
+            android:textSize="@dimen/match_card_badge_size"
+            android:textStyle="bold"
+            tools:text="World Championship (Saison 1)" />
+    </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardMatch"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="0dp"
+        style="@style/Widget.WalkOn.Card.Compact"
+        app:cardCornerRadius="@dimen/match_card_corner_radius"
+        app:strokeWidth="@dimen/match_card_stroke_width"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutTournamentHeader">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/match_card_padding_h"
+            android:paddingTop="@dimen/match_card_badge_top_inset"
+            android:paddingBottom="@dimen/match_card_padding_v">
+
+            <!-- Zeile 1: Links (Date) -->
+            <TextView
+                android:id="@+id/tvMatchDate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="0dp"
+                android:layout_marginEnd="@dimen/stats_matches_name_margin_h"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/stats_matches_date_size"
+                app:layout_constraintBottom_toBottomOf="@id/tvScoreDivider"
+                app:layout_constraintEnd_toStartOf="@id/tvUserScore"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tvScoreDivider"
+                tools:text="15.03.2027" />
+
+            <!-- Zeile 1: Mitte (Score) -->
+            <TextView
+                android:id="@+id/tvUserScore"
+                android:layout_width="@dimen/match_card_score_width"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/match_card_score_size"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="@id/tvScoreDivider"
+                app:layout_constraintEnd_toStartOf="@id/tvScoreDivider"
+                app:layout_constraintTop_toTopOf="@id/tvScoreDivider"
+                tools:text="6" />
+
+            <TextView
+                android:id="@+id/tvScoreDivider"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/match_score_divider"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/match_card_divider_size"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvOpponentScore"
+                android:layout_width="@dimen/match_card_score_width"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/match_card_score_size"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="@id/tvScoreDivider"
+                app:layout_constraintStart_toEndOf="@id/tvScoreDivider"
+                app:layout_constraintTop_toTopOf="@id/tvScoreDivider"
+                tools:text="4" />
+
+            <!-- Zeile 1: Rechts (Opponent Name) -->
+            <TextView
+                android:id="@+id/tvOpponentName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/match_card_name_margin_h"
+                android:layout_marginEnd="0dp"
+                android:ellipsize="end"
+                android:gravity="end"
+                android:maxLines="1"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/match_card_name_size"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="@id/tvScoreDivider"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvOpponentScore"
+                app:layout_constraintTop_toTopOf="@id/tvScoreDivider"
+                tools:text="Michael van Gerwen" />
+
+            <!-- Zeile 2: Meta-Informationen -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/stats_matches_row_spacing"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvScoreDivider">
+
+                <TextView
+                    android:id="@+id/tvMatchDuration"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/stats_matches_meta_size"
+                    tools:text="Dauer: 12:34 min" />
+
+                <TextView
+                    android:id="@+id/tvMatchAverage"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/stats_matches_meta_size"
+                    tools:text="Avg. 85.50" />
+
+                <TextView
+                    android:id="@+id/tvMatchCheckout"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:gravity="end"
+                    android:maxLines="1"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/stats_matches_meta_size"
+                    tools:text="Checkout: 40%" />
+
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Match Index Badge centered vertically on top borderline of cardMatch -->
+    <TextView
+        android:id="@+id/tvMatchRoundIndex"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/match_card_badge_pad_h"
+        android:paddingTop="@dimen/match_badge_padding_v"
+        android:paddingBottom="@dimen/match_badge_padding_v"
+        android:textColor="@color/text_secondary"
+        android:textSize="@dimen/match_card_badge_size"
+        app:layout_constraintEnd_toEndOf="@id/cardMatch"
+        app:layout_constraintStart_toStartOf="@id/cardMatch"
+        app:layout_constraintTop_toTopOf="@id/cardMatch"
+        tools:text="Runde 1" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

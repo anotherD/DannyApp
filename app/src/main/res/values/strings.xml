@@ -542,13 +542,22 @@
 
     <!-- Career Statistics -->
     <string name="stats_title">Statistiken</string>
-    <string name="stats_tab_recent_matches">Letzte Spiele</string>
+    <string name="stats_tab_stats_matches">Letzte Spiele</string>
     <string name="stats_tab_day">Tag</string>
     <string name="stats_tab_month">Monat</string>
     <string name="stats_tab_year">Jahr</string>
-    <string name="stats_recent_matches_empty">Noch keine abgeschlossenen Spiele vorhanden.</string>
+    <string name="stats_matches_sort_date">Datum</string>
+    <string name="stats_matches_sort_duration">Dauer</string>
+    <string name="stats_matches_sort_avg">Avg.</string>
+    <string name="stats_matches_sort_checkout">Checkout</string>
+    <string name="stats_matches_empty">Noch keine abgeschlossenen Spiele vorhanden.</string>
+    <string name="stats_match_duration_format">Dauer: %1$d:%2$02d min</string>
+    <string name="stats_match_duration_none">Dauer: -</string>
+    <string name="stats_match_avg_format">Avg. %1$.2f</string>
+    <string name="stats_match_checkout_format">Checkout: %1$d%%</string>
+    <string name="stats_match_checkout_none">Checkout: -</string>
     <string name="stats_period_empty">Noch keine Spielstatistiken für diesen Zeitraum vorhanden.</string>
-    <string name="stats_tournament_season_header">%1$s (Saison %2$d)</string>
+    <string name="stats_matches_tournament_season_header">%1$s (Saison %2$d)</string>
 
     <string name="stats_group_general">Allgemein</string>
     <string name="stats_row_legs">Legs</string>

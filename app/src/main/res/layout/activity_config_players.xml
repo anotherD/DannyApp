@@ -18,8 +18,8 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="@dimen/screen_margin_h"
-        android:paddingTop="@dimen/players_sort_padding_top"
-        android:paddingBottom="@dimen/players_sort_padding_bottom"
+        android:paddingTop="@dimen/chip_sort_padding_top"
+        android:paddingBottom="@dimen/chip_sort_padding_bottom"
         app:layout_constrainedWidth="true"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -28,9 +28,9 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/players_sort_label_margin_end"
+            android:layout_marginEnd="@dimen/chip_sort_label_margin_end"
             android:text="@string/sort_by_label"
-            android:textSize="@dimen/players_sort_label_size"
+            android:textSize="@dimen/chip_sort_label_size"
             android:textStyle="bold" />
 
         <com.google.android.material.chip.ChipGroup

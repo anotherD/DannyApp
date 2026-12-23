@@ -37,12 +37,12 @@
             app:singleLine="true">
 
             <com.google.android.material.chip.Chip
-                android:id="@+id/chipStatsRecentMatches"
+                android:id="@+id/chipStatsMatches"
                 style="@style/Widget.WalkOn.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="@string/stats_tab_recent_matches" />
+                android:text="@string/stats_tab_stats_matches" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipStatsDay"

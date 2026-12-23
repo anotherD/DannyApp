@@ -63,7 +63,7 @@ class CareerStatsActivity : BaseActivity() {
 
             override fun createFragment(position: Int): Fragment {
                 return when (position) {
-                    0 -> RecentMatchesFragment.newInstance()
+                    0 -> StatsMatchesFragment.newInstance()
                     1 -> PeriodStatsFragment.newInstance(StatsPeriodGranularity.DAY)
                     2 -> PeriodStatsFragment.newInstance(StatsPeriodGranularity.MONTH)
                     3 -> PeriodStatsFragment.newInstance(StatsPeriodGranularity.YEAR)
@@ -84,7 +84,7 @@ class CareerStatsActivity : BaseActivity() {
         chipGroupStatsTabs.setOnCheckedStateChangeListener { _, checkedIds ->
             val checkedId = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
             val tabIndex = when (checkedId) {
-                R.id.chipStatsRecentMatches -> 0
+                R.id.chipStatsMatches -> 0
                 R.id.chipStatsDay -> 1
                 R.id.chipStatsMonth -> 2
                 R.id.chipStatsYear -> 3
@@ -119,11 +119,11 @@ class CareerStatsActivity : BaseActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 statsViewModel.selectedTab.collect { tabIndex ->
                     val chipId = when (tabIndex) {
-                        0 -> R.id.chipStatsRecentMatches
+                        0 -> R.id.chipStatsMatches
                         1 -> R.id.chipStatsDay
                         2 -> R.id.chipStatsMonth
                         3 -> R.id.chipStatsYear
-                        else -> R.id.chipStatsRecentMatches
+                        else -> R.id.chipStatsMatches
                     }
                     if (chipGroupStatsTabs.checkedChipId != chipId) {
                         chipGroupStatsTabs.check(chipId)

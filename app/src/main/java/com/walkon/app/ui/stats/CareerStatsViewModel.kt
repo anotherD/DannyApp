@@ -6,6 +6,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.walkon.app.appContainer
 import com.walkon.app.data.db.PLACEHOLDER_OPEN_DRAW_ID
+import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.MatchDistancePreset
 import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.enums.TournamentEvent
@@ -13,6 +14,7 @@ import com.walkon.app.domain.usecase.CareerPeriodStatsColumn
 import com.walkon.app.domain.usecase.QualificationHelper
 import com.walkon.app.domain.usecase.StatsPeriodGranularity
 import com.walkon.app.ui.model.MatchUiModel
+import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.tournament.TournamentDetailMapper
 import com.walkon.app.ui.tournament.TournamentDetailUiEvent
 import com.walkon.app.ui.tournament.TournamentUiHelper
@@ -24,13 +26,23 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-data class RecentMatchUiItem(
+enum class StatsMatchesSortOption { DATE, DURATION, AVERAGE, CHECKOUT }
+
+data class StatsMatchUiItem(
     val matchUiModel: MatchUiModel,
     val tournamentId: Long,
     val tournamentName: String,
     val event: TournamentEvent,
     val seasonNumber: Int,
-    val showTournamentHeader: Boolean
+    val showTournamentHeader: Boolean,
+    val opponentUi: PlayerUiInfo,
+    val userScore: Int,
+    val opponentScore: Int,
+    val isUserWinner: Boolean,
+    val completedAt: Long?,
+    val durationMillis: Long,
+    val userThreeDartAverage: Double?,
+    val userCheckoutPercentage: Int?
 )
 
 class CareerStatsViewModel(
@@ -47,9 +59,10 @@ class CareerStatsViewModel(
     private val seasonRepository = appContainer.seasonRepository
 
     val selectedTab: StateFlow<Int> = savedStateHandle.getStateFlow("state_selected_tab", 0)
+    val statstMatchesSort: StateFlow<StatsMatchesSortOption> = savedStateHandle.getStateFlow("state_stats_matches_sort", StatsMatchesSortOption.DATE)
 
-    private val _recentMatches = MutableStateFlow<List<RecentMatchUiItem>>(emptyList())
-    val recentMatches: StateFlow<List<RecentMatchUiItem>> = _recentMatches.asStateFlow()
+    private val _statsMatches = MutableStateFlow<List<StatsMatchUiItem>>(emptyList())
+    val statsMatches: StateFlow<List<StatsMatchUiItem>> = _statsMatches.asStateFlow()
 
     private val _dayStats = MutableStateFlow<List<CareerPeriodStatsColumn>>(emptyList())
     val dayStats: StateFlow<List<CareerPeriodStatsColumn>> = _dayStats.asStateFlow()
@@ -80,11 +93,17 @@ class CareerStatsViewModel(
         savedStateHandle["state_selected_tab"] = tabIndex
     }
 
+    fun selectStatsMatchesSort(option: StatsMatchesSortOption) {
+        savedStateHandle["state_stats_matches_sort"] = option
+        val careerId = savedStateHandle.get<Long>("state_career_id") ?: return
+        loadStatsMatches(careerId)
+    }
+
     fun loadStats(careerId: Long) {
         if (careerId <= 0L) return
         savedStateHandle["state_career_id"] = careerId
 
-        loadRecentMatches(careerId)
+        loadStatsMatches(careerId)
         loadPeriodStats(careerId)
     }
 
@@ -103,7 +122,7 @@ class CareerStatsViewModel(
         }
     }
 
-    fun loadRecentMatches(careerId: Long) {
+    fun loadStatsMatches(careerId: Long) {
         if (careerId <= 0L) return
         savedStateHandle["state_career_id"] = careerId
 
@@ -117,11 +136,7 @@ class CareerStatsViewModel(
                 val careerWithProfile = careerRepository.getCareerById(careerId)
                 val allPlayersMap = playerRepository.getAllPlayersList().associateBy { it.id }
 
-                var lastTournamentId: Long? = null
-                val uiItems = filteredHistory.map { historyItem ->
-                    val showHeader = lastTournamentId == null || historyItem.match.tournamentId != lastTournamentId
-                    lastTournamentId = historyItem.match.tournamentId
-
+                val rawUiItems = filteredHistory.map { historyItem ->
                     val matchUiModel = TournamentDetailMapper.createMatchUiModel(
                         context = getApplication(),
                         match = historyItem.match,
@@ -131,16 +146,68 @@ class CareerStatsViewModel(
                         event = historyItem.event
                     )
 
-                    RecentMatchUiItem(
+                    val isUser1 = historyItem.match.player1Id == USER_ID
+                    val opponentUi = if (isUser1) matchUiModel.player2 else matchUiModel.player1
+                    val userScore = if (isUser1) historyItem.match.player1Score else historyItem.match.player2Score
+                    val opponentScore = if (isUser1) historyItem.match.player2Score else historyItem.match.player1Score
+                    val isUserWinner = historyItem.match.winnerId == USER_ID
+
+                    StatsMatchUiItem(
                         matchUiModel = matchUiModel,
                         tournamentId = historyItem.match.tournamentId,
                         tournamentName = historyItem.tournamentName,
                         event = historyItem.event,
                         seasonNumber = historyItem.seasonNumber,
-                        showTournamentHeader = showHeader
+                        showTournamentHeader = false,
+                        opponentUi = opponentUi,
+                        userScore = userScore,
+                        opponentScore = opponentScore,
+                        isUserWinner = isUserWinner,
+                        completedAt = historyItem.completedAt,
+                        durationMillis = historyItem.durationMillis,
+                        userThreeDartAverage = historyItem.userThreeDartAverage,
+                        userCheckoutPercentage = historyItem.userCheckoutPercentage
                     )
                 }
-                _recentMatches.value = uiItems
+
+                val currentSort = savedStateHandle.get<StatsMatchesSortOption>("state_stats_matches_sort")
+                    ?: StatsMatchesSortOption.DATE
+
+                val sortedUiItems = when (currentSort) {
+                    StatsMatchesSortOption.DATE -> {
+                        var lastTournamentId: Long? = null
+                        rawUiItems.map { item ->
+                            val showHeader = lastTournamentId == null || item.tournamentId != lastTournamentId
+                            lastTournamentId = item.tournamentId
+                            item.copy(showTournamentHeader = showHeader)
+                        }
+                    }
+                    StatsMatchesSortOption.DURATION -> {
+                        rawUiItems.sortedWith(
+                            compareByDescending<StatsMatchUiItem> { it.durationMillis > 0L }
+                                .thenByDescending { it.durationMillis }
+                                .thenByDescending { it.completedAt ?: 0L }
+                                .thenByDescending { it.matchUiModel.match.id }
+                        ).map { it.copy(showTournamentHeader = false) }
+                    }
+                    StatsMatchesSortOption.AVERAGE -> {
+                        rawUiItems.sortedWith(
+                            compareByDescending<StatsMatchUiItem> { it.userThreeDartAverage != null }
+                                .thenByDescending { it.userThreeDartAverage }
+                                .thenByDescending { it.completedAt ?: 0L }
+                                .thenByDescending { it.matchUiModel.match.id }
+                        ).map { it.copy(showTournamentHeader = false) }
+                    }
+                    StatsMatchesSortOption.CHECKOUT -> {
+                        rawUiItems.sortedWith(
+                            compareByDescending<StatsMatchUiItem> { it.userCheckoutPercentage != null }
+                                .thenByDescending { it.userCheckoutPercentage }
+                                .thenByDescending { it.completedAt ?: 0L }
+                                .thenByDescending { it.matchUiModel.match.id }
+                        ).map { it.copy(showTournamentHeader = false) }
+                    }
+                }
+                _statsMatches.value = sortedUiItems
             } catch (e: Exception) {
                 getApplication<Application>().appContainer.reportError("Letzte Spiele laden", e)
             } finally {
@@ -149,7 +216,7 @@ class CareerStatsViewModel(
         }
     }
 
-    fun onMatchClicked(item: RecentMatchUiItem) {
+    fun onMatchClicked(item: StatsMatchUiItem) {
         if (!item.matchUiModel.isCompleted ||
             item.matchUiModel.match.player1Id == PLACEHOLDER_OPEN_DRAW_ID ||
             item.matchUiModel.match.player2Id == PLACEHOLDER_OPEN_DRAW_ID

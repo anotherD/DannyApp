@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.stats.StatsMatchesFragment">
+
+    <HorizontalScrollView
+        android:id="@+id/scrollStatsMatchesSort"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingVertical="@dimen/chip_group_pad_v"
+        android:requiresFadingEdge="horizontal"
+        android:scrollbars="none"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/screen_margin_h">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/chip_sort_label_margin_end"
+                android:text="@string/sort_by_label"
+                android:textSize="@dimen/chip_sort_label_size"
+                android:textStyle="bold" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupStatsMatchesSort"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:chipSpacingHorizontal="@dimen/chip_spacing"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSortStatsDate"
+                    style="@style/Widget.WalkOn.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="@string/stats_matches_sort_date" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSortStatsDuration"
+                    style="@style/Widget.WalkOn.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/stats_matches_sort_duration" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSortStatsAvg"
+                    style="@style/Widget.WalkOn.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/stats_matches_sort_avg" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSortStatsCheckout"
+                    style="@style/Widget.WalkOn.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/stats_matches_sort_checkout" />
+
+            </com.google.android.material.chip.ChipGroup>
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvStatsMatches"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/screen_margin_h"
+        android:paddingVertical="@dimen/stats_matches_list_padding_v"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/scrollStatsMatchesSort"
+        app:layout_constraintWidth_max="@dimen/stats_matches_max_width"
+        tools:listitem="@layout/item_stats_match" />
+
+    <TextView
+        android:id="@+id/tvStatsMatchesEmpty"
+        style="@style/Widget.WalkOn.Text.EmptyState"
+        android:text="@string/stats_matches_empty"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/scrollStatsMatchesSort" />
+
+    <include
+        android:id="@+id/layoutStatsMatchesLoadingOverlay"
+        layout="@layout/include_loading_overlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="gone" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

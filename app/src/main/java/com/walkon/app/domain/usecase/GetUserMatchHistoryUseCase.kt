@@ -7,6 +7,7 @@ import com.walkon.app.data.db.TournamentMatch
 import com.walkon.app.data.db.TournamentRepository
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.TournamentEvent
+import kotlin.math.roundToInt
 
 /**
  * Domain-Modell für einen abgeschlossenen User-Match-Eintrag in der Karriere-Historie.
@@ -19,7 +20,11 @@ data class UserMatchHistoryItem(
     val opponentPlayer: Player?,
     val userName: String,
     val userCountryCode: String,
-    val userAvatarPath: String?
+    val userAvatarPath: String?,
+    val completedAt: Long?,
+    val durationMillis: Long,
+    val userThreeDartAverage: Double?,
+    val userCheckoutPercentage: Int?
 )
 
 /**
@@ -43,6 +48,7 @@ class GetUserMatchHistoryUseCase(
         require(careerId > 0L) { "Ungültige Karriere-ID: $careerId" }
 
         val records = tournamentRepository.getUserMatchHistoryRecords(careerId)
+        val userStatsMap = tournamentRepository.getCompletedUserMatchStatsForCareer(careerId).associateBy { it.stats.matchId }
         val playerMap = playerRepository.getAllPlayersList().associateBy { it.id }
         val careerWithProfile = careerRepository.getCareerById(careerId)
 
@@ -50,6 +56,18 @@ class GetUserMatchHistoryUseCase(
             val opponentId = if (record.match.player1Id == USER_ID) record.match.player2Id else record.match.player1Id
             val opponentPlayer = if (opponentId > 0L) {
                 requireNotNull(playerMap[opponentId]) { "CPU-Gegner mit ID $opponentId nicht gefunden" }
+            } else {
+                null
+            }
+
+            val stats = userStatsMap[record.match.id]?.stats
+            val userThreeDartAverage = if (stats != null && stats.totalDartsThrown > 0) {
+                (stats.totalPointsScored.toDouble() / stats.totalDartsThrown) * 3.0
+            } else {
+                null
+            }
+            val userCheckoutPercentage = if (stats != null && stats.checkoutAttempts > 0) {
+                ((stats.checkoutsHit.toDouble() / stats.checkoutAttempts) * 100.0).roundToInt()
             } else {
                 null
             }
@@ -62,7 +80,11 @@ class GetUserMatchHistoryUseCase(
                 opponentPlayer = opponentPlayer,
                 userName = careerWithProfile.playerName,
                 userCountryCode = careerWithProfile.countryCode,
-                userAvatarPath = careerWithProfile.avatarPath
+                userAvatarPath = careerWithProfile.avatarPath,
+                completedAt = record.match.completedAt,
+                durationMillis = record.match.durationMillis,
+                userThreeDartAverage = userThreeDartAverage,
+                userCheckoutPercentage = userCheckoutPercentage
             )
         }
     }
