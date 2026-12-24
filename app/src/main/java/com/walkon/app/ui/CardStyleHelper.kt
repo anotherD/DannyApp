@@ -214,12 +214,21 @@ object CardStyleHelper {
         card.setCardBackgroundColor(Color.TRANSPARENT)
 
         if (bevelDrawable != null) {
+            val changed = bevelDrawable.fillColor != fillColor ||
+                    bevelDrawable.strokeWidthPx != strokeWidthPx ||
+                    bevelDrawable.cornerRadiusPx != cornerRadiusPx ||
+                    bevelDrawable.isInset != isInset ||
+                    bevelDrawable.baseBevelColor != baseBevelColor
+
             bevelDrawable.fillColor = fillColor
             bevelDrawable.strokeWidthPx = strokeWidthPx
             bevelDrawable.cornerRadiusPx = cornerRadiusPx
             bevelDrawable.isInset = isInset
             bevelDrawable.baseBevelColor = baseBevelColor
-            card.invalidate()
+
+            if (changed) {
+                card.invalidate()
+            }
         } else {
             card.background = BevelCardDrawable(
                 fillColor = fillColor,

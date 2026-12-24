@@ -3,6 +3,8 @@ package com.walkon.app.util
 import android.content.Context
 import android.graphics.drawable.InsetDrawable
 import android.util.TypedValue
+import android.view.View
+import android.view.ViewTreeObserver
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.TextView
@@ -81,8 +83,27 @@ object DialogHelper {
             }
         }
 
-        UIHelper.applyVerticalEdgeFadeToHierarchy(window.decorView, R.color.dialog_bg)
-        CardStyleHelper.applyBevelCardBordersToHierarchy(window.decorView)
+        val decorView = window.decorView
+        UIHelper.applyVerticalEdgeFadeToHierarchy(decorView, R.color.dialog_bg)
+        CardStyleHelper.applyBevelCardBordersToHierarchy(decorView)
+
+        val globalLayoutListener = object : ViewTreeObserver.OnGlobalLayoutListener {
+            override fun onGlobalLayout() {
+                UIHelper.applyVerticalEdgeFadeToHierarchy(decorView, R.color.dialog_bg)
+                CardStyleHelper.applyBevelCardBordersToHierarchy(decorView)
+            }
+        }
+        decorView.viewTreeObserver.addOnGlobalLayoutListener(globalLayoutListener)
+        decorView.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(v: View) {}
+            override fun onViewDetachedFromWindow(v: View) {
+                v.removeOnAttachStateChangeListener(this)
+                val vto = v.viewTreeObserver
+                if (vto.isAlive) {
+                    vto.removeOnGlobalLayoutListener(globalLayoutListener)
+                }
+            }
+        })
     }
 
     /**
