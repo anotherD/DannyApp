@@ -257,12 +257,22 @@ object CardStyleHelper {
 }
 
 private fun computeBevelColors(baseFillColor: Int): Pair<Int, Int> {
+    // Farbe in HSL-Werte zerlegen: hsl[0] = Farbton (0..360), hsl[1] = Sättigung (0..1), hsl[2] = Helligkeit (0..1)
     val hsl = FloatArray(3)
     ColorUtils.colorToHSL(baseFillColor, hsl)
-    val shadowHsl = hsl.copyOf().apply { this[2] = (this[2] - 0.08f).coerceIn(0.02f, 1f) }
+
+    // Schatten (unten/links): Helligkeit um 4,5 % reduzieren (Untergrenze 3 %, damit dunkle Karten nicht tiefschwarz werden)
+    val shadowHsl = hsl.copyOf().apply {
+        this[2] = (this[2] - 0.045f).coerceIn(0.03f, 1f)
+    }
     val shadowColor = ColorUtils.HSLToColor(shadowHsl)
-    val highlightHsl = hsl.copyOf().apply { this[2] = (this[2] + 0.14f).coerceIn(0f, 0.96f) }
+
+    // Lichtschein (oben/rechts): Helligkeit um 14 % erhöhen (Obergrenze 96 %, damit helle Flächen nicht komplett weiß werden)
+    val highlightHsl = hsl.copyOf().apply {
+        this[2] = (this[2] + 0.14f).coerceIn(0f, 0.96f)
+    }
     val highlightColor = ColorUtils.HSLToColor(highlightHsl)
+
     return shadowColor to highlightColor
 }
 
