@@ -4,8 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingHorizontal="@dimen/oom_row_padding_h"
-    android:paddingVertical="@dimen/oom_row_padding_v">
+    android:paddingHorizontal="@dimen/oom_sticky_card_padding_h"
+    android:paddingVertical="@dimen/oom_sticky_card_padding_v">
 
     <TextView
         android:id="@+id/tvStickyRank"

@@ -321,11 +321,13 @@
     <dimen name="oom_row_tourcard_spacing">6dp</dimen> <!-- horizontaler Abstand zwischen tourcardIcon, LevelBadge -->
     <dimen name="oom_row_tourcard_width">28dp</dimen>
     <dimen name="oom_row_tourcard_height">20dp</dimen>
-
     <dimen name="oom_rank_width">36dp</dimen>
     <dimen name="oom_player_name_margin_h">4dp</dimen>
+
+    <dimen name="oom_sticky_card_padding_h">11dp</dimen>
+    <dimen name="oom_sticky_card_padding_v">9dp</dimen>
     <dimen name="oom_sticky_card_margin">6dp</dimen>
-    <dimen name="oom_sticky_card_stroke">2dp</dimen>
+    <dimen name="oom_sticky_card_stroke">1.5dp</dimen>
     <dimen name="oom_sticky_card_elevation">16dp</dimen>
     <!-- Nutzt außerdem: screen_margin_h Sektion Filter- & Auswahl-Chips -->
 
