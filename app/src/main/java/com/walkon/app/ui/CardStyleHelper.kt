@@ -363,6 +363,9 @@ object CardStyleHelper {
         val materialButton = button as? MaterialButton
         val originalIconSize = materialButton?.iconSize ?: 0
 
+        val originalMinWidth = button.minWidth
+        val originalMinHeight = button.minHeight
+
         button.setTextSize(TypedValue.COMPLEX_UNIT_PX, originalTextSize * 1.04f)
         if (materialButton != null && originalIconSize > 0) {
             materialButton.iconSize = (originalIconSize * 1.04f).toInt()
@@ -371,12 +374,16 @@ object CardStyleHelper {
         button.setOnTouchListener { _, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
+                    if (button.width > 0) button.minWidth = button.width
+                    if (button.height > 0) button.minHeight = button.height
                     button.setTextSize(TypedValue.COMPLEX_UNIT_PX, originalTextSize)
                     if (materialButton != null && originalIconSize > 0) {
                         materialButton.iconSize = originalIconSize
                     }
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    button.minWidth = originalMinWidth
+                    button.minHeight = originalMinHeight
                     button.setTextSize(TypedValue.COMPLEX_UNIT_PX, originalTextSize * 1.04f)
                     if (materialButton != null && originalIconSize > 0) {
                         materialButton.iconSize = (originalIconSize * 1.04f).toInt()
