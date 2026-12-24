@@ -22,7 +22,7 @@
     <dimen name="action_button_icon_padding">8dp</dimen>
     <dimen name="action_button_elevation">4dp</dimen>
     <dimen name="action_button_corner_radius">12dp</dimen>
-    <dimen name="action_button_released_overhang">1dp</dimen> <!-- [curve=sqrt] Überstand eines nicht gedrückten Buttons über die Fassung -->
+    <dimen name="action_button_released_overhang">0.7dp</dimen> <!-- [curve=sqrt] Überstand eines nicht gedrückten Buttons über die Fassung -->
 
     <dimen name="loading_overlay_text_size">16dp</dimen>
     <dimen name="loading_overlay_spacing">20dp</dimen>
