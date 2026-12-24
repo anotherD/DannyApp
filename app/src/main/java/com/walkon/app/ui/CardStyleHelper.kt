@@ -10,11 +10,13 @@ import android.graphics.PixelFormat
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.StateListDrawable
 import android.util.StateSet
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewParent
 import android.widget.Button
 import android.widget.TextView
 import androidx.annotation.ColorRes
@@ -343,21 +345,19 @@ object CardStyleHelper {
      */
     fun applySwitchButtonStyle(
         button: Button,
-        @ColorRes fillColorRes: Int,
-        @ColorRes frameColorRes: Int
+        @ColorRes fillColorRes: Int
     ) {
         if (button.background is SwitchButtonStateListDrawable) return
 
         val context = button.context
         val fillColor = ContextCompat.getColor(context, fillColorRes)
-        val frameColor = ContextCompat.getColor(context, frameColorRes)
         val frameWidthPx = context.resources.getDimension(R.dimen.action_button_frame_width)
         val cornerRadiusPx = context.resources.getDimension(R.dimen.action_button_corner_radius)
         val bevelWidthPx = context.resources.getDimension(R.dimen.action_button_bevel_width)
 
         val pressedDrawable = SwitchButtonDrawable(
+            button = button,
             fillColor = fillColor,
-            frameColor = frameColor,
             isPressed = true,
             frameWidthPx = frameWidthPx,
             cornerRadiusPx = cornerRadiusPx,
@@ -365,8 +365,8 @@ object CardStyleHelper {
         )
 
         val defaultDrawable = SwitchButtonDrawable(
+            button = button,
             fillColor = fillColor,
-            frameColor = frameColor,
             isPressed = false,
             frameWidthPx = frameWidthPx,
             cornerRadiusPx = cornerRadiusPx,
@@ -391,8 +391,8 @@ object CardStyleHelper {
             applyBevelCardBorder(rootView)
         } else if (rootView is Button) {
             when (rootView.tag) {
-                "switch_button_primary" -> applySwitchButtonStyle(rootView, R.color.button_primary_bg, R.color.button_primary_frame)
-                "switch_button_secondary" -> applySwitchButtonStyle(rootView, R.color.button_secondary_bg, R.color.button_secondary_frame)
+                "switch_button_primary" -> applySwitchButtonStyle(rootView, R.color.button_primary_bg)
+                "switch_button_secondary" -> applySwitchButtonStyle(rootView, R.color.button_secondary_bg)
             }
         }
         if (rootView is ViewGroup) {
@@ -403,11 +403,35 @@ object CardStyleHelper {
     }
 }
 
+private fun resolveContainerBackgroundColor(view: View): Int {
+    var current: ViewParent? = view.parent
+    while (current != null) {
+        if (current is View) {
+            val bg = current.background
+            if (bg is BevelCardDrawable) {
+                return bg.fillColor
+            }
+            if (bg is ColorDrawable && Color.alpha(bg.color) == 255) {
+                return bg.color
+            }
+        }
+        current = current.parent
+    }
+    return ContextCompat.getColor(view.context, R.color.screen_bg)
+}
+
+private fun computeSwitchFrameColor(containerBgColor: Int): Int {
+    val hsl = FloatArray(3)
+    ColorUtils.colorToHSL(containerBgColor, hsl)
+    hsl[2] = (hsl[2] + 0.05f).coerceIn(0.04f, 0.95f)
+    return ColorUtils.HSLToColor(hsl)
+}
+
 private class SwitchButtonStateListDrawable : StateListDrawable()
 
 private class SwitchButtonDrawable(
+    private val button: View,
     private val fillColor: Int,
-    private val frameColor: Int,
     private val isPressed: Boolean,
     private val frameWidthPx: Float,
     private val cornerRadiusPx: Float,
@@ -438,6 +462,8 @@ private class SwitchButtonDrawable(
         val bottom = bounds.bottom.toFloat()
 
         // 1. Äußere Fassung
+        val containerBgColor = resolveContainerBackgroundColor(button)
+        val frameColor = computeSwitchFrameColor(containerBgColor)
         framePaint.color = frameColor
         framePath.reset()
         framePath.addRoundRect(
