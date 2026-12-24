@@ -206,9 +206,11 @@ object CardStyleHelper {
             ?: (card.cardElevation < 0f)
 
         val baseBevelColor = baseBevelColorOverride
-            ?: bevelDrawable?.baseBevelColor
-            ?: if (isInset) ContextCompat.getColor(card.context, R.color.dialog_bg) else fillColor
-
+            ?: if (isInset) {
+                bevelDrawable?.baseBevelColor ?: ContextCompat.getColor(card.context, R.color.dialog_bg)
+            } else {
+                fillColor
+            }
         card.strokeWidth = 0
         card.cardElevation = 0f
         card.setCardBackgroundColor(Color.TRANSPARENT)
