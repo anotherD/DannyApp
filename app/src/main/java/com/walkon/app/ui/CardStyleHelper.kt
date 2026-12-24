@@ -203,7 +203,7 @@ object CardStyleHelper {
 
         val isInset = isInsetOverride
             ?: bevelDrawable?.isInset
-            ?: (fillColor == ContextCompat.getColor(card.context, R.color.dialog_card_bg))
+            ?: (card.cardElevation < 0f)
 
         val baseBevelColor = baseBevelColorOverride
             ?: bevelDrawable?.baseBevelColor
