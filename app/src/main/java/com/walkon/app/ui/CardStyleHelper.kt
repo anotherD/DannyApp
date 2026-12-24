@@ -11,9 +11,13 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
+import android.graphics.drawable.StateListDrawable
+import android.util.StateSet
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
+import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.withSave
@@ -251,19 +255,279 @@ object CardStyleHelper {
     }
 
     /**
+     * Zeichnet die 5-Zonen-Licht-/Schatten-Geometrie für Karten und Schalter.
+     */
+    fun drawBevelCardPath(
+        canvas: Canvas,
+        path: Path,
+        strokePaint: Paint,
+        left: Float,
+        top: Float,
+        right: Float,
+        bottom: Float,
+        strokeWidthPx: Float,
+        cornerRadiusPx: Float,
+        topRightColor: Int,
+        bottomLeftColor: Int,
+        baseBevelColor: Int,
+        tabHeightPx: Float = 0f
+    ) {
+        if (strokeWidthPx <= 0f) return
+
+        strokePaint.strokeWidth = strokeWidthPx
+        val cornerZone = cornerRadiusPx.coerceAtLeast(strokeWidthPx)
+        val topEdgeBottom = top + tabHeightPx + strokeWidthPx
+        val topCornerBottom = top + tabHeightPx + cornerZone
+
+        // 1. Obere Rahmenlinie + Ecke oben-rechts (topRightColor)
+        strokePaint.shader = null
+        strokePaint.color = topRightColor
+        canvas.withSave {
+            canvas.clipRect(RectF(left, top, right, topEdgeBottom))
+            canvas.drawPath(path, strokePaint)
+        }
+        canvas.withSave {
+            canvas.clipRect(RectF(left + cornerZone, topEdgeBottom, right, topCornerBottom))
+            canvas.drawPath(path, strokePaint)
+        }
+
+        // 2. Rechte Rahmenlinie (topRightColor)
+        canvas.withSave {
+            canvas.clipRect(RectF(right - strokeWidthPx, topCornerBottom, right, bottom))
+            canvas.drawPath(path, strokePaint)
+        }
+
+        // 3. Linke & Untere Rahmenlinie + Ecke unten-links (bottomLeftColor)
+        strokePaint.shader = null
+        strokePaint.color = bottomLeftColor
+        canvas.withSave {
+            canvas.clipRect(RectF(left, topCornerBottom, left + cornerZone, bottom))
+            canvas.drawPath(path, strokePaint)
+        }
+        canvas.withSave {
+            canvas.clipRect(RectF(left + cornerZone, bottom - cornerZone, right - cornerZone, bottom))
+            canvas.drawPath(path, strokePaint)
+        }
+
+        // 4. Farbverlauf oben-links (unterhalb von y = topEdgeBottom)
+        strokePaint.shader = LinearGradient(
+            left, topEdgeBottom,
+            left, topCornerBottom.coerceAtLeast(topEdgeBottom + 1f),
+            intArrayOf(topRightColor, baseBevelColor, bottomLeftColor),
+            floatArrayOf(0f, 0.5f, 1f),
+            Shader.TileMode.CLAMP
+        )
+        canvas.withSave {
+            canvas.clipRect(RectF(left, topEdgeBottom, left + cornerZone, topCornerBottom))
+            canvas.drawPath(path, strokePaint)
+        }
+
+        // 5. Farbverlauf unten-rechts (links von x = right - strokeWidthPx)
+        strokePaint.shader = LinearGradient(
+            right - cornerZone, top,
+            (right - strokeWidthPx).coerceAtLeast(right - cornerZone + 1f), top,
+            intArrayOf(bottomLeftColor, baseBevelColor, topRightColor),
+            floatArrayOf(0f, 0.5f, 1f),
+            Shader.TileMode.CLAMP
+        )
+        canvas.withSave {
+            canvas.clipRect(RectF(right - cornerZone, bottom - cornerZone, right - strokeWidthPx, bottom))
+            canvas.drawPath(path, strokePaint)
+        }
+
+        strokePaint.shader = null
+    }
+
+    /**
+     * Gestaltet den Button im "Schalter in einer Fassung"-Look.
+     */
+    fun applySwitchButtonStyle(
+        button: Button,
+        @ColorRes fillColorRes: Int,
+        @ColorRes frameColorRes: Int
+    ) {
+        if (button.background is SwitchButtonStateListDrawable) return
+
+        val context = button.context
+        val fillColor = ContextCompat.getColor(context, fillColorRes)
+        val frameColor = ContextCompat.getColor(context, frameColorRes)
+        val frameWidthPx = context.resources.getDimension(R.dimen.action_button_frame_width)
+        val cornerRadiusPx = context.resources.getDimension(R.dimen.action_button_corner_radius)
+        val bevelWidthPx = context.resources.getDimension(R.dimen.action_button_bevel_width)
+
+        val pressedDrawable = SwitchButtonDrawable(
+            fillColor = fillColor,
+            frameColor = frameColor,
+            isPressed = true,
+            frameWidthPx = frameWidthPx,
+            cornerRadiusPx = cornerRadiusPx,
+            bevelWidthPx = bevelWidthPx
+        )
+
+        val defaultDrawable = SwitchButtonDrawable(
+            fillColor = fillColor,
+            frameColor = frameColor,
+            isPressed = false,
+            frameWidthPx = frameWidthPx,
+            cornerRadiusPx = cornerRadiusPx,
+            bevelWidthPx = bevelWidthPx
+        )
+
+        val stateListDrawable = SwitchButtonStateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_pressed), pressedDrawable)
+            addState(StateSet.WILD_CARD, defaultDrawable)
+        }
+
+        button.backgroundTintList = null
+        button.background = stateListDrawable
+    }
+
+    /**
      * Durchläuft [rootView] rekursiv und wendet [applyBevelCardBorder] auf alle
-     * [MaterialCardView]-Instanzen an.
+     * [MaterialCardView]-Instanzen sowie [applySwitchButtonStyle] auf alle durch Tag markierte Buttons an.
      */
     fun applyBevelCardBordersToHierarchy(rootView: View) {
-        when (rootView) {
-            is MaterialCardView -> applyBevelCardBorder(rootView)
-            is ViewGroup -> {
-                for (i in 0 until rootView.childCount) {
-                    applyBevelCardBordersToHierarchy(rootView.getChildAt(i))
-                }
+        if (rootView is MaterialCardView) {
+            applyBevelCardBorder(rootView)
+        } else if (rootView is Button) {
+            when (rootView.tag) {
+                "switch_button_primary" -> applySwitchButtonStyle(rootView, R.color.button_primary_bg, R.color.button_primary_frame)
+                "switch_button_secondary" -> applySwitchButtonStyle(rootView, R.color.button_secondary_bg, R.color.button_secondary_frame)
+            }
+        }
+        if (rootView is ViewGroup) {
+            for (i in 0 until rootView.childCount) {
+                applyBevelCardBordersToHierarchy(rootView.getChildAt(i))
             }
         }
     }
+}
+
+private class SwitchButtonStateListDrawable : StateListDrawable()
+
+private class SwitchButtonDrawable(
+    private val fillColor: Int,
+    private val frameColor: Int,
+    private val isPressed: Boolean,
+    private val frameWidthPx: Float,
+    private val cornerRadiusPx: Float,
+    private val bevelWidthPx: Float
+) : Drawable() {
+    private val framePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+    }
+    private val switchFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+    }
+    private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeJoin = Paint.Join.ROUND
+        strokeCap = Paint.Cap.ROUND
+    }
+    private val framePath = Path()
+    private val switchFillPath = Path()
+    private val switchBevelPath = Path()
+
+    override fun draw(canvas: Canvas) {
+        val bounds = bounds
+        if (bounds.isEmpty) return
+
+        val left = bounds.left.toFloat()
+        val top = bounds.top.toFloat()
+        val right = bounds.right.toFloat()
+        val bottom = bounds.bottom.toFloat()
+
+        // 1. Äußere Fassung
+        framePaint.color = frameColor
+        framePath.reset()
+        framePath.addRoundRect(
+            RectF(left, top, right, bottom),
+            cornerRadiusPx,
+            cornerRadiusPx,
+            Path.Direction.CW
+        )
+        canvas.drawPath(framePath, framePaint)
+
+        // 2. Innerer Schalter
+        val switchLeft = left + frameWidthPx
+        val switchTop = top + frameWidthPx
+        val switchRight = right - frameWidthPx
+        val switchBottom = bottom - frameWidthPx
+        val innerRadius = (cornerRadiusPx - frameWidthPx).coerceAtLeast(0f)
+
+        val pressedFillColor = if (isPressed) {
+            val hsl = FloatArray(3)
+            ColorUtils.colorToHSL(fillColor, hsl)
+            hsl[2] = (hsl[2] - 0.06f).coerceIn(0f, 1f)
+            ColorUtils.HSLToColor(hsl)
+        } else {
+            fillColor
+        }
+
+        switchFillPaint.color = pressedFillColor
+        switchFillPath.reset()
+        switchFillPath.addRoundRect(
+            RectF(switchLeft, switchTop, switchRight, switchBottom),
+            innerRadius,
+            innerRadius,
+            Path.Direction.CW
+        )
+        canvas.drawPath(switchFillPath, switchFillPaint)
+
+        // 3. Licht-/Schattenkante am inneren Schalter
+        if (bevelWidthPx > 0f) {
+            val halfBevel = bevelWidthPx / 2f
+            val strokeLeft = switchLeft + halfBevel
+            val strokeTop = switchTop + halfBevel
+            val strokeRight = switchRight - halfBevel
+            val strokeBottom = switchBottom - halfBevel
+            val strokeRadius = (innerRadius - halfBevel).coerceAtLeast(0f)
+
+            switchBevelPath.reset()
+            switchBevelPath.addRoundRect(
+                RectF(strokeLeft, strokeTop, strokeRight, strokeBottom),
+                strokeRadius,
+                strokeRadius,
+                Path.Direction.CW
+            )
+
+            val (shadowColor, highlightColor) = computeBevelColors(fillColor)
+            val topRightColor = if (isPressed) shadowColor else highlightColor
+            val bottomLeftColor = shadowColor
+            val baseBevelColor = if (isPressed) shadowColor else fillColor
+
+            CardStyleHelper.drawBevelCardPath(
+                canvas = canvas,
+                path = switchBevelPath,
+                strokePaint = strokePaint,
+                left = switchLeft,
+                top = switchTop,
+                right = switchRight,
+                bottom = switchBottom,
+                strokeWidthPx = bevelWidthPx,
+                cornerRadiusPx = innerRadius,
+                topRightColor = topRightColor,
+                bottomLeftColor = bottomLeftColor,
+                baseBevelColor = baseBevelColor,
+                tabHeightPx = 0f
+            )
+        }
+    }
+
+    override fun setAlpha(alpha: Int) {
+        framePaint.alpha = alpha
+        switchFillPaint.alpha = alpha
+        strokePaint.alpha = alpha
+    }
+
+    override fun setColorFilter(colorFilter: ColorFilter?) {
+        framePaint.colorFilter = colorFilter
+        switchFillPaint.colorFilter = colorFilter
+        strokePaint.colorFilter = colorFilter
+    }
+
+    @Suppress("DEPRECATION")
+    override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 }
 
 private fun computeBevelColors(baseFillColor: Int): Pair<Int, Int> {
@@ -385,74 +649,25 @@ private class BevelCardDrawable(
         canvas.drawPath(path, fillPaint)
 
         if (strokeWidthPx > 0f) {
-            strokePaint.strokeWidth = strokeWidthPx
             val (rawShadowColor, rawHighlightColor) = computeBevelColors(baseBevelColor)
             val topRightColor = if (isInset) rawShadowColor else rawHighlightColor
             val bottomLeftColor = if (isInset) rawHighlightColor else rawShadowColor
 
-            val w = bounds.width().toFloat()
-            val h = bounds.height().toFloat()
-            val cornerZone = cr.coerceAtLeast(strokeWidthPx)
-            val topEdgeBottom = bounds.top.toFloat() + actualTabHeight + strokeWidthPx
-            val topCornerBottom = bounds.top.toFloat() + actualTabHeight + cornerZone
-
-            // 1. Obere Rahmenlinie + Ecke oben-rechts (topRightColor)
-            strokePaint.shader = null
-            strokePaint.color = topRightColor
-            canvas.withSave {
-                canvas.clipRect(RectF(0f, 0f, w, topEdgeBottom))
-                canvas.drawPath(path, strokePaint)
-            }
-            canvas.withSave {
-                canvas.clipRect(RectF(cornerZone, topEdgeBottom, w, topCornerBottom))
-                canvas.drawPath(path, strokePaint)
-            }
-
-            // 2. Rechte Rahmenlinie (topRightColor)
-            canvas.withSave {
-                canvas.clipRect(RectF(w - strokeWidthPx, topCornerBottom, w, h))
-                canvas.drawPath(path, strokePaint)
-            }
-
-            // 3. Linke & Untere Rahmenlinie + Ecke unten-links (bottomLeftColor)
-            strokePaint.shader = null
-            strokePaint.color = bottomLeftColor
-            canvas.withSave {
-                canvas.clipRect(RectF(0f, topCornerBottom, cornerZone, h))
-                canvas.drawPath(path, strokePaint)
-            }
-            canvas.withSave {
-                canvas.clipRect(RectF(cornerZone, h - cornerZone, w - cornerZone, h))
-                canvas.drawPath(path, strokePaint)
-            }
-
-            // 4. Farbverlauf oben-links (unterhalb von y = topEdgeBottom)
-            strokePaint.shader = LinearGradient(
-                0f, topEdgeBottom,
-                0f, topCornerBottom.coerceAtLeast(topEdgeBottom + 1f),
-                intArrayOf(topRightColor, baseBevelColor, bottomLeftColor),
-                floatArrayOf(0f, 0.5f, 1f),
-                Shader.TileMode.CLAMP
+            CardStyleHelper.drawBevelCardPath(
+                canvas = canvas,
+                path = path,
+                strokePaint = strokePaint,
+                left = bounds.left.toFloat(),
+                top = bounds.top.toFloat(),
+                right = bounds.right.toFloat(),
+                bottom = bounds.bottom.toFloat(),
+                strokeWidthPx = strokeWidthPx,
+                cornerRadiusPx = cr,
+                topRightColor = topRightColor,
+                bottomLeftColor = bottomLeftColor,
+                baseBevelColor = baseBevelColor,
+                tabHeightPx = actualTabHeight
             )
-            canvas.withSave {
-                canvas.clipRect(RectF(0f, topEdgeBottom, cornerZone, topCornerBottom))
-                canvas.drawPath(path, strokePaint)
-            }
-
-            // 5. Farbverlauf unten-rechts (links von x = w - strokeWidthPx)
-            strokePaint.shader = LinearGradient(
-                w - cornerZone, 0f,
-                (w - strokeWidthPx).coerceAtLeast(w - cornerZone + 1f), 0f,
-                intArrayOf(bottomLeftColor, baseBevelColor, topRightColor),
-                floatArrayOf(0f, 0.5f, 1f),
-                Shader.TileMode.CLAMP
-            )
-            canvas.withSave {
-                canvas.clipRect(RectF(w - cornerZone, h - cornerZone, w - strokeWidthPx, h))
-                canvas.drawPath(path, strokePaint)
-            }
-
-            strokePaint.shader = null
         }
     }
 

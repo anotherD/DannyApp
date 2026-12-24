@@ -113,15 +113,11 @@
 
     <!-- Buttons, Inputs & Turnierbaum -->
     <color name="button_primary_bg">@color/rot_400</color>
-    <color name="button_primary_bg_top">@color/rot_700</color>
-    <color name="button_primary_bg_bottom">@color/rot_200</color>
-    <color name="button_primary_highlight">@color/rot_900</color>
-    <color name="button_primary_stroke">@color/rot_700</color>
+<!--    <color name="button_primary_frame">@color/grau_150</color>-->
+    <color name="button_primary_frame">#11FFFFFF</color>
     <color name="button_secondary_bg">@color/grau_250</color>
-    <color name="button_secondary_bg_top">@color/grau_400</color>
-    <color name="button_secondary_bg_bottom">@color/grau_150</color>
-    <color name="button_secondary_highlight">@color/grau_700</color>
-    <color name="button_secondary_stroke">@color/grau_650</color>
+<!--    <color name="button_secondary_frame">@color/grau_150</color> -->
+    <color name="button_secondary_frame">#11FFFFFF</color>
     <color name="input_stroke_default">@color/grau_650</color>
     <color name="input_stroke_focused">@color/rot_400</color>
 
