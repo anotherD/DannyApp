@@ -453,13 +453,6 @@ private fun resolveContainerBackgroundColor(view: View): Int {
     return ContextCompat.getColor(view.context, R.color.screen_bg)
 }
 
-private fun computeSwitchFrameColor(containerBgColor: Int): Int {
-    val hsl = FloatArray(3)
-    ColorUtils.colorToHSL(containerBgColor, hsl)
-    hsl[2] = (hsl[2] + 0.05f).coerceIn(0.04f, 0.95f)
-    return ColorUtils.HSLToColor(hsl)
-}
-
 private class SwitchButtonStateListDrawable : StateListDrawable()
 
 private class SwitchButtonDrawable(
@@ -483,6 +476,7 @@ private class SwitchButtonDrawable(
         strokeCap = Paint.Cap.ROUND
     }
     private val framePath = Path()
+    private val frameStrokePath = Path()
     private val switchFillPath = Path()
     private val switchBevelPath = Path()
 
@@ -497,8 +491,7 @@ private class SwitchButtonDrawable(
 
         // 1. Äußere Fassung
         val containerBgColor = resolveContainerBackgroundColor(button)
-        val frameColor = computeSwitchFrameColor(containerBgColor)
-        framePaint.color = frameColor
+        framePaint.color = containerBgColor
         framePath.reset()
         framePath.addRoundRect(
             RectF(left, top, right, bottom),
@@ -507,6 +500,44 @@ private class SwitchButtonDrawable(
             Path.Direction.CW
         )
         canvas.drawPath(framePath, framePaint)
+
+        if (frameWidthPx > 0f) {
+            val halfFrame = frameWidthPx / 2f
+            val strokeLeft = left + halfFrame
+            val strokeTop = top + halfFrame
+            val strokeRight = right - halfFrame
+            val strokeBottom = bottom - halfFrame
+            val strokeRadius = (cornerRadiusPx - halfFrame).coerceAtLeast(0f)
+
+            frameStrokePath.reset()
+            frameStrokePath.addRoundRect(
+                RectF(strokeLeft, strokeTop, strokeRight, strokeBottom),
+                strokeRadius,
+                strokeRadius,
+                Path.Direction.CW
+            )
+
+            val (containerShadow, containerHighlight) = computeBevelColors(containerBgColor)
+            val holeTopRightColor = containerShadow
+            val holeBottomLeftColor = if (isPressed) containerHighlight else containerShadow
+            val holeBaseBevelColor = if (isPressed) containerBgColor else containerShadow
+
+            CardStyleHelper.drawBevelCardPath(
+                canvas = canvas,
+                path = frameStrokePath,
+                strokePaint = strokePaint,
+                left = left,
+                top = top,
+                right = right,
+                bottom = bottom,
+                strokeWidthPx = frameWidthPx,
+                cornerRadiusPx = cornerRadiusPx,
+                topRightColor = holeTopRightColor,
+                bottomLeftColor = holeBottomLeftColor,
+                baseBevelColor = holeBaseBevelColor,
+                tabHeightPx = 0f
+            )
+        }
 
         // 2. Innerer Schalter
         val effectiveInset = if (isPressed) frameWidthPx else (frameWidthPx - releasedOverhangPx).coerceAtLeast(0f)
