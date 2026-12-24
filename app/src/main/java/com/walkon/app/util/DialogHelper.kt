@@ -11,6 +11,7 @@ import androidx.core.content.ContextCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.shape.MaterialShapeDrawable
 import com.walkon.app.R
+import com.walkon.app.ui.CardStyleHelper
 import com.walkon.app.ui.UIHelper
 
 /**
@@ -81,7 +82,7 @@ object DialogHelper {
         }
 
         UIHelper.applyVerticalEdgeFadeToHierarchy(window.decorView, R.color.dialog_bg)
-        UIHelper.applyBevelCardBordersToHierarchy(window.decorView)
+        CardStyleHelper.applyBevelCardBordersToHierarchy(window.decorView)
     }
 
     /**

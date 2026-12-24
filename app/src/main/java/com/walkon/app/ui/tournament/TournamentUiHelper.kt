@@ -24,6 +24,7 @@ import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.TournamentEvent
 import com.walkon.app.domain.enums.TournamentRound
 import com.walkon.app.domain.model.TournamentAdvanceAction
+import com.walkon.app.ui.CardStyleHelper
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.TournamentStatus
 import com.walkon.app.ui.model.PlayerUiInfo
@@ -277,7 +278,7 @@ object TournamentUiHelper {
             model.status == TournamentStatus.COMPLETED -> {
                 innerLayout?.alpha = 0.65f
                 if (cardView != null) {
-                    UIHelper.applyBevelCardBorder(
+                    CardStyleHelper.applyBevelCardBorder(
                         card = cardView,
                         fillColorOverride = ContextCompat.getColor(context, R.color.tournament_card_completed),
                         strokeWidthPxOverride = context.resources.getDimensionPixelSize(R.dimen.tournament_item_stroke_default)
@@ -293,7 +294,7 @@ object TournamentUiHelper {
             else -> {
                 innerLayout?.alpha = 1.0f
                 if (cardView != null) {
-                    UIHelper.applyBevelCardBorder(
+                    CardStyleHelper.applyBevelCardBorder(
                         card = cardView,
                         fillColorOverride = ContextCompat.getColor(context, R.color.tournament_card_planned),
                         strokeWidthPxOverride = context.resources.getDimensionPixelSize(R.dimen.tournament_item_stroke_default)
@@ -369,7 +370,7 @@ object TournamentUiHelper {
                 tvMatchRoundIndex.text = formatMatchBadgeText(context, nextMatch.match)
                 UIHelper.bindSmartPlayerName(tvPlayer1Name, nextMatch.player1)
                 UIHelper.bindSmartPlayerName(tvPlayer2Name, nextMatch.player2, isLeft = false)
-                UIHelper.applyMatchCardStyle(
+                CardStyleHelper.applyMatchCardStyle(
                     card = cardMatch,
                     item = nextMatch,
                     player1Name = tvPlayer1Name,
@@ -455,7 +456,7 @@ object TournamentUiHelper {
             else -> R.color.tournament_card_players_championship
         }
         val strokeWidthPx = strokeWidthResId?.let { context.resources.getDimensionPixelSize(it) }
-        UIHelper.applyBevelCardBorder(
+        CardStyleHelper.applyBevelCardBorder(
             card = card,
             fillColorOverride = ContextCompat.getColor(context, bgColorRes),
             strokeWidthPxOverride = strokeWidthPx

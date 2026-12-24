@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.card.MaterialCardView
 import com.walkon.app.R
 import com.walkon.app.data.db.USER_ID
+import com.walkon.app.ui.CardStyleHelper
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.PlayerUiInfo
 import com.walkon.app.ui.tournament.TournamentUiHelper
@@ -84,7 +85,7 @@ class StatsMatchesAdapter(
             isUserMatch = true
         )
 
-        UIHelper.applyMatchCardStyle(
+        CardStyleHelper.applyMatchCardStyle(
             card = holder.cardMatch,
             item = syntheticItem,
             player1Name = holder.tvMatchDate,

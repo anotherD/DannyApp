@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.card.MaterialCardView
 import com.walkon.app.R
 import com.walkon.app.domain.enums.TournamentRound
+import com.walkon.app.ui.CardStyleHelper
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.MatchUiModel
 
@@ -64,7 +65,7 @@ class TournamentMatchAdapter(
         UIHelper.bindSmartPlayerName(holder.tvPlayer1Name, item.player1)
         UIHelper.bindSmartPlayerName(holder.tvPlayer2Name, item.player2, isLeft = false)
 
-        UIHelper.applyMatchCardStyle(
+        CardStyleHelper.applyMatchCardStyle(
             card = holder.cardMatch,
             item = item,
             player1Name = holder.tvPlayer1Name,

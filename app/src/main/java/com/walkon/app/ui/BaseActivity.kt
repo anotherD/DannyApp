@@ -165,7 +165,7 @@ abstract class BaseActivity : AppCompatActivity() {
     private val globalLayoutListener = ViewTreeObserver.OnGlobalLayoutListener {
         val contentView = findViewById<View>(android.R.id.content) ?: return@OnGlobalLayoutListener
         UIHelper.applyVerticalEdgeFadeToHierarchy(contentView)
-        UIHelper.applyBevelCardBordersToHierarchy(contentView)
+        CardStyleHelper.applyBevelCardBordersToHierarchy(contentView)
     }
 
     private val scrollChangedListener = ViewTreeObserver.OnScrollChangedListener {
@@ -185,7 +185,7 @@ abstract class BaseActivity : AppCompatActivity() {
                     savedInstanceState: Bundle?
                 ) {
                     UIHelper.applyVerticalEdgeFadeToHierarchy(v)
-                    UIHelper.applyBevelCardBordersToHierarchy(v)
+                    CardStyleHelper.applyBevelCardBordersToHierarchy(v)
                 }
             },
             true

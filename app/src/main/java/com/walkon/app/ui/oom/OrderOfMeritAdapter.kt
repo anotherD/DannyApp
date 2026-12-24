@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.card.MaterialCardView
 import com.walkon.app.R
 import com.walkon.app.domain.model.OrderOfMeritEntry
+import com.walkon.app.ui.CardStyleHelper
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.model.PlayerUiInfo
 
@@ -57,7 +58,7 @@ class OrderOfMeritAdapter(
 
         holder.card.setOnClickListener { onItemClick(entry) }
 
-        UIHelper.applyBevelCardBorder(
+        CardStyleHelper.applyBevelCardBorder(
             holder.card,
             fillColorOverride = context.getColor(if (entry.isUser) R.color.match_card_user else R.color.card_bg)
         )

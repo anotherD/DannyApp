@@ -24,6 +24,7 @@ import com.google.android.material.chip.Chip
 import com.walkon.app.R
 import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.TournamentRound
+import com.walkon.app.ui.CardStyleHelper
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.RoundStatus
 import com.walkon.app.ui.model.EntrantGroupInfo
@@ -415,7 +416,7 @@ class TournamentBracketView @JvmOverloads constructor(
         UIHelper.bindSmartPlayerName(tvPlayer1Name, item.player1)
         UIHelper.bindSmartPlayerName(tvPlayer2Name, item.player2)
 
-        UIHelper.applyMatchCardStyle(
+        CardStyleHelper.applyMatchCardStyle(
             card = card,
             item = item,
             player1Name = tvPlayer1Name,
