@@ -1,5 +1,6 @@
 package com.walkon.app.ui
 
+import android.annotation.SuppressLint
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ColorFilter
@@ -346,6 +347,7 @@ object CardStyleHelper {
     /**
      * Gestaltet den Button im "Schalter in einer Fassung"-Look.
      */
+    @SuppressLint("ClickableViewAccessibility")
     fun applySwitchButtonStyle(
         button: Button,
         @ColorRes fillColorRes: Int
