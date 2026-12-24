@@ -23,7 +23,7 @@
         <!-- Drittfarbe (Akzente in hellem Rot) -->
         <item name="colorTertiary">@color/text_highlight</item>
         <item name="colorOnTertiary">@color/white</item>
-        <item name="colorTertiaryContainer">@color/match_card_user</item>
+        <item name="colorTertiaryContainer">@color/rot_200</item>
         <item name="colorOnTertiaryContainer">@color/text_accent</item>
 
         <!-- Hintergrund & Flächen (Anthrazit) -->

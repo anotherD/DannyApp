@@ -43,6 +43,7 @@
     <color name="rot_900">#FFFFCAD6</color> <!--rot_sehr_hell #FF FFDAD6  GLEICH -->
 
     <!-- Sonderfarben & Akzente -->
+    <color name="error_bg">@color/rot_200</color>
     <color name="status_green">#FF4CAF50</color>
     <color name="overlay_scrim">#80000000</color>
 

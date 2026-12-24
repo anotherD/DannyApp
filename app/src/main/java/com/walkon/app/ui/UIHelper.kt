@@ -151,7 +151,7 @@ object UIHelper {
         val actualDuration = if ((isError || duration == Snackbar.LENGTH_INDEFINITE)) Snackbar.LENGTH_INDEFINITE else duration
         val snackbar = Snackbar.make(anchorView, message, actualDuration)
         val context = anchorView.context
-        val bgColorRes = if (isError) R.color.match_card_user else R.color.dialog_bg
+        val bgColorRes = if (isError) R.color.error_bg else R.color.dialog_bg
         val textColorRes = if (isError) R.color.text_accent else R.color.text_primary
 
         snackbar.setBackgroundTint(ContextCompat.getColor(context, bgColorRes))
