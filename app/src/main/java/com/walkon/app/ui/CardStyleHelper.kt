@@ -475,10 +475,11 @@ private class SwitchButtonDrawable(
         canvas.drawPath(framePath, framePaint)
 
         // 2. Innerer Schalter
-        val switchLeft = left + frameWidthPx
-        val switchTop = top + frameWidthPx
-        val switchRight = right - frameWidthPx
-        val switchBottom = bottom - frameWidthPx
+        val releasedExtraRadius = if (isPressed) 2 else 0 // Wenn released, wirkt der Schalter größer. todo: dimens ?
+        val switchLeft = left + frameWidthPx + releasedExtraRadius
+        val switchTop = top + frameWidthPx + releasedExtraRadius
+        val switchRight = right - frameWidthPx - releasedExtraRadius
+        val switchBottom = bottom - frameWidthPx - releasedExtraRadius
         val innerRadius = (cornerRadiusPx - frameWidthPx).coerceAtLeast(0f)
 
         val pressedFillColor = if (isPressed) {
@@ -517,10 +518,10 @@ private class SwitchButtonDrawable(
                 Path.Direction.CW
             )
 
-            val (shadowColor, highlightColor) = computeBevelColors(fillColor)
+            val (shadowColor, highlightColor) = computeBevelColors(pressedFillColor)
             val topRightColor = if (isPressed) shadowColor else highlightColor
             val bottomLeftColor = shadowColor
-            val baseBevelColor = if (isPressed) shadowColor else fillColor
+            val baseBevelColor = pressedFillColor
 
             CardStyleHelper.drawBevelCardPath(
                 canvas = canvas,
