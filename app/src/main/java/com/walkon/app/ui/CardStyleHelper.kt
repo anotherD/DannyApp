@@ -23,6 +23,7 @@ import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.withSave
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.walkon.app.R
 import com.walkon.app.data.db.PLACEHOLDER_OPEN_DRAW_ID
@@ -354,6 +355,29 @@ object CardStyleHelper {
         val frameWidthPx = context.resources.getDimension(R.dimen.action_button_frame_width)
         val cornerRadiusPx = context.resources.getDimension(R.dimen.action_button_corner_radius)
         val bevelWidthPx = context.resources.getDimension(R.dimen.action_button_bevel_width)
+        val pressedInsetPx = context.resources.getDimension(R.dimen.action_button_pressed_inset)
+
+        val originalTextSize = button.textSize
+        val materialButton = button as? MaterialButton
+        val originalIconSize = materialButton?.iconSize ?: 0
+
+        button.setOnTouchListener { _, event ->
+            when (event.action) {
+                android.view.MotionEvent.ACTION_DOWN -> {
+                    button.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, originalTextSize * 0.96f)
+                    if (materialButton != null && originalIconSize > 0) {
+                        materialButton.iconSize = (originalIconSize * 0.96f).toInt()
+                    }
+                }
+                android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> {
+                    button.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, originalTextSize)
+                    if (materialButton != null && originalIconSize > 0) {
+                        materialButton.iconSize = originalIconSize
+                    }
+                }
+            }
+            false
+        }
 
         val pressedDrawable = SwitchButtonDrawable(
             button = button,
@@ -361,7 +385,8 @@ object CardStyleHelper {
             isPressed = true,
             frameWidthPx = frameWidthPx,
             cornerRadiusPx = cornerRadiusPx,
-            bevelWidthPx = bevelWidthPx
+            bevelWidthPx = bevelWidthPx,
+            pressedInsetPx = pressedInsetPx
         )
 
         val defaultDrawable = SwitchButtonDrawable(
@@ -370,7 +395,8 @@ object CardStyleHelper {
             isPressed = false,
             frameWidthPx = frameWidthPx,
             cornerRadiusPx = cornerRadiusPx,
-            bevelWidthPx = bevelWidthPx
+            bevelWidthPx = bevelWidthPx,
+            pressedInsetPx = pressedInsetPx
         )
 
         val stateListDrawable = SwitchButtonStateListDrawable().apply {
@@ -435,7 +461,8 @@ private class SwitchButtonDrawable(
     private val isPressed: Boolean,
     private val frameWidthPx: Float,
     private val cornerRadiusPx: Float,
-    private val bevelWidthPx: Float
+    private val bevelWidthPx: Float,
+    private val pressedInsetPx: Float
 ) : Drawable() {
     private val framePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
@@ -475,12 +502,12 @@ private class SwitchButtonDrawable(
         canvas.drawPath(framePath, framePaint)
 
         // 2. Innerer Schalter
-        val releasedExtraRadius = if (isPressed) 2 else 0 // Wenn released, wirkt der Schalter größer. todo: dimens ?
-        val switchLeft = left + frameWidthPx + releasedExtraRadius
-        val switchTop = top + frameWidthPx + releasedExtraRadius
-        val switchRight = right - frameWidthPx - releasedExtraRadius
-        val switchBottom = bottom - frameWidthPx - releasedExtraRadius
-        val innerRadius = (cornerRadiusPx - frameWidthPx).coerceAtLeast(0f)
+        val activeInset = if (isPressed) pressedInsetPx else 0f
+        val switchLeft = left + frameWidthPx + activeInset
+        val switchTop = top + frameWidthPx + activeInset
+        val switchRight = right - frameWidthPx - activeInset
+        val switchBottom = bottom - frameWidthPx - activeInset
+        val innerRadius = (cornerRadiusPx - frameWidthPx - activeInset).coerceAtLeast(0f)
 
         val pressedFillColor = if (isPressed) {
             val hsl = FloatArray(3)

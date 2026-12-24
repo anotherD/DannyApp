@@ -22,6 +22,7 @@
     <dimen name="action_button_icon_padding">8dp</dimen>
     <dimen name="action_button_elevation">4dp</dimen>
     <dimen name="action_button_corner_radius">12dp</dimen>
+    <dimen name="action_button_pressed_inset">1dp</dimen> <!-- [curve=sqrt] Wachsen eines nicht gedrückten Buttons -->
 
     <dimen name="loading_overlay_text_size">16dp</dimen>
     <dimen name="loading_overlay_spacing">20dp</dimen>
