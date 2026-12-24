@@ -81,17 +81,28 @@ object CardStyleHelper {
             val cornerRadiusPx = context.resources.getDimension(R.dimen.match_card_corner_radius)
             val curveSpreadPx = 18f * context.resources.displayMetrics.density
 
-            val existingDrawable = card.background as? MatchTabCardDrawable
+            val existingDrawable = card.background as? BevelCardDrawable
             val drawable = if (existingDrawable != null) {
+                val changed = existingDrawable.fillColor != cardBg ||
+                        existingDrawable.strokeWidthPx != badgeStrokeWidth.toFloat() ||
+                        existingDrawable.cornerRadiusPx != cornerRadiusPx ||
+                        existingDrawable.tabWidthPx != tabWidthPx ||
+                        existingDrawable.tabHeightPx != tabHeightPx ||
+                        existingDrawable.curveSpreadPx != curveSpreadPx
+
                 existingDrawable.fillColor = cardBg
                 existingDrawable.strokeWidthPx = badgeStrokeWidth.toFloat()
                 existingDrawable.cornerRadiusPx = cornerRadiusPx
                 existingDrawable.tabWidthPx = tabWidthPx
                 existingDrawable.tabHeightPx = tabHeightPx
                 existingDrawable.curveSpreadPx = curveSpreadPx
+
+                if (changed) {
+                    card.invalidate()
+                }
                 existingDrawable
             } else {
-                MatchTabCardDrawable(
+                BevelCardDrawable(
                     fillColor = cardBg,
                     strokeWidthPx = badgeStrokeWidth.toFloat(),
                     cornerRadiusPx = cornerRadiusPx,
@@ -178,7 +189,6 @@ object CardStyleHelper {
 
     /**
      * Wendet einen einheitlichen Lichtschein-Rahmen auf eine [MaterialCardView] an.
-     * Ausgenommen sind Karten mit [MatchTabCardDrawable].
      */
     fun applyBevelCardBorder(
         card: MaterialCardView,
@@ -187,8 +197,6 @@ object CardStyleHelper {
         isInsetOverride: Boolean? = null,
         baseBevelColorOverride: Int? = null
     ) {
-        if (card.background is MatchTabCardDrawable) return
-
         val bevelDrawable = card.background as? BevelCardDrawable
         val fillColor = fillColorOverride
             ?: bevelDrawable?.fillColor
@@ -278,13 +286,15 @@ private fun computeBevelColors(baseFillColor: Int): Pair<Int, Int> {
     return shadowColor to highlightColor
 }
 
-private class MatchTabCardDrawable(
+private class BevelCardDrawable(
     var fillColor: Int,
     var strokeWidthPx: Float,
     var cornerRadiusPx: Float,
-    var tabWidthPx: Float,
-    var tabHeightPx: Float,
-    var curveSpreadPx: Float
+    var isInset: Boolean = false,
+    var baseBevelColor: Int = fillColor,
+    var tabWidthPx: Float = 0f,
+    var tabHeightPx: Float = 0f,
+    var curveSpreadPx: Float = 0f
 ) : Drawable() {
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
@@ -301,7 +311,6 @@ private class MatchTabCardDrawable(
         if (bounds.isEmpty) return
 
         fillPaint.color = fillColor
-        strokePaint.strokeWidth = strokeWidthPx
 
         val halfStroke = strokeWidthPx / 2f
         val left = bounds.left.toFloat() + halfStroke
@@ -312,17 +321,33 @@ private class MatchTabCardDrawable(
         val width = right - left
         val height = bottom - top
 
-        val actualTabHeight = (tabHeightPx * 0.55f).coerceIn(0f, height * 0.35f)
+        val actualTabHeight = if (tabHeightPx > 0f && tabWidthPx > 0f) {
+            (tabHeightPx * 0.55f).coerceIn(0f, height * 0.35f)
+        } else {
+            0f
+        }
         val maxTabWidth = (width - 2f * cornerRadiusPx - 2f * curveSpreadPx).coerceAtLeast(0f)
-        val actualTabWidth = tabWidthPx.coerceIn(0f, maxTabWidth)
+        val actualTabWidth = if (actualTabHeight > 0f) {
+            tabWidthPx.coerceIn(0f, maxTabWidth)
+        } else {
+            0f
+        }
         val tabLeft = left + (width - actualTabWidth) / 2f
         val tabRight = tabLeft + actualTabWidth
 
         val bodyTop = top + actualTabHeight
         val bodyHeight = (bottom - bodyTop).coerceAtLeast(0f)
         val cr = cornerRadiusPx.coerceAtMost(bodyHeight / 2f).coerceAtMost(width / 2f).coerceAtLeast(0f)
-        val spread = curveSpreadPx.coerceAtMost((tabLeft - left - cr).coerceAtLeast(0f))
-        val tabTopR = (actualTabHeight * 0.42f).coerceAtMost(actualTabWidth / 2f).coerceAtLeast(0f)
+        val spread = if (actualTabHeight > 0f) {
+            curveSpreadPx.coerceAtMost((tabLeft - left - cr).coerceAtLeast(0f))
+        } else {
+            0f
+        }
+        val tabTopR = if (actualTabHeight > 0f) {
+            (actualTabHeight * 0.42f).coerceAtMost(actualTabWidth / 2f).coerceAtLeast(0f)
+        } else {
+            0f
+        }
 
         path.reset()
         // Start oben links an der Hauptkachel (nach der oberen linken Rundung)
@@ -358,113 +383,60 @@ private class MatchTabCardDrawable(
         path.close()
 
         canvas.drawPath(path, fillPaint)
-        if (strokeWidthPx > 0f) {
-            val (shadowColor, highlightColor) = computeBevelColors(fillColor)
-            strokePaint.shader = LinearGradient(
-                0f, 0f, 0f, bounds.height().toFloat(),
-                intArrayOf(highlightColor, fillColor, shadowColor),
-                floatArrayOf(0f, 0.45f, 1f),
-                Shader.TileMode.CLAMP
-            )
-            canvas.drawPath(path, strokePaint)
-        }
-    }
-
-    override fun setAlpha(alpha: Int) {
-        fillPaint.alpha = alpha
-        strokePaint.alpha = alpha
-    }
-
-    override fun setColorFilter(colorFilter: ColorFilter?) {
-        fillPaint.colorFilter = colorFilter
-        strokePaint.colorFilter = colorFilter
-    }
-
-    @Suppress("DEPRECATION")
-    override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
-}
-
-private class BevelCardDrawable(
-    var fillColor: Int,
-    var strokeWidthPx: Float,
-    var cornerRadiusPx: Float,
-    var isInset: Boolean = false,
-    var baseBevelColor: Int = fillColor
-) : Drawable() {
-    private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.FILL
-    }
-    private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-    }
-    private val rectF = RectF()
-
-    override fun draw(canvas: Canvas) {
-        val bounds = bounds
-        if (bounds.isEmpty) return
-
-        val halfStroke = strokeWidthPx / 2f
-        rectF.set(
-            bounds.left + halfStroke,
-            bounds.top + halfStroke,
-            bounds.right - halfStroke,
-            bounds.bottom - halfStroke
-        )
-
-        val (rawShadowColor, rawHighlightColor) = computeBevelColors(baseBevelColor)
-        val topRightColor = if (isInset) rawShadowColor else rawHighlightColor
-        val bottomLeftColor = if (isInset) rawHighlightColor else rawShadowColor
-
-        fillPaint.color = fillColor
-        canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, fillPaint)
 
         if (strokeWidthPx > 0f) {
             strokePaint.strokeWidth = strokeWidthPx
+            val (rawShadowColor, rawHighlightColor) = computeBevelColors(baseBevelColor)
+            val topRightColor = if (isInset) rawShadowColor else rawHighlightColor
+            val bottomLeftColor = if (isInset) rawHighlightColor else rawShadowColor
+
             val w = bounds.width().toFloat()
             val h = bounds.height().toFloat()
-            val cornerZone = cornerRadiusPx.coerceAtLeast(strokeWidthPx)
+            val cornerZone = cr.coerceAtLeast(strokeWidthPx)
+            val topEdgeBottom = bounds.top.toFloat() + actualTabHeight + strokeWidthPx
+            val topCornerBottom = bounds.top.toFloat() + actualTabHeight + cornerZone
 
             // 1. Obere Rahmenlinie + Ecke oben-rechts (topRightColor)
             strokePaint.shader = null
             strokePaint.color = topRightColor
             canvas.withSave {
-                canvas.clipRect(RectF(0f, 0f, w, strokeWidthPx))
-                canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+                canvas.clipRect(RectF(0f, 0f, w, topEdgeBottom))
+                canvas.drawPath(path, strokePaint)
             }
             canvas.withSave {
-                canvas.clipRect(RectF(cornerZone, strokeWidthPx, w, cornerZone))
-                canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+                canvas.clipRect(RectF(cornerZone, topEdgeBottom, w, topCornerBottom))
+                canvas.drawPath(path, strokePaint)
             }
 
             // 2. Rechte Rahmenlinie (topRightColor)
             canvas.withSave {
-                canvas.clipRect(RectF(w - strokeWidthPx, cornerZone, w, h))
-                canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+                canvas.clipRect(RectF(w - strokeWidthPx, topCornerBottom, w, h))
+                canvas.drawPath(path, strokePaint)
             }
 
             // 3. Linke & Untere Rahmenlinie + Ecke unten-links (bottomLeftColor)
             strokePaint.shader = null
             strokePaint.color = bottomLeftColor
             canvas.withSave {
-                canvas.clipRect(RectF(0f, cornerZone, cornerZone, h))
-                canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+                canvas.clipRect(RectF(0f, topCornerBottom, cornerZone, h))
+                canvas.drawPath(path, strokePaint)
             }
             canvas.withSave {
                 canvas.clipRect(RectF(cornerZone, h - cornerZone, w - cornerZone, h))
-                canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+                canvas.drawPath(path, strokePaint)
             }
 
-            // 4. Farbverlauf oben-links (unterhalb von y = strokeWidthPx)
+            // 4. Farbverlauf oben-links (unterhalb von y = topEdgeBottom)
             strokePaint.shader = LinearGradient(
-                0f, strokeWidthPx,
-                0f, cornerZone.coerceAtLeast(strokeWidthPx + 1f),
+                0f, topEdgeBottom,
+                0f, topCornerBottom.coerceAtLeast(topEdgeBottom + 1f),
                 intArrayOf(topRightColor, baseBevelColor, bottomLeftColor),
                 floatArrayOf(0f, 0.5f, 1f),
                 Shader.TileMode.CLAMP
             )
             canvas.withSave {
-                canvas.clipRect(RectF(0f, strokeWidthPx, cornerZone, cornerZone))
-                canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+                canvas.clipRect(RectF(0f, topEdgeBottom, cornerZone, topCornerBottom))
+                canvas.drawPath(path, strokePaint)
             }
 
             // 5. Farbverlauf unten-rechts (links von x = w - strokeWidthPx)
@@ -477,7 +449,7 @@ private class BevelCardDrawable(
             )
             canvas.withSave {
                 canvas.clipRect(RectF(w - cornerZone, h - cornerZone, w - strokeWidthPx, h))
-                canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, strokePaint)
+                canvas.drawPath(path, strokePaint)
             }
 
             strokePaint.shader = null
