@@ -204,11 +204,11 @@
     <style name="Widget.WalkOn.Card.Dialog" parent="Widget.WalkOn.Card">
         <item name="cardBackgroundColor">@color/dialog_card_bg</item>
         <item name="strokeColor">@color/dialog_card_stroke</item>
-        <item name="cardElevation">-1dp</item>
+        <item name="android:tag">card_inset</item>
     </style>
     <style name="Widget.WalkOn.Card.Dialog.Elevated" parent="Widget.WalkOn.Card.Dialog">
         <item name="cardBackgroundColor">@color/dialog_card_bg_elevated</item>
-        <item name="cardElevation">0dp</item>
+        <item name="android:tag">@null</item>
     </style>
 
     <style name="Widget.WalkOn.Card.Dialog.Compact" parent="Widget.WalkOn.Card.Dialog">
@@ -217,7 +217,7 @@
     </style>
     <style name="Widget.WalkOn.Card.Dialog.Compact.Elevated" parent="Widget.WalkOn.Card.Dialog.Compact">
         <item name="cardBackgroundColor">@color/dialog_card_bg_elevated</item>
-        <item name="cardElevation">0dp</item>
+        <item name="android:tag">@null</item>
     </style>
 
     <style name="Widget.WalkOn.Card.StickyUser" parent="Widget.WalkOn.Card.Compact">

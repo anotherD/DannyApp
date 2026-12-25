@@ -197,7 +197,7 @@ object CardStyleHelper {
 
         val isInset = isInsetOverride
             ?: bevelDrawable?.isInset
-            ?: (card.cardElevation < 0f)
+            ?: (card.tag == "card_inset")
 
         val baseBevelColor = baseBevelColorOverride
             ?: if (isInset) {
