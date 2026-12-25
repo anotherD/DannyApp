@@ -14,16 +14,8 @@
     <include
         android:id="@+id/includeDefaultHero"
         layout="@layout/include_default_hero"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
         android:clickable="true"
-        android:focusable="true"
-        android:layout_marginHorizontal="@dimen/screen_margin_h"
-        android:layout_marginTop="@dimen/default_hero_margin_top"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar"
-        app:layout_constraintWidth_max="@dimen/default_hero_max_width" />
+        android:focusable="true" />
 
     <ScrollView
         android:id="@+id/scrollCareerOverview"

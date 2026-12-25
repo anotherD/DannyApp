@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/Widget.WalkOn.Card.Elevated"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/screen_margin_h"
+    android:layout_marginTop="@dimen/default_hero_margin_top"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/toolbar"
+    app:layout_constraintWidth_max="@dimen/default_hero_max_width">
 
     <LinearLayout
         android:layout_width="match_parent"
