@@ -54,18 +54,17 @@ class ProfilesActivity : BaseActivity() {
                     getString(R.string.profile_option_edit),
                     getString(R.string.profile_option_delete)
                 )
-                val dialog = MaterialAlertDialogBuilder(this)
-                    .setTitle(getString(R.string.profile_options_title))
+                val title = getString(R.string.profile_options_title)
+                val builder = MaterialAlertDialogBuilder(this)
                     .setAdapter(UIHelper.createDialogOptionsAdapter(this, options)) { _, choiceIndex ->
                         when (choiceIndex) {
                             0 -> showEditProfileDialog(profile)
                             1 -> showDeleteProfileDialog(profile)
                         }
                     }
-                    .create()
-                dialog.setOnShowListener {
-                    DialogHelper.styleDialogButtons(dialog)
-                }
+                val headerView = DialogHelper.applyCustomTitleWithClose(this, builder, title)
+                val dialog = builder.create()
+                DialogHelper.bindDialogCloseHeader(headerView, title, dialog)
                 dialog.show()
                 DialogHelper.configureDialogWindow(dialog)
             }

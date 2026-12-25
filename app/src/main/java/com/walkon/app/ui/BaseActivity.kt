@@ -453,34 +453,39 @@ abstract class BaseActivity : AppCompatActivity() {
 
         val isScoliaBrowser = this is com.walkon.app.ui.scolia.ScoliaBrowserActivity
         val titleRes = warningTitleResId ?: R.string.scolia_status_dialog_title
+        val dialogTitle = getString(titleRes)
+        val isWarningMode = warningTitleResId != null
+
         val builder = com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
-            .setTitle(getString(titleRes))
             .setView(dialogView)
             .setCancelable(cancelable)
             .setNeutralButton(R.string.btn_show_scolia_log) { _, _ ->
                 showScoliaLogDialog()
             }
-            .setPositiveButton(
-                if (warningTitleResId != null) getString(R.string.btn_open_scolia_browser)
-                else if (isScoliaBrowser) getString(R.string.dialog_close)
-                else getString(R.string.btn_open_scolia_browser)
-            ) { _, _ ->
+
+        if (isWarningMode || !isScoliaBrowser) {
+            builder.setPositiveButton(getString(R.string.btn_open_scolia_browser)) { _, _ ->
                 if (onOpenBrowserClicked != null) {
                     onOpenBrowserClicked()
                 } else if (!isScoliaBrowser) {
                     openScoliaBrowser()
                 }
             }
+        }
 
-        if (negativeButtonResId != 0 || warningTitleResId != null) {
+        if (isWarningMode && negativeButtonResId != 0) {
             builder.setNegativeButton(getString(negativeButtonResId)) { _, _ ->
                 onNegativeClicked?.invoke()
             }
-        } else if (!isScoliaBrowser) {
-            builder.setNegativeButton(getString(R.string.dialog_close), null)
         }
 
         val dialog = builder.create()
+        DialogHelper.bindDialogCloseHeader(
+            headerView = dialogView.findViewById(R.id.includeDialogHeader),
+            title = dialogTitle,
+            dialog = dialog,
+            showCloseButton = !isWarningMode
+        )
         activeScoliaStatusDialog = dialog
 
         var observerJob: Job?

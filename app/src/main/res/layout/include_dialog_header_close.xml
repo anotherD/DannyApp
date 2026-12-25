@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/info_dialog_padding_h"
+    android:paddingTop="@dimen/dialog_padding"
+    android:paddingBottom="@dimen/info_dialog_spacing_small">
+
+    <TextView
+        android:id="@+id/tvDialogHeaderTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="@dimen/info_dialog_spacing_small"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/dialog_title_size"
+        android:textStyle="bold"
+        tools:text="Dialog Titel" />
+
+    <ImageButton
+        android:id="@+id/btnDialogClose"
+        android:layout_width="@dimen/dialog_close_button_size"
+        android:layout_height="@dimen/dialog_close_button_size"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/dialog_close"
+        android:padding="@dimen/dialog_close_button_padding"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_close"
+        app:tint="@color/text_secondary" />
+
+</LinearLayout>

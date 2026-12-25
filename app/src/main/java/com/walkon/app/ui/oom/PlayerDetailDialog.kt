@@ -103,12 +103,10 @@ object PlayerDetailDialog {
 
         val dialog = MaterialAlertDialogBuilder(context)
             .setView(dialogView)
-            .setPositiveButton(R.string.dialog_close, null)
             .create()
 
-        dialog.setOnShowListener {
-            DialogHelper.styleDialogButtons(dialog)
-        }
+        dialogView.findViewById<View>(R.id.btnDialogClose).setOnClickListener { dialog.dismiss() }
+
         dialog.show()
         DialogHelper.configureDialogWindow(dialog)
     }
@@ -120,12 +118,10 @@ object PlayerDetailDialog {
 
         val dialog = MaterialAlertDialogBuilder(context)
             .setView(dialogView)
-            .setPositiveButton(R.string.dialog_close, null)
             .create()
 
-        dialog.setOnShowListener {
-            DialogHelper.styleDialogButtons(dialog)
-        }
+        dialogView.findViewById<View>(R.id.btnDialogClose).setOnClickListener { dialog.dismiss() }
+
         dialog.show()
         DialogHelper.configureDialogWindow(dialog)
     }

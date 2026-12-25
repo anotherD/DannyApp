@@ -69,18 +69,17 @@ class CareersActivity : BaseActivity() {
                     getString(R.string.career_option_edit),
                     getString(R.string.career_option_delete)
                 )
-                val dialog = MaterialAlertDialogBuilder(this)
-                    .setTitle(getString(R.string.career_options_title))
+                val title = getString(R.string.career_options_title)
+                val builder = MaterialAlertDialogBuilder(this)
                     .setAdapter(UIHelper.createDialogOptionsAdapter(this, options)) { _, choiceIndex ->
                         when (choiceIndex) {
                             0 -> showEditCareerNameDialog(careerWithProfile.career)
                             1 -> showDeleteCareerDialog(careerWithProfile.career)
                         }
                     }
-                    .create()
-                dialog.setOnShowListener {
-                    DialogHelper.styleDialogButtons(dialog)
-                }
+                val headerView = DialogHelper.applyCustomTitleWithClose(this, builder, title)
+                val dialog = builder.create()
+                DialogHelper.bindDialogCloseHeader(headerView, title, dialog)
                 dialog.show()
                 DialogHelper.configureDialogWindow(dialog)
             }

@@ -108,14 +108,15 @@ object CareerDistanceInfoDialog {
         }
 
         val dialog = MaterialAlertDialogBuilder(context)
-            .setTitle(context.getString(R.string.match_distance_info_title))
             .setView(dialogView)
-            .setPositiveButton(context.getString(R.string.dialog_close), null)
             .create()
 
-        dialog.setOnShowListener {
-            DialogHelper.styleDialogButtons(dialog)
-        }
+        DialogHelper.bindDialogCloseHeader(
+            headerView = dialogView.findViewById(R.id.includeDialogHeader),
+            title = context.getString(R.string.match_distance_info_title),
+            dialog = dialog
+        )
+
         dialog.show()
         DialogHelper.configureDialogWindow(dialog)
     }

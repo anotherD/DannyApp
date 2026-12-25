@@ -4,6 +4,10 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
+    <include
+        android:id="@+id/includeDialogHeader"
+        layout="@layout/include_dialog_header_close" />
+
     <TextView
         android:id="@+id/tvLevelInfoDescription"
         android:layout_width="match_parent"

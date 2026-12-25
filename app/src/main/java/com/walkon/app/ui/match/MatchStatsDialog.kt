@@ -36,6 +36,9 @@ object MatchStatsDialog {
     ) {
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_match_stats, null)
 
+        val tvTitle = dialogView.findViewById<TextView>(R.id.tvMatchStatsTitle)
+        tvTitle.setText(titleResId)
+
         val tvSubtitle = dialogView.findViewById<TextView>(R.id.tvMatchStatsSubtitle)
         tvSubtitle.text = context.getString(R.string.match_stats_subtitle_format, tournamentName, roundDisplayName)
 
@@ -146,15 +149,14 @@ object MatchStatsDialog {
         addStatRow(inflater, containerCheckouts, context.getString(R.string.match_stats_row_100_plus_finishes), player1Stats.count100PlusFinishes.toString(), player2Stats.count100PlusFinishes.toString())
 
         val dialog = MaterialAlertDialogBuilder(context, R.style.ThemeOverlay_WalkOn_MaterialAlertDialog)
-            .setTitle(titleResId)
             .setView(dialogView)
-            .setPositiveButton(R.string.dialog_close, null)
             .setOnDismissListener { onDismiss?.invoke() }
             .setCancelable(true)
             .create()
 
+        dialogView.findViewById<View>(R.id.btnDialogClose).setOnClickListener { dialog.dismiss() }
+
         dialog.show()
-        DialogHelper.styleDialogButtons(dialog)
         DialogHelper.configureDialogWindow(dialog)
     }
 
@@ -170,6 +172,9 @@ object MatchStatsDialog {
         roundDisplayName: String
     ) {
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_match_stats, null)
+
+        val tvTitle = dialogView.findViewById<TextView>(R.id.tvMatchStatsTitle)
+        tvTitle.setText(R.string.head_to_head_title)
 
         val tvSubtitle = dialogView.findViewById<TextView>(R.id.tvMatchStatsSubtitle)
         tvSubtitle.text = context.getString(R.string.match_stats_subtitle_format, tournamentName, roundDisplayName)
@@ -292,14 +297,13 @@ object MatchStatsDialog {
         )
 
         val dialog = MaterialAlertDialogBuilder(context, R.style.ThemeOverlay_WalkOn_MaterialAlertDialog)
-            .setTitle(R.string.head_to_head_title)
             .setView(dialogView)
-            .setPositiveButton(R.string.dialog_close, null)
             .setCancelable(true)
             .create()
 
+        dialogView.findViewById<View>(R.id.btnDialogClose).setOnClickListener { dialog.dismiss() }
+
         dialog.show()
-        DialogHelper.styleDialogButtons(dialog)
         DialogHelper.configureDialogWindow(dialog)
     }
 

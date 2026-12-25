@@ -241,8 +241,8 @@ object ProfileDialogs {
             if (currentAvatarPath != null) {
                 options.add(context.getString(R.string.profile_avatar_remove))
             }
-            val pickerDialog = MaterialAlertDialogBuilder(context)
-                .setTitle(R.string.profile_avatar_title)
+            val title = context.getString(R.string.profile_avatar_title)
+            val builder = MaterialAlertDialogBuilder(context)
                 .setAdapter(UIHelper.createDialogOptionsAdapter(context, options)) { _, choiceIndex ->
                     when (choiceIndex) {
                         0 -> imagePicker.launchCamera(context) { uri -> handleSelectedImage(uri) }
@@ -254,11 +254,10 @@ object ProfileDialogs {
                         }
                     }
                 }
-                .setNegativeButton(R.string.dialog_cancel, null)
-                .create()
-            pickerDialog.setOnShowListener {
-                DialogHelper.styleDialogButtons(pickerDialog)
-            }
+            val headerView = DialogHelper.applyCustomTitleWithClose(context, builder, title)
+            val pickerDialog = builder.create()
+            DialogHelper.bindDialogCloseHeader(headerView, title, pickerDialog)
+
             pickerDialog.show()
             DialogHelper.configureDialogWindow(pickerDialog)
         }

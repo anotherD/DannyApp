@@ -288,14 +288,15 @@ object TournamentDialogs {
         }
 
         val dialog = MaterialAlertDialogBuilder(context)
-            .setTitle(context.getString(R.string.tournament_preview_prizes_title))
             .setView(dialogView)
-            .setPositiveButton(context.getString(R.string.dialog_close), null)
             .create()
 
-        dialog.setOnShowListener {
-            DialogHelper.styleDialogButtons(dialog)
-        }
+        DialogHelper.bindDialogCloseHeader(
+            headerView = dialogView.findViewById(R.id.includeDialogHeader),
+            title = context.getString(R.string.tournament_preview_prizes_title),
+            dialog = dialog
+        )
+
         dialog.show()
         DialogHelper.configureDialogWindow(dialog)
     }
@@ -385,8 +386,8 @@ object TournamentDialogs {
             arrayOf(liveGameOption)
         }
 
-        val dialog = MaterialAlertDialogBuilder(context)
-            .setTitle(context.getString(R.string.user_match_control_title))
+        val title = context.getString(R.string.user_match_control_title)
+        val builder = MaterialAlertDialogBuilder(context)
             .setAdapter(UIHelper.createDialogOptionsAdapter(context, options)) { _, which ->
                 val selectedOption = options[which]
                 when (selectedOption) {
@@ -394,12 +395,11 @@ object TournamentDialogs {
                     liveGameOption -> onLiveGame(matchModel)
                 }
             }
-            .setNegativeButton(context.getString(R.string.dialog_cancel), null)
-            .create()
 
-        dialog.setOnShowListener {
-            DialogHelper.styleDialogButtons(dialog)
-        }
+        val headerView = DialogHelper.applyCustomTitleWithClose(context, builder, title)
+        val dialog = builder.create()
+        DialogHelper.bindDialogCloseHeader(headerView, title, dialog)
+
         dialog.show()
         DialogHelper.configureDialogWindow(dialog)
     }
@@ -421,18 +421,17 @@ object TournamentDialogs {
             context.getString(R.string.user_match_choice_loss)
         )
 
-        val dialog = MaterialAlertDialogBuilder(context)
-            .setTitle(context.getString(R.string.user_match_set_winner_title))
+        val title = context.getString(R.string.user_match_set_winner_title)
+        val builder = MaterialAlertDialogBuilder(context)
             .setAdapter(UIHelper.createDialogOptionsAdapter(context, choices)) { _, which ->
                 val userWins = (which == 0)
                 onSetWinner(matchModel.match.id, userWins)
             }
-            .setNegativeButton(context.getString(R.string.dialog_cancel), null)
-            .create()
 
-        dialog.setOnShowListener {
-            DialogHelper.styleDialogButtons(dialog)
-        }
+        val headerView = DialogHelper.applyCustomTitleWithClose(context, builder, title)
+        val dialog = builder.create()
+        DialogHelper.bindDialogCloseHeader(headerView, title, dialog)
+
         dialog.show()
         DialogHelper.configureDialogWindow(dialog)
     }
