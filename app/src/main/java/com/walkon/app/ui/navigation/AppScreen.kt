@@ -38,7 +38,7 @@ enum class AppScreen(
     CAREER_OVERVIEW(CareerDetailActivity::class.java, parent = CAREERS, titleResId = R.string.career_overview_header),
     CAREER_STATS(CareerStatsActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.stats_title),
     SEASON_SUMMARY(SeasonSummaryActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.season_summary_title, includeInBreadcrumb = false),
-    Q_SCHOOL_WINNERS(QSchoolWinnersActivity::class.java, parent = CAREERS, titleResId = R.string.qschool_winners_dialog_title, includeInBreadcrumb = false, showBack = false),
+    Q_SCHOOL_WINNERS(QSchoolWinnersActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.nav_qschool_title, includeInBreadcrumb = false, showBack = false),
     SEASON_CALENDAR(SeasonCalendarActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.nav_calendar, breadcrumbIconResId = R.drawable.ic_calendar),
     ORDER_OF_MERIT(OrderOfMeritActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.nav_oom),
     TOURNAMENT_DETAIL(TournamentDetailActivity::class.java, parent = SEASON_CALENDAR, titleResId = R.string.tournament_detail),

@@ -87,7 +87,7 @@ class QSchoolWinnersActivity : BaseActivity() {
 
             if (result != null) {
                 val (seasonNumber, winners) = result
-                tvQSchoolWinnersMessage.text = getString(R.string.qschool_winners_dialog_message, seasonNumber)
+                tvQSchoolWinnersMessage.text = getString(R.string.qschool_winners_message, seasonNumber, seasonNumber+1)
                 TournamentDetailUiHelper.renderOpenDrawEntrants(
                     context = this@QSchoolWinnersActivity,
                     container = layoutQSchoolWinnersContainer,

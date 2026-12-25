@@ -519,9 +519,10 @@
     <string name="head_to_head_row_tournament_wins">Turniersiege</string>
     <string name="head_to_head_row_180s">180er</string>
     <string name="head_to_head_row_checkout_pct">Checkout %</string>
-    <string name="qschool_winners_dialog_title">Q-School abgeschlossen</string>
-    <string name="qschool_winners_dialog_message">Folgende Spieler haben eine neue 2-Jahres-Tourcard für Saison %d gewonnen:</string>
-    <string name="qschool_winners_dialog_continue">Weiter</string>
+    <string name="nav_qschool_title">Q-School</string>
+    <string name="qschool_winners_title">Q-School abgeschlossen</string>
+    <string name="qschool_winners_message">Folgende Spieler haben eine neue 2-Jahres-Tourcard für Saison %d und %d gewonnen:</string>
+    <string name="qschool_winners_continue">Weiter</string>
     <string name="settings_section_backup">Backup &amp; Wiederherstellung</string>
     <string name="settings_auto_backup">Automatisches Backup</string>
     <string name="settings_info_auto_backup">Erstellt nach jedem abgeschlossenen eigenen Match und nach jedem beendeten Turnier automatisch eine ZIP-Sicherung (Datenbank &amp; Profilbilder) im ausgewählten Backup-Ordner.\n\nHinweis: Vorhandene Backups werden nicht automatisch gelöscht.</string>
