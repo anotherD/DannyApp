@@ -629,13 +629,13 @@ private fun computeBevelColors(baseFillColor: Int): Pair<Int, Int> {
 
     // Schatten (unten/links): Helligkeit um 4,5 % reduzieren (Untergrenze 3 %, damit dunkle Karten nicht tiefschwarz werden)
     val shadowHsl = hsl.copyOf().apply {
-        this[2] = (this[2] - 0.045f).coerceIn(0.03f, 1f)
+        this[2] = (this[2] - minOf(this[2] * 0.48f, 0.070f)).coerceIn(0.00f, 1f)
     }
     val shadowColor = ColorUtils.HSLToColor(shadowHsl)
 
     // Lichtschein (oben/rechts): Helligkeit um 14 % erhöhen (Obergrenze 96 %, damit helle Flächen nicht komplett weiß werden)
     val highlightHsl = hsl.copyOf().apply {
-        this[2] = (this[2] + 0.14f).coerceIn(0f, 0.96f)
+        this[2] = (this[2] + minOf(this[2] * 0.60f, 0.14f) + 0.01f).coerceIn(0f, 0.96f)
     }
     val highlightColor = ColorUtils.HSLToColor(highlightHsl)
 
