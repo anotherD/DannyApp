@@ -76,53 +76,22 @@ object CardStyleHelper {
             else -> ContextCompat.getColor(context, R.color.match_card_completed)
         }
 
-        val bevelDrawable = card.background as? BevelCardDrawable
-        val strokeWidthPx = (bevelDrawable?.strokeWidthPx?.toInt()
-            ?: card.strokeWidth).toFloat()
-
         if (matchIndexBadge != null) {
             matchIndexBadge.background = null
-            card.strokeWidth = 0
-            card.cardElevation = 0f
-            card.setCardBackgroundColor(Color.TRANSPARENT)
 
             val defaultTabHeight = context.resources.getDimensionPixelSize(R.dimen.match_card_badge_top_inset)
             val defaultTabWidth = (80 * context.resources.displayMetrics.density).toInt()
             val tabHeightPx = (matchIndexBadge.height.takeIf { it > 0 } ?: defaultTabHeight).toFloat()
             val tabWidthPx = (matchIndexBadge.width.takeIf { it > 0 } ?: defaultTabWidth).toFloat()
-            val cornerRadiusPx = bevelDrawable?.cornerRadiusPx ?: card.radius
             val curveSpreadPx = 18f * context.resources.displayMetrics.density
 
-            val existingDrawable = bevelDrawable
-            val drawable = if (existingDrawable != null) {
-                val changed = existingDrawable.fillColor != cardBg ||
-                        existingDrawable.strokeWidthPx != strokeWidthPx ||
-                        existingDrawable.cornerRadiusPx != cornerRadiusPx ||
-                        existingDrawable.tabWidthPx != tabWidthPx ||
-                        existingDrawable.tabHeightPx != tabHeightPx ||
-                        existingDrawable.curveSpreadPx != curveSpreadPx
-
-                existingDrawable.fillColor = cardBg
-                existingDrawable.strokeWidthPx = strokeWidthPx
-                existingDrawable.cornerRadiusPx = cornerRadiusPx
-                existingDrawable.tabWidthPx = tabWidthPx
-                existingDrawable.tabHeightPx = tabHeightPx
-                existingDrawable.curveSpreadPx = curveSpreadPx
-
-                if (changed) {
-                    card.invalidate()
-                }
-                existingDrawable
-            } else {
-                BevelCardDrawable(
-                    fillColor = cardBg,
-                    strokeWidthPx = strokeWidthPx,
-                    cornerRadiusPx = cornerRadiusPx,
-                    tabWidthPx = tabWidthPx,
-                    tabHeightPx = tabHeightPx,
-                    curveSpreadPx = curveSpreadPx
-                ).also { card.background = it }
-            }
+            applyBevelCardBorder(
+                card = card,
+                fillColorOverride = cardBg,
+                tabWidthPxOverride = tabWidthPx,
+                tabHeightPxOverride = tabHeightPx,
+                curveSpreadPxOverride = curveSpreadPx
+            )
 
             val oldBadgeListener = matchIndexBadge.tag as? View.OnLayoutChangeListener
             if (oldBadgeListener != null) {
@@ -130,18 +99,20 @@ object CardStyleHelper {
             }
 
             val badgeLayoutListener = View.OnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->
-                val w = v.width
-                val h = v.height
-                if (w > 0 && h > 0) {
-                    drawable.tabWidthPx = w.toFloat()
-                    drawable.tabHeightPx = h.toFloat()
-                    card.invalidate()
+                val newW = v.width
+                val newH = v.height
+                if (newW > 0 && newH > 0) {
+                    applyBevelCardBorder(
+                        card = card,
+                        tabWidthPxOverride = newW.toFloat(),
+                        tabHeightPxOverride = newH.toFloat()
+                    )
                 }
             }
             matchIndexBadge.addOnLayoutChangeListener(badgeLayoutListener)
             matchIndexBadge.tag = badgeLayoutListener
         } else {
-            card.setCardBackgroundColor(cardBg)
+            applyBevelCardBorder(card = card, fillColorOverride = cardBg)
         }
 
         if (item.isCompleted) {
@@ -207,7 +178,10 @@ object CardStyleHelper {
         fillColorOverride: Int? = null,
         strokeWidthPxOverride: Int? = null,
         isInsetOverride: Boolean? = null,
-        baseBevelColorOverride: Int? = null
+        baseBevelColorOverride: Int? = null,
+        tabWidthPxOverride: Float? = null,
+        tabHeightPxOverride: Float? = null,
+        curveSpreadPxOverride: Float? = null
     ) {
         val bevelDrawable = card.background as? BevelCardDrawable
         val fillColor = fillColorOverride
@@ -231,6 +205,11 @@ object CardStyleHelper {
             } else {
                 fillColor
             }
+
+        val tabWidthPx = tabWidthPxOverride ?: bevelDrawable?.tabWidthPx ?: 0f
+        val tabHeightPx = tabHeightPxOverride ?: bevelDrawable?.tabHeightPx ?: 0f
+        val curveSpreadPx = curveSpreadPxOverride ?: bevelDrawable?.curveSpreadPx ?: 0f
+
         card.strokeWidth = 0
         card.cardElevation = 0f
         card.setCardBackgroundColor(Color.TRANSPARENT)
@@ -240,13 +219,19 @@ object CardStyleHelper {
                     bevelDrawable.strokeWidthPx != strokeWidthPx ||
                     bevelDrawable.cornerRadiusPx != cornerRadiusPx ||
                     bevelDrawable.isInset != isInset ||
-                    bevelDrawable.baseBevelColor != baseBevelColor
+                    bevelDrawable.baseBevelColor != baseBevelColor ||
+                    bevelDrawable.tabWidthPx != tabWidthPx ||
+                    bevelDrawable.tabHeightPx != tabHeightPx ||
+                    bevelDrawable.curveSpreadPx != curveSpreadPx
 
             bevelDrawable.fillColor = fillColor
             bevelDrawable.strokeWidthPx = strokeWidthPx
             bevelDrawable.cornerRadiusPx = cornerRadiusPx
             bevelDrawable.isInset = isInset
             bevelDrawable.baseBevelColor = baseBevelColor
+            bevelDrawable.tabWidthPx = tabWidthPx
+            bevelDrawable.tabHeightPx = tabHeightPx
+            bevelDrawable.curveSpreadPx = curveSpreadPx
 
             if (changed) {
                 card.invalidate()
@@ -257,7 +242,10 @@ object CardStyleHelper {
                 strokeWidthPx = strokeWidthPx,
                 cornerRadiusPx = cornerRadiusPx,
                 isInset = isInset,
-                baseBevelColor = baseBevelColor
+                baseBevelColor = baseBevelColor,
+                tabWidthPx = tabWidthPx,
+                tabHeightPx = tabHeightPx,
+                curveSpreadPx = curveSpreadPx
             )
         }
     }
