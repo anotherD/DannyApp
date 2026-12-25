@@ -20,7 +20,6 @@
         android:layout_marginHorizontal="@dimen/screen_margin_h"
         android:layout_marginTop="@dimen/screen_margin_h"
         android:layout_marginBottom="@dimen/tournament_hero_margin_bottom"
-        app:strokeWidth="@dimen/tournament_hero_stroke_width"
         android:visibility="gone"
         app:layout_constraintWidth_max="@dimen/tournament_hero_max_width"
         app:layout_constraintEnd_toEndOf="parent"

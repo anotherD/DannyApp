@@ -4,8 +4,8 @@
     <dimen name="card_corner_radius">12dp</dimen>   <!-- [curve=linear] -->
     <dimen name="card_compact_corner_radius">8dp</dimen><!-- [curve=linear] -->
     <dimen name="card_compact_corner_radius_no_scale">8dp</dimen><!-- [curve=none] -->
-    <dimen name="card_stroke_width">1dp</dimen>     <!-- [curve=linear] -->
-    <dimen name="card_stroke_width_no_scale">1dp</dimen>     <!-- [curve=none] -->
+    <dimen name="card_stroke_width">2dp</dimen>     <!-- [curve=linear] -->
+    <dimen name="card_stroke_width_compact">1dp</dimen>     <!-- [curve=linear] -->
 
     <!-- ==================== Allgemein – Karten, Buttons, Abstände & Overlays [curve=sqrt] ==================== -->
     <dimen name="screen_margin_h">8dp</dimen> <!-- [curve=linear] -->
@@ -84,7 +84,6 @@
     <dimen name="profile_card_avatar_size">56dp</dimen>
     <dimen name="profile_card_avatar_margin_start">12dp</dimen>
 
-    <dimen name="manage_button_stroke_width">1dp</dimen>
     <dimen name="manage_button_min_height">44dp</dimen>
     <dimen name="manage_button_pad_h">20dp</dimen>
     <dimen name="manage_button_text_size">15dp</dimen>
@@ -158,7 +157,6 @@
     <dimen name="tournament_hero_margin_bottom">12dp</dimen>
 
     <dimen name="tournament_hero_padding">16dp</dimen>
-    <dimen name="tournament_hero_stroke_width">2.5dp</dimen>
 
     <dimen name="tournament_hero_badge_corner_radius">6dp</dimen>
     <dimen name="tournament_hero_badge_text_size">11dp</dimen>
@@ -192,7 +190,6 @@
     <dimen name="match_badge_padding_v">2dp</dimen>
     <dimen name="match_card_badge_pad_h">8dp</dimen>
     <dimen name="match_card_corner_radius">@dimen/card_compact_corner_radius_no_scale</dimen>
-    <dimen name="match_card_stroke_width">@dimen/card_stroke_width_no_scale</dimen>
     <dimen name="match_card_badge_top_inset">18dp</dimen>
     <dimen name="match_card_margin_top">6dp</dimen>
     <dimen name="match_card_name_margin_h">6dp</dimen>
@@ -226,9 +223,7 @@
     <dimen name="bracket_content_bottom_padding">16dp</dimen>
     <dimen name="bracket_card_margin_v">4dp</dimen>
     <dimen name="bracket_card_margin_h">2dp</dimen>
-    <dimen name="bracket_card_elevation">0dp</dimen>
     <dimen name="bracket_card_corner_radius">@dimen/card_compact_corner_radius_no_scale</dimen>
-    <dimen name="bracket_card_stroke_width">@dimen/card_stroke_width_no_scale</dimen>
     <dimen name="bracket_sidebar_width">20dp</dimen>
     <dimen name="bracket_sidebar_text_size">11dp</dimen>
     <dimen name="bracket_divider_thickness">1dp</dimen>
@@ -294,7 +289,6 @@
     <dimen name="player_item_padding_h">10dp</dimen>
     <dimen name="player_item_padding_v">5.4dp</dimen>
     <dimen name="player_item_corner_radius">@dimen/card_compact_corner_radius_no_scale</dimen>
-    <dimen name="player_item_stroke_width">@dimen/card_stroke_width_no_scale</dimen>
     <dimen name="player_item_player_text_size">14dp</dimen>
 
     <dimen name="player_item_spacing">6dp</dimen> <!-- horizontaler Abstand zwischen Name, tourcardIcon, LevelBadge -->
@@ -314,7 +308,6 @@
     <dimen name="oom_row_padding_h">10dp</dimen>
     <dimen name="oom_row_padding_v">8dp</dimen>
     <dimen name="oom_card_corner_radius">@dimen/card_compact_corner_radius_no_scale</dimen>
-    <dimen name="oom_card_stroke_width">@dimen/card_stroke_width_no_scale</dimen>
     <dimen name="oom_rank_text_size">10dp</dimen>
     <dimen name="oom_player_text_size">14dp</dimen>
     <dimen name="oom_money_text_size">14dp</dimen>
@@ -349,8 +342,8 @@
     <dimen name="dialog_message_text_size">15dp</dimen>
 
     <!-- Formulare: TextInput/Dropdown/Checkboxes -->
-    <dimen name="dialog_box_stroke_width">1dp</dimen>
-    <dimen name="dialog_box_stroke_width_focused">2dp</dimen>
+    <dimen name="dialog_text_input_box_stroke_width">1dp</dimen>
+    <dimen name="dialog_text_input_box_stroke_width_focused">2dp</dimen>
     <dimen name="dialog_label_size">15dp</dimen>
     <dimen name="dialog_input_text_size">14dp</dimen>
     <dimen name="dialog_input_hint_size">12dp</dimen>

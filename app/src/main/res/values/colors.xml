@@ -113,7 +113,7 @@
 
     <!-- Buttons, Inputs & Turnierbaum -->
     <color name="button_primary_bg">@color/rot_400</color>
-    <color name="button_secondary_bg">@color/grau_250</color>
+    <color name="button_secondary_bg">@color/grau_350</color>
     <color name="input_stroke_default">@color/grau_650</color>
     <color name="input_stroke_focused">@color/rot_400</color>
 

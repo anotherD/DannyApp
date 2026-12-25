@@ -8,10 +8,8 @@
     android:layout_height="@dimen/bracket_tile_height"
     android:layout_marginVertical="@dimen/bracket_card_margin_v"
     android:layout_marginHorizontal="@dimen/bracket_card_margin_h"
-    app:cardCornerRadius="@dimen/bracket_card_corner_radius"
-    app:strokeWidth="@dimen/bracket_card_stroke_width"
-    app:strokeColor="@color/card_stroke"
-    app:cardBackgroundColor="@color/card_bg">
+    style="@style/Widget.WalkOn.Card.Compact"
+    app:cardCornerRadius="@dimen/bracket_card_corner_radius" >
 
     <LinearLayout
         android:layout_width="match_parent"

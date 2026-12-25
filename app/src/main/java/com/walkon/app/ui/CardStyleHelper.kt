@@ -76,7 +76,9 @@ object CardStyleHelper {
             else -> ContextCompat.getColor(context, R.color.match_card_completed)
         }
 
-        val badgeStrokeWidth = context.resources.getDimensionPixelSize(R.dimen.match_card_stroke_width)
+        val bevelDrawable = card.background as? BevelCardDrawable
+        val strokeWidthPx = (bevelDrawable?.strokeWidthPx?.toInt()
+            ?: card.strokeWidth).toFloat()
 
         if (matchIndexBadge != null) {
             matchIndexBadge.background = null
@@ -94,14 +96,14 @@ object CardStyleHelper {
             val existingDrawable = card.background as? BevelCardDrawable
             val drawable = if (existingDrawable != null) {
                 val changed = existingDrawable.fillColor != cardBg ||
-                        existingDrawable.strokeWidthPx != badgeStrokeWidth.toFloat() ||
+                        existingDrawable.strokeWidthPx != strokeWidthPx ||
                         existingDrawable.cornerRadiusPx != cornerRadiusPx ||
                         existingDrawable.tabWidthPx != tabWidthPx ||
                         existingDrawable.tabHeightPx != tabHeightPx ||
                         existingDrawable.curveSpreadPx != curveSpreadPx
 
                 existingDrawable.fillColor = cardBg
-                existingDrawable.strokeWidthPx = badgeStrokeWidth.toFloat()
+                existingDrawable.strokeWidthPx = strokeWidthPx
                 existingDrawable.cornerRadiusPx = cornerRadiusPx
                 existingDrawable.tabWidthPx = tabWidthPx
                 existingDrawable.tabHeightPx = tabHeightPx
@@ -114,7 +116,7 @@ object CardStyleHelper {
             } else {
                 BevelCardDrawable(
                     fillColor = cardBg,
-                    strokeWidthPx = badgeStrokeWidth.toFloat(),
+                    strokeWidthPx = strokeWidthPx,
                     cornerRadiusPx = cornerRadiusPx,
                     tabWidthPx = tabWidthPx,
                     tabHeightPx = tabHeightPx,
@@ -529,7 +531,7 @@ private class SwitchButtonDrawable(
             val (containerShadow, containerHighlight) = computeBevelColors(containerBgColor)
             val holeTopRightColor = containerShadow
             val holeBottomLeftColor = if (isPressed) containerHighlight else containerShadow
-            val holeBaseBevelColor = if (isPressed) containerBgColor else containerShadow
+            val holeBaseBevelColor = containerBgColor
 
             CardStyleHelper.drawBevelCardPath(
                 canvas = canvas,

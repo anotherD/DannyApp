@@ -39,7 +39,6 @@
         android:layout_marginTop="0dp"
         style="@style/Widget.WalkOn.Card.Compact"
         app:cardCornerRadius="@dimen/match_card_corner_radius"
-        app:strokeWidth="@dimen/match_card_stroke_width"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

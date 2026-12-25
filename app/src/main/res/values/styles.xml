@@ -60,8 +60,8 @@
     </style>
 
     <style name="Widget.WalkOn.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
-        <item name="boxStrokeWidth">@dimen/dialog_box_stroke_width</item>
-        <item name="boxStrokeWidthFocused">@dimen/dialog_box_stroke_width_focused</item>
+        <item name="boxStrokeWidth">@dimen/dialog_text_input_box_stroke_width</item>
+        <item name="boxStrokeWidthFocused">@dimen/dialog_text_input_box_stroke_width_focused</item>
         <item name="hintTextAppearance">@style/TextAppearance.WalkOn.TextInputHint</item>
         <item name="android:textColorHint">@color/text_hint</item>
         <item name="hintTextColor">@color/input_stroke_focused</item>
@@ -77,8 +77,8 @@
     </style>
 
     <style name="Widget.WalkOn.TextInputLayout.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
-        <item name="boxStrokeWidth">@dimen/dialog_box_stroke_width</item>
-        <item name="boxStrokeWidthFocused">@dimen/dialog_box_stroke_width_focused</item>
+        <item name="boxStrokeWidth">@dimen/dialog_text_input_box_stroke_width</item>
+        <item name="boxStrokeWidthFocused">@dimen/dialog_text_input_box_stroke_width_focused</item>
         <item name="hintTextAppearance">@style/TextAppearance.WalkOn.TextInputHint</item>
         <item name="android:textColorHint">@color/text_hint</item>
         <item name="hintTextColor">@color/input_stroke_focused</item>
@@ -195,6 +195,7 @@
 
     <style name="Widget.WalkOn.Card.Compact" parent="Widget.WalkOn.Card">
         <item name="cardCornerRadius">@dimen/card_compact_corner_radius</item>
+        <item name="strokeWidth">@dimen/card_stroke_width_compact</item>
     </style>
     <style name="Widget.WalkOn.Card.Compact.Elevated" parent="Widget.WalkOn.Card.Compact">
         <item name="cardBackgroundColor">@color/card_bg_elevated</item>
@@ -212,6 +213,7 @@
 
     <style name="Widget.WalkOn.Card.Dialog.Compact" parent="Widget.WalkOn.Card.Dialog">
         <item name="cardCornerRadius">@dimen/card_compact_corner_radius</item>
+        <item name="strokeWidth">@dimen/card_stroke_width_compact</item>
     </style>
     <style name="Widget.WalkOn.Card.Dialog.Compact.Elevated" parent="Widget.WalkOn.Card.Dialog.Compact">
         <item name="cardBackgroundColor">@color/dialog_card_bg_elevated</item>
