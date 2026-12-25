@@ -9,49 +9,48 @@
     tools:context=".ui.match.LiveMatchActivity">
 
     <!-- Info Banner: Tournament Name + Round & Distance -->
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <com.google.android.material.card.MaterialCardView
         android:id="@+id/layoutMatchInfoBanner"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/live_match_header_margin_h"
         android:layout_marginTop="@dimen/live_match_info_banner_margin_top"
-        android:background="@drawable/bg_live_match_info_banner"
-        android:paddingHorizontal="@dimen/live_match_info_banner_padding_h"
-        android:paddingVertical="@dimen/live_match_info_banner_padding_v"
+        app:cardBackgroundColor="@color/live_match_player_inactive_bg"
+        app:cardCornerRadius="@dimen/live_match_info_banner_corner_radius"
+        app:cardElevation="0dp"
+        app:strokeWidth="@dimen/live_match_header_stroke_inactive"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
-            android:id="@+id/tvMatchInfoTournament"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="@color/text_secondary"
-            android:textSize="@dimen/live_match_info_banner_text_size"
-            app:layout_constrainedWidth="true"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/tvMatchInfoMeta"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintHorizontal_chainStyle="packed"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="World Championship" />
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/live_match_info_banner_padding_h"
+            android:paddingVertical="@dimen/live_match_info_banner_padding_v">
 
-        <TextView
-            android:id="@+id/tvMatchInfoMeta"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:maxLines="1"
-            android:textColor="@color/text_secondary"
-            android:textSize="@dimen/live_match_info_banner_text_size"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/tvMatchInfoTournament"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text=", Viertelfinale, Best of 13 Sets" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            <TextView
+                android:id="@+id/tvMatchInfoTournament"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/live_match_info_banner_text_size"
+                tools:text="World Championship" />
+
+            <TextView
+                android:id="@+id/tvMatchInfoMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/live_match_info_banner_text_size"
+                tools:text=", Viertelfinale, Best of 13 Sets" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <!-- Top Header: 2 equal-width columns (Player 1 Left, Player 2 Right) -->
     <LinearLayout
