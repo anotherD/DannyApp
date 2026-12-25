@@ -11,6 +11,20 @@
         android:id="@+id/toolbar"
         layout="@layout/include_toolbar" />
 
+    <include
+        android:id="@+id/includeDefaultHero"
+        layout="@layout/include_default_hero"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="true"
+        android:layout_marginHorizontal="@dimen/screen_margin_h"
+        android:layout_marginTop="@dimen/default_hero_margin_top"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintWidth_max="@dimen/default_hero_max_width" />
+
     <ScrollView
         android:id="@+id/scrollCareerOverview"
         android:layout_width="0dp"
@@ -19,7 +33,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar">
+        app:layout_constraintTop_toBottomOf="@id/includeDefaultHero">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/layoutCareerOverviewContent"
@@ -28,64 +42,13 @@
             android:paddingHorizontal="@dimen/screen_margin_h"
             android:paddingVertical="@dimen/overview_content_padding_v">
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardPlayerOverview"
-                style="@style/Widget.WalkOn.Card.Elevated"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:clickable="true"
-                android:focusable="true"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintWidth_max="@dimen/overview_hero_max_width">
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:paddingHorizontal="@dimen/overview_hero_padding_h"
-                    android:paddingVertical="@dimen/overview_hero_padding_v">
-
-                    <TextView
-                        android:id="@+id/tvCareerOverviewPlayer"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:ellipsize="end"
-                        android:gravity="center"
-                        android:maxLines="1"
-                        android:textSize="@dimen/overview_hero_player_size"
-                        android:textStyle="bold"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        tools:text="🇩🇪 Maximilian von Mustermann" />
-
-                    <TextView
-                        android:id="@+id/tvCareerOverviewMeta"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/overview_hero_meta_spacing"
-                        android:ellipsize="end"
-                        android:gravity="center"
-                        android:maxLines="1"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="@dimen/overview_hero_meta_size"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/tvCareerOverviewPlayer"
-                        tools:text="Profil: Pro Player • Saison 1 • Level 5" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
-
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/layoutOverviewGrid"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/overview_section_spacing"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardPlayerOverview"
+                app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintWidth_max="@dimen/overview_grid_max_width">
 
                 <com.google.android.material.card.MaterialCardView
@@ -234,7 +197,7 @@
                 android:id="@+id/layoutOverviewTournamentSection"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/overview_section_spacing"
+                android:layout_marginTop="@dimen/overview_tournament_margin_top"
                 android:orientation="vertical"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

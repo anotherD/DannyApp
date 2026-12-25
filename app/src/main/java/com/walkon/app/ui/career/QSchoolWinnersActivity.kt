@@ -8,7 +8,9 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.walkon.app.R
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.UIHelper
@@ -26,6 +28,8 @@ class QSchoolWinnersActivity : BaseActivity() {
     private var careerName: String = ""
     private var seasonId: Long = -1L
 
+    private lateinit var tvDefaultHeroTitle: TextView
+    private lateinit var tvDefaultHeroSubtitle: TextView
     private lateinit var tvQSchoolWinnersMessage: TextView
     private lateinit var layoutQSchoolWinnersContainer: LinearLayout
     private lateinit var btnContinueToCareer: Button
@@ -42,10 +46,15 @@ class QSchoolWinnersActivity : BaseActivity() {
         require(careerId > 0L) { "Ungültige Karriere-ID: $careerId" }
         require(seasonId > 0L) { "Ungültige Saison-ID: $seasonId" }
 
-        setupNavigationToolbar(
+        setupCareerNavigationToolbar(
             screen = AppScreen.Q_SCHOOL_WINNERS,
+            careerName = careerName,
             rootViewId = R.id.qSchoolWinnersMain,
         )
+
+        tvDefaultHeroTitle = findViewById(R.id.tvDefaultHeroTitle)
+        tvDefaultHeroSubtitle = findViewById(R.id.tvDefaultHeroSubtitle)
+        tvDefaultHeroTitle.setText(R.string.nav_qschool_title)
 
         tvQSchoolWinnersMessage = findViewById(R.id.tvQSchoolWinnersMessage)
         layoutQSchoolWinnersContainer = findViewById(R.id.layoutQSchoolWinnersContainer)
@@ -67,6 +76,24 @@ class QSchoolWinnersActivity : BaseActivity() {
 
         careerViewModel.loadCareer(careerId)
         loadWinners()
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                careerViewModel.careerState.collect { state ->
+                    if (state is CareerDetailState.Success) {
+                        val career = state.careerWithProfile.career
+                        if (careerName.isBlank()) {
+                            careerName = career.name
+                        }
+                        setupCareerNavigationToolbar(
+                            screen = AppScreen.Q_SCHOOL_WINNERS,
+                            careerName = careerName,
+                            rootViewId = R.id.qSchoolWinnersMain
+                        )
+                    }
+                }
+            }
+        }
     }
 
     private fun loadWinners() {
@@ -87,6 +114,7 @@ class QSchoolWinnersActivity : BaseActivity() {
 
             if (result != null) {
                 val (seasonNumber, winners) = result
+                tvDefaultHeroSubtitle.text = getString(R.string.season_format, seasonNumber)
                 tvQSchoolWinnersMessage.text = getString(R.string.qschool_winners_message, seasonNumber, seasonNumber+1)
                 TournamentDetailUiHelper.renderOpenDrawEntrants(
                     context = this@QSchoolWinnersActivity,

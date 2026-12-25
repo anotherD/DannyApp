@@ -37,7 +37,8 @@ class SeasonSummaryActivity : BaseActivity() {
     private var careerId: Long = -1L
     private var careerName: String = ""
 
-    private lateinit var tvSeasonSummaryHeader: TextView
+    private lateinit var tvDefaultHeroTitle: TextView
+    private lateinit var tvDefaultHeroSubtitle: TextView
     private lateinit var tvSummaryUserPlayer: TextView
     private lateinit var tvSummaryOom: TextView
     private lateinit var tvSummaryPtOom: TextView
@@ -83,7 +84,9 @@ class SeasonSummaryActivity : BaseActivity() {
             rootViewId = R.id.seasonSummaryMain
         )
 
-        tvSeasonSummaryHeader = findViewById(R.id.tvSeasonSummaryHeader)
+        tvDefaultHeroTitle = findViewById(R.id.tvDefaultHeroTitle)
+        tvDefaultHeroSubtitle = findViewById(R.id.tvDefaultHeroSubtitle)
+        tvDefaultHeroTitle.setText(R.string.season_summary_title)
         tvSummaryUserPlayer = findViewById(R.id.tvSummaryUserPlayer)
         val viewSummaryOom = findViewById<View>(R.id.layoutSummaryOom)
         tvSummaryOom = bindRankingCell(viewSummaryOom, getString(R.string.oom_tab_oom))
@@ -191,7 +194,7 @@ class SeasonSummaryActivity : BaseActivity() {
                                 rootViewId = R.id.seasonSummaryMain
                             )
 
-                            tvSeasonSummaryHeader.text = getString(R.string.season_summary_header_format, summary.completedSeasonNumber)
+                            tvDefaultHeroSubtitle.text = getString(R.string.season_format, summary.completedSeasonNumber)
                             btnStartNextSeason.text = getString(R.string.season_summary_start_next_season_format, summary.nextSeasonNumber)
 
                             UIHelper.formatFlagAndText(tvSummaryUserPlayer, summary.userCountryCode, summary.userName)

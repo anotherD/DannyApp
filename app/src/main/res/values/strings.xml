@@ -336,7 +336,6 @@
 
     <!-- Season Summary -->
     <string name="season_summary_title">Saisonabschluss</string>
-    <string name="season_summary_header_format">Saison %d – Zusammenfassung</string>
     <string name="season_summary_section_personal">Deine Saisonbilanz</string>
     <string name="season_summary_section_highlights">Saison-Highlights</string>
     <string name="season_summary_matches_label">Match-Bilanz</string>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.WalkOn.Card.Elevated"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/default_hero_padding_h"
+        android:paddingVertical="@dimen/default_hero_padding_v">
+
+        <TextView
+            android:id="@+id/tvDefaultHeroTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/default_hero_title_size"
+            android:textStyle="bold"
+            tools:text="🇩🇪 Maximilian von Mustermann" />
+
+        <TextView
+            android:id="@+id/tvDefaultHeroSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/default_hero_subtitle_spacing"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/default_hero_subtitle_size"
+            tools:text="Profil: Pro Player • Saison 1 • Level 5" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

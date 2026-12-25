@@ -11,16 +11,28 @@
         android:id="@+id/toolbar"
         layout="@layout/include_toolbar" />
 
+    <include
+        android:id="@+id/includeDefaultHero"
+        layout="@layout/include_default_hero"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintWidth_max="@dimen/default_hero_max_width" />
+
     <ScrollView
         android:id="@+id/scrollSeasonSummary"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:paddingHorizontal="@dimen/screen_margin_h"
+        android:layout_marginHorizontal="@dimen/screen_margin_h"
+        android:layout_marginTop="@dimen/default_hero_margin_top"
         app:layout_constraintBottom_toTopOf="@id/btnStartNextSeason"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintTop_toBottomOf="@id/includeDefaultHero"
         app:layout_constraintWidth_max="@dimen/summary_content_max_width">
 
         <LinearLayout
@@ -28,15 +40,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingVertical="@dimen/summary_padding">
-
-            <TextView
-                android:id="@+id/tvSeasonSummaryHeader"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/summary_card_spacing"
-                android:textSize="@dimen/summary_header_size"
-                android:textStyle="bold"
-                tools:text="Saison 1 – Zusammenfassung" />
 
             <!-- Sektion 1: Persönliche Bilanz -->
             <TextView

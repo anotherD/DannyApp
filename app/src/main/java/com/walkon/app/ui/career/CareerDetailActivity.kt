@@ -45,8 +45,8 @@ class CareerDetailActivity : BaseActivity() {
     private lateinit var layoutCareerSimulatingOverlay: View
     private lateinit var tvCareerSimulationProgress: TextView
 
-    private lateinit var tvCareerOverviewPlayer: TextView
-    private lateinit var tvCareerOverviewMeta: TextView
+    private lateinit var tvDefaultHeroTitle: TextView
+    private lateinit var tvDefaultHeroSubtitle: TextView
     private lateinit var layoutOverviewRankOom: LinearLayout
     private lateinit var layoutOverviewRankPt: LinearLayout
     private lateinit var layoutOverviewRankPc: LinearLayout
@@ -56,7 +56,7 @@ class CareerDetailActivity : BaseActivity() {
     private lateinit var btnEndSeason: Button
     private lateinit var cardShortcutCalendar: MaterialCardView
     private lateinit var cardShortcutStats: MaterialCardView
-    private lateinit var cardPlayerOverview: MaterialCardView
+    private lateinit var includeDefaultHero: MaterialCardView
 
     private var careerId: Long = -1L
     private var careerName: String = ""
@@ -79,8 +79,8 @@ class CareerDetailActivity : BaseActivity() {
         layoutCareerSimulatingOverlay = findViewById(R.id.layoutCareerSimulatingOverlay)
         tvCareerSimulationProgress = findViewById(R.id.tvOverlayMessage)
 
-        tvCareerOverviewPlayer = findViewById(R.id.tvCareerOverviewPlayer)
-        tvCareerOverviewMeta = findViewById(R.id.tvCareerOverviewMeta)
+        tvDefaultHeroTitle = findViewById(R.id.tvDefaultHeroTitle)
+        tvDefaultHeroSubtitle = findViewById(R.id.tvDefaultHeroSubtitle)
         layoutOverviewRankOom = findViewById(R.id.layoutOverviewRankOom)
         layoutOverviewRankPt = findViewById(R.id.layoutOverviewRankPt)
         layoutOverviewRankPc = findViewById(R.id.layoutOverviewRankPc)
@@ -96,7 +96,7 @@ class CareerDetailActivity : BaseActivity() {
         btnEndSeason = findViewById(R.id.btnEndSeason)
         cardShortcutCalendar = findViewById(R.id.cardShortcutCalendar)
         cardShortcutStats = findViewById(R.id.cardShortcutStats)
-        cardPlayerOverview = findViewById(R.id.cardPlayerOverview)
+        includeDefaultHero = findViewById(R.id.includeDefaultHero)
 
         val simulationBackPressedCallback = object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() {
@@ -111,7 +111,7 @@ class CareerDetailActivity : BaseActivity() {
         layoutOverviewRankEt.setOnClickListener { careerViewModel.requestOpenRanking(OrderOfMeritType.ET_OOM) }
         cardShortcutCalendar.setOnClickListener { careerViewModel.requestOpenCalendar() }
         cardShortcutStats.setOnClickListener { careerViewModel.requestOpenStats() }
-        cardPlayerOverview.setOnClickListener {
+        includeDefaultHero.setOnClickListener {
             if (careerId > 0L) {
                 PlayerDetailDialog.showForCareerPlayer(this, careerId, USER_ID)
             }
@@ -174,14 +174,14 @@ class CareerDetailActivity : BaseActivity() {
                                 val profileText = getString(R.string.career_profile_format, careerWithProfile.profileName)
                                 val seasonText = getString(R.string.season_format, career.season)
                                 val levelText = getString(R.string.career_level_format, career.level)
-                                tvCareerOverviewMeta.text = getString(
+                                tvDefaultHeroSubtitle.text = getString(
                                     R.string.career_overview_meta_full_format,
                                     profileText,
                                     seasonText,
                                     levelText
                                 )
 
-                                UIHelper.formatFlagAndText(tvCareerOverviewPlayer, careerWithProfile.countryCode, careerWithProfile.playerName)
+                                UIHelper.formatFlagAndText(tvDefaultHeroTitle, careerWithProfile.countryCode, careerWithProfile.playerName)
                             }
                             is CareerDetailState.Error -> {
                                 showMessage(state.message, isError = true)
