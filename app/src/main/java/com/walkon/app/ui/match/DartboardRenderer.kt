@@ -31,13 +31,13 @@ class DartboardRenderer(private val context: Context) {
 
     val paintContainerBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.card_bg_elevated)
+        color = ContextCompat.getColor(context, R.color.live_match_detail_hit_card_empty_bg)
     }
 
     val paintContainerStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = context.resources.getDimension(R.dimen.live_match_dart_card_stroke_width)
-        color = ContextCompat.getColor(context, R.color.card_stroke)
+        color = ContextCompat.getColor(context, R.color.live_match_detail_hit_card_stroke)
     }
 
     val paintNumberRingBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {

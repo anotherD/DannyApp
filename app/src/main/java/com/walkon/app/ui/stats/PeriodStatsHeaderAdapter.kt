@@ -25,7 +25,7 @@ class PeriodStatsHeaderAdapter(
     private val monthFormatter = DateTimeFormatter.ofPattern("MMM yy", Locale.GERMAN)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HeaderViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_period_stats_header, parent, false)
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_stats_period_header, parent, false)
         return HeaderViewHolder(view)
     }
 

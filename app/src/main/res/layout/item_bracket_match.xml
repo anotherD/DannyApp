@@ -36,7 +36,7 @@
         <View
             android:layout_width="@dimen/bracket_divider_thickness"
             android:layout_height="match_parent"
-            android:background="@color/card_stroke" />
+            android:background="@color/devider_stroke" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="0dp"
@@ -79,7 +79,7 @@
                 android:id="@+id/dividerBracketMatch"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/bracket_divider_thickness"
-                android:background="@color/card_stroke"
+                android:background="@color/devider_stroke"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

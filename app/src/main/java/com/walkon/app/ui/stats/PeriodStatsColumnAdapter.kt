@@ -16,7 +16,7 @@ class PeriodStatsColumnAdapter : ListAdapter<CareerPeriodStatsColumn, PeriodStat
 ) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ColumnViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_period_stats_column, parent, false)
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_stats_period_column, parent, false)
         return ColumnViewHolder(view)
     }
 

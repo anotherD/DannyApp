@@ -70,7 +70,7 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginVertical="@dimen/group_table_spacing_small"
-            android:background="@color/card_stroke" />
+            android:background="@color/devider_stroke" />
 
         <!-- 3 Spielerzeilen -->
         <LinearLayout
