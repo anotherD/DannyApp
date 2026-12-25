@@ -176,26 +176,18 @@ object CardStyleHelper {
     fun applyBevelCardBorder(
         card: MaterialCardView,
         fillColorOverride: Int? = null,
-        fillGradientTopColorOverride: Int? = null,
         strokeWidthPxOverride: Int? = null,
         isInsetOverride: Boolean? = null,
         baseBevelColorOverride: Int? = null,
         tabWidthPxOverride: Float? = null,
         tabHeightPxOverride: Float? = null,
-        curveSpreadPxOverride: Float? = null,
-        clearFillGradient: Boolean = false
+        curveSpreadPxOverride: Float? = null
     ) {
         val bevelDrawable = card.background as? BevelCardDrawable
         val fillColor = fillColorOverride
             ?: bevelDrawable?.fillColor
             ?: card.cardBackgroundColor?.defaultColor
             ?: ContextCompat.getColor(card.context, R.color.card_bg)
-
-        val fillGradientTopColor = if (clearFillGradient) {
-            null
-        } else {
-            fillGradientTopColorOverride ?: bevelDrawable?.fillGradientTopColor
-        }
 
         val strokeWidthPx = (strokeWidthPxOverride
             ?: bevelDrawable?.strokeWidthPx?.toInt()
@@ -224,7 +216,6 @@ object CardStyleHelper {
 
         if (bevelDrawable != null) {
             val changed = bevelDrawable.fillColor != fillColor ||
-                    bevelDrawable.fillGradientTopColor != fillGradientTopColor ||
                     bevelDrawable.strokeWidthPx != strokeWidthPx ||
                     bevelDrawable.cornerRadiusPx != cornerRadiusPx ||
                     bevelDrawable.isInset != isInset ||
@@ -234,7 +225,6 @@ object CardStyleHelper {
                     bevelDrawable.curveSpreadPx != curveSpreadPx
 
             bevelDrawable.fillColor = fillColor
-            bevelDrawable.fillGradientTopColor = fillGradientTopColor
             bevelDrawable.strokeWidthPx = strokeWidthPx
             bevelDrawable.cornerRadiusPx = cornerRadiusPx
             bevelDrawable.isInset = isInset
@@ -250,7 +240,6 @@ object CardStyleHelper {
         } else {
             card.background = BevelCardDrawable(
                 fillColor = fillColor,
-                fillGradientTopColor = fillGradientTopColor,
                 strokeWidthPx = strokeWidthPx,
                 cornerRadiusPx = cornerRadiusPx,
                 isInset = isInset,
@@ -661,8 +650,7 @@ private class BevelCardDrawable(
     var baseBevelColor: Int = fillColor,
     var tabWidthPx: Float = 0f,
     var tabHeightPx: Float = 0f,
-    var curveSpreadPx: Float = 0f,
-    var fillGradientTopColor: Int? = null
+    var curveSpreadPx: Float = 0f
 ) : Drawable() {
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
@@ -750,15 +738,6 @@ private class BevelCardDrawable(
         path.arcTo(left, bodyTop, left + 2f * cr, bodyTop + 2f * cr, 180f, 90f, false)
         path.close()
 
-        if (fillGradientTopColor != null) {
-            fillPaint.shader = LinearGradient(
-                0f, bodyTop, 0f, bottom,
-                fillGradientTopColor!!, fillColor,
-                Shader.TileMode.CLAMP
-            )
-        } else {
-            fillPaint.shader = null
-        }
         canvas.drawPath(path, fillPaint)
 
         if (strokeWidthPx > 0f) {

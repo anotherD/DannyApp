@@ -166,10 +166,8 @@
     <color name="scolia_status_text_pending">#F59E0B</color>
 
     <!-- Live Match -->
-    <color name="live_match_player_active_start">@color/grau_250</color>
-    <color name="live_match_player_active_end">@color/rot_200</color>
+    <color name="live_match_player_active_bg">@color/rot_200</color>
     <color name="live_match_player_inactive_bg">@color/grau_150</color>
-    <color name="live_match_player_inactive_stroke">@color/grau_550</color>
     <color name="live_match_score_card_empty_bg">@color/grau_025</color>
     <color name="live_match_score_card_bg">@color/rot_500</color>
     <color name="live_match_detail_hit_card_empty_bg">@color/grau_025</color>
