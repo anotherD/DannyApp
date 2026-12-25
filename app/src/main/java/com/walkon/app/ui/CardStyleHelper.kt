@@ -90,10 +90,10 @@ object CardStyleHelper {
             val defaultTabWidth = (80 * context.resources.displayMetrics.density).toInt()
             val tabHeightPx = (matchIndexBadge.height.takeIf { it > 0 } ?: defaultTabHeight).toFloat()
             val tabWidthPx = (matchIndexBadge.width.takeIf { it > 0 } ?: defaultTabWidth).toFloat()
-            val cornerRadiusPx = context.resources.getDimension(R.dimen.match_card_corner_radius)
+            val cornerRadiusPx = bevelDrawable?.cornerRadiusPx ?: card.radius
             val curveSpreadPx = 18f * context.resources.displayMetrics.density
 
-            val existingDrawable = card.background as? BevelCardDrawable
+            val existingDrawable = bevelDrawable
             val drawable = if (existingDrawable != null) {
                 val changed = existingDrawable.fillColor != cardBg ||
                         existingDrawable.strokeWidthPx != strokeWidthPx ||
