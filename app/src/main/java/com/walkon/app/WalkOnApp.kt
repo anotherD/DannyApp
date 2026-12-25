@@ -9,6 +9,8 @@ import com.walkon.app.domain.match.CheckoutTableLoader
 import com.walkon.app.ui.CrashActivity
 import kotlin.system.exitProcess
 
+typealias WalkOnApplication = WalkOnApp
+
 /**
  * Custom Application class responsible for global initialization, uncaught exception handling,
  * and centralized external display routing.

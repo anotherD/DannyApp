@@ -59,6 +59,18 @@ class DartboardView @JvmOverloads constructor(
     private val stuckBotDarts = mutableListOf<DartHitPoint>()
     private val renderer = DartboardRenderer(context)
 
+    init {
+        if (isInEditMode) {
+            visibleHitPoints.addAll(
+                listOf(
+                    DartHitPoint(0.0f, -0.605f),
+                    DartHitPoint(0.03f, -0.595f),
+                    DartHitPoint(-0.187f, 0.575f)
+                )
+            )
+        }
+    }
+
     private var debugCheckoutCircles: List<CheckoutDebugCircle> = emptyList()
 
     fun setDebugCheckoutCircles(circles: List<CheckoutDebugCircle>) {
@@ -239,9 +251,12 @@ class DartboardView @JvmOverloads constructor(
         val maxBoardRadius = (min(viewW, viewH) / 2f).coerceAtLeast(10f)
         val mainBoardDoubleRadius = (maxBoardRadius - 6f.dpToPx()) / 1.32f
 
-        val settingsManager = context.appContainer.settingsManager
-        val hideMainBoardHitMarkers =
+        val hideMainBoardHitMarkers = if (isInEditMode) {
+            false
+        } else {
+            val settingsManager = context.appContainer.settingsManager
             lastIsBotTurn && settingsManager.showCpuThrowAnimation && settingsManager.keepCpuDartsInBoard
+        }
 
         // Haupt-Dartboard inklusive Trefferpunkte zeichnen
         renderer.drawBoardContent(

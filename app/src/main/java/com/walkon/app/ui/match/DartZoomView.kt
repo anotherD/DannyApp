@@ -22,6 +22,12 @@ class DartZoomView @JvmOverloads constructor(
     private val pathTileClip = Path()
     private val rectTile = RectF()
 
+    init {
+        if (isInEditMode) {
+            dartHit = DartHitPoint(0.0f, -0.605f)
+        }
+    }
+
     fun setDartHit(hit: DartHitPoint?) {
         dartHit = hit
         invalidate()

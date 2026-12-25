@@ -7,6 +7,7 @@ import android.graphics.Path
 import android.graphics.RectF
 import androidx.core.content.ContextCompat
 import com.walkon.app.R
+import com.walkon.app.WalkOnApplication
 import com.walkon.app.appContainer
 import kotlin.math.cos
 import kotlin.math.sin
@@ -112,7 +113,11 @@ class DartboardRenderer(private val context: Context) {
     }
 
     fun refreshColors() {
-        val useAlt = context.appContainer.settingsManager.useAlternativeDartboardColors
+        val useAlt = if (context.applicationContext is WalkOnApplication) {
+            context.appContainer.settingsManager.useAlternativeDartboardColors
+        } else {
+            false
+        }
         paintRed.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_red else R.color.dartboard_red)
         paintGreen.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_green else R.color.dartboard_green)
         paintDarkSingle.color = ContextCompat.getColor(context, if (useAlt) R.color.dartboard_alt_dark_single else R.color.dartboard_dark_single)
