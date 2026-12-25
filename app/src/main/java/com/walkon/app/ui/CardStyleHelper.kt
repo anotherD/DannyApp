@@ -234,6 +234,7 @@ object CardStyleHelper {
             bevelDrawable.curveSpreadPx = curveSpreadPx
 
             if (changed) {
+                bevelDrawable.invalidateSelf()
                 card.invalidate()
             }
         } else {
