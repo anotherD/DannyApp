@@ -5,42 +5,11 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:minHeight="@dimen/info_dialog_table_height"
-    android:paddingTop="@dimen/dialog_padding">
+    android:minHeight="@dimen/info_dialog_table_height">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="@dimen/info_dialog_padding_h"
-            android:paddingBottom="@dimen/info_dialog_spacing_medium">
-
-            <TextView
-                android:id="@+id/tvOomDetailPlayerName"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="@dimen/info_dialog_spacing_small"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/dialog_title_size"
-                android:textStyle="bold"
-                tools:text="Luke Humphries" />
-
-            <ImageButton
-                android:id="@+id/btnDialogClose"
-                android:layout_width="@dimen/dialog_close_button_size"
-                android:layout_height="@dimen/dialog_close_button_size"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/dialog_close"
-                android:padding="@dimen/dialog_close_button_padding"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_close"
-                app:tint="@color/text_secondary" />
-
-        </LinearLayout>
+        <include
+            android:id="@+id/includeDialogHeader"
+            layout="@layout/include_dialog_header_close" />
 
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/chipGroupOomDetailTabs"

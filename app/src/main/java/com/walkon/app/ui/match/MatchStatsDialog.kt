@@ -36,9 +36,6 @@ object MatchStatsDialog {
     ) {
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_match_stats, null)
 
-        val tvTitle = dialogView.findViewById<TextView>(R.id.tvMatchStatsTitle)
-        tvTitle.setText(titleResId)
-
         val tvSubtitle = dialogView.findViewById<TextView>(R.id.tvMatchStatsSubtitle)
         tvSubtitle.text = context.getString(R.string.match_stats_subtitle_format, tournamentName, roundDisplayName)
 
@@ -154,7 +151,11 @@ object MatchStatsDialog {
             .setCancelable(true)
             .create()
 
-        dialogView.findViewById<View>(R.id.btnDialogClose).setOnClickListener { dialog.dismiss() }
+        DialogHelper.bindDialogCloseHeader(
+            dialogView.findViewById(R.id.includeDialogHeader),
+            context.getString(titleResId),
+            dialog
+        )
 
         dialog.show()
         DialogHelper.configureDialogWindow(dialog)
@@ -172,9 +173,6 @@ object MatchStatsDialog {
         roundDisplayName: String
     ) {
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_match_stats, null)
-
-        val tvTitle = dialogView.findViewById<TextView>(R.id.tvMatchStatsTitle)
-        tvTitle.setText(R.string.head_to_head_title)
 
         val tvSubtitle = dialogView.findViewById<TextView>(R.id.tvMatchStatsSubtitle)
         tvSubtitle.text = context.getString(R.string.match_stats_subtitle_format, tournamentName, roundDisplayName)
@@ -301,7 +299,11 @@ object MatchStatsDialog {
             .setCancelable(true)
             .create()
 
-        dialogView.findViewById<View>(R.id.btnDialogClose).setOnClickListener { dialog.dismiss() }
+        DialogHelper.bindDialogCloseHeader(
+            dialogView.findViewById(R.id.includeDialogHeader),
+            context.getString(R.string.head_to_head_title),
+            dialog
+        )
 
         dialog.show()
         DialogHelper.configureDialogWindow(dialog)

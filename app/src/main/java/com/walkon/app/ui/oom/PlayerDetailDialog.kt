@@ -55,7 +55,7 @@ object PlayerDetailDialog {
     fun showStaticProfile(context: Context, player: Player) {
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_player_detail, null)
 
-        val tvPlayerName = dialogView.findViewById<TextView>(R.id.tvOomDetailPlayerName)
+        val tvPlayerName = dialogView.findViewById<TextView>(R.id.tvDialogHeaderTitle)
         val chipGroupTabs = dialogView.findViewById<ChipGroup>(R.id.chipGroupOomDetailTabs)
         val scrollProfile = dialogView.findViewById<ScrollView>(R.id.scrollOomTabProfile)
         val ivProfileImage = dialogView.findViewById<ImageView>(R.id.ivPlayerProfileImage)
@@ -105,7 +105,11 @@ object PlayerDetailDialog {
             .setView(dialogView)
             .create()
 
-        dialogView.findViewById<View>(R.id.btnDialogClose).setOnClickListener { dialog.dismiss() }
+        DialogHelper.bindDialogCloseHeader(
+            dialogView.findViewById(R.id.includeDialogHeader),
+            tvPlayerName.text ?: player.name,
+            dialog
+        )
 
         dialog.show()
         DialogHelper.configureDialogWindow(dialog)
@@ -120,7 +124,12 @@ object PlayerDetailDialog {
             .setView(dialogView)
             .create()
 
-        dialogView.findViewById<View>(R.id.btnDialogClose).setOnClickListener { dialog.dismiss() }
+        val tvPlayerName = dialogView.findViewById<TextView>(R.id.tvDialogHeaderTitle)
+        DialogHelper.bindDialogCloseHeader(
+            dialogView.findViewById(R.id.includeDialogHeader),
+            tvPlayerName.text ?: breakdown.playerName,
+            dialog
+        )
 
         dialog.show()
         DialogHelper.configureDialogWindow(dialog)
@@ -131,7 +140,7 @@ object PlayerDetailDialog {
         dialogView: View,
         breakdown: OrderOfMeritPlayerBreakdown
     ) {
-        val tvPlayerName = dialogView.findViewById<TextView>(R.id.tvOomDetailPlayerName)
+        val tvPlayerName = dialogView.findViewById<TextView>(R.id.tvDialogHeaderTitle)
 
         val chipGroupTabs = dialogView.findViewById<ChipGroup>(R.id.chipGroupOomDetailTabs)
         val chipTabProfile = dialogView.findViewById<Chip>(R.id.chipOomTabProfile)
