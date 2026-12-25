@@ -538,7 +538,7 @@ class LiveMatchActivity : BaseActivity() {
         CardStyleHelper.applyBevelCardBorder(
             card = inactiveContainer,
             fillColorOverride = ContextCompat.getColor(this, R.color.live_match_player_inactive_bg),
-            fillGradientTopColorOverride = null,
+            clearFillGradient = true,
             strokeWidthPxOverride = resources.getDimensionPixelSize(R.dimen.live_match_header_stroke_inactive)
         )
 

@@ -182,7 +182,8 @@ object CardStyleHelper {
         baseBevelColorOverride: Int? = null,
         tabWidthPxOverride: Float? = null,
         tabHeightPxOverride: Float? = null,
-        curveSpreadPxOverride: Float? = null
+        curveSpreadPxOverride: Float? = null,
+        clearFillGradient: Boolean = false
     ) {
         val bevelDrawable = card.background as? BevelCardDrawable
         val fillColor = fillColorOverride
@@ -190,7 +191,11 @@ object CardStyleHelper {
             ?: card.cardBackgroundColor?.defaultColor
             ?: ContextCompat.getColor(card.context, R.color.card_bg)
 
-        val fillGradientTopColor = fillGradientTopColorOverride
+        val fillGradientTopColor = if (clearFillGradient) {
+            null
+        } else {
+            fillGradientTopColorOverride ?: bevelDrawable?.fillGradientTopColor
+        }
 
         val strokeWidthPx = (strokeWidthPxOverride
             ?: bevelDrawable?.strokeWidthPx?.toInt()
