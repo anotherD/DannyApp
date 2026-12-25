@@ -30,7 +30,9 @@ import com.walkon.app.data.db.USER_ID
 import com.walkon.app.domain.enums.MatchFormatType
 import com.walkon.app.domain.match.MatchPhase
 import com.walkon.app.domain.match.MatchState
+import com.google.android.material.card.MaterialCardView
 import com.walkon.app.ui.BaseActivity
+import com.walkon.app.ui.CardStyleHelper
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.ui.tournament.TournamentDetailActivity
@@ -145,9 +147,9 @@ class LiveMatchActivity : BaseActivity() {
     }
 
     private fun setupInputListeners() {
-        findViewById<View>(R.id.cardDart1).setOnClickListener { viewModel.onDartCardClicked(0) }
-        findViewById<View>(R.id.cardDart2).setOnClickListener { viewModel.onDartCardClicked(1) }
-        findViewById<View>(R.id.cardDart3).setOnClickListener { viewModel.onDartCardClicked(2) }
+        findViewById<MaterialCardView>(R.id.cardDart1).setOnClickListener { viewModel.onDartCardClicked(0) }
+        findViewById<MaterialCardView>(R.id.cardDart2).setOnClickListener { viewModel.onDartCardClicked(1) }
+        findViewById<MaterialCardView>(R.id.cardDart3).setOnClickListener { viewModel.onDartCardClicked(2) }
         findViewById<View>(R.id.dartboardView).setOnClickListener {
             viewModel.openDartInputFromBoard()
         }
@@ -231,9 +233,9 @@ class LiveMatchActivity : BaseActivity() {
                 }
                 launch {
                     viewModel.isBotTurnActive.collect { isBotActive ->
-                        findViewById<View>(R.id.cardDart1).isEnabled = !isBotActive
-                        findViewById<View>(R.id.cardDart2).isEnabled = !isBotActive
-                        findViewById<View>(R.id.cardDart3).isEnabled = !isBotActive
+                        findViewById<MaterialCardView>(R.id.cardDart1).isEnabled = !isBotActive
+                        findViewById<MaterialCardView>(R.id.cardDart2).isEnabled = !isBotActive
+                        findViewById<MaterialCardView>(R.id.cardDart3).isEnabled = !isBotActive
 
                         if (isBotActive) {
                             findViewById<View>(R.id.btnTurnDone).visibility = View.GONE
@@ -769,9 +771,9 @@ class LiveMatchActivity : BaseActivity() {
     private fun updateDartCardsUi(darts: Array<DartInputResult?>, activeIndex: Int?) {
         // Zuordnung der UI-Elemente für die drei Dart-Kacheln der aktuellen Aufnahme
         val cards = listOf(
-            Triple(findViewById<View>(R.id.cardDart1), findViewById<TextView>(R.id.tvDart1Score), findViewById<TextView>(R.id.tvDart1Sector)),
-            Triple(findViewById<View>(R.id.cardDart2), findViewById<TextView>(R.id.tvDart2Score), findViewById<TextView>(R.id.tvDart2Sector)),
-            Triple(findViewById<View>(R.id.cardDart3), findViewById<TextView>(R.id.tvDart3Score), findViewById<TextView>(R.id.tvDart3Sector))
+            Triple(findViewById<MaterialCardView>(R.id.cardDart1), findViewById<TextView>(R.id.tvDart1Score), findViewById<TextView>(R.id.tvDart1Sector)),
+            Triple(findViewById<MaterialCardView>(R.id.cardDart2), findViewById<TextView>(R.id.tvDart2Score), findViewById<TextView>(R.id.tvDart2Sector)),
+            Triple(findViewById<MaterialCardView>(R.id.cardDart3), findViewById<TextView>(R.id.tvDart3Score), findViewById<TextView>(R.id.tvDart3Sector))
         )
 
         val cardElevationActive = resources.getDimension(R.dimen.action_button_elevation)
@@ -792,7 +794,12 @@ class LiveMatchActivity : BaseActivity() {
                     null
                 }
 
-                card.setBackgroundResource(R.drawable.bg_dart_card_anthracite)
+                CardStyleHelper.applyBevelCardBorder(
+                    card = card,
+                    fillColorOverride = ContextCompat.getColor(this, R.color.live_match_score_card_empty_bg),
+                    isInsetOverride = true,
+                    baseBevelColorOverride = ContextCompat.getColor(this, R.color.screen_bg)
+                )
                 if (suggestedToken != null) {
                     tvScore.text = suggestedToken
                     tvScore.setTextColor(ContextCompat.getColor(this, R.color.text_secondary))
@@ -803,7 +810,11 @@ class LiveMatchActivity : BaseActivity() {
                     tvSector.text = ""
                 }
             } else {
-                card.setBackgroundResource(R.drawable.bg_live_match_dart_card_red)
+                CardStyleHelper.applyBevelCardBorder(
+                    card = card,
+                    fillColorOverride = ContextCompat.getColor(this, R.color.live_match_score_card_bg),
+                    isInsetOverride = false
+                )
                 tvScore.text = dart.score.toString()
                 tvScore.setTextColor(ContextCompat.getColor(this, R.color.white))
                 // Bull-Off-Sonderfall: 0 Punkte werden als "Miss" angezeigt

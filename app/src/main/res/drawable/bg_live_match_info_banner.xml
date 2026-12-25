@@ -5,5 +5,5 @@
     <stroke
         android:width="@dimen/live_match_header_stroke_inactive"
         android:color="@color/live_match_player_inactive_stroke" />
-    <corners android:radius="@dimen/live_match_info_banner_radius" />
+    <corners android:radius="@dimen/live_match_info_banner_corner_radius" />
 </shape>

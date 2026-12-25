@@ -179,7 +179,8 @@
                 app:layout_constraintBottom_toBottomOf="@id/tvPlayer2Score"
                 app:layout_constraintEnd_toStartOf="@id/tvPlayer2Score"
                 app:layout_constraintTop_toTopOf="@id/tvPlayer2Score"
-                app:tint="@color/text_highlight" />
+                app:tint="@color/text_highlight"
+                tools:visibility="gone" />
 
             <ImageView
                 android:id="@+id/ivStarterDartRight"
@@ -415,96 +416,120 @@
                     android:paddingHorizontal="@dimen/live_match_dart_card_spacing">
 
                     <!-- Card Dart 1 -->
-                    <LinearLayout
+                    <com.google.android.material.card.MaterialCardView
                         android:id="@+id/cardDart1"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_live_match_dart_card_red"
-                        android:orientation="vertical"
-                        android:paddingVertical="@dimen/live_match_card_padding_v">
+                        app:cardBackgroundColor="@color/live_match_score_card_bg"
+                        app:cardCornerRadius="@dimen/live_match_dart_card_corner_radius"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="@dimen/live_match_dart_card_stroke_width">
 
-                        <TextView
-                            android:id="@+id/tvDart1Score"
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/text_primary"
-                            android:textSize="@dimen/live_match_dart_score_size"
-                            android:textStyle="bold"
-                            tools:text="60" />
+                            android:orientation="vertical"
+                            android:paddingVertical="@dimen/live_match_card_padding_v">
 
-                        <TextView
-                            android:id="@+id/tvDart1Sector"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/text_primary"
-                            android:textSize="@dimen/live_match_dart_sector_size"
-                            tools:text="T20" />
-                    </LinearLayout>
+                            <TextView
+                                android:id="@+id/tvDart1Score"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/live_match_dart_score_size"
+                                android:textStyle="bold"
+                                tools:text="60" />
+
+                            <TextView
+                                android:id="@+id/tvDart1Sector"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/live_match_dart_sector_size"
+                                tools:text="T20" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
 
                     <!-- Card Dart 2 -->
-                    <LinearLayout
+                    <com.google.android.material.card.MaterialCardView
                         android:id="@+id/cardDart2"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/live_match_dart_card_spacing"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_live_match_dart_card_red"
-                        android:orientation="vertical"
-                        android:paddingVertical="@dimen/live_match_card_padding_v">
+                        app:cardBackgroundColor="@color/live_match_score_card_bg"
+                        app:cardCornerRadius="@dimen/live_match_dart_card_corner_radius"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="@dimen/live_match_dart_card_stroke_width">
 
-                        <TextView
-                            android:id="@+id/tvDart2Score"
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/text_primary"
-                            android:textSize="@dimen/live_match_dart_score_size"
-                            android:textStyle="bold"
-                            tools:text="60" />
+                            android:orientation="vertical"
+                            android:paddingVertical="@dimen/live_match_card_padding_v">
 
-                        <TextView
-                            android:id="@+id/tvDart2Sector"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/text_primary"
-                            android:textSize="@dimen/live_match_dart_sector_size"
-                            tools:text="T20" />
-                    </LinearLayout>
+                            <TextView
+                                android:id="@+id/tvDart2Score"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/live_match_dart_score_size"
+                                android:textStyle="bold"
+                                tools:text="57" />
+
+                            <TextView
+                                android:id="@+id/tvDart2Sector"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/live_match_dart_sector_size"
+                                tools:text="T19" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
 
                     <!-- Card Dart 3 -->
-                    <LinearLayout
+                    <com.google.android.material.card.MaterialCardView
                         android:id="@+id/cardDart3"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_live_match_dart_card_red"
-                        android:orientation="vertical"
-                        android:paddingVertical="@dimen/live_match_card_padding_v">
+                        app:cardBackgroundColor="@color/live_match_score_card_bg"
+                        app:cardCornerRadius="@dimen/live_match_dart_card_corner_radius"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="@dimen/live_match_dart_card_stroke_width">
 
-                        <TextView
-                            android:id="@+id/tvDart3Score"
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/text_primary"
-                            android:textSize="@dimen/live_match_dart_score_size"
-                            android:textStyle="bold"
-                            tools:text="57" />
+                            android:orientation="vertical"
+                            android:paddingVertical="@dimen/live_match_card_padding_v">
 
-                        <TextView
-                            android:id="@+id/tvDart3Sector"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/text_primary"
-                            android:textSize="@dimen/live_match_dart_sector_size"
-                            tools:text="T19" />
-                    </LinearLayout>
+                            <TextView
+                                android:id="@+id/tvDart3Score"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/live_match_dart_score_size"
+                                android:textStyle="bold"
+                                tools:text="24" />
+
+                            <TextView
+                                android:id="@+id/tvDart3Sector"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/live_match_dart_sector_size"
+                                tools:text="D12" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
 
                     <TextView
                         android:id="@+id/tvBullOffLabel"
