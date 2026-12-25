@@ -253,7 +253,7 @@ object PlayerDetailDialog {
             } else {
                 tvPrizesEmpty.visibility = View.GONE
                 filteredSeasonGroups.forEachIndexed { seasonIndex, seasonGroup ->
-                    val groupView = LayoutInflater.from(context).inflate(R.layout.item_entrant_group, containerPrizes, false)
+                    val groupView = LayoutInflater.from(context).inflate(R.layout.item_section_group_header, containerPrizes, false)
                     val divider = groupView.findViewById<MaterialDivider>(R.id.dividerEntrantGroup)
                     val tvGroupTitle = groupView.findViewById<TextView>(R.id.tvEntrantGroupTitle)
 

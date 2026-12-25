@@ -188,7 +188,7 @@ object TournamentUiHelper {
             headerTextView.visibility = View.VISIBLE
             containerLayout.visibility = View.VISIBLE
             winners.chunked(2).forEach { rowWinners ->
-                val rowView = LayoutInflater.from(context).inflate(R.layout.item_entrant_row, containerLayout, false)
+                val rowView = LayoutInflater.from(context).inflate(R.layout.item_player_two_column_row, containerLayout, false)
                 val tvPlayerLeft = rowView.findViewById<TextView>(R.id.tvEntrantPlayerLeft)
                 val tvPlayerRight = rowView.findViewById<TextView>(R.id.tvEntrantPlayerRight)
 

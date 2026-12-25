@@ -54,7 +54,7 @@ object TournamentDetailUiHelper {
         container.visibility = View.VISIBLE
         container.removeAllViews()
         groups.forEachIndexed { groupIndex, group ->
-            val groupView = LayoutInflater.from(context).inflate(R.layout.item_entrant_group, container, false)
+            val groupView = LayoutInflater.from(context).inflate(R.layout.item_section_group_header, container, false)
             val tvGroupTitle = groupView.findViewById<TextView>(R.id.tvEntrantGroupTitle)
             val divider = groupView.findViewById<View>(R.id.dividerEntrantGroup)
 
@@ -70,7 +70,7 @@ object TournamentDetailUiHelper {
             container.addView(groupView)
 
             group.players.chunked(columns).forEach { rowPlayers ->
-                val rowView = LayoutInflater.from(context).inflate(R.layout.item_entrant_row, container, false)
+                val rowView = LayoutInflater.from(context).inflate(R.layout.item_player_two_column_row, container, false)
                 val tvPlayerLeft = rowView.findViewById<TextView>(R.id.tvEntrantPlayerLeft)
                 val tvPlayerRight = rowView.findViewById<TextView>(R.id.tvEntrantPlayerRight)
 
