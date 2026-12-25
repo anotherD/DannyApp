@@ -515,8 +515,8 @@ class LiveMatchActivity : BaseActivity() {
         updateHeaderScores()
 
         // Active Player Highlighting & Kachel Styling
-        val containerP1 = findViewById<View>(R.id.containerPlayer1)
-        val containerP2 = findViewById<View>(R.id.containerPlayer2)
+        val containerP1 = findViewById<MaterialCardView>(R.id.containerPlayer1)
+        val containerP2 = findViewById<MaterialCardView>(R.id.containerPlayer2)
         val tvP1Name = findViewById<TextView>(R.id.tvPlayer1Name)
         val tvP2Name = findViewById<TextView>(R.id.tvPlayer2Name)
         val tvP1Score = findViewById<TextView>(R.id.tvPlayer1Score)
@@ -526,19 +526,31 @@ class LiveMatchActivity : BaseActivity() {
         val ivStarterDartLeft = findViewById<ImageView>(R.id.ivStarterDartLeft)
         val ivStarterDartRight = findViewById<ImageView>(R.id.ivStarterDartRight)
 
+        val activeContainer = if (isActiveP1) containerP1 else containerP2
+        val inactiveContainer = if (isActiveP1) containerP2 else containerP1
+
+        CardStyleHelper.applyBevelCardBorder(
+            card = activeContainer,
+            fillColorOverride = ContextCompat.getColor(this, R.color.live_match_player_active_end),
+            fillGradientTopColorOverride = ContextCompat.getColor(this, R.color.live_match_player_active_start),
+            strokeWidthPxOverride = resources.getDimensionPixelSize(R.dimen.live_match_header_stroke_active)
+        )
+        CardStyleHelper.applyBevelCardBorder(
+            card = inactiveContainer,
+            fillColorOverride = ContextCompat.getColor(this, R.color.live_match_player_inactive_bg),
+            fillGradientTopColorOverride = null,
+            strokeWidthPxOverride = resources.getDimensionPixelSize(R.dimen.live_match_header_stroke_inactive)
+        )
+
         val colorTextActive = ContextCompat.getColor(this, R.color.text_primary)
         val colorTextInactive = ContextCompat.getColor(this, R.color.text_secondary)
 
         if (isActiveP1) {
-            containerP1.setBackgroundResource(R.drawable.bg_live_match_player_active)
-            containerP2.setBackgroundResource(R.drawable.bg_live_match_player_inactive)
             tvP1Name.setTextColor(colorTextActive)
             tvP1Score.setTextColor(colorTextActive)
             tvP2Name.setTextColor(colorTextInactive)
             tvP2Score.setTextColor(colorTextInactive)
         } else {
-            containerP1.setBackgroundResource(R.drawable.bg_live_match_player_inactive)
-            containerP2.setBackgroundResource(R.drawable.bg_live_match_player_active)
             tvP1Name.setTextColor(colorTextInactive)
             tvP1Score.setTextColor(colorTextInactive)
             tvP2Name.setTextColor(colorTextActive)
