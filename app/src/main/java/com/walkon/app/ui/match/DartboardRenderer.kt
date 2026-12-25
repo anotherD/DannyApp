@@ -35,12 +35,6 @@ class DartboardRenderer(private val context: Context) {
         color = ContextCompat.getColor(context, R.color.live_match_detail_hit_card_empty_bg)
     }
 
-    val paintContainerStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = context.resources.getDimension(R.dimen.live_match_dart_card_stroke_width)
-        color = ContextCompat.getColor(context, R.color.live_match_detail_hit_card_stroke)
-    }
-
     val paintNumberRingBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
     }

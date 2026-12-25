@@ -434,6 +434,26 @@ object CardStyleHelper {
             }
         }
     }
+
+    /**
+     * Berechnet die Helligkeits- (Lichtschein) und Schatten-Farben für eine Bevel-Kante basierend auf einer Grundfarbe.
+     */
+    fun computeBevelColors(baseFillColor: Int): Pair<Int, Int> {
+        val hsl = FloatArray(3)
+        ColorUtils.colorToHSL(baseFillColor, hsl)
+
+        val shadowHsl = hsl.copyOf().apply {
+            this[2] = (this[2] - minOf(this[2] * 0.48f, 0.070f)).coerceIn(0.00f, 1f)
+        }
+        val shadowColor = ColorUtils.HSLToColor(shadowHsl)
+
+        val highlightHsl = hsl.copyOf().apply {
+            this[2] = (this[2] + minOf(this[2] * 0.60f, 0.14f) + 0.01f).coerceIn(0f, 0.96f)
+        }
+        val highlightColor = ColorUtils.HSLToColor(highlightHsl)
+
+        return shadowColor to highlightColor
+    }
 }
 
 private fun resolveContainerBackgroundColor(view: View): Int {
@@ -517,7 +537,7 @@ private class SwitchButtonDrawable(
                 Path.Direction.CW
             )
 
-            val (containerShadow, containerHighlight) = computeBevelColors(containerBgColor)
+            val (containerShadow, containerHighlight) = CardStyleHelper.computeBevelColors(containerBgColor)
             val holeTopRightColor = containerShadow
             val holeBottomLeftColor = if (isPressed) containerHighlight else containerShadow
             val holeBaseBevelColor = containerBgColor
@@ -583,7 +603,7 @@ private class SwitchButtonDrawable(
                 Path.Direction.CW
             )
 
-            val (shadowColor, highlightColor) = computeBevelColors(pressedFillColor)
+            val (shadowColor, highlightColor) = CardStyleHelper.computeBevelColors(pressedFillColor)
             val topRightColor = if (isPressed) shadowColor else highlightColor
             val bottomLeftColor = shadowColor
             val baseBevelColor = pressedFillColor
@@ -620,26 +640,6 @@ private class SwitchButtonDrawable(
 
     @Suppress("DEPRECATION")
     override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
-}
-
-private fun computeBevelColors(baseFillColor: Int): Pair<Int, Int> {
-    // Farbe in HSL-Werte zerlegen: hsl[0] = Farbton (0..360), hsl[1] = Sättigung (0..1), hsl[2] = Helligkeit (0..1)
-    val hsl = FloatArray(3)
-    ColorUtils.colorToHSL(baseFillColor, hsl)
-
-    // Schatten (unten/links): Helligkeit um 4,5 % reduzieren (Untergrenze 3 %, damit dunkle Karten nicht tiefschwarz werden)
-    val shadowHsl = hsl.copyOf().apply {
-        this[2] = (this[2] - minOf(this[2] * 0.48f, 0.070f)).coerceIn(0.00f, 1f)
-    }
-    val shadowColor = ColorUtils.HSLToColor(shadowHsl)
-
-    // Lichtschein (oben/rechts): Helligkeit um 14 % erhöhen (Obergrenze 96 %, damit helle Flächen nicht komplett weiß werden)
-    val highlightHsl = hsl.copyOf().apply {
-        this[2] = (this[2] + minOf(this[2] * 0.60f, 0.14f) + 0.01f).coerceIn(0f, 0.96f)
-    }
-    val highlightColor = ColorUtils.HSLToColor(highlightHsl)
-
-    return shadowColor to highlightColor
 }
 
 private class BevelCardDrawable(
@@ -741,7 +741,7 @@ private class BevelCardDrawable(
         canvas.drawPath(path, fillPaint)
 
         if (strokeWidthPx > 0f) {
-            val (rawShadowColor, rawHighlightColor) = computeBevelColors(baseBevelColor)
+            val (rawShadowColor, rawHighlightColor) = CardStyleHelper.computeBevelColors(baseBevelColor)
             val topRightColor = if (isInset) rawShadowColor else rawHighlightColor
             val bottomLeftColor = if (isInset) rawHighlightColor else rawShadowColor
 

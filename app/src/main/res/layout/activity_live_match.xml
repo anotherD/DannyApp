@@ -449,7 +449,7 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="center"
                                 android:textColor="@color/text_primary"
-                                android:textSize="@dimen/live_match_dart_sector_size"
+                                android:textSize="@dimen/live_match_dart_sector_text_size"
                                 tools:text="T20" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
@@ -488,7 +488,7 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="center"
                                 android:textColor="@color/text_primary"
-                                android:textSize="@dimen/live_match_dart_sector_size"
+                                android:textSize="@dimen/live_match_dart_sector_text_size"
                                 tools:text="T19" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
@@ -526,7 +526,7 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="center"
                                 android:textColor="@color/text_primary"
-                                android:textSize="@dimen/live_match_dart_sector_size"
+                                android:textSize="@dimen/live_match_dart_sector_text_size"
                                 tools:text="D12" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
@@ -559,7 +559,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:baselineAligned="false"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/live_match_dart_card_spacing">
 
                     <com.walkon.app.ui.match.DartZoomView
                         android:id="@+id/zoomDart1"

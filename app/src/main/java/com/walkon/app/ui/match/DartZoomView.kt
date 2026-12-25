@@ -2,11 +2,14 @@ package com.walkon.app.ui.match
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
+import androidx.core.content.ContextCompat
 import com.walkon.app.R
+import com.walkon.app.ui.CardStyleHelper
 
 /**
  * Custom View zur Darstellung einer einzelnen 3.5x vergrößerten Dart-Zoom-Kachel.
@@ -20,7 +23,13 @@ class DartZoomView @JvmOverloads constructor(
     private var dartHit: DartHitPoint? = null
     private val renderer = DartboardRenderer(context)
     private val pathTileClip = Path()
+    private val pathTileStroke = Path()
     private val rectTile = RectF()
+    private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeJoin = Paint.Join.ROUND
+        strokeCap = Paint.Cap.ROUND
+    }
 
     init {
         if (isInEditMode) {
@@ -54,12 +63,40 @@ class DartZoomView @JvmOverloads constructor(
         if (viewW <= 0f || viewH <= 0f) return
 
         val cornerRadius = resources.getDimension(R.dimen.live_match_dart_card_corner_radius)
-        val strokeInset = renderer.paintContainerStroke.strokeWidth / 2f
-        rectTile.set(strokeInset, strokeInset, viewW - strokeInset, viewH - strokeInset)
+        val strokeWidthPx = resources.getDimension(R.dimen.live_match_dart_card_stroke_width)
+        val halfStroke = strokeWidthPx / 2f
+        rectTile.set(halfStroke, halfStroke, viewW - halfStroke, viewH - halfStroke)
 
-        // Kachel-Hintergrund & Rahmen
+        val screenBgColor = ContextCompat.getColor(context, R.color.screen_bg)
+        val (shadowColor, highlightColor) = CardStyleHelper.computeBevelColors(screenBgColor)
+
+        val strokeRadius = (cornerRadius - halfStroke).coerceAtLeast(0f)
+        pathTileStroke.reset()
+        pathTileStroke.addRoundRect(
+            rectTile,
+            strokeRadius,
+            strokeRadius,
+            Path.Direction.CW
+        )
+
+        // Kachel-Hintergrund für leere Kachel
         canvas.drawRoundRect(rectTile, cornerRadius, cornerRadius, renderer.paintContainerBg)
-        canvas.drawRoundRect(rectTile, cornerRadius, cornerRadius, renderer.paintContainerStroke)
+
+        // Eingedrückter Bevel-Rahmen für leere Kachel
+        CardStyleHelper.drawBevelCardPath(
+            canvas = canvas,
+            path = pathTileStroke,
+            strokePaint = strokePaint,
+            left = 0f,
+            top = 0f,
+            right = viewW,
+            bottom = viewH,
+            strokeWidthPx = strokeWidthPx,
+            cornerRadiusPx = cornerRadius,
+            topRightColor = shadowColor,
+            bottomLeftColor = highlightColor,
+            baseBevelColor = screenBgColor
+        )
 
         val hit = dartHit
         if (hit != null) {
@@ -91,12 +128,24 @@ class DartZoomView @JvmOverloads constructor(
 
             canvas.restore()
 
-
             // Leuchtender Einschlagpunkt genau in der Kachel-Mitte
             renderer.drawHitMarker(canvas, tileCx, tileCy)
 
-            // Kachel-Rahmen erneut aufbringen
-            canvas.drawRoundRect(rectTile, cornerRadius, cornerRadius, renderer.paintContainerStroke)
+            // Eingedrückter Bevel-Rahmen erneut aufbringen
+            CardStyleHelper.drawBevelCardPath(
+                canvas = canvas,
+                path = pathTileStroke,
+                strokePaint = strokePaint,
+                left = 0f,
+                top = 0f,
+                right = viewW,
+                bottom = viewH,
+                strokeWidthPx = strokeWidthPx,
+                cornerRadiusPx = cornerRadius,
+                topRightColor = shadowColor,
+                bottomLeftColor = highlightColor,
+                baseBevelColor = screenBgColor
+            )
         }
     }
 
