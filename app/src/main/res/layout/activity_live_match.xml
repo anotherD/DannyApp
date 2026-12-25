@@ -23,11 +23,9 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="horizontal"
             android:paddingHorizontal="@dimen/live_match_info_banner_padding_h"
             android:paddingVertical="@dimen/live_match_info_banner_padding_v">
 
@@ -37,8 +35,16 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
+                android:includeFontPadding="false"
                 android:textColor="@color/text_secondary"
                 android:textSize="@dimen/live_match_info_banner_text_size"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/tvMatchInfoMeta"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
                 tools:text="World Championship" />
 
             <TextView
@@ -46,10 +52,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:maxLines="1"
+                android:includeFontPadding="false"
                 android:textColor="@color/text_secondary"
                 android:textSize="@dimen/live_match_info_banner_text_size"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvMatchInfoTournament"
+                app:layout_constraintTop_toTopOf="parent"
                 tools:text=", Viertelfinale, Best of 13 Sets" />
-        </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.card.MaterialCardView>
 
     <!-- Top Header: 2 equal-width columns (Player 1 Left, Player 2 Right) -->
