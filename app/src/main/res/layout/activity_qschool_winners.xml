@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/qSchoolWinnersMain"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.career.QSchoolWinnersActivity">
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/include_toolbar" />
+
+    <ScrollView
+        android:id="@+id/scrollQSchoolWinners"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/screen_margin_h"
+        app:layout_constraintBottom_toTopOf="@id/btnContinueToCareer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintWidth_max="@dimen/summary_content_max_width">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingVertical="@dimen/summary_padding">
+
+            <TextView
+                android:id="@+id/tvQSchoolWinnersHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/summary_item_spacing_small"
+                android:text="@string/qschool_winners_dialog_title"
+                android:textSize="@dimen/summary_header_size"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvQSchoolWinnersMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/summary_card_spacing"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/summary_body_size"
+                tools:text="Folgende Spieler haben eine neue 2-Jahres-Tourcard für Saison 2 gewonnen:" />
+
+            <com.google.android.material.card.MateqschoorialCardView
+                style="@style/Widget.WalkOn.Card.Elevated"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:id="@+id/layoutQSchoolWinnersContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/summary_padding" />
+
+            </com.google.android.material.card.MateqschoorialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnContinueToCareer"
+        style="@style/Widget.WalkOn.Button.AdvanceGame"
+        android:layout_marginBottom="@dimen/primary_bottom_button_margin_bottom"
+        android:text="@string/qschool_winners_dialog_continue"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <include
+        android:id="@+id/layoutQSchoolWinnersLoadingOverlay"
+        layout="@layout/include_loading_overlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

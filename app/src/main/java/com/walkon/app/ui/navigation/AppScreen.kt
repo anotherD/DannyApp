@@ -10,6 +10,7 @@ import com.walkon.app.ui.MainActivity
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.career.CareerDetailActivity
 import com.walkon.app.ui.career.CareersActivity
+import com.walkon.app.ui.career.QSchoolWinnersActivity
 import com.walkon.app.ui.career.SeasonSummaryActivity
 import com.walkon.app.ui.match.LiveMatchActivity
 import com.walkon.app.ui.oom.OrderOfMeritActivity
@@ -26,9 +27,10 @@ enum class AppScreen(
     val titleResId: Int,
     val includeInBreadcrumb: Boolean = true,
     val showSettingsMenu: Boolean = true,
-    val breadcrumbIconResId: Int? = null
+    val showBack: Boolean = true,
+    val breadcrumbIconResId: Int? = null,
 ) {
-    HOME(MainActivity::class.java, parent = null, titleResId = R.string.app_title, includeInBreadcrumb = false),
+    HOME(MainActivity::class.java, parent = null, titleResId = R.string.app_title, includeInBreadcrumb = false, showBack = false),
     SETTINGS(SettingsActivity::class.java, parent = null, titleResId = R.string.config_title, showSettingsMenu = false),
     SETTINGS_PLAYERS(SettingsPlayersActivity::class.java, parent = SETTINGS, titleResId = R.string.config_players, showSettingsMenu = false),
     PROFILES(ProfilesActivity::class.java, parent = SETTINGS, titleResId = R.string.profiles, showSettingsMenu = false),
@@ -36,6 +38,7 @@ enum class AppScreen(
     CAREER_OVERVIEW(CareerDetailActivity::class.java, parent = CAREERS, titleResId = R.string.career_overview_header),
     CAREER_STATS(CareerStatsActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.stats_title),
     SEASON_SUMMARY(SeasonSummaryActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.season_summary_title, includeInBreadcrumb = false),
+    Q_SCHOOL_WINNERS(QSchoolWinnersActivity::class.java, parent = CAREERS, titleResId = R.string.qschool_winners_dialog_title, includeInBreadcrumb = false, showBack = false),
     SEASON_CALENDAR(SeasonCalendarActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.nav_calendar, breadcrumbIconResId = R.drawable.ic_calendar),
     ORDER_OF_MERIT(OrderOfMeritActivity::class.java, parent = CAREER_OVERVIEW, titleResId = R.string.nav_oom),
     TOURNAMENT_DETAIL(TournamentDetailActivity::class.java, parent = SEASON_CALENDAR, titleResId = R.string.tournament_detail),

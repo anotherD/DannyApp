@@ -7,7 +7,6 @@ import android.view.View
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.LinearLayout
-import android.widget.ScrollView
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
@@ -15,7 +14,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.walkon.app.R
 import com.walkon.app.domain.enums.OrderOfMeritType
 import com.walkon.app.domain.model.OrderOfMeritEntry
@@ -23,7 +21,6 @@ import com.walkon.app.domain.model.TournamentAdvanceAction
 import com.walkon.app.ui.BaseActivity
 import com.walkon.app.ui.UIHelper
 import com.walkon.app.ui.enums.TournamentStatus
-import com.walkon.app.ui.model.EntrantGroupInfo
 import com.walkon.app.ui.model.TournamentUiModel
 import com.walkon.app.ui.navigation.AppScreen
 import com.walkon.app.data.db.USER_ID
@@ -35,10 +32,8 @@ import com.walkon.app.ui.tournament.SeasonCalendarActivity
 import com.walkon.app.ui.tournament.TournamentCalendarState
 import com.walkon.app.ui.tournament.TournamentCalendarViewModel
 import com.walkon.app.ui.tournament.TournamentDetailActivity
-import com.walkon.app.ui.tournament.TournamentDetailUiHelper
 import com.walkon.app.ui.tournament.TournamentDialogs
 import com.walkon.app.ui.tournament.TournamentUiHelper
-import com.walkon.app.util.DialogHelper
 import kotlinx.coroutines.launch
 
 class CareerDetailActivity : BaseActivity() {
@@ -132,9 +127,6 @@ class CareerDetailActivity : BaseActivity() {
         careerViewModel.loadCareer(careerId)
         calendarViewModel.loadTournaments(careerId)
         oomViewModel.loadOrderOfMerit(careerId)
-        if (savedInstanceState == null) {
-            checkAndShowQSchoolWinners(intent)
-        }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -306,46 +298,6 @@ class CareerDetailActivity : BaseActivity() {
         careerViewModel.loadCareer(careerId)
         calendarViewModel.loadTournaments(careerId)
         oomViewModel.loadOrderOfMerit(careerId)
-        checkAndShowQSchoolWinners(intent)
-    }
-
-    private fun checkAndShowQSchoolWinners(intent: Intent) {
-        val qSchoolSeasonId = intent.getLongExtra(EXTRA_QSCHOOL_SEASON_ID, -1L)
-        if (qSchoolSeasonId > 0L) {
-            intent.removeExtra(EXTRA_QSCHOOL_SEASON_ID)
-            lifecycleScope.launch {
-                val result = careerViewModel.loadQSchoolWinners(qSchoolSeasonId) ?: return@launch
-                val (seasonNumber, winners) = result
-
-                val dialogView = layoutInflater.inflate(R.layout.dialog_qschool_winners, null)
-                val tvQSchoolWinnersMessage = dialogView.findViewById<TextView>(R.id.tvQSchoolWinnersMessage)
-                val scrollView = dialogView.findViewById<ScrollView>(R.id.scrollQSchoolWinners)
-                val container = dialogView.findViewById<LinearLayout>(R.id.layoutQSchoolWinnersContainer)
-
-                UIHelper.attachVerticalEdgeFade(scrollView, R.color.dialog_bg)
-                tvQSchoolWinnersMessage.text = getString(R.string.qschool_winners_dialog_message, seasonNumber)
-
-                TournamentDetailUiHelper.renderOpenDrawEntrants(
-                    this@CareerDetailActivity,
-                    container,
-                    listOf(EntrantGroupInfo("", winners))
-                )
-                container.getChildAt(0)?.visibility = View.GONE
-
-                val dialog = MaterialAlertDialogBuilder(this@CareerDetailActivity)
-                    .setTitle(R.string.qschool_winners_dialog_title)
-                    .setView(dialogView)
-                    .setPositiveButton(R.string.qschool_winners_dialog_continue, null)
-                    .setCancelable(false)
-                    .create()
-
-                dialog.setOnShowListener {
-                    DialogHelper.styleDialogButtons(dialog)
-                }
-                dialog.show()
-                DialogHelper.configureDialogWindow(dialog)
-            }
-        }
     }
 
     private fun handleTournamentAdvanceAction(model: TournamentUiModel) {
@@ -422,6 +374,5 @@ class CareerDetailActivity : BaseActivity() {
     companion object {
         const val EXTRA_CAREER_ID = "extra_career_id"
         const val EXTRA_CAREER_NAME = "extra_career_name"
-        const val EXTRA_QSCHOOL_SEASON_ID = "extra_qschool_season_id"
     }
 }

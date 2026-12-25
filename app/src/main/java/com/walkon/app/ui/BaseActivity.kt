@@ -108,7 +108,7 @@ abstract class BaseActivity : AppCompatActivity() {
         currentScreen = screen
         val title = titleOverride ?: getString(screen.titleResId)
         val subtitle = screen.buildBreadcrumb(this, dynamicBreadcrumbLabels)
-        val showBack = (screen != AppScreen.HOME)
+        val showBack = screen.showBack
         val menuResId = if (screen.showSettingsMenu) R.menu.menu_main else 0
         setupToolbar(
             titleText = title,
