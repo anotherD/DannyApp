@@ -528,6 +528,7 @@ object UIHelper {
 
         // Natives Fading deaktivieren
         scrollableView.isVerticalFadingEdgeEnabled = false
+        scrollableView.isVerticalScrollBarEnabled = false
         scrollableView.setWillNotDraw(false)
 
         val fadePaint = Paint(Paint.ANTI_ALIAS_FLAG)

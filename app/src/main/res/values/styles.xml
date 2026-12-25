@@ -45,6 +45,7 @@
         <item name="colorOutline">@color/card_stroke_strong</item>
         <item name="colorOutlineVariant">@color/card_stroke</item>
         <item name="android:fadingEdgeLength">@dimen/fading_edge_length</item>
+        <item name="android:scrollbars">none</item>
 
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.WalkOn.MaterialAlertDialog</item>
         <item name="alertDialogTheme">@style/ThemeOverlay.WalkOn.MaterialAlertDialog</item>

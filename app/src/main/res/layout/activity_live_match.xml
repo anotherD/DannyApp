@@ -372,8 +372,7 @@
                 android:layout_height="0dp"
                 android:layout_marginTop="@dimen/live_match_stats_top_margin"
                 android:layout_weight="1"
-                android:clipToPadding="false"
-                android:scrollbars="vertical" />
+                android:clipToPadding="false" />
         </LinearLayout>
 
         <!-- Center Column (Wide) -->
@@ -722,8 +721,7 @@
                 android:layout_height="0dp"
                 android:layout_marginTop="@dimen/live_match_stats_top_margin"
                 android:layout_weight="1"
-                android:clipToPadding="false"
-                android:scrollbars="vertical" />
+                android:clipToPadding="false" />
         </LinearLayout>
 
         <!-- Floating Turn Done Button -->
