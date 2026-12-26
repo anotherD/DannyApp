@@ -412,7 +412,7 @@
             android:clipChildren="false"
             android:clipToPadding="false"
             android:paddingHorizontal="0dp"
-            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/btnTurnDone"
             app:layout_constraintEnd_toStartOf="@id/layoutStatsRight"
             app:layout_constraintHorizontal_weight="5"
             app:layout_constraintStart_toEndOf="@id/layoutStatsLeft"
@@ -612,6 +612,21 @@
             </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Floating Turn Done Button -->
+        <Button
+            android:id="@+id/btnTurnDone"
+            style="@style/Widget.WalkOn.Button.AdvanceGame"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/live_match_done_button_margin_bottom"
+            android:elevation="@dimen/action_button_elevation"
+            android:text="@string/live_match_turn_done"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:visibility="visible" />
+
 
         <!-- Right Stats Column (Narrow) -->
         <LinearLayout
@@ -779,20 +794,6 @@
                 tools:itemCount="6"
                 tools:listitem="@layout/item_live_match_history" />
         </LinearLayout>
-
-        <!-- Floating Turn Done Button -->
-        <Button
-            android:id="@+id/btnTurnDone"
-            style="@style/Widget.WalkOn.Button.AdvanceGame"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/live_match_done_button_margin_bottom"
-            android:elevation="@dimen/action_button_elevation"
-            android:text="@string/live_match_turn_done"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
