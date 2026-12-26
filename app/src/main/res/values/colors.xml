@@ -166,10 +166,10 @@
     <color name="scolia_status_text_pending">#F59E0B</color>
 
     <!-- Live Match -->
-    <color name="live_match_player_active_bg">@color/rot_200</color>
+    <color name="live_match_player_active_bg">@color/rot_400</color>
     <color name="live_match_player_inactive_bg">@color/grau_150</color>
     <color name="live_match_score_card_empty_bg">@color/grau_025</color>
-    <color name="live_match_score_card_bg">@color/rot_500</color>
+    <color name="live_match_score_card_bg">@color/rot_400</color>
     <color name="live_match_detail_hit_card_empty_bg">@color/grau_025</color>
     <color name="live_match_stats_bg">@color/grau_250</color>
     <color name="live_match_history_round_circle_stroke">@color/grau_650</color>
@@ -178,17 +178,17 @@
     <color name="dartboard_red">@color/rot_700</color>
     <color name="dartboard_green">#FF2E7D32</color>
     <color name="dartboard_creme">#FFE0D8C8</color>
-    <color name="dartboard_dark_single">@color/grau_200</color>
+    <color name="dartboard_dark_single">@color/grau_100</color>
     <color name="dartboard_wire">@color/grau_900</color>
     <color name="dartboard_hit_glow">#80FFD700</color>
     <color name="dartboard_hit_core">#FFFFD700</color>
     <color name="dartboard_hit_center">@color/black</color>
     <color name="dartboard_numbers">@color/rot_400</color>
-    <color name="dartboard_border">@color/grau_050</color>
+    <color name="dartboard_border">@color/grau_025</color>
 
-    <color name="dartboard_alt_red">@color/rot_500</color>
-    <color name="dartboard_alt_green">@color/dartboard_green</color>
-    <color name="dartboard_alt_creme">@color/grau_650</color>
+    <color name="dartboard_alt_red">@color/dartboard_alt_creme</color>
+    <color name="dartboard_alt_green">@color/dartboard_alt_dark_single</color>
+    <color name="dartboard_alt_creme">@color/grau_600</color>
     <color name="dartboard_alt_dark_single">@color/dartboard_dark_single</color>
     <color name="dartboard_alt_wire">@color/grau_550</color>
     <color name="dartboard_alt_hit_glow">@color/rot_400</color>
