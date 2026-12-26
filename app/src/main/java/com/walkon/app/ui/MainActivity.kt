@@ -52,6 +52,11 @@ class MainActivity : BaseActivity() {
         val ivCardImage: View = findViewById(R.id.ivCardImage)
         val layoutSubtitle: View = findViewById(R.id.layoutSubtitle)
 
+        tvAppTitle.alpha = 0f
+        ivCardImage.alpha = 0f
+        layoutSubtitle.alpha = 0f
+        buttons.forEach { it.alpha = 0f }
+
         tvAppTitle.post {
             val targetRotation = tvAppTitle.rotation
             val titleLoc = IntArray(2)
@@ -60,21 +65,17 @@ class MainActivity : BaseActivity() {
             val decorHeight = window.decorView.height.toFloat()
             val startTranslationY = decorHeight / 2f - targetCenterY
 
-            tvAppTitle.alpha = 0f
             tvAppTitle.translationY = startTranslationY
             tvAppTitle.scaleX = INITIAL_TITLE_SCALE
             tvAppTitle.scaleY = INITIAL_TITLE_SCALE
             tvAppTitle.rotation = 0f
 
-            ivCardImage.alpha = 0f
             ivCardImage.scaleX = INITIAL_CARD_SCALE
             ivCardImage.scaleY = INITIAL_CARD_SCALE
 
-            layoutSubtitle.alpha = 0f
             layoutSubtitle.translationY = INITIAL_TRANSLATION_Y
 
             buttons.forEach { btn ->
-                btn.alpha = 0f
                 btn.translationY = INITIAL_TRANSLATION_Y
             }
 
