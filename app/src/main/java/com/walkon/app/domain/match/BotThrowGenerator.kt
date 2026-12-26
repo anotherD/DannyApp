@@ -188,7 +188,7 @@ object BotThrowGenerator {
                     break
                 }
             } else if (currentRemaining in 3..170) {
-                val target = determineSetupTarget(currentRemaining, dartsLeft)
+                val target = determineSetupTarget(currentRemaining, dartsLeft, random)
                 val pressureFactor = PRESSURE_SCORING
                 val effectiveSigmaMm = baseSigmaMm * dailyFormFactor * pressureFactor
 
@@ -227,14 +227,16 @@ object BotThrowGenerator {
         return BotTurnPlan(darts = darts, checkoutDartsInTurn = checkoutDartsInTurn)
     }
 
-    private fun determineSetupTarget(remaining: Int, dartsLeft: Int): TargetSpec {
+    private fun determineSetupTarget(remaining: Int, dartsLeft: Int, random: Random): TargetSpec {
         if (remaining !in 2..170) return TargetSpec.TripleTarget(20)
         val entry = CheckoutTableLoader.getRoute(remaining) ?: return TargetSpec.TripleTarget(20)
-        val token = if (dartsLeft == 2) {
-            entry.twoDarts?.firstOrNull() ?: entry.threeDarts.first()
+        val twoDartList = listOfNotNull(entry.twoDarts, entry.twoDartsAlt)
+        val route = if (dartsLeft == 2 && twoDartList.isNotEmpty()) {
+            twoDartList.random(random)
         } else {
-            entry.threeDarts.first()
+            listOfNotNull(entry.threeDarts, entry.threeDartsAlt).random(random)
         }
+        val token = route.first()
         return parseTargetSpec(token)
     }
 
