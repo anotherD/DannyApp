@@ -8,13 +8,8 @@
     <color name="black">#FF000000</color>
     <color name="grau_025">#FF090909</color> <!-- rgb(13, 13, 13) -->
     <color name="grau_050">#FF0D0D0D</color> <!-- rgb(13, 13, 13) -->
-
-    <color name="grau_100">#FF121212</color> <!-- rgb(18, 18, 18) -->
-    <!--color name="grau_100">#FF0B0B17</color--> <!-- rgb(18, 18, 18)   11 11 23 -->
-
-    <color name="grau_150">#FF181818</color> <!-- rgb(24, 24, 24) -->
-    <!--color name="grau_150">#FF1E222E</color--> <!-- rgb(24, 24, 24)      30 34 46 -->
-
+    <color name="grau_100">#FF121212</color> <!-- rgb(18, 18, 18) -->  <!--color name="grau_100">#FF0B0B17</color--> <!-- rgb(18, 18, 18)   11 11 23 -->
+    <color name="grau_150">#FF181818</color> <!-- rgb(24, 24, 24) -->  <!--color name="grau_150">#FF1E222E</color--> <!-- rgb(24, 24, 24)      30 34 46 -->
     <color name="grau_200">#FF1C1C1C</color> <!-- rgb(28, 28, 28) -->
     <color name="grau_250">#FF222222</color> <!-- rgb(34, 34, 34) -->
     <color name="grau_300">#FF2A2A2A</color> <!-- rgb(42, 42, 42) -->
@@ -31,8 +26,31 @@
     <color name="grau_850">#FFC4C4C4</color> <!-- rgb(196, 196, 196) -->
     <color name="grau_900">#FFCCCCCC</color> <!-- rgb(204, 204, 204) -->
     <color name="grau_950">#FFF5F5F5</color> <!-- rgb(245, 245, 245) -->
-
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Anthrazit-Skala (von dunkel nach hell -->
+<!--    <color name="black">#FF000000</color>-->
+<!--    <color name="grau_025">#FF070913</color> &lt;!&ndash; rgb(7,9,13)  live_match_score_card_empty_bg &ndash;&gt;-->
+<!--    <color name="grau_050">#FF0A0C12</color> &lt;!&ndash; screen_bg  rgb(10,12,18) &ndash;&gt;-->
+<!--    <color name="grau_100">#FF0F111A</color>-->
+<!--    <color name="grau_150">#FF141824</color> &lt;!&ndash; surface_pending, dialog_card_bg &ndash;&gt;-->
+<!--    <color name="grau_200">#FF181C2B</color> &lt;!&ndash; dartboard_dark_single, stats_section &ndash;&gt;-->
+<!--    <color name="grau_250">#FF1E2336</color> &lt;!&ndash; card_bg, surface_completed &ndash;&gt;-->
+<!--    <color name="grau_300">#FF252B40</color> &lt;!&ndash; dialog_bg, stats_header &ndash;&gt;-->
+<!--    <color name="grau_350">#FF2A3047</color> &lt;!&ndash; button_secondary_bg &ndash;&gt;-->
+<!--    <color name="grau_400">#FF303650</color> &lt;!&ndash; tournament_card_players_championship &ndash;&gt;-->
+<!--    <color name="grau_450">#FF363C57</color> &lt;!&ndash; card_bg_elevated &ndash;&gt;-->
+<!--    <color name="grau_500">#FF3D435E</color> &lt;!&ndash; dialog_card_bg_elevated &ndash;&gt;-->
+<!--    <color name="grau_550">#FF444A66</color> &lt;!&ndash; card_stroke, devider_stroke, bracket_line &ndash;&gt;-->
+<!--    <color name="grau_600">#FF555B75</color> &lt;!&ndash; bull_off_gray_light &ndash;&gt;-->
+<!--    <color name="grau_650">#FF6B708A</color> &lt;!&ndash; input_stroke_default, dartboard_alt_creme &ndash;&gt;-->
+<!--    <color name="grau_700">#FF80859C</color> &lt;!&ndash; text_hint, dart_barrel_grip &ndash;&gt;-->
+<!--    <color name="grau_750">#FFA2A6B8</color> &lt;!&ndash; text_muted, scolia_disconnected &ndash;&gt;-->
+<!--    <color name="grau_800">#FFC0C3D1</color> &lt;!&ndash; text_secondary, chip_stroke_default &ndash;&gt;-->
+<!--    <color name="grau_850">#FFC9CCD9</color>-->
+<!--    <color name="grau_900">#FFD4D6E0</color> &lt;!&ndash; dartboard_wire, dart_barrel &ndash;&gt;-->
+<!--    <color name="grau_950">#FFF3F4F8</color> &lt;!&ndash; text_primary, dart_point &ndash;&gt;-->
+<!--    <color name="white">#FFFFFFFF</color>-->
 
     <!-- Rot-Skala (von dunkel nach hell) -->
     <color name="rot_100">#FF260012</color> <!-- ET hintergrund  -->
