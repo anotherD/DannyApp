@@ -749,6 +749,7 @@ class LiveMatchActivity : BaseActivity() {
             }
         }
 
+        updateDartCardsUi(viewModel.currentTurnDarts.value, viewModel.activeDartInputIndex.value)
         updateTurnDoneButton(viewModel.currentTurnDarts.value, matchState)
     }
 
@@ -1036,6 +1037,7 @@ class LiveMatchActivity : BaseActivity() {
         }
         previousScoliaState = null
         viewModel.onSettingsResumed()
+        updateDartCardsUi(viewModel.currentTurnDarts.value, viewModel.activeDartInputIndex.value)
         updateHeaderScores()
         findViewById<DartboardView>(R.id.dartboardView)?.invalidate()
         findViewById<DartZoomView>(R.id.zoomDart1)?.invalidate()
