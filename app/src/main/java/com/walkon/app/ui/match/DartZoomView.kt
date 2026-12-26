@@ -50,7 +50,7 @@ class DartZoomView @JvmOverloads constructor(
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
         val width = measuredWidth
-        val height = (width * 0.75f).toInt()
+        val height = (width * 1.0f).toInt()
         setMeasuredDimension(width, height)
     }
 

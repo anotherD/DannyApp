@@ -18,7 +18,7 @@ import kotlin.math.sin
 class DartboardRenderer(private val context: Context) {
     companion object {
         val SECTORS = intArrayOf(20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5)
-        const val ZOOM_SCALE = 3.5f
+        const val ZOOM_SCALE = 2.25f
 
         // Eingabe-Board Radien (normiert auf rDouble = 1.0f)
         const val INPUT_R_BULLSEYE = 0.12f
