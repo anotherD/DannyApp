@@ -306,80 +306,32 @@
                 android:orientation="vertical"
                 android:paddingVertical="@dimen/live_match_stats_padding_v">
 
-                <TextView
-                    android:id="@+id/tvAverageLabelLeft"
+                <include
+                    android:id="@+id/statRowAverageLeft"
+                    layout="@layout/include_live_match_stat_row"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="@string/live_match_average_label"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="@dimen/live_match_stat_label_size" />
+                    android:layout_height="wrap_content" />
 
-                <TextView
-                    android:id="@+id/tvAverageLeft"
+                <include
+                    android:id="@+id/statRowScoringLeft"
+                    layout="@layout/include_live_match_stat_row"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/live_match_stat_value_size"
-                    tools:text="123.40" />
+                    android:layout_marginTop="@dimen/live_match_history_item_padding_v" />
 
-                <TextView
-                    android:id="@+id/tvFirst9LabelLeft"
+                <include
+                    android:id="@+id/statRowCheckoutLeft"
+                    layout="@layout/include_live_match_stat_row"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/live_match_history_item_padding_v"
-                    android:gravity="center"
-                    android:text="@string/live_match_first9_label"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="@dimen/live_match_stat_label_size" />
+                    android:layout_marginTop="@dimen/live_match_history_item_padding_v" />
 
-                <TextView
-                    android:id="@+id/tvFirst9Left"
+                <include
+                    android:id="@+id/statRowCheckoutPercentLeft"
+                    layout="@layout/include_live_match_stat_row"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/live_match_stat_value_size"
-                    tools:text="65.07" />
-
-                <TextView
-                    android:id="@+id/tvCheckoutLabelLeft"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/live_match_history_item_padding_v"
-                    android:gravity="center"
-                    android:text="@string/live_match_checkout_label"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="@dimen/live_match_stat_label_size" />
-
-                <TextView
-                    android:id="@+id/tvCheckoutLeft"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/live_match_stat_value_size"
-                    tools:text="3/16" />
-
-                <TextView
-                    android:id="@+id/tvCheckoutPercentLabelLeft"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/live_match_history_item_padding_v"
-                    android:gravity="center"
-                    android:text="@string/live_match_checkout_percent_label"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="@dimen/live_match_stat_label_size" />
-
-                <TextView
-                    android:id="@+id/tvCheckoutPercentLeft"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/live_match_stat_value_size"
-                    tools:text="19 %" />
+                    android:layout_marginTop="@dimen/live_match_history_item_padding_v" />
             </LinearLayout>
 
             <!-- Bull-Off Throw History Container (Left) -->
@@ -697,80 +649,32 @@
                 android:orientation="vertical"
                 android:paddingVertical="@dimen/live_match_stats_padding_v">
 
-                <TextView
-                    android:id="@+id/tvAverageLabelRight"
+                <include
+                    android:id="@+id/statRowAverageRight"
+                    layout="@layout/include_live_match_stat_row"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="@string/live_match_average_label"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="@dimen/live_match_stat_label_size" />
+                    android:layout_height="wrap_content" />
 
-                <TextView
-                    android:id="@+id/tvAverageRight"
+                <include
+                    android:id="@+id/statRowScoringRight"
+                    layout="@layout/include_live_match_stat_row"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/live_match_stat_value_size"
-                    tools:text="51.70" />
+                    android:layout_marginTop="@dimen/live_match_history_item_padding_v" />
 
-                <TextView
-                    android:id="@+id/tvFirst9LabelRight"
+                <include
+                    android:id="@+id/statRowCheckoutRight"
+                    layout="@layout/include_live_match_stat_row"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/live_match_history_item_padding_v"
-                    android:gravity="center"
-                    android:text="@string/live_match_first9_label"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="@dimen/live_match_stat_label_size" />
+                    android:layout_marginTop="@dimen/live_match_history_item_padding_v" />
 
-                <TextView
-                    android:id="@+id/tvFirst9Right"
+                <include
+                    android:id="@+id/statRowCheckoutPercentRight"
+                    layout="@layout/include_live_match_stat_row"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/live_match_stat_value_size"
-                    tools:text="65.07" />
-
-                <TextView
-                    android:id="@+id/tvCheckoutLabelRight"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/live_match_history_item_padding_v"
-                    android:gravity="center"
-                    android:text="@string/live_match_checkout_label"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="@dimen/live_match_stat_label_size" />
-
-                <TextView
-                    android:id="@+id/tvCheckoutRight"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/live_match_stat_value_size"
-                    tools:text="1/12" />
-
-                <TextView
-                    android:id="@+id/tvCheckoutPercentLabelRight"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/live_match_history_item_padding_v"
-                    android:gravity="center"
-                    android:text="@string/live_match_checkout_percent_label"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="@dimen/live_match_stat_label_size" />
-
-                <TextView
-                    android:id="@+id/tvCheckoutPercentRight"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/live_match_stat_value_size"
-                    tools:text="8 %" />
+                    android:layout_marginTop="@dimen/live_match_history_item_padding_v" />
             </LinearLayout>
 
             <!-- Bull-Off Throw History Container (Right) -->

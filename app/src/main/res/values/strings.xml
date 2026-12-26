@@ -371,7 +371,7 @@
     <string name="live_match_legs_label">Legs</string>
     <string name="live_match_sets_label">Sets</string>
     <string name="live_match_average_label">Average</string>
-    <string name="live_match_first9_label">First 9</string>
+    <string name="live_match_scoring_label">Scoring</string>
     <string name="live_match_checkout_label">Checkout</string>
     <string name="live_match_checkout_percent_label">Checkout %</string>
     <string name="live_match_dart_miss">MISS</string>

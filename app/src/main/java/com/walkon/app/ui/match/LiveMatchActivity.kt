@@ -105,11 +105,34 @@ class LiveMatchActivity : BaseActivity() {
         }
 
         scoliaSoundPlayer = ScoliaSoundPlayer(this)
+        setupStatRowLabels()
         setupHistoryRecyclerViews()
         setupInputListeners()
         observeViewModel()
 
         viewModel.initializeMatch(matchId, careerId)
+    }
+
+    private fun setupStatRowLabels() {
+        bindStatRowLabel(R.id.statRowAverageLeft, R.string.live_match_average_label)
+        bindStatRowLabel(R.id.statRowAverageRight, R.string.live_match_average_label)
+
+        bindStatRowLabel(R.id.statRowScoringLeft, R.string.live_match_scoring_label)
+        bindStatRowLabel(R.id.statRowScoringRight, R.string.live_match_scoring_label)
+
+        bindStatRowLabel(R.id.statRowCheckoutLeft, R.string.live_match_checkout_label)
+        bindStatRowLabel(R.id.statRowCheckoutRight, R.string.live_match_checkout_label)
+
+        bindStatRowLabel(R.id.statRowCheckoutPercentLeft, R.string.live_match_checkout_percent_label)
+        bindStatRowLabel(R.id.statRowCheckoutPercentRight, R.string.live_match_checkout_percent_label)
+    }
+
+    private fun bindStatRowLabel(rowId: Int, labelRes: Int) {
+        findViewById<View>(rowId).findViewById<TextView>(R.id.tvLiveMatchStatLabel).setText(labelRes)
+    }
+
+    private fun updateStatRowValue(rowId: Int, value: String) {
+        findViewById<View>(rowId).findViewById<TextView>(R.id.tvLiveMatchStatValue).text = value
     }
 
     private fun setupHistoryRecyclerViews() {
@@ -632,17 +655,17 @@ class LiveMatchActivity : BaseActivity() {
         findViewById<TextView>(R.id.tvSetsLeft).text = p1Stats.setsWon.toString()
         findViewById<TextView>(R.id.tvSetsRight).text = p2Stats.setsWon.toString()
 
-        findViewById<TextView>(R.id.tvAverageLeft).text = String.format(Locale.US, "%.2f", p1Stats.threeDartAverage)
-        findViewById<TextView>(R.id.tvAverageRight).text = String.format(Locale.US, "%.2f", p2Stats.threeDartAverage)
+        updateStatRowValue(R.id.statRowAverageLeft, String.format(Locale.US, "%.2f", p1Stats.threeDartAverage))
+        updateStatRowValue(R.id.statRowAverageRight, String.format(Locale.US, "%.2f", p2Stats.threeDartAverage))
 
-        findViewById<TextView>(R.id.tvFirst9Left).text = String.format(Locale.US, "%.2f", p1Stats.first9Average)
-        findViewById<TextView>(R.id.tvFirst9Right).text = String.format(Locale.US, "%.2f", p2Stats.first9Average)
+        updateStatRowValue(R.id.statRowScoringLeft, String.format(Locale.US, "%.2f", p1Stats.scoringAverage170))
+        updateStatRowValue(R.id.statRowScoringRight, String.format(Locale.US, "%.2f", p2Stats.scoringAverage170))
 
-        findViewById<TextView>(R.id.tvCheckoutLeft).text = "${p1Stats.checkoutsHit}/${p1Stats.checkoutAttempts}"
-        findViewById<TextView>(R.id.tvCheckoutRight).text = "${p2Stats.checkoutsHit}/${p2Stats.checkoutAttempts}"
+        updateStatRowValue(R.id.statRowCheckoutLeft, "${p1Stats.checkoutsHit}/${p1Stats.checkoutAttempts}")
+        updateStatRowValue(R.id.statRowCheckoutRight, "${p2Stats.checkoutsHit}/${p2Stats.checkoutAttempts}")
 
-        findViewById<TextView>(R.id.tvCheckoutPercentLeft).text = "${p1Stats.checkoutPercentage} %"
-        findViewById<TextView>(R.id.tvCheckoutPercentRight).text = "${p2Stats.checkoutPercentage} %"
+        updateStatRowValue(R.id.statRowCheckoutPercentLeft, "${p1Stats.checkoutPercentage} %")
+        updateStatRowValue(R.id.statRowCheckoutPercentRight, "${p2Stats.checkoutPercentage} %")
 
         // Wurf-Historie (Current Leg)
         val bustText = getString(R.string.live_match_bust)
