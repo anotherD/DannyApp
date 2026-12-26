@@ -6,6 +6,7 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import com.walkon.app.R
 import com.walkon.app.WalkOnApplication
 import com.walkon.app.appContainer
@@ -18,7 +19,6 @@ import kotlin.math.sin
 class DartboardRenderer(private val context: Context) {
     companion object {
         val SECTORS = intArrayOf(20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5)
-        const val ZOOM_SCALE = 2.25f
 
         // Eingabe-Board Radien (normiert auf rDouble = 1.0f)
         const val INPUT_R_BULLSEYE = 0.12f
@@ -55,9 +55,12 @@ class DartboardRenderer(private val context: Context) {
         style = Paint.Style.FILL
     }
 
+    val baseWireWidthPx = context.resources.getDimension(R.dimen.live_match_board_wire_width)
+    val zoomScale: Float = ResourcesCompat.getFloat(context.resources, R.dimen.live_match_zoom_scale)
+
     val paintWire = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 1.2f.dpToPx()
+        strokeWidth = baseWireWidthPx
     }
 
     val paintNumberText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -199,9 +202,9 @@ class DartboardRenderer(private val context: Context) {
         isZoomView: Boolean,
         dartHits: List<DartHitPoint> = emptyList()
     ) {
-        val originalStrokeWidth = paintWire.strokeWidth
+        val originalStrokeWidth = baseWireWidthPx
         if (isZoomView) {
-            paintWire.strokeWidth = 1.2f.dpToPx() / ZOOM_SCALE
+            paintWire.strokeWidth = baseWireWidthPx / zoomScale
         }
 
         // 1. Schwarzen Zahlenring-Hintergrund

@@ -120,7 +120,7 @@ class DartZoomView @JvmOverloads constructor(
 
             // Transformation für 3.5x Zoom um den jeweiligen Trefferpunkt
             canvas.translate(tileCx, tileCy)
-            canvas.scale(DartboardRenderer.ZOOM_SCALE, DartboardRenderer.ZOOM_SCALE)
+            canvas.scale(renderer.zoomScale, renderer.zoomScale)
             canvas.translate(-hitPx, -hitPy)
 
             // Board im Zoom-Ausschnitt zeichnen

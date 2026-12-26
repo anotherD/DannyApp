@@ -181,7 +181,7 @@
     <color name="dartboard_green">#FF2E7D32</color>
     <color name="dartboard_creme">#FFE0D8C8</color>
     <color name="dartboard_dark_single">@color/grau_100</color>
-    <color name="dartboard_wire">@color/grau_900</color>
+    <color name="dartboard_wire">@color/grau_750</color>
     <color name="dartboard_hit_glow">#80FFD700</color>
     <color name="dartboard_hit_core">#FFFFD700</color>
     <color name="dartboard_hit_center">@color/black</color>
