@@ -173,6 +173,8 @@
     <color name="live_match_detail_hit_card_empty_bg">@color/grau_025</color>
     <color name="live_match_stats_bg">@color/grau_250</color>
     <color name="live_match_history_round_circle_stroke">@color/grau_650</color>
+    <color name="live_match_checkout_suggestion_text">@color/text_secondary</color>
+    <color name="live_match_checkout_suggestion_alt_text">@color/text_muted</color>
 
     <!-- Dartboard Semantische Farben -->
     <color name="dartboard_red">@color/rot_700</color>

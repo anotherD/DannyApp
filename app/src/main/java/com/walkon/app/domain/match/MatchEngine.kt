@@ -239,27 +239,38 @@ class MatchEngine(
     }
 
     /**
-     * Liefert Checkout-Vorschläge basierend auf dem aktuellen Match-Zustand und den in der laufenden Aufnahme bereits geworfenen Darts.
+     * Liefert Checkout-Vorschläge (Haupt- und Alternativweg) basierend auf dem aktuellen Match-Zustand
+     * und den in der laufenden Aufnahme bereits geworfenen Darts.
      *
      * @param darts Bereits geworfene Darts in der aktuellen Aufnahme (0 bis 2).
-     * @return Liste mit Checkout-Vorschlägen oder [emptyList], wenn kein Checkout möglich/erlaubt ist.
+     * @return Paar aus Haupt- und Alternativ-Checkout-Vorschlägen oder leeren Listen, wenn kein Checkout möglich/erlaubt ist.
      */
-    fun getCheckoutSuggestion(darts: List<DartThrowInput> = emptyList()): List<String> {
+    fun getCheckoutSuggestionsPair(darts: List<DartThrowInput> = emptyList()): Pair<List<String>, List<String>> {
         val currentState = _state.value
 
         if (currentState.phase != MatchPhase.IN_PROGRESS || darts.size >= 3 || currentState.activePlayerStats.needsDoubleIn) {
-            return emptyList()
+            return emptyList<String>() to emptyList()
         }
 
         val remaining = if (darts.isEmpty()) {
             currentState.activePlayerStats.remainingScore
         } else {
             val eval = evaluateCurrentTurn(darts)
-            if (eval.isBust) return emptyList()
+            if (eval.isBust) return emptyList<String>() to emptyList()
             eval.previewRemaining
         }
 
-        return CheckoutTableLoader.getCheckoutSuggestion(remaining = remaining, dartsLeft = 3 - darts.size)
+        return CheckoutTableLoader.getCheckoutSuggestionsPair(remaining = remaining, dartsLeft = 3 - darts.size)
+    }
+
+    /**
+     * Liefert Checkout-Vorschläge basierend auf dem aktuellen Match-Zustand und den in der laufenden Aufnahme bereits geworfenen Darts.
+     *
+     * @param darts Bereits geworfene Darts in der aktuellen Aufnahme (0 bis 2).
+     * @return Liste mit Checkout-Vorschlägen oder [emptyList], wenn kein Checkout möglich/erlaubt ist.
+     */
+    fun getCheckoutSuggestion(darts: List<DartThrowInput> = emptyList()): List<String> {
+        return getCheckoutSuggestionsPair(darts).first
     }
 
     /**

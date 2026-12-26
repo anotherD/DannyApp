@@ -8,7 +8,8 @@ import java.io.File
 data class CheckoutRouteEntry(
     val threeDarts: List<String>,
     val threeDartsAlt: List<String>? = null,
-    val twoDarts: List<String>? = null
+    val twoDarts: List<String>? = null,
+    val twoDartsAlt: List<String>? = null
 )
 
 object CheckoutTableLoader {
@@ -32,26 +33,35 @@ object CheckoutTableLoader {
     }
 
     /**
+     * Liefert dynamische Checkout-Vorschläge (Haupt- und Alternativweg) basierend auf den Restpunkten
+     * und verbleibenden Darts der Aufnahme.
+     * Wird nur für den User verwendet. Der Bot nutzt direkt [CheckoutTableLoader.getRoute].
+     */
+    fun getCheckoutSuggestionsPair(remaining: Int, dartsLeft: Int): Pair<List<String>, List<String>> {
+        if (dartsLeft !in 1..3 || remaining !in 2..170 || remaining in BOGEY_SCORES) {
+            return emptyList<String>() to emptyList()
+        }
+        if (remaining == 50 && dartsLeft == 1) {
+            return listOf("Bull") to emptyList()
+        }
+        if (remaining in 2..40 && remaining % 2 == 0) {
+            return listOf("D${remaining / 2}") to emptyList()
+        }
+        val entry = getRoute(remaining) ?: return emptyList<String>() to emptyList()
+        return when (dartsLeft) {
+            3 -> (if (entry.threeDarts.size <= 3) entry.threeDarts else emptyList()) to
+                (entry.threeDartsAlt?.takeIf { it.size <= 3 } ?: emptyList())
+            2 -> (entry.twoDarts ?: emptyList()) to (entry.twoDartsAlt ?: emptyList())
+            else -> emptyList<String>() to emptyList()
+        }
+    }
+
+    /**
      * Liefert dynamische Checkout-Vorschläge basierend auf den Restpunkten und verbleibenden Darts der Aufnahme.
      * Wird nur für den User verwendet. Der Bot nutzt direkt CheckoutTableLoader.getRoute
      */
     fun getCheckoutSuggestion(remaining: Int, dartsLeft: Int): List<String> {
-        if (dartsLeft !in 1..3 || remaining !in 2..170 || remaining in BOGEY_SCORES) {
-            return emptyList()
-        }
-        if (remaining == 50 && dartsLeft == 1) {
-            return listOf("Bull")
-        }
-        if (remaining in 2..40 && remaining % 2 == 0) {
-            return listOf("D${remaining / 2}")
-        }
-        val entry = getRoute(remaining) ?: return emptyList()
-        return when (dartsLeft) {
-            3 -> if (entry.threeDarts.size <= 3) entry.threeDarts else emptyList()
-            2 -> entry.twoDarts ?: emptyList()
-            1 -> emptyList()
-            else -> emptyList()
-        }
+        return getCheckoutSuggestionsPair(remaining, dartsLeft).first
     }
 
     private fun loadRoutesForTest(): Map<Int, CheckoutRouteEntry> {
@@ -120,9 +130,16 @@ object CheckoutTableLoader {
                 }
             }
 
+            val twoDartsAlt = obj.optStringList("twoDartsAlt")?.also { list ->
+                list.forEach { token ->
+                    require(isValidToken(token)) { "Ungültiges Token '$token' in twoDartsAlt für Rest $remaining" }
+                }
+            }
+
             if (remaining in bogeyNumbers) {
                 require(threeDarts.size == 1) { "Bogey-Zahl $remaining muss genau 1 Setup-Ziel in threeDarts haben" }
                 require(twoDarts == null) { "twoDarts für Bogey-Zahl $remaining muss null sein" }
+                require(twoDartsAlt == null) { "twoDartsAlt für Bogey-Zahl $remaining muss null sein" }
             } else {
                 val sum3 = threeDarts.sumOf { parseScore(it) }
                 require(sum3 == remaining) { "threeDarts Summe ($sum3) für Rest $remaining entspricht nicht $remaining" }
@@ -139,12 +156,19 @@ object CheckoutTableLoader {
                     require(sumTwo == remaining) { "twoDarts Summe ($sumTwo) für Rest $remaining entspricht nicht $remaining" }
                     require(isDoubleOrBull(two.last())) { "Letzter Dart von twoDarts für Rest $remaining muss Doppel oder Bull sein (war '${two.last()}')" }
                 }
+
+                twoDartsAlt?.let { twoAlt ->
+                    val sumTwoAlt = twoAlt.sumOf { parseScore(it) }
+                    require(sumTwoAlt == remaining) { "twoDartsAlt Summe ($sumTwoAlt) für Rest $remaining entspricht nicht $remaining" }
+                    require(isDoubleOrBull(twoAlt.last())) { "Letzter Dart von twoDartsAlt für Rest $remaining muss Doppel oder Bull sein (war '${twoAlt.last()}')" }
+                }
             }
 
             map[remaining] = CheckoutRouteEntry(
                 threeDarts = threeDarts,
                 threeDartsAlt = threeDartsAlt,
-                twoDarts = twoDarts
+                twoDarts = twoDarts,
+                twoDartsAlt = twoDartsAlt
             )
         }
 

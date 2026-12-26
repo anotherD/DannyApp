@@ -198,6 +198,11 @@ class LiveMatchActivity : BaseActivity() {
                     }
                 }
                 launch {
+                    viewModel.checkoutAltSuggestions.collect { _ ->
+                        updateDartCardsUi(viewModel.currentTurnDarts.value, viewModel.activeDartInputIndex.value)
+                    }
+                }
+                launch {
                     viewModel.debugCheckoutCircles.collect { circles ->
                         findViewById<DartboardView>(R.id.dartboardView)?.setDebugCheckoutCircles(circles)
                         findViewById<InputDartboardView>(R.id.inputDartboardView)?.setDebugCheckoutCircles(circles)
@@ -791,6 +796,7 @@ class LiveMatchActivity : BaseActivity() {
         val matchState = viewModel.matchEngine.state.value
         val firstEmptyIndex = darts.indexOfFirst { it == null }
         val suggestion = viewModel.checkoutSuggestions.value
+        val altSuggestion = viewModel.checkoutAltSuggestions.value
 
         // Aktualisierung jeder einzelnen Dart-Kachel: Erfasste Würfe in Rot, offene Kacheln mit optionalem Checkout-Vorschlag
         for (i in 0..2) {
@@ -804,6 +810,11 @@ class LiveMatchActivity : BaseActivity() {
                 } else {
                     null
                 }
+                val altSuggestedToken = if (firstEmptyIndex in 0..2 && i >= firstEmptyIndex) {
+                    altSuggestion.getOrNull(i - firstEmptyIndex)
+                } else {
+                    null
+                }
 
                 CardStyleHelper.applyBevelCardBorder(
                     card = card,
@@ -811,10 +822,16 @@ class LiveMatchActivity : BaseActivity() {
                     isInsetOverride = true,
                     baseBevelColorOverride = ContextCompat.getColor(this, R.color.screen_bg)
                 )
-                if (suggestedToken != null) {
-                    tvScore.text = suggestedToken
-                    tvScore.setTextColor(ContextCompat.getColor(this, R.color.text_secondary))
-                    tvSector.text = ""
+                if (suggestedToken != null || altSuggestedToken != null) {
+                    tvScore.text = suggestedToken ?: getString(R.string.live_match_dart_placeholder)
+                    tvScore.setTextColor(
+                        ContextCompat.getColor(
+                            this,
+                            if (suggestedToken != null) R.color.live_match_checkout_suggestion_text else R.color.white
+                        )
+                    )
+                    tvSector.text = altSuggestedToken ?: ""
+                    tvSector.setTextColor(ContextCompat.getColor(this, R.color.live_match_checkout_suggestion_alt_text))
                 } else {
                     tvScore.text = getString(R.string.live_match_dart_placeholder)
                     tvScore.setTextColor(ContextCompat.getColor(this, R.color.white))
@@ -828,6 +845,7 @@ class LiveMatchActivity : BaseActivity() {
                 )
                 tvScore.text = dart.score.toString()
                 tvScore.setTextColor(ContextCompat.getColor(this, R.color.white))
+                tvSector.setTextColor(ContextCompat.getColor(this, R.color.white))
                 // Bull-Off-Sonderfall: 0 Punkte werden als "Miss" angezeigt
                 if (matchState.phase == MatchPhase.BULL_OFF && dart.score == 0) {
                     tvSector.text = getString(R.string.live_match_dart_miss)

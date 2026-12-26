@@ -143,6 +143,9 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
     private val _checkoutSuggestions = MutableStateFlow<List<String>>(emptyList())
     val checkoutSuggestions: StateFlow<List<String>> = _checkoutSuggestions.asStateFlow()
 
+    private val _checkoutAltSuggestions = MutableStateFlow<List<String>>(emptyList())
+    val checkoutAltSuggestions: StateFlow<List<String>> = _checkoutAltSuggestions.asStateFlow()
+
     private val _debugCheckoutCircles = MutableStateFlow<List<CheckoutDebugCircle>>(emptyList())
     val debugCheckoutCircles: StateFlow<List<CheckoutDebugCircle>> = _debugCheckoutCircles.asStateFlow()
 
@@ -284,6 +287,7 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
         if (!isUserTurn || !settingsManager.showCheckoutSuggestions) {
             _checkoutSuggestions.value = emptyList()
+            _checkoutAltSuggestions.value = emptyList()
         } else {
             val darts = _currentTurnDarts.value
             val firstEmptyIndex = darts.indexOfFirst { it == null }
@@ -296,9 +300,12 @@ class LiveMatchViewModel(application: Application) : AndroidViewModel(applicatio
 
             if (suggestionIndex !in 0..2) {
                 _checkoutSuggestions.value = emptyList()
+                _checkoutAltSuggestions.value = emptyList()
             } else {
                 val dartsBeforeTarget = darts.take(suggestionIndex).filterNotNull().map { it.toDartThrowInput() }
-                _checkoutSuggestions.value = matchEngine.getCheckoutSuggestion(dartsBeforeTarget)
+                val (primarySuggestions, altSuggestions) = matchEngine.getCheckoutSuggestionsPair(dartsBeforeTarget)
+                _checkoutSuggestions.value = primarySuggestions
+                _checkoutAltSuggestions.value = altSuggestions
             }
         }
 
